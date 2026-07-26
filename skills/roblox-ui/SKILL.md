@@ -1,20 +1,34 @@
 ---
 name: roblox-ui
-description: Design Roblox UI for ScreenGui, mobile support, and responsive interfaces. Use when the user needs menus, HUDs, forms, or touch-friendly UI.
+description: Design Roblox UI for ScreenGui, responsive layouts, and mobile-friendly interfaces. Use when the user needs menus, HUDs, forms, or UI flow help.
 ---
 
 # Roblox UI
 
-Use this skill for Roblox interface work.
+Use this skill for interface work.
 
 ## Focus
 
-- On-screen UI in `ScreenGui`.
-- Layouts that work on phone, tablet, controller, and desktop.
-- Clear interaction states and readable hierarchy.
-- Keep client-side presentation separate from game state.
+- Build UI in `ScreenGui` and keep it client-side.
+- Use safe screen insets so buttons do not sit under the top bar or device cutouts.
+- Use `UIScale`, `UISizeConstraint`, and `UIAspectRatioConstraint` to keep layouts readable across screen sizes.
+- Keep text readable on small devices with explicit size limits.
+- Design for touch, mouse, and controller, not desktop only.
+- Keep UI state separate from server-owned game state.
+
+## Workflow
+
+1. Identify the user action the UI supports.
+2. Decide the most important content for small screens first.
+3. Use anchor points and scale-based sizing before relying on pixel-only layouts.
+4. Add size and text constraints where the UI must not collapse.
+5. Check the flow on mobile, tablet, controller, and desktop.
+6. Keep any data or actions behind the correct trust boundary.
 
 ## Output
 
-- Recommend responsive layout patterns.
-- Call out mobile and input differences explicitly.
+- Explain the layout in beginner-friendly language.
+- Call out safe-area and device-size choices.
+- Mention any input differences across touch, mouse, and controller.
+- Provide copy-paste UI patterns when helpful.
+
