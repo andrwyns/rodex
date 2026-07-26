@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roblox Engineer"
+  short_description: "Secure, scalable Roblox engineering guidance"
+  default_prompt: "Use $roblox-engineer to audit and improve my Roblox project architecture, security, performance, and maintainability."

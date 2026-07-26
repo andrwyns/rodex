@@ -1,0 +1,15 @@
+{
+  "name": "roblox-dev-toolkit",
+  "version": "1.0.0",
+  "description": "General Roblox development toolkit for Codex",
+  "author": {
+    "name": "andrewnguyen"
+  },
+  "interface": {
+    "displayName": "Roblox Dev Toolkit",
+    "shortDescription": "General Roblox development toolkit",
+    "longDescription": "A Codex plugin that bundles Roblox docs, engineering, and hit-game workflow skills.",
+    "developerName": "andrewnguyen",
+    "category": "Productivity"
+  }
+}
