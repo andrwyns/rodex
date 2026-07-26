@@ -11,10 +11,13 @@ Use this skill for release readiness.
 
 - Final QA before publishing.
 - Studio testing modes, including solo playtest, `Server & Clients`, and device emulation.
+- Controller, network, and VR emulation when the game supports those inputs.
 - Collaboration and cloud-save awareness for team workflows.
 - UI, multiplayer, and cross-device regression checks.
 - Performance, data safety, and remote safety before launch.
 - Experiment readiness when the team wants to measure launch changes.
+- Experience events and update announcements for release communication.
+- Release checks that are specific enough to repeat after every update.
 
 ## Workflow
 
@@ -23,9 +26,11 @@ Use this skill for release readiness.
 3. Check client/server behavior, mobile UI, and multiplayer sync.
 4. Verify save data, remote calls, and error handling.
 5. Review performance on the baseline device and watch for obvious regressions.
-6. If the team is collaborating, confirm cloud-save and versioning expectations.
-7. Build a short release checklist the user can actually finish.
-8. Note any experiment or rollout step if the release depends on a measurable change.
+6. Check controller, network, and VR behavior if the game supports them.
+7. If the team is collaborating, confirm cloud-save and versioning expectations.
+8. Decide whether the release should use an event, an update announcement, an experiment, or a config change.
+9. Build a short release checklist the user can actually finish.
+10. Note any rollout, event, or announcement step if the release depends on player communication.
 
 ## Output
 
@@ -33,4 +38,4 @@ Use this skill for release readiness.
 - Call out blockers before publishing.
 - Mention which Studio mode or test you want the user to run next.
 - Keep the list short enough to use before a real release.
-
+- Mention if the user should publish an event or update announcement alongside the patch.
