@@ -15,6 +15,14 @@ Use the local Creator Documentation as the primary source of truth. Treat the En
 4. Search the API YAML for a class, member, event, enum, datatype, library, or global. Do not infer member names or availability from memory.
 5. State relevant execution assumptions when they affect the answer: Script type and location, client/server/parallel context, replication boundary, and expected input/output.
 
+## Routing
+
+- Use scripting pages for new Luau code, script setup, and organization questions.
+- Use services pages when the user asks which Roblox service to use or where common functionality lives.
+- Use module-script pages when the user needs reusable code structure or `require()` behavior.
+- Use container-service documentation when the question is about `ServerScriptService`, `ServerStorage`, `ReplicatedStorage`, `StarterGui`, or similar placement.
+- Use engine API pages when a specific class, property, method, or event needs exact syntax.
+
 ## Develop Features
 
 1. Identify ownership first. Put authoritative state, validation, persistence, rewards, and irreversible actions on the server. Keep input capture, presentation, local prediction, and cosmetic responsiveness on the client.
@@ -23,6 +31,7 @@ Use the local Creator Documentation as the primary source of truth. Treat the En
 4. Design remote contracts as hostile input boundaries. Validate permission/context, type/shape, values, instance ownership, distance or game-state rules, and request frequency on the server.
 5. Keep UI and input adaptive across supported devices. Filter player-entered text where documentation requires it.
 6. Prefer documented services and APIs over custom workarounds. Separate reusable gameplay logic from instances and one-off UI wiring.
+7. When in doubt, search the exact doc page before making claims about behavior or placement.
 
 ## Debug Systematically
 
@@ -46,6 +55,7 @@ Check each applicable item before finishing:
 - Use appropriate error handling and retries for persistence or service failures.
 - Test client-server behavior with more than one simulated client when applicable.
 - Consider keyboard, touch, controller, UI scaling, and text filtering when relevant.
+- If the page says a feature is Studio-only, do not describe it as available in live experiences.
 
 ## Sources and Limits
 
