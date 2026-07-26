@@ -9,12 +9,25 @@ Use this skill for remote and replication design.
 
 ## Focus
 
-- Server authoritative state.
-- Validate all client input.
-- Choose `RemoteEvent` for one-way signals.
-- Choose `RemoteFunction` only when a result is required.
+- Server authoritative state for anything meaningful.
+- Validate all client input as hostile input.
+- Choose `RemoteEvent` for fire-and-forget signals.
+- Choose `RemoteFunction` only when the client truly needs a return value.
+- Keep payloads small and explicit.
+- Treat replication as a data flow problem, not a trust boundary.
+
+## Workflow
+
+1. Identify which side owns the state.
+2. Decide whether the client only requests an action or needs a result.
+3. Define the exact payload shape.
+4. Validate type, ownership, distance, game state, and rate of use on the server.
+5. Return only the minimum data needed.
+6. If the issue is visual or responsive, keep presentation on the client and confirm server state separately.
 
 ## Output
 
 - Describe the trust boundary.
 - Show the payload shape and validation rules.
+- Call out what must stay server-side.
+- Give a small example of how the remote should be used.
