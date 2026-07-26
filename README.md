@@ -18,7 +18,6 @@ Skills:
 - `roblox-release`
 - `build-roblox-hit-game`
 - `roblox-engineer`
-- `roblox-workflow`
 
 Useful add-ons:
 - `SETUP.md` for multi-machine setup
