@@ -1,10 +1,11 @@
 {
   "name": "roblox-dev-toolkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "General Roblox development toolkit for Codex",
   "author": {
     "name": "andrewnguyen"
   },
+  "skills": "./skills/",
   "interface": {
     "displayName": "Roblox Dev Toolkit",
     "shortDescription": "General Roblox development toolkit",
