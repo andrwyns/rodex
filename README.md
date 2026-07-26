@@ -19,4 +19,8 @@ Skills:
 - `build-roblox-hit-game`
 - `roblox-engineer`
 
+Useful add-ons:
+- `SETUP.md` for multi-machine setup
+- `skills/roblox-dev-toolkit/SKILL.md` for routing
+
 Use this repo as a local Codex plugin package and keep the skill folders in `skills/`.
