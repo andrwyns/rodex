@@ -16,6 +16,7 @@ Skills:
 - `roblox-networking`
 - `roblox-performance`
 - `roblox-analytics`
+- `roblox-monetization`
 - `roblox-release`
 - `build-roblox-hit-game`
 - `roblox-engineer`
