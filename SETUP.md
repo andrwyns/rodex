@@ -4,14 +4,22 @@ This plugin lives in a local Codex marketplace layout.
 
 ## Layout
 
-- Marketplace file: `/Users/andrewnguyen/Desktop/.agents/plugins/marketplace.json`
-- Plugin folder: `/Users/andrewnguyen/Desktop/plugins/roblox-dev-toolkit`
+- Marketplace root: `/Users/andrewnguyen/Desktop/codex-marketplace`
+- Marketplace file: `/Users/andrewnguyen/Desktop/codex-marketplace/.agents/plugins/marketplace.json`
+- Plugin folder: `/Users/andrewnguyen/Desktop/codex-marketplace/plugins/roblox-dev-toolkit`
+
+## Install on Mac
+
+```bash
+codex plugin marketplace add /Users/andrewnguyen/Desktop/codex-marketplace
+codex plugin add roblox-dev-toolkit@personal
+```
 
 ## Use on another machine
 
 1. Clone the GitHub repo.
-2. Place the cloned plugin folder at `Desktop/plugins/roblox-dev-toolkit`.
-3. Copy or create the marketplace file at `Desktop/.agents/plugins/marketplace.json`.
+2. Place the cloned plugin folder at `Desktop/codex-marketplace/plugins/roblox-dev-toolkit`.
+3. Copy or create the marketplace file at `Desktop/codex-marketplace/.agents/plugins/marketplace.json`.
 4. Make sure the marketplace entry points to `./plugins/roblox-dev-toolkit`.
 
 ## What this plugin does
