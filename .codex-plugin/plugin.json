@@ -11,6 +11,12 @@
     "shortDescription": "General Roblox development toolkit",
     "longDescription": "A Codex plugin that bundles Roblox docs, engineering, and hit-game workflow skills.",
     "developerName": "andrewnguyen",
-    "category": "Productivity"
+    "category": "Productivity",
+    "capabilities": ["Write", "Analysis"],
+    "defaultPrompt": [
+      "Review my Roblox project for security and structure.",
+      "Help me design a Roblox game loop.",
+      "Debug this Luau or Roblox Studio issue."
+    ]
   }
 }
