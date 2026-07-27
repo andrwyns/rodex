@@ -1,6 +1,7 @@
 # Roblox Dev Toolkit Setup
 
-This plugin lives in a local Codex marketplace layout.
+This plugin uses a repo-local Codex marketplace layout.
+It is not the home-directory personal marketplace at `~/.agents/plugins/marketplace.json`.
 
 ## Layout
 
@@ -8,37 +9,28 @@ This plugin lives in a local Codex marketplace layout.
 - Marketplace file: `/Users/andrewnguyen/Desktop/codex-marketplace/.agents/plugins/marketplace.json`
 - Plugin folder: `/Users/andrewnguyen/Desktop/codex-marketplace/plugins/roblox-dev-toolkit`
 
-## Install on Mac
+## Install On Mac
 
 ```bash
 codex plugin marketplace add /Users/andrewnguyen/Desktop/codex-marketplace
 codex plugin add roblox-dev-toolkit@personal
 ```
 
-## Use on another machine
+## Install On Windows
 
-Use the same folder layout on the other machine. Codex looks for a marketplace root folder that contains two things:
+Use the same folder layout on Windows. Codex only finds this marketplace if the exact root folder exists on that machine.
 
-- `.agents/plugins/marketplace.json`
-- `plugins/roblox-dev-toolkit`
-
-The marketplace root can be `Desktop`, `Documents`, or any other folder. This repo uses `codex-marketplace` as the example name, but you can rename that folder if you want.
-
-### Windows setup
-
-1. Create a folder for Codex, for example:
+Create this folder structure:
 
 ```text
-C:\Users\YOURNAME\Documents\codex-marketplace
+C:\Users\YOURNAME\Documents\codex-marketplace\
+  .agents\plugins\marketplace.json
+  plugins\roblox-dev-toolkit
 ```
 
-2. Inside that folder, create this path:
+Then:
 
-```text
-C:\Users\YOURNAME\Documents\codex-marketplace\.agents\plugins
-```
-
-3. Copy this `marketplace.json` file into that folder:
+1. Put this file at `C:\Users\YOURNAME\Documents\codex-marketplace\.agents\plugins\marketplace.json`:
 
 ```json
 {
@@ -63,26 +55,20 @@ C:\Users\YOURNAME\Documents\codex-marketplace\.agents\plugins
 }
 ```
 
-4. Clone the GitHub repo into this folder:
+2. Clone the GitHub repo into `C:\Users\YOURNAME\Documents\codex-marketplace\plugins\roblox-dev-toolkit`.
 
-```text
-C:\Users\YOURNAME\Documents\codex-marketplace\plugins\roblox-dev-toolkit
-```
-
-5. Run:
+3. Run:
 
 ```bash
 codex plugin marketplace add C:\Users\YOURNAME\Documents\codex-marketplace
 codex plugin add roblox-dev-toolkit@personal
 ```
 
-### What those steps do
+## Why This Works
 
-- Step 1 gives Codex a folder that contains the marketplace config.
-- Step 2 creates the exact folder Codex expects for the marketplace file.
-- Step 3 gives you the file Codex needs to know about the plugin.
-- Step 4 puts the plugin source where the marketplace entry expects it.
-- Step 5 registers the marketplace and installs the plugin.
+- The repo-local marketplace file tells Codex where the plugin lives.
+- The plugin path in `marketplace.json` is relative to the marketplace root.
+- That means Codex can find the plugin after you clone the repo on each machine.
 
 ## What this plugin does
 
