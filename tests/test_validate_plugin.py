@@ -121,6 +121,30 @@ class ValidatePluginTests(unittest.TestCase):
 
         self.assertTrue(any("missing.md" in error for error in errors))
 
+    def test_fenced_markdown_examples_are_not_treated_as_links(self):
+        root = self.make_valid_root()
+        readme = root / "README.md"
+        readme.write_text(
+            "# Test plugin\n```markdown\n[example](missing.md)\n```\n",
+            encoding="utf-8",
+        )
+
+        errors = validate_plugin(root)
+
+        self.assertEqual(errors, [])
+
+    def test_inline_markdown_examples_are_not_treated_as_links(self):
+        root = self.make_valid_root()
+        readme = root / "README.md"
+        readme.write_text(
+            "# Test plugin\nUse `[label](target)` as an example.\n",
+            encoding="utf-8",
+        )
+
+        errors = validate_plugin(root)
+
+        self.assertEqual(errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()
