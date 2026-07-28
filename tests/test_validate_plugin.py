@@ -1,0 +1,126 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from validate_plugin import validate_plugin
+
+
+VALID_MANIFEST = {
+    "name": "roblox-dev-toolkit",
+    "version": "1.2.0",
+    "description": "Roblox development toolkit for Codex",
+    "author": {"name": "test"},
+    "skills": "./skills/",
+    "interface": {"displayName": "Roblox Dev Toolkit"},
+}
+
+ROUTER = """---
+name: roblox-dev-toolkit
+description: Use when a Roblox request spans multiple development areas.
+---
+# Roblox Dev Toolkit
+
+## Routing
+- `skills/roblox-dev-toolkit`
+- `skills/roblox-polish`
+
+## Behavior
+Inspect project context before advising.
+"""
+
+POLISH = """---
+name: roblox-polish
+description: Use when Roblox work needs VFX, audio, camera, or feedback polish.
+---
+# Roblox Polish
+
+## Focus
+Effects and feedback.
+
+## Workflow
+Measure, implement, verify.
+
+## Safe Defaults
+Keep outcomes server-authoritative and cosmetics client-side.
+
+## Output
+Give placement, code, and verification.
+
+## Verification
+Test multiplayer, mobile, cleanup, and performance.
+"""
+
+
+class ValidatePluginTests(unittest.TestCase):
+    def make_valid_root(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        (root / ".codex-plugin").mkdir()
+        (root / "skills" / "roblox-dev-toolkit").mkdir(parents=True)
+        (root / "skills" / "roblox-polish").mkdir(parents=True)
+        (root / "scripts").mkdir()
+        (root / ".codex-plugin" / "plugin.json").write_text(
+            json.dumps(VALID_MANIFEST), encoding="utf-8"
+        )
+        (root / "skills" / "roblox-dev-toolkit" / "SKILL.md").write_text(
+            ROUTER, encoding="utf-8"
+        )
+        (root / "skills" / "roblox-polish" / "SKILL.md").write_text(
+            POLISH, encoding="utf-8"
+        )
+        (root / "README.md").write_text("# Test plugin\n", encoding="utf-8")
+        return root
+
+    def test_valid_plugin_returns_no_errors(self):
+        root = self.make_valid_root()
+
+        self.assertEqual(validate_plugin(root), [])
+
+    def test_invalid_json_reports_manifest_path(self):
+        root = self.make_valid_root()
+        manifest = root / ".codex-plugin" / "plugin.json"
+        manifest.write_text("{", encoding="utf-8")
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any(".codex-plugin/plugin.json" in error for error in errors))
+        self.assertTrue(any("JSON" in error for error in errors))
+
+    def test_missing_frontmatter_name_reports_skill_path(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(POLISH.replace("name: roblox-polish", "title: roblox-polish"), encoding="utf-8")
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("roblox-polish/SKILL.md" in error for error in errors))
+        self.assertTrue(any("name" in error for error in errors))
+
+    def test_missing_router_target_reports_skill_name(self):
+        root = self.make_valid_root()
+        router = root / "skills" / "roblox-dev-toolkit" / "SKILL.md"
+        router.write_text(ROUTER + "\n- `skills/missing-skill`\n", encoding="utf-8")
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("missing-skill" in error for error in errors))
+
+    def test_broken_local_markdown_link_reports_target(self):
+        root = self.make_valid_root()
+        readme = root / "README.md"
+        readme.write_text("# Test plugin\n[missing](missing.md)\n", encoding="utf-8")
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("missing.md" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
