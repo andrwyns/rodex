@@ -191,14 +191,15 @@ Require recommendation, assumptions, exact file or Studio placement, smallest sa
 
 Repeat Task 3 scenarios. Confirm output now names the right specialists, composes them in a sensible order, protects the trust boundary, and gives a concrete verification path. Refine router wording only when a scenario remains ambiguous.
 
-- [ ] **Step 6: Run plugin validation and commit**
+- [ ] **Step 6: Run router checks and commit**
 
 ```bash
-python3 scripts/validate_plugin.py
 git diff --check
 git add skills/roblox-dev-toolkit/SKILL.md
 git commit -m "feat: make Roblox routing workflow aware"
 ```
+
+The full plugin validator remains intentionally deferred until Task 5 creates the new `roblox-polish` target referenced by the router.
 
 ### Task 5: Add VFX, audio, and polish skill
 
