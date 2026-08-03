@@ -1,30 +1,59 @@
 # roblox-dev-toolkit
 
-Codex plugin for Roblox development.
+Portable Codex plugin for full Roblox game development: plan, structure, build, debug, test, optimize, polish, release, and operate live games.
 
-Skills:
-- `roblox-dev-toolkit` router
-- `roblox-docs`
-- `roblox-audit`
-- `roblox-luau-assistant`
-- `roblox-game-design`
-- `roblox-workflow`
-- `roblox-debugger`
-- `roblox-architecture`
-- `roblox-ui`
-- `roblox-datastore`
-- `roblox-networking`
-- `roblox-performance`
-- `roblox-analytics`
-- `roblox-monetization`
-- `roblox-liveops`
-- `roblox-automation`
-- `roblox-release`
-- `build-roblox-hit-game`
-- `roblox-engineer`
+## Capability map
 
-Useful add-ons:
-- `SETUP.md` for multi-machine setup
-- `skills/roblox-dev-toolkit/SKILL.md` for routing
+- `roblox-dev-toolkit`: workflow router, cross-skill composition, safety defaults, and concise response contract.
+- `roblox-workflow`, `roblox-architecture`, `roblox-engineer`: Studio organization, project structure, boundaries, refactoring strategy, and maintainability.
+- `roblox-docs`, `roblox-luau-assistant`, `roblox-audit`: Creator Documentation lookup, Luau code, review, security, and data/performance risk checks.
+- `roblox-networking`, `roblox-datastore`: server authority, remotes, replication, prediction, persistence, schemas, migrations, and save failure handling.
+- `roblox-ui`, `roblox-polish`: responsive ScreenGui design plus VFX, particles, beams, trails, audio, camera, animation, lighting, and player feedback.
+- `roblox-debugger`, `roblox-performance`, `roblox-automation`: Studio errors, runtime/multiplayer diagnosis, profiling, device emulation, and repeatable tests.
+- `roblox-release`: QA, publish readiness, cross-device checks, rollout, and update communication.
+- `roblox-game-design`, `build-roblox-hit-game`: core loop, onboarding, retention, discovery, packaging, launch, scope, and growth.
+- `roblox-analytics`, `roblox-monetization`, `roblox-liveops`: metrics, experiments, products/passes/subscriptions, events, configs, cadence, and rollback.
 
-Use this repo as a local Codex plugin package and keep the skill folders in `skills/`.
+## Routing examples
+
+- Secure gameplay with saved progression: architecture → networking → DataStore → release.
+- Mobile feature with stronger feedback: networking → UI → polish → performance.
+- Multiplayer bug with uncertain API behavior: debugger → networking → docs.
+- Live update: analytics → liveops → release.
+
+## Safety defaults
+
+- Server owns damage, rewards, purchases, inventory, progression, permissions, meaningful physics outcomes, and saved data.
+- Client owns input, presentation, prediction, and cosmetic responsiveness.
+- Treat remote arguments as hostile; validate type/shape, context, ownership, values, distance/state rules, and request rate on the server.
+- Use versioned persistence schemas, safe failure handling, `UpdateAsync` when merge safety matters, migrations, and Studio/live-data separation.
+- Test UI on touch, mouse, controller, narrow screens, safe areas, and landscape. Measure performance before optimizing.
+
+## Response contract
+
+Router output aims for: recommendation; assumptions or one focused question; exact Studio/file placement; smallest safe implementation; copy-paste code when useful; verification; and remaining risks. Studio-dependent behavior is never claimed as run unless Roblox Studio was actually used.
+
+## Docs freshness
+
+`roblox-docs` uses the local Creator Documentation snapshot as the starting source. Verify version-sensitive APIs, limits, policies, beta behavior, and Studio-only features against current official Roblox Creator Documentation before making definitive claims.
+
+## Validation
+
+Run from plugin root after changing skills, docs, or metadata:
+
+```bash
+python3 -m unittest -v
+python3 scripts/validate_plugin.py
+python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+python3 scripts/evaluate_routing.py --fixtures tests/fixtures/routing_cases.json --validate-only
+python3 scripts/check_roblox_antipatterns.py --fixtures tests/fixtures/antipatterns
+git diff --check
+```
+
+Validation uses only Python standard library and checks manifest shape, skill frontmatter, trigger boundaries, router coverage, required router/polish sections, local Markdown links, routing fixture coverage, and advisory Roblox anti-patterns.
+
+## Scope
+
+This plugin provides guidance, code examples, review, planning, and verification paths. It does not replace Roblox Studio, run Studio tests on the user’s behalf, or guarantee that a game is secure, performant, policy-compliant, or ready to publish without project-specific evidence.
+
+See [SETUP.md](SETUP.md) for repo-local marketplace installation. See [skills/roblox-dev-toolkit/SKILL.md](skills/roblox-dev-toolkit/SKILL.md) for routing behavior.

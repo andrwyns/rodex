@@ -1,9 +1,13 @@
 ---
 name: roblox-game-design
-description: Help design Roblox games for core loop, onboarding, retention, monetization, discovery, and launch. Use when the user is choosing ideas or planning a game.
+ description: Use when choosing a Roblox target player, core loop, onboarding, retention, discovery, launch concept, or player-behavior hypothesis.
 ---
 
 # Roblox Game Design
+
+## Boundaries
+
+Do not use for code, analytics dashboards, or platform-growth evaluation as the primary task.
 
 Use this skill for Roblox game design decisions.
 

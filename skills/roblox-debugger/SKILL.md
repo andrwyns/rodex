@@ -1,9 +1,13 @@
 ---
 name: roblox-debugger
-description: Diagnose Roblox runtime bugs, Studio errors, replication issues, and script failures. Use when the user has an error message or unexpected behavior.
+ description: Use when a Roblox error, stack trace, failed test, replication issue, desync, or unexpected runtime behavior needs reproduction and root-cause diagnosis.
 ---
 
 # Roblox Debugger
+
+## Boundaries
+
+Do not use for proactive profiling or maintainability review without an observed failure.
 
 Use this skill to find the cause of Roblox bugs.
 

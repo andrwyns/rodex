@@ -1,9 +1,13 @@
 ---
 name: build-roblox-hit-game
-description: Build, evaluate, and improve Roblox games for platform performance using a research-backed workflow covering demand signals, game concept selection, core loops, onboarding, retention, discovery, packaging, monetization, production execution, viral growth, and AI-assisted development. Use when Codex is asked to design a Roblox game, improve an existing Roblox experience, choose features, plan launch/iteration, audit retention or monetization, create Roblox game requirements, or prioritize changes intended to perform better on the Roblox platform.
+ description: Use when choosing a Roblox game concept, prioritizing platform-growth features, planning launch, retention, discovery, or packaging, or evaluating monetization and viral growth for an experience.
 ---
 
 # Build Roblox Hit Game
+
+## Boundaries
+
+Do not use for isolated code implementation, API lookup, runtime bug diagnosis, or profiler triage.
 
 ## Core Rule
 

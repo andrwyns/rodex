@@ -1,9 +1,13 @@
 ---
 name: roblox-automation
-description: Help automate Roblox Studio testing and repetitive workflows. Use when the user wants scripted device emulation, multi-client simulation, or UI test automation.
+ description: Use when creating repeatable Roblox Studio tests, device emulation, multi-client simulation, scripted input, or UI test automation.
 ---
 
 # Roblox Automation
+
+## Boundaries
+
+Do not use for manual QA checklists, one-off Studio setup, or performance optimization without automation.
 
 Use this skill for Studio automation and repeatable testing.
 
@@ -31,4 +35,3 @@ Use this skill for Studio automation and repeatable testing.
 - Show the simplest repeatable flow.
 - Mention whether the test is about UI, multiplayer, or device behavior.
 - Keep the automation script short and explicit.
-

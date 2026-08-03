@@ -1,9 +1,13 @@
 ---
 name: roblox-monetization
-description: Help design Roblox monetization systems, pricing, purchase flow, and revenue analysis. Use when the user wants help with passes, developer products, subscriptions, or creator earnings.
+ description: Use when designing Roblox passes, developer products, subscriptions, purchase receipts, pricing, or creator-earnings decisions.
 ---
 
 # Roblox Monetization
+
+## Boundaries
+
+Do not use for KPI dashboards, live event cadence, or generic game design.
 
 Use this skill for revenue design.
 
@@ -34,4 +38,3 @@ Use this skill for revenue design.
 - Call out the metric that should improve.
 - Mention the likely risk if the item feels too pushy or too expensive.
 - Keep the recommendation tied to a concrete purchase pattern.
-

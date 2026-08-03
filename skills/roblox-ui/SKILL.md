@@ -1,9 +1,13 @@
 ---
 name: roblox-ui
-description: Design Roblox UI for ScreenGui, responsive layouts, and mobile-friendly interfaces. Use when the user needs menus, HUDs, forms, or UI flow help.
+ description: Use when designing or debugging Roblox ScreenGui, HUDs, menus, forms, responsive layouts, safe areas, touch, mouse, or controller flows.
 ---
 
 # Roblox UI
+
+## Boundaries
+
+Do not use for VFX, audio, or camera polish without interface layout, or for runtime debugging.
 
 Use this skill for interface work.
 
@@ -31,4 +35,3 @@ Use this skill for interface work.
 - Call out safe-area and device-size choices.
 - Mention any input differences across touch, mouse, and controller.
 - Provide copy-paste UI patterns when helpful.
-

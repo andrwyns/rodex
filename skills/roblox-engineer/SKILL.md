@@ -1,9 +1,13 @@
 ---
 name: roblox-engineer
-description: Beginner-friendly Roblox engineering guidance for reviewing, designing, debugging, and refactoring Luau projects for scalable architecture, server authority, remote security, data safety, performance, testing, and maintainability. Use when working on Roblox Studio projects, Rojo/Wally codebases, ModuleScripts, services, controllers, components, state machines, networking, physics, StreamingEnabled, memory leaks, or player data.
+ description: Use when a Roblox project needs cross-cutting engineering guidance spanning implementation, architecture, security, data safety, performance, testing, or maintainability without one dominant specialist.
 ---
 
 # Roblox Engineer
+
+## Boundaries
+
+Do not use for architecture-only, performance-only, or debugging-only requests with a clear specialist.
 
 Use this skill to improve Roblox projects safely and explain the reasoning in plain language. Inspect the actual project before proposing structure or edits. Preserve working conventions unless they create a concrete risk.
 

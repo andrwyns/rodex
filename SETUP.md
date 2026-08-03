@@ -72,10 +72,28 @@ codex plugin add roblox-dev-toolkit@personal
 
 ## What this plugin does
 
-- Routes Roblox questions to the right focused skill.
-- Helps with docs, audits, Luau, game design, workflow, debugging, architecture, UI, data stores, networking, performance, and release checks.
+- Routes Roblox questions to the smallest useful focused skill set.
+- Covers Studio organization, architecture, Luau, secure remotes, replication, DataStores, responsive UI, debugging, performance, automation, release, game design, onboarding, retention, analytics, monetization, liveops, and VFX/audio polish.
+- Keeps client presentation separate from server-authoritative gameplay and persistence.
+- Gives practical code examples plus Studio, device, metric, and regression verification paths.
+- Defers version-sensitive API, limits, policies, and Studio-only behavior to current official Roblox documentation.
+
+## Validate local changes
+
+From plugin root, run:
+
+```bash
+python3 -m unittest -v tests/test_validate_plugin.py
+python3 scripts/validate_plugin.py
+python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+git diff --check
+```
+
+These checks validate plugin structure and documentation links. They do not run Roblox Studio; use Studio `Server & Clients`, Device Emulator, profilers, and representative devices for runtime verification.
 
 ## What to edit first
 
 - `skills/roblox-dev-toolkit/SKILL.md` for routing behavior.
 - The specialist skill that matches your task.
+- `skills/roblox-polish/SKILL.md` for VFX, audio, camera, lighting, animation, and player-feedback guidance.
+- `scripts/validate_plugin.py` when adding or editing plugin skills.
