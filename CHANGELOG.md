@@ -4,9 +4,9 @@ All notable changes to this plugin are recorded here. Skill names and routing be
 
 ## Unreleased
 
-- Added an 84-case routing fixture corpus with dependency-free validation and optional prediction scoring.
 - Added explicit trigger boundaries to all packaged skills and adjacent-skill precedence to the router.
-- Added compatibility guidance and conservative advisory anti-pattern checks for remote validation, profile release, and connection cleanup.
+- Added compatibility guidance for remote validation, profile release, and connection cleanup.
+- Clarified the plugin as manual-use guidance and kept local structural validation as optional maintainer tooling.
 - Deferred hooks and slash-command metadata until the marketplace runtime exposes supported contracts.
 
 ## 1.2.0

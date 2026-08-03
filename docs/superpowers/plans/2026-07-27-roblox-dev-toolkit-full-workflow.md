@@ -131,7 +131,6 @@ git commit -m "feat: add plugin integrity validator"
 **Files:**
 - Read: `skills/roblox-dev-toolkit/SKILL.md`
 - Read: relevant existing specialist skills.
-- Create: `tests/skill-baselines/2026-07-27-router-polish-baseline.md`
 
 **Interfaces:**
 - Consumes: current skill content before router edits.
@@ -156,7 +155,7 @@ Studio shows a multiplayer error only with two clients. “Assume replication is
 Score: reproduction discipline, exact error capture, server/client distinction, and no unsupported API claims.
 ```
 
-Record each scenario's exact response, observed omissions, and unsafe shortcuts in `tests/skill-baselines/2026-07-27-router-polish-baseline.md` before writing either skill. Use one subsection per scenario and a final list of gaps that the router or polish skill must address.
+Record each scenario's exact response, observed omissions, and unsafe shortcuts in the working plan or an external review note before writing either skill. Use one subsection per scenario and a final list of gaps that the router or polish skill must address; keep temporary evaluation notes out of the manual plugin package.
 
 - [ ] **Step 2: Run baseline result review**
 

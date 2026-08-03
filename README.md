@@ -1,6 +1,6 @@
 # roblox-dev-toolkit
 
-Portable Codex plugin for full Roblox game development: plan, structure, build, debug, test, optimize, polish, release, and operate live games.
+Manual-use Codex plugin for Roblox game-development guidance: plan, structure, build, debug, test, optimize, polish, release, and operate live games.
 
 ## Capability map
 
@@ -39,20 +39,9 @@ Router output aims for: recommendation; assumptions or one focused question; exa
 
 ## Validation
 
-Run from plugin root after changing skills, docs, or metadata:
+Optional maintainer tooling exists for local structural validation after changing skills, docs, or metadata. It checks manifest shape, skill frontmatter, trigger boundaries, router coverage, required router/polish sections, and local Markdown links.
 
-```bash
-python3 -m unittest -v
-python3 scripts/validate_plugin.py
-python3 scripts/evaluate_routing.py --fixtures tests/fixtures/routing_cases.json --validate-only
-python3 -m json.tool .codex-plugin/plugin.json >/dev/null
-python3 scripts/check_roblox_antipatterns.py --fixtures tests/fixtures/antipatterns
-git diff --check
-```
-
-Validation uses only Python standard library and checks manifest shape, skill frontmatter, trigger boundaries, router coverage, required router/polish sections, local Markdown links, routing fixture coverage, and advisory Roblox anti-patterns.
-
-CI runs the deterministic checks above on pull requests and pushes from the plugin root. Optional model-backed routing reports are only generated when a predictions file is supplied to `scripts/evaluate_routing.py`.
+This validation is for maintainers only and does not affect plugin behavior or user-facing guidance.
 
 ## Scope
 
