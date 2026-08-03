@@ -25,4 +25,5 @@ jobs:
           python3 scripts/validate_plugin.py
           python3 scripts/evaluate_routing.py --fixtures tests/fixtures/routing_cases.json --validate-only
           python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+          python3 scripts/check_roblox_antipatterns.py --fixtures tests/fixtures/antipatterns
           git diff --check
