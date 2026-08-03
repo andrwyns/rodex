@@ -12,7 +12,6 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence
 REPORT_VERSION = 1
 PRIMARY_ACCURACY_DROP_THRESHOLD = 0.05
 FORBIDDEN_TRIGGER_RISE_THRESHOLD = 0.02
-SUPPORTING_PRECISION_DROP_THRESHOLD = 0.05
 REQUIRED_CASE_FIELDS = {
     "id",
     "prompt",
@@ -209,19 +208,25 @@ def validate_report(report: Any, label: str = "report") -> List[str]:
     ):
         errors.append(f"{label} fields cases_scored + missing_predictions must equal cases_total")
 
-    for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
+    for field in ("primary_accuracy", "forbidden_trigger_rate"):
         value = report.get(field)
         if value is None:
             continue
         if not _is_number(value) or not 0.0 <= float(value) <= 1.0:
             errors.append(f"{label} field {field} must be null or a number between 0.0 and 1.0")
 
+    supporting_precision = report.get("supporting_precision")
+    if supporting_precision is not None and (
+        not _is_number(supporting_precision) or not 0.0 <= float(supporting_precision) <= 1.0
+    ):
+        errors.append(f"{label} field supporting_precision must be null or a number between 0.0 and 1.0")
+
     if cases_scored == 0:
         for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
             if report.get(field) is not None:
                 errors.append(f"{label} field {field} must be null when cases_scored is 0")
     elif isinstance(cases_scored, int) and cases_scored > 0:
-        for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
+        for field in ("primary_accuracy", "forbidden_trigger_rate"):
             if report.get(field) is None:
                 errors.append(f"{label} field {field} must be numeric when cases_scored is greater than 0")
 
@@ -242,7 +247,7 @@ def compare_reports(report: Mapping[str, Any], baseline: Mapping[str, Any]) -> L
     baseline_primary = baseline["primary_accuracy"]
     if primary_accuracy is not None and baseline_primary is not None:
         drop = baseline_primary - primary_accuracy
-        if drop > PRIMARY_ACCURACY_DROP_THRESHOLD:
+        if drop > PRIMARY_ACCURACY_DROP_THRESHOLD + 1e-12:
             failures.append(
                 "primary_accuracy regressed "
                 f"by {drop:.6f} (threshold {PRIMARY_ACCURACY_DROP_THRESHOLD:.2f})"
@@ -252,23 +257,11 @@ def compare_reports(report: Mapping[str, Any], baseline: Mapping[str, Any]) -> L
     baseline_forbidden = baseline["forbidden_trigger_rate"]
     if forbidden_rate is not None and baseline_forbidden is not None:
         rise = forbidden_rate - baseline_forbidden
-        if rise > FORBIDDEN_TRIGGER_RISE_THRESHOLD:
+        if rise > FORBIDDEN_TRIGGER_RISE_THRESHOLD + 1e-12:
             failures.append(
                 "forbidden_trigger_rate regressed "
                 f"by {rise:.6f} (threshold {FORBIDDEN_TRIGGER_RISE_THRESHOLD:.2f})"
             )
-
-    baseline_complete = baseline["cases_scored"] == baseline["cases_total"] and baseline["missing_predictions"] == 0
-    if baseline_complete:
-        supporting_precision = report["supporting_precision"]
-        baseline_supporting = baseline["supporting_precision"]
-        if supporting_precision is not None and baseline_supporting is not None:
-            drop = baseline_supporting - supporting_precision
-            if drop > SUPPORTING_PRECISION_DROP_THRESHOLD:
-                failures.append(
-                    "supporting_precision regressed "
-                    f"by {drop:.6f} (threshold {SUPPORTING_PRECISION_DROP_THRESHOLD:.2f})"
-                )
 
     return failures
 

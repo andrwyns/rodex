@@ -10,7 +10,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from evaluate_routing import evaluate_predictions, load_cases, main, validate_cases, validate_predictions
+from evaluate_routing import (
+    compare_reports,
+    evaluate_predictions,
+    load_cases,
+    main,
+    validate_cases,
+    validate_predictions,
+    validate_report,
+)
 
 
 SKILLS = ["roblox-debugger", "roblox-performance", "roblox-docs"]
@@ -57,6 +65,17 @@ def accuracy_regression_predictions(cases):
     for case in cases[:5]:
         predictions[case["id"]] = {"primary": safe_wrong_primary(case), "supporting": []}
     return predictions
+
+
+def safe_disallowed_supporting(case):
+    for skill in known_skills():
+        if (
+            skill != case["expected_primary"]
+            and skill not in case["allowed_supporting"]
+            and skill not in case["forbidden"]
+        ):
+            return skill
+    raise AssertionError(f"no safe disallowed supporting skill for {case['id']}")
 
 
 def run_main(*argv):
@@ -221,6 +240,27 @@ class RoutingEvaluationTests(unittest.TestCase):
 
         self.assertTrue(any("unknown primary skill None" in error for error in errors))
 
+    def test_prediction_validation_accepts_missing_optional_supporting(self):
+        cases = load_real_cases()
+        predictions = {
+            case["id"]: {"primary": case["expected_primary"]}
+            for case in cases
+        }
+
+        self.assertEqual(validate_predictions(cases, predictions, known_skills()), [])
+
+    def test_report_validation_allows_optional_supporting_precision(self):
+        report = {
+            "version": 1,
+            "cases_total": 2,
+            "cases_scored": 2,
+            "missing_predictions": 0,
+            "primary_accuracy": 1.0,
+            "forbidden_trigger_rate": 0.0,
+        }
+
+        self.assertEqual(validate_report(report, "baseline"), [])
+
     def test_cli_writes_report_file_with_versioned_metrics(self):
         cases = load_real_cases()
         expected_report = {
@@ -301,6 +341,107 @@ class RoutingEvaluationTests(unittest.TestCase):
             self.assertEqual(exit_code, 1)
             self.assertIn("primary_accuracy", stdout)
             self.assertIn("0.05", stdout)
+
+    def test_compare_reports_allows_exact_primary_accuracy_drop_threshold(self):
+        baseline = {
+            "version": 1,
+            "cases_total": 20,
+            "cases_scored": 20,
+            "missing_predictions": 0,
+            "primary_accuracy": 1.0,
+            "forbidden_trigger_rate": 0.0,
+        }
+        report = {
+            "version": 1,
+            "cases_total": 20,
+            "cases_scored": 20,
+            "missing_predictions": 0,
+            "primary_accuracy": 0.95,
+            "forbidden_trigger_rate": 0.0,
+        }
+
+        self.assertEqual(compare_reports(report, baseline), [])
+
+    def test_cli_fails_when_forbidden_trigger_rate_rises_past_threshold(self):
+        cases = load_real_cases()
+        baseline = {
+            "version": 1,
+            **evaluate_predictions(cases, perfect_predictions(cases)),
+        }
+        predictions = perfect_predictions(cases)
+        cases_with_forbidden = [case for case in cases if case["forbidden"]]
+        for case in cases_with_forbidden[:2]:
+            predictions[case["id"]]["supporting"] = [case["forbidden"][0]]
+
+        with TemporaryDirectory() as directory_name:
+            directory = Path(directory_name)
+            predictions_path = write_named_json(directory, "predictions.json", predictions)
+            baseline_path = write_named_json(directory, "baseline.json", baseline)
+
+            exit_code, stdout = run_main(
+                "--fixtures",
+                str(FIXTURES),
+                "--predictions",
+                str(predictions_path),
+                "--baseline",
+                str(baseline_path),
+            )
+
+            self.assertEqual(exit_code, 1)
+            self.assertIn("forbidden_trigger_rate", stdout)
+            self.assertIn("0.02", stdout)
+
+    def test_compare_reports_allows_exact_forbidden_trigger_rate_rise_threshold(self):
+        baseline = {
+            "version": 1,
+            "cases_total": 50,
+            "cases_scored": 50,
+            "missing_predictions": 0,
+            "primary_accuracy": 1.0,
+            "forbidden_trigger_rate": 0.0,
+        }
+        report = {
+            "version": 1,
+            "cases_total": 50,
+            "cases_scored": 50,
+            "missing_predictions": 0,
+            "primary_accuracy": 1.0,
+            "forbidden_trigger_rate": 0.02,
+        }
+
+        self.assertEqual(compare_reports(report, baseline), [])
+
+    def test_cli_reports_supporting_precision_without_regression_gate(self):
+        cases = load_real_cases()
+        baseline = {
+            "version": 1,
+            "cases_total": len(cases),
+            "cases_scored": len(cases),
+            "missing_predictions": 0,
+            "primary_accuracy": 1.0,
+            "forbidden_trigger_rate": 0.0,
+        }
+        predictions = perfect_predictions(cases)
+        predictions[cases[0]["id"]]["supporting"] = [
+            safe_disallowed_supporting(cases[0])
+        ]
+
+        with TemporaryDirectory() as directory_name:
+            directory = Path(directory_name)
+            predictions_path = write_named_json(directory, "predictions.json", predictions)
+            baseline_path = write_named_json(directory, "baseline.json", baseline)
+
+            exit_code, stdout = run_main(
+                "--fixtures",
+                str(FIXTURES),
+                "--predictions",
+                str(predictions_path),
+                "--baseline",
+                str(baseline_path),
+            )
+
+            self.assertEqual(exit_code, 0)
+            self.assertIn('"supporting_precision": 0.0', stdout)
 
     def test_cli_rejects_malformed_baseline_file(self):
         cases = load_real_cases()
