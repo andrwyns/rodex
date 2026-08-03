@@ -9,6 +9,10 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 
+REPORT_VERSION = 1
+PRIMARY_ACCURACY_DROP_THRESHOLD = 0.05
+FORBIDDEN_TRIGGER_RISE_THRESHOLD = 0.02
+SUPPORTING_PRECISION_DROP_THRESHOLD = 0.05
 REQUIRED_CASE_FIELDS = {
     "id",
     "prompt",
@@ -169,6 +173,113 @@ def evaluate_predictions(cases: Sequence[Mapping[str, Any]], predictions: Mappin
     }
 
 
+def build_report(cases: Sequence[Mapping[str, Any]], predictions: Mapping[str, Any]) -> Dict[str, Any]:
+    """Return the versioned evaluation report."""
+
+    return {"version": REPORT_VERSION, **evaluate_predictions(cases, predictions)}
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def validate_report(report: Any, label: str = "report") -> List[str]:
+    """Validate report or baseline schema."""
+
+    if not isinstance(report, Mapping):
+        return [f"{label} file must be an object with version {REPORT_VERSION}"]
+
+    errors: List[str] = []
+    if report.get("version") != REPORT_VERSION:
+        errors.append(f"{label} file must declare version {REPORT_VERSION}")
+
+    for field in ("cases_total", "cases_scored", "missing_predictions"):
+        value = report.get(field)
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            errors.append(f"{label} field {field} must be a non-negative integer")
+
+    cases_total = report.get("cases_total")
+    cases_scored = report.get("cases_scored")
+    missing_predictions = report.get("missing_predictions")
+    if (
+        isinstance(cases_total, int)
+        and isinstance(cases_scored, int)
+        and isinstance(missing_predictions, int)
+        and cases_scored + missing_predictions != cases_total
+    ):
+        errors.append(f"{label} fields cases_scored + missing_predictions must equal cases_total")
+
+    for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
+        value = report.get(field)
+        if value is None:
+            continue
+        if not _is_number(value) or not 0.0 <= float(value) <= 1.0:
+            errors.append(f"{label} field {field} must be null or a number between 0.0 and 1.0")
+
+    if cases_scored == 0:
+        for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
+            if report.get(field) is not None:
+                errors.append(f"{label} field {field} must be null when cases_scored is 0")
+    elif isinstance(cases_scored, int) and cases_scored > 0:
+        for field in ("primary_accuracy", "forbidden_trigger_rate", "supporting_precision"):
+            if report.get(field) is None:
+                errors.append(f"{label} field {field} must be numeric when cases_scored is greater than 0")
+
+    return sorted(set(errors))
+
+
+def compare_reports(report: Mapping[str, Any], baseline: Mapping[str, Any]) -> List[str]:
+    """Return regression failures relative to the committed baseline."""
+
+    failures: List[str] = []
+    if report["cases_total"] != baseline["cases_total"]:
+        failures.append(
+            f"cases_total mismatch: report={report['cases_total']} baseline={baseline['cases_total']}"
+        )
+        return failures
+
+    primary_accuracy = report["primary_accuracy"]
+    baseline_primary = baseline["primary_accuracy"]
+    if primary_accuracy is not None and baseline_primary is not None:
+        drop = baseline_primary - primary_accuracy
+        if drop > PRIMARY_ACCURACY_DROP_THRESHOLD:
+            failures.append(
+                "primary_accuracy regressed "
+                f"by {drop:.6f} (threshold {PRIMARY_ACCURACY_DROP_THRESHOLD:.2f})"
+            )
+
+    forbidden_rate = report["forbidden_trigger_rate"]
+    baseline_forbidden = baseline["forbidden_trigger_rate"]
+    if forbidden_rate is not None and baseline_forbidden is not None:
+        rise = forbidden_rate - baseline_forbidden
+        if rise > FORBIDDEN_TRIGGER_RISE_THRESHOLD:
+            failures.append(
+                "forbidden_trigger_rate regressed "
+                f"by {rise:.6f} (threshold {FORBIDDEN_TRIGGER_RISE_THRESHOLD:.2f})"
+            )
+
+    baseline_complete = baseline["cases_scored"] == baseline["cases_total"] and baseline["missing_predictions"] == 0
+    if baseline_complete:
+        supporting_precision = report["supporting_precision"]
+        baseline_supporting = baseline["supporting_precision"]
+        if supporting_precision is not None and baseline_supporting is not None:
+            drop = baseline_supporting - supporting_precision
+            if drop > SUPPORTING_PRECISION_DROP_THRESHOLD:
+                failures.append(
+                    "supporting_precision regressed "
+                    f"by {drop:.6f} (threshold {SUPPORTING_PRECISION_DROP_THRESHOLD:.2f})"
+                )
+
+    return failures
+
+
+def _load_json_object(path: Path, label: str) -> Mapping[str, Any]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"{label} file must be an object keyed by case id" if label == "predictions" else f"{label} file must be an object with version {REPORT_VERSION}")
+    return payload
+
+
 def _known_skills(root: Path) -> List[str]:
     return sorted(path.parent.name for path in (root / "skills").glob("*/SKILL.md"))
 
@@ -177,6 +288,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", required=True, type=Path)
     parser.add_argument("--predictions", type=Path)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--baseline", type=Path)
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args(argv)
 
@@ -199,19 +312,45 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     try:
-        predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
+        predictions = _load_json_object(args.predictions, "predictions")
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"ERROR: {error}")
-        return 1
-    if not isinstance(predictions, dict):
-        print("ERROR: predictions file must be an object keyed by case id")
         return 1
     prediction_errors = validate_predictions(cases, predictions, known_skills)
     if prediction_errors:
         for error in prediction_errors:
             print(f"ERROR: {error}")
         return 1
-    print(json.dumps(evaluate_predictions(cases, predictions), indent=2, sort_keys=True))
+
+    report = build_report(cases, predictions)
+    report_json = json.dumps(report, indent=2, sort_keys=True)
+
+    if args.report is not None:
+        try:
+            args.report.write_text(report_json, encoding="utf-8")
+        except OSError as error:
+            print(f"ERROR: {error}")
+            return 1
+
+    if args.baseline is not None:
+        try:
+            baseline = _load_json_object(args.baseline, "baseline")
+        except (OSError, ValueError, json.JSONDecodeError) as error:
+            print(f"ERROR: {error}")
+            return 1
+        baseline_errors = validate_report(baseline, "baseline")
+        if baseline_errors:
+            for error in baseline_errors:
+                print(f"ERROR: {error}")
+            return 1
+        failures = compare_reports(report, baseline)
+        if failures:
+            print(report_json)
+            for failure in failures:
+                print(f"ERROR: {failure}")
+            return 1
+
+    print(report_json)
     return 0
 
 

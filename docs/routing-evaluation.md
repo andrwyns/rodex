@@ -52,7 +52,46 @@ python3 scripts/evaluate_routing.py \
   --predictions predictions.json
 ```
 
-The report includes primary accuracy, forbidden-trigger rate, supporting-skill precision, scored cases, and missing predictions. Use repeated forward tests to compare description changes; do not treat one model run as a stable benchmark.
+Write a reusable report file with:
+
+```bash
+python3 scripts/evaluate_routing.py \
+  --fixtures tests/fixtures/routing_cases.json \
+  --predictions predictions.json \
+  --report report.json
+```
+
+Compare the report against a committed baseline with:
+
+```bash
+python3 scripts/evaluate_routing.py \
+  --fixtures tests/fixtures/routing_cases.json \
+  --predictions predictions.json \
+  --baseline tests/benchmarks/routing-baseline.json
+```
+
+Report schema:
+
+```json
+{
+  "version": 1,
+  "cases_total": 84,
+  "cases_scored": 84,
+  "primary_accuracy": 0.0,
+  "forbidden_trigger_rate": 0.0,
+  "supporting_precision": 0.0,
+  "missing_predictions": 0
+}
+```
+
+Evaluator rejects malformed prediction files before scoring. Reports are written as sorted, indented JSON and also echoed to stdout.
+
+Baseline comparison policy:
+
+- Fail when `primary_accuracy` drops by more than `0.05`.
+- Fail when `forbidden_trigger_rate` rises by more than `0.02`.
+- `supporting_precision` is reported always and becomes a gate only once the baseline covers all 84 prompts with zero missing predictions.
+- Do not store credentials or raw provider responses in the repository.
 
 ## Interpretation
 
