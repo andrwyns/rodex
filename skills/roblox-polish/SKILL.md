@@ -1,9 +1,13 @@
 ---
 name: roblox-polish
-description: Use when Roblox work needs VFX, particles, beams, trails, audio, camera feedback, animation polish, lighting, or readable cross-device player feedback.
+ description: Use when Roblox player feedback needs VFX, particles, beams, trails, audio, camera, animation, lighting, cleanup, or cross-device feel improvements.
 ---
 
 # Roblox Polish
+
+## Boundaries
+
+Do not use for layout or flow design as the primary UI task, runtime debugging, or unmeasured optimization.
 
 Use this skill to make gameplay feel responsive and alive without hiding the real game state or spending unmeasured frame, memory, or network budget.
 

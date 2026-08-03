@@ -1,9 +1,13 @@
 ---
 name: roblox-performance
-description: Diagnose and improve Roblox performance. Use when the user needs profiling, load-time, memory, frame rate, or script performance help.
+ description: Use when Roblox frame rate, memory, load time, streaming, script cost, or profiler or MicroProfiler measurements show a performance problem.
 ---
 
 # Roblox Performance
+
+## Boundaries
+
+Do not use for runtime errors without measurements, general code review, or feature architecture.
 
 Use this skill for performance triage and optimization.
 

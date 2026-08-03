@@ -1,15 +1,19 @@
 ---
 name: roblox-dev-toolkit
-description: Use when a Roblox Studio, Luau, or game-development request spans multiple workflows or no focused Roblox skill has been named.
+ description: Use when a Roblox Studio, Luau, or game-development request crosses multiple focused workflows or no single packaged skill clearly owns it.
 ---
 
 # Roblox Dev Toolkit
 
-Use this skill as front door for Roblox work. Inspect project structure and existing conventions first, then load smallest focused skill set that can answer request.
+## Boundaries
+
+Do not use when one focused packaged skill clearly owns the request.
+
+Use this skill as front door for Roblox work. Inspect project structure and existing conventions first, then load the smallest focused skill set that can answer the request.
 
 ## Routing
 
-Choose one primary workflow. Compose one or two supporting skills only when request crosses boundaries.
+Choose one primary workflow from the strongest concrete trigger. Compose one or two supporting skills only when the request crosses a real boundary; do not load adjacent skills merely because their topics overlap.
 
 | Request signal | Primary skill | Add when needed |
 | --- | --- | --- |
@@ -32,6 +36,16 @@ Choose one primary workflow. Compose one or two supporting skills only when requ
 | Particles, beams, trails, VFX, audio, camera, feedback, feel | `skills/roblox-polish` | `skills/roblox-ui`, `skills/roblox-performance` |
 | Security, data safety, performance, maintainability review | `skills/roblox-audit` | `skills/roblox-engineer`, `skills/roblox-release` |
 
+### Adjacent-skill boundaries
+
+| Situation | Primary | Do not promote to primary |
+| --- | --- | --- |
+| Existing-code findings with severity, evidence, and remediation | `skills/roblox-audit` | `skills/roblox-engineer` |
+| Cross-cutting implementation or review with no dominant specialist | `skills/roblox-engineer` | `skills/roblox-architecture`, `skills/roblox-debugger`, `skills/roblox-performance` |
+| Module boundaries and dependency direction before code | `skills/roblox-architecture` | `skills/roblox-engineer` |
+| Observed error, desync, or unexpected behavior without profiler evidence | `skills/roblox-debugger` | `skills/roblox-performance` |
+| Measured frame, memory, load, or profiler problem without a script error | `skills/roblox-performance` | `skills/roblox-debugger` |
+
 Useful compositions:
 
 - New gameplay system: `skills/roblox-architecture` → `skills/roblox-luau-assistant` → `skills/roblox-networking` → `skills/roblox-release`.
@@ -46,7 +60,7 @@ Routing precedence:
 
 1. Resolve security and ownership first. For secure remotes plus persistence, use `skills/roblox-networking` → `skills/roblox-datastore` → `skills/roblox-luau-assistant`.
 2. Treat `skills/roblox-docs` as an evidence layer whenever an API, limit, policy, beta, or Studio-only fact is version-sensitive; it supports the owning specialist instead of replacing it.
-3. Resolve debugging evidence before proposing a networking or architecture fix: use `skills/roblox-debugger` → owning specialist → `skills/roblox-docs` when needed.
+3. Resolve debugging evidence before proposing a networking or architecture fix: use `skills/roblox-debugger` → owning specialist → `skills/roblox-docs` when needed. Do not promote `skills/roblox-performance` unless measurements or profiler evidence exist.
 4. Resolve gameplay and trust boundaries before UI, VFX, audio, camera, or other presentation polish.
 5. Resolve measured performance constraints before adding loops, effects, assets, or replication.
 

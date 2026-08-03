@@ -1,9 +1,13 @@
 ---
 name: roblox-liveops
-description: Help plan Roblox LiveOps, timed events, config rollouts, and post-launch updates. Use when the user wants live game support, event cadence, or real-time tuning.
+ description: Use when planning Roblox post-launch events, content cadence, configuration rollouts, live tuning, communication, or rollback.
 ---
 
 # Roblox LiveOps
+
+## Boundaries
+
+Do not use for initial game design, standalone KPI definition, or release QA without live operation.
 
 Use this skill for post-launch game support.
 
@@ -32,4 +36,3 @@ Use this skill for post-launch game support.
 - Explain how often the team can realistically ship it.
 - Mention whether a config, event, or full update is the right tool.
 - Keep the recommendation tied to one live game decision.
-

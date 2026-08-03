@@ -1,9 +1,13 @@
 ---
 name: roblox-architecture
-description: Design Roblox project structure, system boundaries, and code organization. Use when the user wants scalable architecture or a refactor plan.
+ description: Use when deciding Roblox module boundaries, dependency direction, service or component structure, project organization, or a refactor plan before implementation.
 ---
 
 # Roblox Architecture
+
+## Boundaries
+
+Do not use when the request is only code generation, a runtime symptom, or a findings-only audit.
 
 Use this skill for codebase structure and boundaries.
 

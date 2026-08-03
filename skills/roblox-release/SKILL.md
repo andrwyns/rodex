@@ -1,9 +1,13 @@
 ---
 name: roblox-release
-description: Help test, package, and ship Roblox projects. Use when the user needs launch readiness, QA, or release checklists.
+ description: Use when testing Roblox launch readiness, QA, publishing, rollout, update communication, rollback, or cross-device release risk.
 ---
 
 # Roblox Release
+
+## Boundaries
+
+Do not use for implementation, isolated debugging, or live event strategy outside ship readiness.
 
 Use this skill for release readiness.
 

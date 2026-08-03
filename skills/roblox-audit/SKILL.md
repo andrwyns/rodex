@@ -1,9 +1,13 @@
 ---
 name: roblox-audit
-description: Review Roblox codebases for security, architecture, data safety, performance risk, and maintainability. Use when the user wants a codebase review, checklist, or prioritized findings.
+ description: Use when reviewing an existing Roblox codebase for prioritized security, remote, data-safety, performance-risk, or maintainability findings.
 ---
 
 # Roblox Audit
+
+## Boundaries
+
+Do not use for designing a new feature, fixing one isolated bug, or profiling without codebase review.
 
 Use this skill to review an existing Roblox project.
 

@@ -30,6 +30,9 @@ description: Use when a Roblox request spans multiple development areas.
 - `skills/roblox-dev-toolkit`
 - `skills/roblox-polish`
 
+## Boundaries
+Use this router only when no focused skill owns the request.
+
 ## Behavior
 Inspect project context before advising.
 """
@@ -48,6 +51,9 @@ Measure, implement, verify.
 
 ## Safe Defaults
 Keep outcomes server-authoritative and cosmetics client-side.
+
+## Boundaries
+Do not use for UI layout or runtime debugging.
 
 ## Output
 Give placement, code, and verification.
@@ -144,6 +150,45 @@ class ValidatePluginTests(unittest.TestCase):
         errors = validate_plugin(root)
 
         self.assertEqual(errors, [])
+
+    def test_skill_description_requires_use_when_prefix(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(
+            POLISH.replace(
+                "description: Use when Roblox work needs VFX, audio, camera, or feedback polish.",
+                "description: Roblox polish guidance.",
+            ),
+            encoding="utf-8",
+        )
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("must start with 'Use when'" in error for error in errors))
+
+    def test_skill_requires_boundaries_section(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(POLISH.replace("## Boundaries\nDo not use for UI layout or runtime debugging.\n\n", ""), encoding="utf-8")
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("missing required section ## Boundaries" in error for error in errors))
+
+    def test_duplicate_skill_descriptions_are_reported(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(
+            POLISH.replace(
+                "description: Use when Roblox work needs VFX, audio, camera, or feedback polish.",
+                "description: Use when a Roblox request spans multiple development areas.",
+            ),
+            encoding="utf-8",
+        )
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("duplicate skill description" in error for error in errors))
 
 
 if __name__ == "__main__":

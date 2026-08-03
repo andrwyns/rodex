@@ -1,9 +1,13 @@
 ---
 name: roblox-docs
-description: Develop, debug, and review Roblox experiences and Luau scripts using the local Roblox Creator Documentation source. Use for Roblox Studio or Luau work involving engine APIs, services, client-server replication, RemoteEvents and RemoteFunctions, DataStores, UI, input, physics, characters, performance, security, testing, or Studio diagnostics. Consult the local documentation and Engine API reference before making factual API claims or implementation changes.
+ description: Use when a Roblox answer depends on a current Creator Documentation API, service, member, limit, policy, beta, thread-safety, or Studio-only behavior.
 ---
 
 # Roblox Docs
+
+## Boundaries
+
+Do not use as the primary skill for design, implementation, or debugging when documentation lookup is only supporting evidence.
 
 Use the local Creator Documentation as the primary source of truth. Treat the Engine API reference as read-only but authoritative for class members, event signatures, types, security, tags, and thread-safety metadata.
 

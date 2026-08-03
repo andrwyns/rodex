@@ -1,9 +1,13 @@
 ---
 name: roblox-networking
-description: Design Roblox remotes, replication, and client-server contracts. Use when the user needs RemoteEvent, RemoteFunction, or replication guidance.
+ description: Use when designing Roblox RemoteEvent or RemoteFunction contracts, replication, client prediction, server authority, or remote validation.
 ---
 
 # Roblox Networking
+
+## Boundaries
+
+Do not use for persistence schema, API lookup, or runtime bug diagnosis as the primary task.
 
 Use this skill for remote and replication design.
 

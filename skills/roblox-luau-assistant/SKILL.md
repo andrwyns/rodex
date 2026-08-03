@@ -1,9 +1,13 @@
 ---
 name: roblox-luau-assistant
-description: Help write, refactor, and explain Luau code for Roblox. Use when the user wants modules, services, controllers, types, or code examples.
+ description: Use when writing, refactoring, typing, or explaining Roblox Luau modules, services, controllers, state machines, or code examples.
 ---
 
 # Roblox Luau Assistant
+
+## Boundaries
+
+Do not use for project-structure decisions, API fact verification, or observed runtime diagnosis as the primary task.
 
 Use this skill for code work in Luau.
 

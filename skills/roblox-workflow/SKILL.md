@@ -1,9 +1,13 @@
 ---
 name: roblox-workflow
-description: Help with practical Roblox Studio workflow, step-by-step setup, and beginner-friendly task breakdowns. Use when the user wants a clear process.
+ description: Use when organizing Roblox Studio, Rojo, Wally, project setup, team conventions, or a step-by-step beginner workflow.
 ---
 
 # Roblox Workflow
+
+## Boundaries
+
+Do not use for architecture or code changes once concrete project boundaries are the main question.
 
 Use this skill for practical Studio workflow help.
 
@@ -20,4 +24,3 @@ Use this skill for practical Studio workflow help.
 - Give the first next step.
 - Then give the shortest useful sequence after that.
 - Keep the checklist actionable and small.
-

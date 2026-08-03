@@ -42,13 +42,15 @@ Router output aims for: recommendation; assumptions or one focused question; exa
 Run from plugin root after changing skills, docs, or metadata:
 
 ```bash
-python3 -m unittest -v tests/test_validate_plugin.py
+python3 -m unittest -v
 python3 scripts/validate_plugin.py
 python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+python3 scripts/evaluate_routing.py --fixtures tests/fixtures/routing_cases.json --validate-only
+python3 scripts/check_roblox_antipatterns.py --fixtures tests/fixtures/antipatterns
 git diff --check
 ```
 
-Validator uses only Python standard library and checks manifest shape, skill frontmatter, router targets, required router/polish sections, and local Markdown links.
+Validation uses only Python standard library and checks manifest shape, skill frontmatter, trigger boundaries, router coverage, required router/polish sections, local Markdown links, routing fixture coverage, and advisory Roblox anti-patterns.
 
 ## Scope
 

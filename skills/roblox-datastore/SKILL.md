@@ -1,9 +1,13 @@
 ---
 name: roblox-datastore
-description: Design Roblox data saving, migration, and persistence workflows. Use when the user needs help storing player progress, inventories, or other long-term data.
+ description: Use when designing Roblox player-data schemas, saving or loading, migrations, inventory persistence, UpdateAsync usage, or Studio/live-data separation.
 ---
 
 # Roblox DataStore
+
+## Boundaries
+
+Do not use for purchase pricing, remote contract design, or generic Luau implementation without persistence.
 
 Use this skill for persistence work.
 
@@ -34,4 +38,3 @@ Use this skill for persistence work.
 - Show the save/load shape in plain terms.
 - Call out any migration or recovery risk.
 - Mention whether the data should be checked in Studio or through the Creator Hub tools.
-

@@ -126,6 +126,35 @@ def _validate_routes(root: Path, router_path: Path) -> List[str]:
             errors.append(
                 f"{_relative(router_path, root)}: route target skills/{target} does not exist"
             )
+    router_name = router_path.parent.name
+    missing = sorted(known_skills - set(ROUTE_PATTERN.findall(contents)) - {router_name})
+    for target in missing:
+        errors.append(
+            f"{_relative(router_path, root)}: skill skills/{target} is not referenced by router"
+        )
+    return errors
+
+
+def _validate_skill_metadata(
+    root: Path, skill_paths: Sequence[Path], parsed_fields: Dict[Path, Dict[str, str]]
+) -> List[str]:
+    errors: List[str] = []
+    descriptions: Dict[str, Path] = {}
+    for skill_path in skill_paths:
+        display_path = _relative(skill_path, root)
+        fields = parsed_fields.get(skill_path, {})
+        description = fields.get("description", "")
+        if description and not description.startswith("Use when"):
+            errors.append(f"{display_path}: description must start with 'Use when'")
+        if description:
+            previous = descriptions.get(description)
+            if previous is not None:
+                errors.append(
+                    f"{display_path}: duplicate skill description also used by {_relative(previous, root)}"
+                )
+            else:
+                descriptions[description] = skill_path
+        errors.extend(_validate_headings(skill_path, root, ("## Boundaries",)))
     return errors
 
 
@@ -198,9 +227,13 @@ def validate_plugin(root: Path) -> List[str]:
     if not skill_paths:
         errors.append("skills/: no skill directories containing SKILL.md were found")
 
+    parsed_fields: Dict[Path, Dict[str, str]] = {}
     for skill_path in skill_paths:
         _fields, skill_errors = _parse_frontmatter(skill_path, root)
+        parsed_fields[skill_path] = _fields
         errors.extend(skill_errors)
+
+    errors.extend(_validate_skill_metadata(root, skill_paths, parsed_fields))
 
     router_path = root / "skills" / "roblox-dev-toolkit" / "SKILL.md"
     if not router_path.exists():

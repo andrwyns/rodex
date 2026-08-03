@@ -1,9 +1,13 @@
 ---
 name: roblox-analytics
-description: Help measure Roblox game performance, retention, monetization, and experiments. Use when the user wants KPI guidance, dashboards, or metric-driven iteration.
+ description: Use when defining Roblox KPIs, retention or cohort analysis, dashboards, acquisition or engagement metrics, or experiments that need measured game-performance decisions.
 ---
 
 # Roblox Analytics
+
+## Boundaries
+
+Do not use for pricing or purchase design, timed-event operations, or generic design without metrics.
 
 Use this skill for metric-driven game improvement.
 
@@ -33,4 +37,3 @@ Use this skill for metric-driven game improvement.
 - Explain what a good or bad move in that metric probably means.
 - Keep the advice tied to one next decision.
 - Mention whether the user should use the dashboard or the query API.
-
