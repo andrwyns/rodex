@@ -1,0 +1,9 @@
+{
+  "cases_scored": 84,
+  "cases_total": 84,
+  "forbidden_trigger_rate": 0.047619047619047616,
+  "missing_predictions": 0,
+  "primary_accuracy": 1.0,
+  "supporting_precision": 0.0,
+  "version": 1
+}
