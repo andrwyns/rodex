@@ -1,6 +1,6 @@
 ---
 name: roblox-polish
- description: Use when Roblox player feedback needs VFX, particles, beams, trails, audio, camera, animation, lighting, cleanup, or cross-device feel improvements.
+description: Use when Roblox player feedback needs VFX, particles, beams, trails, audio, camera, animation, lighting, cleanup, or cross-device feel improvements.
 ---
 
 # Roblox Polish
@@ -16,6 +16,7 @@ Use this skill to make gameplay feel responsive and alive without hiding the rea
 - VFX: particles, beams, trails, impact bursts, hit flashes, pooling, and cleanup.
 - Audio: layered one-shots, spatial placement, priority, ducking, repetition limits, and mobile-safe loudness.
 - Camera and animation: anticipation, hit confirmation, restrained camera motion, cancelable tweens, and readable timing.
+- Scripted avatar animation: `Animator` playback, `AnimationTrack` blending, priorities, speeds, markers, replication, and custom-rig diagnosis.
 - Lighting and environment: contrast, color, atmosphere, and post-processing that support gameplay readability.
 - Feedback: action → response → reward; pair sound, motion, color, and text so one missing channel does not hide important information.
 - Accessibility: do not use color, camera motion, or audio as the only signal; provide readable UI and reduce-intensity options where motion is strong.
@@ -28,6 +29,40 @@ Use this skill to make gameplay feel responsive and alive without hiding the rea
 4. Build one bounded effect: explicit lifetime, capped particle burst, one-shot audio, and cleanup. Use pooling for frequent effects instead of cloning indefinitely.
 5. Test readability on desktop, touch, controller, narrow portrait, landscape, and low-end representative devices.
 6. Measure client frame time, memory, effect count, sound count, and remote rate before and after high-frequency polish.
+
+## Scripted avatar animation
+
+- Load animations through an `Animator` that is already inside a `Workspace` model. Reuse an existing track when possible; repeated `Animator:LoadAnimation()` calls create new tracks and can add unnecessary work.
+- Use `AnimationTrack:Play(fadeTime, weight, speed)`, `AdjustWeight()`, `AdjustSpeed()`, and `Stop(fadeTime)` to create controlled transitions. Set `AnimationTrack.Priority` deliberately so locomotion, attacks, emotes, and overlays blend instead of fighting over the same joints.
+- Put impact, footstep, whoosh, and contact timing in animation markers. Connect `GetMarkerReachedSignal()` for presentation events, and disconnect or replace connections when the owning character or track is destroyed.
+- Do not let a marker or client animation decide damage, rewards, inventory, or hit confirmation. The server validates and applies gameplay; the client uses confirmed results for VFX and sound.
+- For player characters, the `Animator` must be created on the server and replicated before client playback can replicate correctly. For non-player models, load and start tracks from the server when other clients must see the animation.
+- Avoid deprecated `AnimationController:LoadAnimation()` and `Humanoid:LoadAnimation()` paths; use an `Animator` directly. `AnimationController` can still host an `Animator` for non-Humanoid models.
+
+```lua
+local function playAttack(animator, animation)
+	local track = animator:GetTrackByAnimationId(animation.AnimationId)
+	if not track then
+		track = animator:LoadAnimation(animation)
+	end
+
+	track.Priority = Enum.AnimationPriority.Action
+	track:Play(0.1, 1, 1)
+	return track
+end
+
+local attackTrack = playAttack(animator, attackAnimation)
+local impactConnection = attackTrack:GetMarkerReachedSignal("Impact"):Connect(function()
+	-- Trigger only local presentation. Server remains authoritative for gameplay.
+	playImpactVfx()
+end)
+
+attackTrack.Stopped:Once(function()
+	impactConnection:Disconnect()
+end)
+```
+
+If the same joint bends incorrectly in every clip, inspect the rig before retuning animation timing: verify rig type, bone or `Motor6D` hierarchy, joint orientation, rest pose, attachment alignment, skinning weights, and scale. If only one clip fails, inspect its imported keyframes and source rig. Test a known-good animation in Animation Editor and Avatar Setup before changing scripts. Use Adaptive Animation when custom body proportions need retargeting.
 
 ## Safe Defaults
 
@@ -131,6 +166,10 @@ For polish guidance, return:
 
 ## Verification
 
+- Play locomotion, attack, emote, and overlay tracks together; verify priorities, fade times, weights, speeds, and interruption behavior.
+- Confirm marker-driven VFX and audio line up with the animation without making the gameplay result client-authoritative.
+- Test player and NPC animation replication with `Test > Server & Clients`, respawn, join/leave, and missing or delayed `Animator` instances.
+- For custom rigs, compare a known-good animation, inspect deformation at each joint, then retest after rig or weight changes.
 - Run `Test > Server & Clients` with at least one server and two clients; confirm cosmetics follow confirmed server outcomes only.
 - Run Device Emulator for narrow portrait, notch, landscape, touch, and controller-supported flows.
 - Confirm invalid or fake client damage/reward arguments cannot create a gameplay result or a trusted effect.
@@ -148,6 +187,14 @@ For polish guidance, return:
 
 ## Docs to Check
 
+- [Animation in Roblox](https://create.roblox.com/docs/animation) for rigs, Animation Editor, inverse kinematics, and animation events.
+- [Use animations](https://create.roblox.com/docs/animation/using) for the supported scripted playback path.
+- [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator) for loading, reusing, and replicating `AnimationTrack` objects.
+- [AnimationTrack](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack) for playback, blending, priority, speed, and lifecycle members.
+- [Animation events](https://create.roblox.com/docs/animation/events) for marker-driven script timing.
+- [Rigging and skinning](https://create.roblox.com/docs/art/modeling/rigging) for bone structure and deformation fundamentals.
+- [Avatar Setup](https://create.roblox.com/docs/avatar-setup) for validating custom bodies and animations.
+- [Adaptive Animation](https://create.roblox.com/docs/characters/adaptive-animation) for remapping custom rigs with different proportions.
 - [RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent) for one-way server/client confirmation.
 - [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) for bounded `Emit()` bursts and clearing behavior.
 - [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris) for non-yielding temporary-instance cleanup and lifetime limits.

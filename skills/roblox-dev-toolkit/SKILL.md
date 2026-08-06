@@ -46,6 +46,13 @@ Choose one primary workflow from the strongest concrete trigger. Compose one or 
 | Observed error, desync, or unexpected behavior without profiler evidence | `skills/roblox-debugger` | `skills/roblox-performance` |
 | Measured frame, memory, load, or profiler problem without a script error | `skills/roblox-performance` | `skills/roblox-debugger` |
 
+### Manual routing examples
+
+- “Make my mobile inventory panel slide and scale smoothly.” → `skills/roblox-ui`
+- “Make an NPC attack animation blend smoothly and trigger VFX on impact.” → `skills/roblox-polish`
+- “The game stutters on low-end Android and console.” → `skills/roblox-performance`
+- “My custom avatar rig bends badly during animation.” → `skills/roblox-polish` with official rigging and Avatar Setup sources.
+
 Useful compositions:
 
 - New gameplay system: `skills/roblox-architecture` → `skills/roblox-luau-assistant` → `skills/roblox-networking` → `skills/roblox-release`.

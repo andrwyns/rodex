@@ -1,6 +1,6 @@
 {
   "name": "roblox-dev-toolkit",
-  "version": "1.2.0",
+  "version": "1.2.0+codex.20260805005801",
   "description": "Full-workflow Roblox game-development toolkit for Codex",
   "author": {
     "name": "andrewnguyen"
@@ -12,7 +12,10 @@
     "longDescription": "A portable Codex plugin for Roblox Studio organization, Luau, server-authoritative gameplay, remotes, DataStores, responsive UI, debugging, performance, automation, release, analytics, monetization, liveops, and VFX/audio polish.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
-    "capabilities": ["Write", "Analysis"],
+    "capabilities": [
+      "Write",
+      "Analysis"
+    ],
     "defaultPrompt": [
       "Plan a Roblox experience from core loop through onboarding, retention, analytics, monetization, and liveops.",
       "Design or refactor server-authoritative Luau with secure remotes and safe DataStores.",
