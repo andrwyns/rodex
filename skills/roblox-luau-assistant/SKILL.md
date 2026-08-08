@@ -1,6 +1,6 @@
 ---
 name: roblox-luau-assistant
- description: Use when writing, refactoring, typing, or explaining Roblox Luau modules, services, controllers, state machines, or code examples.
+description: Use when writing, refactoring, typing, or explaining Roblox Luau modules, services, controllers, state machines, or code examples.
 ---
 
 # Roblox Luau Assistant

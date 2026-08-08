@@ -1,6 +1,6 @@
 ---
 name: roblox-automation
- description: Use when creating repeatable Roblox Studio tests, device emulation, multi-client simulation, scripted input, or UI test automation.
+description: Use when creating repeatable Roblox Studio tests, device emulation, multi-client simulation, scripted input, or UI test automation.
 ---
 
 # Roblox Automation

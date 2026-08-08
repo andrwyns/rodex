@@ -46,6 +46,10 @@ def _parse_frontmatter(path: Path, root: Path) -> Tuple[Dict[str, str], List[str
     for line in lines[1:closing_index]:
         if not line.strip():
             continue
+        if line[0].isspace():
+            errors.append(
+                f"{display_path}: frontmatter fields must be top-level YAML keys: {line}"
+            )
         if ":" not in line:
             errors.append(f"{display_path}: invalid frontmatter line: {line}")
             continue

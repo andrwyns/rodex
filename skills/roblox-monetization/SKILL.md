@@ -1,6 +1,6 @@
 ---
 name: roblox-monetization
- description: Use when designing Roblox passes, developer products, subscriptions, purchase receipts, pricing, or creator-earnings decisions.
+description: Use when designing Roblox passes, developer products, subscriptions, purchase receipts, pricing, or creator-earnings decisions.
 ---
 
 # Roblox Monetization

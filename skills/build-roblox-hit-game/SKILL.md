@@ -1,6 +1,6 @@
 ---
 name: build-roblox-hit-game
- description: Use when choosing a Roblox game concept, prioritizing platform-growth features, planning launch, retention, discovery, or packaging, or evaluating monetization and viral growth for an experience.
+description: Use when choosing a Roblox game concept, prioritizing platform-growth features, planning launch, retention, discovery, or packaging, or evaluating monetization and viral growth for an experience.
 ---
 
 # Build Roblox Hit Game

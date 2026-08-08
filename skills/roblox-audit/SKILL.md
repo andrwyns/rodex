@@ -1,6 +1,6 @@
 ---
 name: roblox-audit
- description: Use when reviewing an existing Roblox codebase for prioritized security, remote, data-safety, performance-risk, or maintainability findings.
+description: Use when reviewing an existing Roblox codebase for prioritized security, remote, data-safety, performance-risk, or maintainability findings.
 ---
 
 # Roblox Audit

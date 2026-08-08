@@ -1,6 +1,6 @@
 ---
 name: roblox-datastore
- description: Use when designing Roblox player-data schemas, saving or loading, migrations, inventory persistence, UpdateAsync usage, or Studio/live-data separation.
+description: Use when designing Roblox player-data schemas, saving or loading, migrations, inventory persistence, UpdateAsync usage, or Studio/live-data separation.
 ---
 
 # Roblox DataStore

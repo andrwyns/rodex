@@ -1,6 +1,6 @@
 ---
 name: roblox-analytics
- description: Use when defining Roblox KPIs, retention or cohort analysis, dashboards, acquisition or engagement metrics, or experiments that need measured game-performance decisions.
+description: Use when defining Roblox KPIs, retention or cohort analysis, dashboards, acquisition or engagement metrics, or experiments that need measured game-performance decisions.
 ---
 
 # Roblox Analytics

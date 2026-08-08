@@ -1,6 +1,6 @@
 ---
 name: roblox-game-design
- description: Use when choosing a Roblox target player, core loop, onboarding, retention, discovery, launch concept, or player-behavior hypothesis.
+description: Use when choosing a Roblox target player, core loop, onboarding, retention, discovery, launch concept, or player-behavior hypothesis.
 ---
 
 # Roblox Game Design

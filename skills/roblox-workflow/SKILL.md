@@ -1,6 +1,6 @@
 ---
 name: roblox-workflow
- description: Use when organizing Roblox Studio, Rojo, Wally, project setup, team conventions, or a step-by-step beginner workflow.
+description: Use when organizing Roblox Studio, Rojo, Wally, project setup, team conventions, or a step-by-step beginner workflow.
 ---
 
 # Roblox Workflow

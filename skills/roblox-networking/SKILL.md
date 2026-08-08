@@ -1,6 +1,6 @@
 ---
 name: roblox-networking
- description: Use when designing Roblox RemoteEvent or RemoteFunction contracts, replication, client prediction, server authority, or remote validation.
+description: Use when designing Roblox RemoteEvent or RemoteFunction contracts, replication, client prediction, server authority, or remote validation.
 ---
 
 # Roblox Networking

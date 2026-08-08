@@ -1,6 +1,6 @@
 ---
 name: roblox-debugger
- description: Use when a Roblox error, stack trace, failed test, replication issue, desync, or unexpected runtime behavior needs reproduction and root-cause diagnosis.
+description: Use when a Roblox error, stack trace, failed test, replication issue, desync, or unexpected runtime behavior needs reproduction and root-cause diagnosis.
 ---
 
 # Roblox Debugger

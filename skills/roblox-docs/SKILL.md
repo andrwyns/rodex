@@ -1,6 +1,6 @@
 ---
 name: roblox-docs
- description: Use when a Roblox answer depends on a current Creator Documentation API, service, member, limit, policy, beta, thread-safety, or Studio-only behavior.
+description: Use when a Roblox answer depends on a current Creator Documentation API, service, member, limit, policy, beta, thread-safety, or Studio-only behavior.
 ---
 
 # Roblox Docs

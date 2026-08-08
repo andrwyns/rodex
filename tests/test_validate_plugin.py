@@ -166,6 +166,21 @@ class ValidatePluginTests(unittest.TestCase):
 
         self.assertTrue(any("must start with 'Use when'" in error for error in errors))
 
+    def test_frontmatter_rejects_indented_top_level_fields(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(
+            POLISH.replace(
+                "description: Use when Roblox work needs VFX, audio, camera, or feedback polish.",
+                " description: Use when Roblox work needs VFX, audio, camera, or feedback polish.",
+            ),
+            encoding="utf-8",
+        )
+
+        errors = validate_plugin(root)
+
+        self.assertTrue(any("top-level YAML keys" in error for error in errors))
+
     def test_skill_requires_boundaries_section(self):
         root = self.make_valid_root()
         skill = root / "skills" / "roblox-polish" / "SKILL.md"

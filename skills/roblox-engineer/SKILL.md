@@ -1,6 +1,6 @@
 ---
 name: roblox-engineer
- description: Use when a Roblox project needs cross-cutting engineering guidance spanning implementation, architecture, security, data safety, performance, testing, or maintainability without one dominant specialist.
+description: Use when a Roblox project needs cross-cutting engineering guidance spanning implementation, architecture, security, data safety, performance, testing, or maintainability without one dominant specialist.
 ---
 
 # Roblox Engineer

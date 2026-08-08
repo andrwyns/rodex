@@ -1,6 +1,6 @@
 ---
 name: roblox-dev-toolkit
- description: Use when a Roblox Studio, Luau, or game-development request crosses multiple focused workflows or no single packaged skill clearly owns it.
+description: Use when a Roblox Studio, Luau, or game-development request crosses multiple focused workflows or no single packaged skill clearly owns it.
 ---
 
 # Roblox Dev Toolkit

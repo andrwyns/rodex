@@ -1,6 +1,6 @@
 ---
 name: roblox-liveops
- description: Use when planning Roblox post-launch events, content cadence, configuration rollouts, live tuning, communication, or rollback.
+description: Use when planning Roblox post-launch events, content cadence, configuration rollouts, live tuning, communication, or rollback.
 ---
 
 # Roblox LiveOps

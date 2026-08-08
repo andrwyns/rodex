@@ -1,6 +1,6 @@
 ---
 name: roblox-release
- description: Use when testing Roblox launch readiness, QA, publishing, rollout, update communication, rollback, or cross-device release risk.
+description: Use when testing Roblox launch readiness, QA, publishing, rollout, update communication, rollback, or cross-device release risk.
 ---
 
 # Roblox Release

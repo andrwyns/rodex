@@ -1,6 +1,6 @@
 ---
 name: roblox-architecture
- description: Use when deciding Roblox module boundaries, dependency direction, service or component structure, project organization, or a refactor plan before implementation.
+description: Use when deciding Roblox module boundaries, dependency direction, service or component structure, project organization, or a refactor plan before implementation.
 ---
 
 # Roblox Architecture
