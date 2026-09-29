@@ -63,5 +63,5 @@ files and their conditional references; `tests/skill_scenarios.md`.
 
 - [x] Run independent final review; address concrete findings and retest affected guidance.
 - [x] Run full tests, structural validation, and `git diff --check`.
-- [ ] Commit toolkit changes, fast-forward `main`, and push `origin main`.
-- [ ] Confirm remote SHA equals local HEAD and report evidence limits.
+- [x] Commit toolkit changes, fast-forward `main`, and push `origin main`.
+- [x] Confirm remote SHA equals local HEAD and report evidence limits.

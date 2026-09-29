@@ -41,6 +41,12 @@ not claims that the agent lacks general engineering knowledge.
   routing passed; no game runtime execution is claimed.
 - Task 3: Independent whole-change review found no blocking issues. Corrected
   its minor abbreviated-source-path finding and verified all 20 upstream paths.
+- Task 3: Complete. Workflow commit
+  `155348a11dd19781934ddb90ceae73a0b36191f3` was pushed to `origin/main` and
+  confirmed with `git ls-remote`; local and remote SHAs matched.
+- Push recovery: GitHub rejected the initial unpublished commit with `GH007`.
+  Verified the account's existing GitHub noreply identity, amended that commit
+  with a command-scoped identity override, and pushed successfully.
 - Ruling: Use the clean submodule's feature branch in the named directory.
   Unrelated outer edits remain outside the deliverable; no worktree is needed.
 - Ruling: Application scenarios test reference/technique guidance. Pressure-rule
