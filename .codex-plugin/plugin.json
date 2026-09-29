@@ -1,6 +1,6 @@
 {
   "name": "roblox-dev-toolkit",
-  "version": "1.2.0+codex.20260808023324",
+  "version": "1.3.0",
   "description": "Full-workflow Roblox game-development toolkit for Codex",
   "author": {
     "name": "andrewnguyen"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Roblox Dev Toolkit",
     "shortDescription": "Plan, build, debug, polish, and ship Roblox games",
-    "longDescription": "A portable Codex plugin for Roblox Studio organization, Luau, server-authoritative gameplay, remotes, DataStores, responsive UI, debugging, performance, automation, release, analytics, monetization, liveops, and VFX/audio polish.",
+    "longDescription": "A portable Codex plugin for Roblox Studio organization, Luau, server-authoritative gameplay, world building, NPC behavior, art direction, gameplay playtesting, remotes, DataStores, responsive UI, debugging, performance, automation, release, analytics, monetization, liveops, and VFX/audio polish.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
     "capabilities": [
@@ -20,7 +20,8 @@
       "Plan a Roblox experience from core loop through onboarding, retention, analytics, monetization, and liveops.",
       "Design or refactor server-authoritative Luau with secure remotes and safe DataStores.",
       "Debug a Roblox Studio multiplayer, UI, or performance issue and give repeatable verification steps.",
-      "Polish Roblox VFX, audio, camera feedback, and responsive UI without breaking mobile performance."
+      "Polish Roblox VFX, audio, camera feedback, and responsive UI without breaking mobile performance.",
+      "Plan and build a Roblox map with room blueprints, NPC behavior, scene review, and critical-path playtests."
     ]
   }
 }

@@ -7,6 +7,10 @@ This matrix records intended primary ownership and safe supporting composition. 
 | `roblox-dev-toolkit` | Any focused skill | One skill clearly owns the request |
 | `roblox-workflow` | `roblox-architecture`, `roblox-engineer` | The question is concrete code structure |
 | `roblox-architecture` | `roblox-engineer`, `roblox-audit` | The request is code generation or runtime diagnosis |
+| `roblox-world-building` | `roblox-polish`, `roblox-art-direction` | Module structure, isolated lighting, or findings-only scene review dominates |
+| `roblox-npc` | `roblox-networking`, `roblox-polish`, `roblox-docs` | A runtime symptom needs diagnosis first, or only animation/rig deformation is requested |
+| `roblox-art-direction` | `roblox-world-building`, `roblox-polish` | The task is scene implementation, code review, or gameplay QA |
+| `roblox-playtesting` | `roblox-automation`, `roblox-debugger` | Input automation, isolated root-cause diagnosis, or publication is the primary task |
 | `roblox-engineer` | `roblox-docs`, one owning specialist | Architecture, debugging, or profiling is dominant |
 | `roblox-docs` | Owning specialist | Lookup is only supporting evidence |
 | `roblox-luau-assistant` | `roblox-docs`, `roblox-audit` | The request is project structure or observed failure |

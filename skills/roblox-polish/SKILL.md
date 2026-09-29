@@ -30,6 +30,11 @@ Use this skill to make gameplay feel responsive and alive without hiding the rea
 5. Test readability on desktop, touch, controller, narrow portrait, landscape, and low-end representative devices.
 6. Measure client frame time, memory, effect count, sound count, and remote rate before and after high-frequency polish.
 
+For room-wide lighting, ambient audio, or environmental effects, read the
+[environment pass](references/environment-pass.md). Geometry/interiors belong
+to `roblox-world-building`; read-only composition findings belong to
+`roblox-art-direction`.
+
 ## Scripted avatar animation
 
 - Load animations through an `Animator` that is already inside a `Workspace` model. Reuse an existing track when possible; repeated `Animator:LoadAnimation()` calls create new tracks and can add unnecessary work.

@@ -47,3 +47,11 @@ Use this skill for codebase structure and boundaries.
 - Then map files or modules to responsibilities.
 - Call out which containers should hold each part of the system.
 - Mention where the trust boundary sits.
+
+## Script/World Handoff
+
+When systems consume world objects, include expected class, stable ID/path,
+tags, typed attribute values, initial state, and owning handler. Verify both
+script references and placed objects. Map geometry and interiors belong to
+`roblox-world-building`; this skill owns the module/interface contract.
+For cross-workflow builds, use the [production handoff](../roblox-dev-toolkit/references/production-workflow.md).

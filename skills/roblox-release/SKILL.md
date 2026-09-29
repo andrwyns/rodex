@@ -36,6 +36,19 @@ Use this skill for release readiness.
 9. Build a short release checklist the user can actually finish.
 10. Note any rollout, event, or announcement step if the release depends on player communication.
 
+## Evidence and Publication
+
+Use `roblox-playtesting` to record structural checks separately from an actual
+critical-path gameplay run. Tie results to the current place/build, modes,
+clients, devices, and run time; re-run affected checks after changes. A valid
+hierarchy, screenshot, or one-client test cannot establish multiplayer readiness.
+
+Read the [Studio capability contract](../roblox-dev-toolkit/references/studio-capabilities.md)
+before live operations. Release readiness does not itself authorize publishing,
+asset uploads, or announcements. Apply existing user authorization to the exact
+target and scope. Record the resulting place/version and live verification when
+publication is requested; report unverified steps and blockers explicitly.
+
 ## Output
 
 - Give a ship checklist in plain language.

@@ -1,18 +1,27 @@
 # Roblox Dev Toolkit Setup
 
+The toolkit packages guidance skills. It does not install a Studio connection,
+input bridge, or game scripts. For optional live work, follow the current
+[official Studio MCP guide](https://create.roblox.com/docs/studio/mcp) and the
+[capability contract](skills/roblox-dev-toolkit/references/studio-capabilities.md).
+Use tools actually exposed by the harness; the new workflows also work as
+planning and code guidance when Studio tools are unavailable.
+
 This plugin uses a repo-local Codex marketplace layout.
 It is not the home-directory personal marketplace at `~/.agents/plugins/marketplace.json`.
 
 ## Layout
 
-- Marketplace root: `/Users/andrewnguyen/Desktop/codex-marketplace`
-- Marketplace file: `/Users/andrewnguyen/Desktop/codex-marketplace/.agents/plugins/marketplace.json`
-- Plugin folder: `/Users/andrewnguyen/Desktop/codex-marketplace/plugins/roblox-dev-toolkit`
+- Marketplace root: `/path/to/codex-marketplace`
+- Marketplace file: `/path/to/codex-marketplace/.agents/plugins/marketplace.json`
+- Plugin folder: `/path/to/codex-marketplace/plugins/roblox-dev-toolkit`
+
+Replace `/path/to/codex-marketplace` with your marketplace's actual path.
 
 ## Install On Mac
 
 ```bash
-codex plugin marketplace add /Users/andrewnguyen/Desktop/codex-marketplace
+codex plugin marketplace add /path/to/codex-marketplace
 codex plugin add roblox-dev-toolkit@personal
 ```
 
@@ -74,6 +83,7 @@ codex plugin add roblox-dev-toolkit@personal
 
 - Routes Roblox questions to the smallest useful focused skill set.
 - Covers Studio organization, architecture, Luau, secure remotes, replication, DataStores, responsive UI, debugging, performance, automation, release, game design, onboarding, retention, analytics, monetization, liveops, and VFX/audio polish.
+- Adds room blueprints/world building, NPC behavior, scene review, and structural/gameplay playtesting.
 - Keeps client presentation separate from server-authoritative gameplay and persistence.
 - Gives practical code examples plus Studio, device, metric, and regression verification paths.
 - Defers version-sensitive API, limits, policies, and Studio-only behavior to current official Roblox documentation.

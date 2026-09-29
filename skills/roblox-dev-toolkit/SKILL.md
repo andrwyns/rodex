@@ -21,12 +21,16 @@ Choose one primary workflow from the strongest concrete trigger. Compose one or 
 | Services, script placement, API facts, current limits | `skills/roblox-docs` | `skills/roblox-engineer` |
 | Luau module, service, controller, refactor, code review | `skills/roblox-luau-assistant` | `skills/roblox-docs`, `skills/roblox-audit` |
 | Boundaries, dependency direction, scalable project structure | `skills/roblox-architecture` | `skills/roblox-engineer`, `skills/roblox-audit` |
+| Maps, rooms, terrain, traversal, interiors, props, environmental story | `skills/roblox-world-building` | `skills/roblox-polish`, `skills/roblox-art-direction` |
+| NPC perception, patrol, chase, companion, navigation, behavior | `skills/roblox-npc` | `skills/roblox-networking`, `skills/roblox-polish` |
+| Finished-scene composition, palette, focal hierarchy, scale, showcase shots | `skills/roblox-art-direction` | `skills/roblox-world-building`, `skills/roblox-polish` |
 | RemoteEvent, RemoteFunction, replication, prediction, authority | `skills/roblox-networking` | `skills/roblox-docs`, `skills/roblox-engineer` |
 | Player data, schema, migration, save/load failure | `skills/roblox-datastore` | `skills/roblox-engineer`, `skills/roblox-release` |
 | ScreenGui, HUD, menus, mobile, touch, controller | `skills/roblox-ui` | `skills/roblox-polish`, `skills/roblox-performance` |
 | Studio error, runtime bug, multiplayer desync, unexpected behavior | `skills/roblox-debugger` | `skills/roblox-docs`, `skills/roblox-networking` |
 | Frame rate, memory, load time, profiler, streaming | `skills/roblox-performance` | `skills/roblox-automation`, `skills/roblox-release` |
 | Repeatable Studio tests, device emulation, multi-client input | `skills/roblox-automation` | `skills/roblox-release`, `skills/roblox-debugger` |
+| Structural QA, manual gameplay route, critical-path completion, playtest report | `skills/roblox-playtesting` | `skills/roblox-automation`, `skills/roblox-debugger` |
 | Ship checklist, QA, publish, rollout readiness | `skills/roblox-release` | `skills/roblox-performance`, `skills/roblox-datastore` |
 | Core loop, onboarding, retention, discovery, launch | `skills/roblox-game-design` | `skills/roblox-analytics`, `skills/build-roblox-hit-game` |
 | Market choice, growth, packaging, viral loop, production scope | `skills/build-roblox-hit-game` | `skills/roblox-game-design`, `skills/roblox-analytics` |
@@ -45,6 +49,10 @@ Choose one primary workflow from the strongest concrete trigger. Compose one or 
 | Module boundaries and dependency direction before code | `skills/roblox-architecture` | `skills/roblox-engineer` |
 | Observed error, desync, or unexpected behavior without profiler evidence | `skills/roblox-debugger` | `skills/roblox-performance` |
 | Measured frame, memory, load, or profiler problem without a script error | `skills/roblox-performance` | `skills/roblox-debugger` |
+| Spatial layout, room geometry, interiors, and traversal | `skills/roblox-world-building` | `skills/roblox-architecture` |
+| Read-only scene composition review | `skills/roblox-art-direction` | `skills/roblox-audit`, `skills/roblox-polish` |
+| Gameplay QA across a player route | `skills/roblox-playtesting` | `skills/roblox-automation`, `skills/roblox-release` |
+| Reproducing an already observed NPC/gameplay failure | `skills/roblox-debugger` | `skills/roblox-npc`, `skills/roblox-playtesting` |
 
 ### Manual routing examples
 
@@ -60,8 +68,15 @@ Useful compositions:
 - Player-facing feature: `skills/roblox-game-design` → `skills/roblox-ui` or `skills/roblox-polish` → `skills/roblox-performance`.
 - Live update: `skills/roblox-analytics` → `skills/roblox-liveops` → `skills/roblox-release`.
 - Bug with uncertain API behavior: `skills/roblox-debugger` → `skills/roblox-docs` → owning specialist.
+- New playable area: `skills/roblox-world-building` → `skills/roblox-polish` → `skills/roblox-art-direction` → `skills/roblox-playtesting`.
+- NPC encounter: `skills/roblox-npc` → `skills/roblox-luau-assistant` → `skills/roblox-playtesting`.
 
 Keep composition small. If request contains independent subsystems, state order and finish one decision at a time.
+
+For a full build, read the [production workflow](references/production-workflow.md)
+and select only the stages needed. Before live edits or tests, read the
+[Studio capability contract](references/studio-capabilities.md). These references
+do not assume MCP tools, delegation, or a gameplay bridge are installed.
 
 Routing precedence:
 
@@ -96,6 +111,7 @@ If a request tells the client to decide damage, rewards, purchases, inventory, o
 8. For design, monetization, analytics, and liveops, tie each recommendation to one player behavior or metric.
 9. For player feel, pair `skills/roblox-polish` with UI/performance when effects affect usability or frame budget.
 10. When project files are unavailable, label default Studio locations as assumptions; do not present guessed paths as inspected facts.
+11. Separate structural, gameplay, visual, and release evidence. Refresh relevant checks after edits; stop when the requested acceptance criteria are met.
 
 ## Response Contract
 

@@ -21,13 +21,23 @@ Use this skill for Studio automation and repeatable testing.
 
 ## Workflow
 
-1. Decide what should be automated: device setup, player count, or input flow.
-2. Pick the right Studio-only service for the task.
+1. Decide what should be automated: device setup, player count, or input flow. Manual route planning and gameplay verdicts belong to `roblox-playtesting`.
+2. Read the [Studio capability contract](../roblox-dev-toolkit/references/studio-capabilities.md). Pick a supported tool or Studio-only service using current docs and its actual execution permissions; do not assume a listed API is callable from the current harness.
 3. Keep the test scenario small and deterministic.
 4. Drive the game the same way every time so comparisons are useful.
 5. Verify the same output or state after each run.
 6. Record the failing case before changing the game code.
 7. Re-run the automation after the fix to confirm the regression is gone.
+
+## Observation/Action Contract
+
+Prefer available Studio input/navigation tools. If an existing project uses a
+bridge, inspect its setup and scope before use; this plugin installs none.
+Identify run/character, observation timestamp/sequence, action ID, expected
+result, timeout, and bounded recovery. Wait for completion or timeout, then
+observe fresh state before choosing the next dependent action. Never treat
+stale telemetry as success or replay an unknown mutation blindly. Test helpers
+remain isolated from production gameplay and cannot bypass server validation.
 
 ## Output
 
