@@ -1,0 +1,61 @@
+---
+name: rodexbot-engineering
+description: Use when setting up Roblox Studio or Rojo projects, organizing architecture, writing Luau, designing remotes or replication, saving player data, or implementing NPC behavior.
+---
+
+# Rodexbot Engineering
+
+Build small systems around explicit ownership and lifecycle contracts. Inspect
+the project first; preserve its conventions unless a concrete risk requires change.
+
+## References
+
+Read only the topics the task needs, in dependency order.
+
+| Task | Topic |
+| --- | --- |
+| Studio, Rojo/Wally, setup | [Workflow](references/workflow/guide.md) |
+| Modules, containers, dependency direction | [Architecture](references/architecture/guide.md) |
+| Cross-cutting implementation | [Engineering](references/engineer/guide.md) and its selective reference index |
+| Types, modules, controllers, refactoring | [Luau](references/luau-assistant/guide.md) |
+| Remote contracts, authority, prediction | [Networking](references/networking/guide.md) |
+| Loading, saving, migration, session safety | [Data stores](references/datastore/guide.md) |
+| Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
+| ECS, session wrappers, streaming and native/parallel tradeoffs | [Community techniques](references/community-techniques.md) |
+
+For changing API/status questions, load only the matching section of the
+[current platform map](../rodexbot-research/references/current-platform.md).
+
+## Workflow
+
+1. Inspect scripts, containers, bootstrap, framework and existing tests. State
+   inspected paths separately from assumed conventional placement.
+2. Define state owner, inputs, outputs, dependencies and cleanup owner. For
+   world integration, specify IDs/classes/tags/typed attributes on both ends.
+3. Resolve remote validation before persistence or presentation. The server
+   owns damage, inventory, rewards, purchases, permissions and saved data.
+   Validate finite values, shape, ownership, context, range and request rate.
+   Replication, prompts, touch events and client physics are not authorization.
+4. For persistence, distinguish a successful missing-key read from a failed
+   load. Failed-load defaults are never save-eligible or purchase-ready.
+   Track session ownership and invalidation; bound retry and shutdown work.
+5. Implement the smallest typed module/API that fits the project. Keep
+   asynchronous work tied to its current owner/generation; cancel stale paths,
+   requests, effects and subscriptions on replacement or teardown.
+6. Verify version-sensitive APIs through `rodexbot-research`. Reproduce observed
+   failures through `rodexbot-qa` before changing architecture. Profile before
+   introducing ECS, parallel execution or a networking rewrite.
+7. Run targeted static checks and actual server/client tests available in scope.
+   Retest adversarial inputs, load failures, respawn, teardown and multiple clients.
+
+## Boundaries
+
+World owns spatial geometry; UI owns client interfaces; art owns visual/audio
+presentation. QA leads root-cause diagnosis, audits and measured performance.
+This role implements the resulting fix. Monetization design belongs to design;
+purchase fulfillment and durable grants remain engineering responsibilities.
+
+## Output
+
+Ownership and module placement → contract → implementation → tests actually run
+→ remaining risks. Keep examples project-specific and label proposed paths.

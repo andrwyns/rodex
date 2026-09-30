@@ -1,0 +1,446 @@
+{
+  "checked_at": "2026-09-29",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Script locations",
+      "url": "https://create.roblox.com/docs/scripting/locations",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Script type, container, and RunContext determine execution; starter cloning can cause duplicate RunContext execution.",
+      "limitations": "Current API/setup; do not modernize valid existing placement automatically."
+    },
+    {
+      "id": "S02",
+      "title": "Luau type checking",
+      "url": "https://create.roblox.com/docs/luau/type-checking",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Gradual checking modes and exported types help static contracts.",
+      "limitations": "Stable principles; checker details evolve; not runtime validation."
+    },
+    {
+      "id": "S03",
+      "title": "ModuleScript source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/ModuleScript.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "A module runs once per execution environment and subsequent requires receive its cached result.",
+      "limitations": "Current reference; no shared client/server mutable state."
+    },
+    {
+      "id": "S04",
+      "title": "Deferred engine events",
+      "url": "https://create.roblox.com/docs/scripting/events/deferred",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "SignalBehavior changes timing; destruction and explicit disconnect have different effects on queued handlers.",
+      "limitations": "Version/configuration-sensitive defaults."
+    },
+    {
+      "id": "S05",
+      "title": "Remote events/callbacks",
+      "url": "https://create.roblox.com/docs/scripting/events/remote",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Reliable event dispatch ordering is not yielded-handler completion ordering; InvokeClient can fail or stall; unreliable events permit loss/reordering.",
+      "limitations": "Current API/limits; application sequencing remains necessary."
+    },
+    {
+      "id": "S06",
+      "title": "Client-server boundary",
+      "url": "https://create.roblox.com/docs/scripting/security/client-server-boundary",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Server validates client-triggered actions, finite values, context and rates; prompts and detectors are also attack surfaces.",
+      "limitations": "Stable security; engine checks vary by event."
+    },
+    {
+      "id": "S07",
+      "title": "Data stores",
+      "url": "https://create.roblox.com/docs/cloud-services/data-stores",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "In-engine access is server-side; service calls fail; UpdateAsync transform cannot yield and can cancel.",
+      "limitations": "Stable fundamentals; budgets/cache specifics evolve."
+    },
+    {
+      "id": "S08",
+      "title": "DataStore errors/limits",
+      "url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Failed write responses can leave an uncertain outcome; UpdateAsync uses read and write budgets; Open Cloud and game usage interact.",
+      "limitations": "Recheck current quota model; no frozen limits here."
+    },
+    {
+      "id": "S09",
+      "title": "DataStore best practices",
+      "url": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Co-locate related state, buffer work, order per-key retries, stagger autosaves, and use ephemeral storage deliberately.",
+      "limitations": "Guidance, not a ready-made session library."
+    },
+    {
+      "id": "S10",
+      "title": "Player data/purchasing",
+      "url": "https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Failed-load fallback must not replace real records; sessions and purchases need ownership and durable history.",
+      "limitations": "Teaching implementation explicitly requires extensive production testing."
+    },
+    {
+      "id": "S11",
+      "title": "MarketplaceService",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Current reference includes BindReceiptHandler; GetProductInfo is deprecated in favor of GetProductInfoAsync; receipt callback behavior needs care.",
+      "limitations": "Current API; differs from the older guide's ProcessReceipt pattern."
+    },
+    {
+      "id": "S12",
+      "title": "Developer products",
+      "url": "https://create.roblox.com/docs/production/monetization/developer-products",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Guide uses ProcessReceipt; purchase-prompt completion cannot establish a grant; external purchase testing can spend actual Robux.",
+      "limitations": "Current monetization procedure; do not mix callback enums."
+    },
+    {
+      "id": "S13",
+      "title": "Physics network ownership",
+      "url": "https://create.roblox.com/docs/physics/network-ownership",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Owning clients can manipulate physics/Touched; selective server ownership changes cost and control.",
+      "limitations": "Stable security; ownership policy needs measurement."
+    },
+    {
+      "id": "S14",
+      "title": "Pathfinding",
+      "url": "https://create.roblox.com/docs/characters/pathfinding",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Handle ComputeAsync failure and unsuccessful status; blocked-path handling must distinguish path segments ahead.",
+      "limitations": "Current guide; no universal agent dimensions or movement API prescribed."
+    },
+    {
+      "id": "S15",
+      "title": "Instance streaming",
+      "url": "https://create.roblox.com/docs/workspace/streaming",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Client presence changes; Atomic and Persistent have different contracts; Persistent is intended for rare cases.",
+      "limitations": "Current modes/settings; not a general workaround for bad lookup code."
+    },
+    {
+      "id": "S16",
+      "title": "Parallel Luau",
+      "url": "https://create.roblox.com/docs/scripting/multithreading",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Actors and serial/parallel phases constrain access; member thread-safety metadata matters.",
+      "limitations": "Current API; ReadParallel does not authorize writes."
+    },
+    {
+      "id": "S17",
+      "title": "Improve performance",
+      "url": "https://create.roblox.com/docs/performance-optimization/improve",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Client cosmetic animation and compact state reduce replication; server tweens replicate changing properties each frame.",
+      "limitations": "Measured guidance, not every effect's best architecture."
+    },
+    {
+      "id": "S18",
+      "title": "Identify performance issues",
+      "url": "https://create.roblox.com/docs/performance-optimization/identify",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Separate compute, memory and load diagnosis; Studio rendering differs from real-client hardware.",
+      "limitations": "Stable measurement workflow; tools/builds evolve."
+    },
+    {
+      "id": "S19",
+      "title": "MicroProfiler network",
+      "url": "https://create.roblox.com/docs/performance-optimization/microprofiler/network",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Network analysis is available in frame dumps from desktop clients/Studio, not the realtime overlay.",
+      "limitations": "Tool-specific availability; captures have overhead."
+    },
+    {
+      "id": "S20",
+      "title": "Use MicroProfiler",
+      "url": "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Capture comparable scenarios and annotate script regions to localize causes.",
+      "limitations": "Evidence of one trace is not proof for every device or server load."
+    },
+    {
+      "id": "S21",
+      "title": "Studio MCP",
+      "url": "https://create.roblox.com/docs/studio/mcp",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Studio documents local MCP integration and operations for scripts, execution, test state, output, capture and interaction.",
+      "limitations": "Requires installed/configured compatible tools; docs do not establish exposure or authority."
+    },
+    {
+      "id": "S22",
+      "title": "Studio testing modes",
+      "url": "https://create.roblox.com/docs/studio/testing-modes",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Test and Run differ; multiple clients and emulation exercise boundaries; paused physics does not pause scripts/Heartbeat.",
+      "limitations": "Studio evidence is distinct from published-server behavior."
+    },
+    {
+      "id": "S23",
+      "title": "StudioTestService source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/StudioTestService.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Multiplayer launch has PluginSecurity; server-side active tests manage added players and completion.",
+      "limitations": "Current API; not runtime proof or permission for arbitrary test mutations."
+    },
+    {
+      "id": "S24",
+      "title": "StudioDeviceSimulatorService source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/StudioDeviceSimulatorService.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Simulator mutation has security and Edit/PlayClient restrictions; built-in device profiles cannot be changed.",
+      "limitations": "Current Studio API; no assumed installed device catalog."
+    },
+    {
+      "id": "S25",
+      "title": "VirtualInput source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/VirtualInput.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Virtual input is for testing and cannot control reserved core UI; unsupported targets can error.",
+      "limitations": "Current API; avoid promising complete UI automation."
+    },
+    {
+      "id": "S26",
+      "title": "UserInputService source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/UserInputService.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "CreateVirtualInput can return nil; PreferredInput represents active input preference.",
+      "limitations": "Current member availability and security should be checked."
+    },
+    {
+      "id": "S27",
+      "title": "Animator source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Animator.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "LoadAnimation creates tracks and needs Workspace; replication depends on server creation and who owns the character.",
+      "limitations": "Current API; track lookup returns the first match or nil."
+    },
+    {
+      "id": "S28",
+      "title": "ScreenGui source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/ScreenGui.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "ScreenInsets controls safe areas and interacts with older inset settings.",
+      "limitations": "Current UI properties; verify actual hierarchy before editing."
+    },
+    {
+      "id": "S29",
+      "title": "ScreenInsets source",
+      "url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/enums/ScreenInsets.yaml",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "CoreUISafeInsets reserves device/core UI areas; None can hide important content; DeviceSafeInsets only accounts for device cutouts.",
+      "limitations": "Current enum; background and foreground have different goals."
+    },
+    {
+      "id": "S30",
+      "title": "Input overview",
+      "url": "https://create.roblox.com/docs/input",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Input can switch on a device; action binding and adaptive presentation support multiple hardware types.",
+      "limitations": "Current architecture choices; no hardware-exclusive TouchEnabled inference."
+    },
+    {
+      "id": "S31",
+      "title": "Input Action System",
+      "url": "https://create.roblox.com/docs/input/input-action-system",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Contexts, actions and bindings organize input; priority and sink behavior matter; label/manager features are beta.",
+      "limitations": "Verify named beta features; server-authority input adds placement constraints."
+    },
+    {
+      "id": "S32",
+      "title": "In-experience text chat",
+      "url": "https://create.roblox.com/docs/chat/in-experience-text-chat",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "TextChatService provides filtering/delivery permission; callbacks cannot yield and appearance may process multiple states.",
+      "limitations": "Chat guarantees do not automatically cover arbitrary player-authored surfaces."
+    },
+    {
+      "id": "S33",
+      "title": "UI position/size",
+      "url": "https://create.roblox.com/docs/ui/position-and-size",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Anchors, scale/offset and layout ownership matter; mobile control regions affect interactive placement.",
+      "limitations": "Guidance; device emulation still needs real-device checks."
+    },
+    {
+      "id": "S34",
+      "title": "Lighting",
+      "url": "https://create.roblox.com/docs/environment/lighting",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Current controls include LightingStyle and PrioritizeLightingQuality; some properties depend on the selected style.",
+      "limitations": "Current rendering configuration; performance depends on device and scene."
+    },
+    {
+      "id": "S35",
+      "title": "Assets",
+      "url": "https://create.roblox.com/docs/projects/assets",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Assets have class-specific IDs/properties, moderation and permissions; imported models can contain executable scripts.",
+      "limitations": "Current workflow; assess provenance and script contents before insertion."
+    },
+    {
+      "id": "S36",
+      "title": "Audio assets",
+      "url": "https://create.roblox.com/docs/audio/assets",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Audio rights, moderation, privacy and experience access matter; both Sound insertion and modern AudioPlayer are documented.",
+      "limitations": "Current workflow; no blanket deprecation of Sound inferred."
+    },
+    {
+      "id": "S37",
+      "title": "Asset privacy",
+      "url": "https://create.roblox.com/docs/projects/assets/privacy",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Image/mesh defaults differ from other asset classes; collaborator access differs from experience access; some grants are permanent.",
+      "limitations": "Policy/permissions are time-sensitive and action-specific."
+    },
+    {
+      "id": "S38",
+      "title": "Open Cloud overview",
+      "url": "https://create.roblox.com/docs/cloud",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Strongly supported REST APIs use scoped authentication; legacy cookie APIs have a different stability model.",
+      "limitations": "Exact endpoint support/auth must be looked up separately."
+    },
+    {
+      "id": "S39",
+      "title": "Open Cloud API keys",
+      "url": "https://create.roblox.com/docs/cloud/auth/api-keys",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Keys act within owner permissions and configured scopes/resources; credentials need protected storage.",
+      "limitations": "Current auth; do not assume every API supports identical scopes."
+    },
+    {
+      "id": "S40",
+      "title": "Instance manipulation",
+      "url": "https://create.roblox.com/docs/cloud/guides/instance",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Beta instance API is restricted to Script, LocalScript and ModuleScript, with collaborative-session workflow constraints.",
+      "limitations": "Beta; not unrestricted DataModel CRUD or simultaneous Studio editing."
+    },
+    {
+      "id": "S41",
+      "title": "Place publishing API",
+      "url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Universe/place IDs and publish permissions target an existing place; successful upload yields a version number.",
+      "limitations": "Endpoint-specific auth; success is not proof of audience readiness or live QA."
+    },
+    {
+      "id": "S42",
+      "title": "Publish experiences/places",
+      "url": "https://create.roblox.com/docs/production/publishing/publish-games-and-places",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Audience settings and eligibility gate release separately from saving/publishing a place version.",
+      "limitations": "Time-sensitive account and audience requirements; refresh at release."
+    },
+    {
+      "id": "S43",
+      "title": "Analytics overview",
+      "url": "https://create.roblox.com/docs/production/analytics",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Dashboards, cohorts and benchmarks guide diagnosis; dashboard metrics should not be equated with direct discovery inputs.",
+      "limitations": "Permissions and metric definitions change; no generic query endpoint inferred."
+    },
+    {
+      "id": "S44",
+      "title": "Economy events",
+      "url": "https://create.roblox.com/docs/production/analytics/economy-events",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Events originate on servers in published experiences; source/sink direction and resulting balances determine interpretation.",
+      "limitations": "Studio can't prove ingestion; limits/cardinality must be current."
+    },
+    {
+      "id": "S45",
+      "title": "Funnel events",
+      "url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Server-published events use sessions for recurring funnels; skipped steps count earlier steps as complete; repeated steps still consume rate budget.",
+      "limitations": "Analytics semantics need care; validate server-observed milestones beyond sample bounds checking."
+    },
+    {
+      "id": "S46",
+      "title": "Paid random items",
+      "url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Paid indirect currency and luck modifiers require actual odds disclosure; PolicyService restrictions differ by player and trading use.",
+      "limitations": "High-change policy; recheck before release or monetization edits."
+    },
+    {
+      "id": "S47",
+      "title": "Server authority",
+      "url": "https://create.roblox.com/docs/projects/server-authority",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "AuthorityMode setup has replication, simulation, streaming, input and callback constraints; resimulation affects side-effect design.",
+      "limitations": "Availability unresolved: another official security page still labels the feature beta."
+    },
+    {
+      "id": "S48",
+      "title": "Security: network ownership",
+      "url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Client-owned assembly manipulation is a security issue; this page describes server authority as beta.",
+      "limitations": "Status differs from implementation guide presentation; check installed Studio and release notes."
+    },
+    {
+      "id": "S49",
+      "title": "Script capabilities",
+      "url": "https://create.roblox.com/docs/scripting/capabilities",
+      "checked_at": "2026-09-29",
+      "evidence": "official",
+      "supported_fact": "Capability sandboxing is explicitly experimental/beta; capability tags and sandbox setup control script access.",
+      "limitations": "Experimental; not a substitute for harness permission or parallel thread-safety."
+    }
+  ]
+}

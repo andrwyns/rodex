@@ -96,6 +96,10 @@ def _validate_manifest(root: Path) -> List[str]:
             errors.append(f"{display_path}: missing required field {field}")
     if "skills" in data and not isinstance(data["skills"], str):
         errors.append(f"{display_path}: skills must be a string path")
+    elif "skills" in data and (root / data["skills"]).resolve() != (root / "skills").resolve():
+        errors.append(f"{display_path}: skills path must resolve to the plugin's skills directory")
+    if "name" in data and (not isinstance(data["name"], str) or not NAME_PATTERN.fullmatch(data["name"])):
+        errors.append(f"{display_path}: name must contain only letters, numbers, and hyphens")
     if "interface" in data and not isinstance(data["interface"], dict):
         errors.append(f"{display_path}: interface must be an object")
     return errors
@@ -147,6 +151,8 @@ def _validate_skill_metadata(
     for skill_path in skill_paths:
         display_path = _relative(skill_path, root)
         fields = parsed_fields.get(skill_path, {})
+        if fields.get("name") and fields["name"] != skill_path.parent.name:
+            errors.append(f"{display_path}: skill name must match directory {skill_path.parent.name}")
         description = fields.get("description", "")
         if description and not description.startswith("Use when"):
             errors.append(f"{display_path}: description must start with 'Use when'")
@@ -239,22 +245,18 @@ def validate_plugin(root: Path) -> List[str]:
 
     errors.extend(_validate_skill_metadata(root, skill_paths, parsed_fields))
 
-    router_path = root / "skills" / "roblox-dev-toolkit" / "SKILL.md"
-    if not router_path.exists():
-        errors.append("skills/roblox-dev-toolkit/SKILL.md: router skill is missing")
-    else:
-        errors.extend(_validate_headings(router_path, root, ("## Routing", "## Behavior")))
-        errors.extend(_validate_routes(root, router_path))
-
-    polish_path = root / "skills" / "roblox-polish" / "SKILL.md"
-    if polish_path.exists():
-        errors.extend(
-            _validate_headings(
-                polish_path,
-                root,
-                ("## Focus", "## Workflow", "## Safe Defaults", "## Output", "## Verification"),
-            )
-        )
+    try:
+        manifest = json.loads((root / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        manifest = {}
+    router_name = manifest.get("name") if isinstance(manifest, dict) else None
+    if isinstance(router_name, str) and NAME_PATTERN.fullmatch(router_name):
+        router_path = root / "skills" / router_name / "SKILL.md"
+        if not router_path.exists():
+            errors.append(f"skills/{router_name}/SKILL.md: router skill is missing")
+        else:
+            errors.extend(_validate_headings(router_path, root, ("## Routing", "## Behavior")))
+            errors.extend(_validate_routes(root, router_path))
 
     errors.extend(_validate_links(root))
     return sorted(set(errors))

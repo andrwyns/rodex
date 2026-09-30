@@ -2,6 +2,16 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.0.0 — 2026-09-29
+
+- Renamed the plugin to `rodexbot`; kept the existing GitHub repository and submodule path.
+- Consolidated 24 skill entry points into eight roles with selective topic references and interface prompts.
+- Preserved specialist coverage, added a complete migration table and bounded role/subagent handoff contracts inspired by Claudeblox.
+- Added dated research covering 49 official documents, 18 DevForum topics, and observable UI examples from eight experiences.
+- Corrected failed-load save eligibility, client interaction trust boundaries, script placement and analytics API assumptions.
+- Added current platform navigation, optional community techniques, UI inventory/modal/focus recipes, and source freshness guidance.
+- Generalized router validation to the manifest name and added identity/path tests; recorded structural and application verification separately from Studio runtime.
+
 ## 1.3.0 — 2026-09-29
 
 - Added `roblox-world-building`, `roblox-npc`, `roblox-art-direction`, and `roblox-playtesting` with focused triggers and conditional references.

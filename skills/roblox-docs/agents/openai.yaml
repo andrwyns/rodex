@@ -1,4 +1,0 @@
-interface:
-  display_name: "Roblox Docs"
-  short_description: "Develop and debug Roblox with local docs"
-  default_prompt: "Use $roblox-docs to develop or debug this Roblox feature using the local documentation."

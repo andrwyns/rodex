@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodexbot QA"
+  short_description: "Debugging, audits, profiling and playtests"
+  default_prompt: "Use $rodexbot-qa for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

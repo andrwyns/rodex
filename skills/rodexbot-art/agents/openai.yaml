@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodexbot Art"
+  short_description: "Scene review, animation and audiovisual polish"
+  default_prompt: "Use $rodexbot-art for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

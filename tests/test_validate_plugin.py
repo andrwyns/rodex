@@ -89,6 +89,31 @@ class ValidatePluginTests(unittest.TestCase):
 
         self.assertEqual(validate_plugin(root), [])
 
+    def test_router_follows_renamed_manifest(self):
+        root = self.make_valid_root()
+        old_router = root / "skills" / "roblox-dev-toolkit"
+        old_router.rename(root / "skills" / "rodexbot")
+        router = root / "skills" / "rodexbot" / "SKILL.md"
+        router.write_text(ROUTER.replace("roblox-dev-toolkit", "rodexbot"), encoding="utf-8")
+        manifest = dict(VALID_MANIFEST, name="rodexbot")
+        (root / ".codex-plugin" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+        self.assertEqual(validate_plugin(root), [])
+
+    def test_skill_identity_must_match_directory(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        skill.write_text(POLISH.replace("name: roblox-polish", "name: unrelated"), encoding="utf-8")
+
+        self.assertTrue(any("name must match directory" in error for error in validate_plugin(root)))
+
+    def test_manifest_rejects_skills_outside_expected_layout(self):
+        root = self.make_valid_root()
+        manifest = dict(VALID_MANIFEST, skills="../../elsewhere")
+        (root / ".codex-plugin" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+        self.assertTrue(any("skills path must resolve to" in error for error in validate_plugin(root)))
+
     def test_invalid_json_reports_manifest_path(self):
         root = self.make_valid_root()
         manifest = root / ".codex-plugin" / "plugin.json"

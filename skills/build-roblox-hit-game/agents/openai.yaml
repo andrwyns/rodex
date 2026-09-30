@@ -1,4 +1,0 @@
-interface:
-  display_name: "Build Roblox Hit Game"
-  short_description: "Design Roblox games for platform performance"
-  default_prompt: "Use $build-roblox-hit-game to evaluate this Roblox game concept and recommend the next highest-impact changes."

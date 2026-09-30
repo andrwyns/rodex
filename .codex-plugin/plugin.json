@@ -1,15 +1,15 @@
 {
-  "name": "roblox-dev-toolkit",
-  "version": "1.3.0",
-  "description": "Full-workflow Roblox game-development toolkit for Codex",
+  "name": "rodexbot",
+  "version": "2.0.0",
+  "description": "Roblox development guidance with eight focused roles and a sourced knowledge library",
   "author": {
     "name": "andrewnguyen"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Roblox Dev Toolkit",
+    "displayName": "Rodexbot",
     "shortDescription": "Plan, build, debug, polish, and ship Roblox games",
-    "longDescription": "A portable Codex plugin for Roblox Studio organization, Luau, server-authoritative gameplay, world building, NPC behavior, art direction, gameplay playtesting, remotes, DataStores, responsive UI, debugging, performance, automation, release, analytics, monetization, liveops, and VFX/audio polish.",
+    "longDescription": "Eight roles for coordination, current Roblox research, game design and live operations, engineering, world building, UI, art and polish, and quality assurance. Detailed topic references cover Luau, secure remotes, safe persistence, NPCs, cross-device interfaces, measured performance, and evidence-backed testing. Studio integration is configured separately.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
     "capabilities": [

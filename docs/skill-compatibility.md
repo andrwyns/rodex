@@ -1,34 +1,40 @@
-# Skill Compatibility Matrix
+# Role compatibility
 
-This matrix records intended primary ownership and safe supporting composition. A supporting skill supplies evidence or a bounded subproblem; it does not replace the primary owner.
+Use one primary role and selectively read its topic references. Add a supporting
+role for a concrete evidence need or handoff. Related topics within a role may
+be staged; an arbitrary loading cap must not omit requested decisions.
 
-| Primary skill | Safe supporting skills | Keep separate from primary when |
+| Primary role | Owns | Useful support |
 | --- | --- | --- |
-| `roblox-dev-toolkit` | Any focused skill | One skill clearly owns the request |
-| `roblox-workflow` | `roblox-architecture`, `roblox-engineer` | The question is concrete code structure |
-| `roblox-architecture` | `roblox-engineer`, `roblox-audit` | The request is code generation or runtime diagnosis |
-| `roblox-world-building` | `roblox-polish`, `roblox-art-direction` | Module structure, isolated lighting, or findings-only scene review dominates |
-| `roblox-npc` | `roblox-networking`, `roblox-polish`, `roblox-docs` | A runtime symptom needs diagnosis first, or only animation/rig deformation is requested |
-| `roblox-art-direction` | `roblox-world-building`, `roblox-polish` | The task is scene implementation, code review, or gameplay QA |
-| `roblox-playtesting` | `roblox-automation`, `roblox-debugger` | Input automation, isolated root-cause diagnosis, or publication is the primary task |
-| `roblox-engineer` | `roblox-docs`, one owning specialist | Architecture, debugging, or profiling is dominant |
-| `roblox-docs` | Owning specialist | Lookup is only supporting evidence |
-| `roblox-luau-assistant` | `roblox-docs`, `roblox-audit` | The request is project structure or observed failure |
-| `roblox-audit` | `roblox-engineer`, `roblox-release` | The request is a new feature or isolated bug |
-| `roblox-networking` | `roblox-docs`, `roblox-engineer` | Persistence or debugging is dominant |
-| `roblox-datastore` | `roblox-engineer`, `roblox-release` | The request is pricing or remote design |
-| `roblox-ui` | `roblox-polish`, `roblox-performance` | VFX or audio is the primary need |
-| `roblox-polish` | `roblox-ui`, `roblox-performance` | Layout or runtime debugging is primary |
-| `roblox-debugger` | `roblox-docs`, owning specialist | Measured profiler evidence is the primary signal |
-| `roblox-performance` | `roblox-automation`, `roblox-release` | There is an error but no performance measurement |
-| `roblox-automation` | `roblox-release`, `roblox-debugger` | The request is manual QA or diagnosis |
-| `roblox-release` | `roblox-performance`, `roblox-datastore` | The request is implementation or live event strategy |
-| `roblox-game-design` | `roblox-analytics`, `build-roblox-hit-game` | Platform-growth evaluation dominates |
-| `build-roblox-hit-game` | `roblox-game-design`, `roblox-analytics` | The request is only core-loop design |
-| `roblox-analytics` | `roblox-game-design`, `roblox-liveops` | Pricing or event operations dominates |
-| `roblox-monetization` | `roblox-datastore`, `roblox-analytics` | KPI analysis without purchase design dominates |
-| `roblox-liveops` | `roblox-analytics`, `roblox-release` | The request is initial design or ship QA |
+| `rodexbot` | Coordination and shared contracts | Relevant specialists only |
+| `rodexbot-research` | Current source/API/status evidence | Owner consumes the result |
+| `rodexbot-design` | Player loop, growth, metrics, economy, live operations | Engineering fulfillment, QA readiness |
+| `rodexbot-engineering` | Setup, modules, Luau, remotes, data, NPC behavior | Research, world IDs, UI contract, QA |
+| `rodexbot-world` | Spatial geometry, terrain, interiors, props | Engineering consumers, art, QA traversal |
+| `rodexbot-ui` | Interfaces, state, responsive layout, input | Engineering authority, art assets, QA devices |
+| `rodexbot-art` | Review, showcase, animation/audio/VFX/lighting | World/UI implement scoped findings; QA cost |
+| `rodexbot-qa` | Diagnosis, audit, profiling, tests, release evidence | Engineering fixes, research API/mode evidence |
 
-## Consolidation policy
+## Mode precedence
 
-Keep skills separate while routing cases show distinct primary ownership. Revisit merging `roblox-analytics`, `roblox-monetization`, and `roblox-liveops`, or merging `roblox-ui` and `roblox-polish`, only after a forward-test report demonstrates persistent ambiguity.
+- Observed error/desync: QA debugger topic before any architecture rewrite.
+- Measured cost: QA performance topic, baseline and comparable rerun.
+- Read-only scene review: art review mode; findings do not grant implementation.
+- Maps/interiors: world geometry; modules/remote contracts: engineering.
+- HUD/menu motion: UI; world/NPC animation and sound: art.
+- NPC decisions and damage: engineering; encounter completion: QA playtesting.
+- Launch/live event: design stages loop, monetization, analytics and liveops;
+  engineering handles durable grants/config, QA checks rollout/rollback.
+- Current API, policy or beta: research supports the owning role. A source page
+  does not establish available tools or engine support.
+
+## Shared trust and evidence
+
+Server authority, runtime validation, valid load/session ownership and cleanup
+apply across every role. Temporary failed-load defaults are never saved.
+Structural checks, screenshots, actual gameplay, hardware profiling, published
+telemetry and release evidence remain separate. Delegation requires harness
+support and task/project authorization with bounded scopes and inspected results.
+
+See [migration](skill-migration.md) for all 24 previous topics and
+[handoffs](../skills/rodexbot/references/role-handoff.md) for compositions.

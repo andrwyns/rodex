@@ -1,9 +1,9 @@
-# Roblox Dev Toolkit Setup
+# Rodexbot Setup
 
-The toolkit packages guidance skills. It does not install a Studio connection,
+Rodexbot packages guidance skills. It does not install a Studio connection,
 input bridge, or game scripts. For optional live work, follow the current
 [official Studio MCP guide](https://create.roblox.com/docs/studio/mcp) and the
-[capability contract](skills/roblox-dev-toolkit/references/studio-capabilities.md).
+[capability contract](skills/rodexbot/references/studio-capabilities.md).
 Use tools actually exposed by the harness; the new workflows also work as
 planning and code guidance when Studio tools are unavailable.
 
@@ -22,7 +22,7 @@ Replace `/path/to/codex-marketplace` with your marketplace's actual path.
 
 ```bash
 codex plugin marketplace add /path/to/codex-marketplace
-codex plugin add roblox-dev-toolkit@personal
+codex plugin add rodexbot@personal
 ```
 
 ## Install On Windows
@@ -49,7 +49,7 @@ Then:
   },
   "plugins": [
     {
-      "name": "roblox-dev-toolkit",
+      "name": "rodexbot",
       "source": {
         "source": "local",
         "path": "./plugins/roblox-dev-toolkit"
@@ -70,7 +70,7 @@ Then:
 
 ```bash
 codex plugin marketplace add C:\Users\YOURNAME\Documents\codex-marketplace
-codex plugin add roblox-dev-toolkit@personal
+codex plugin add rodexbot@personal
 ```
 
 ## Why This Works
@@ -79,14 +79,28 @@ codex plugin add roblox-dev-toolkit@personal
 - The plugin path in `marketplace.json` is relative to the marketplace root.
 - That means Codex can find the plugin after you clone the repo on each machine.
 
+## Upgrading from Roblox Dev Toolkit
+
+The plugin name changes to `rodexbot` in version 2.0.0. Keep the existing clone
+folder; only its marketplace entry name changes. The source path remains
+`./plugins/roblox-dev-toolkit`, matching the examples above.
+
+Update your marketplace entry, then install `rodexbot@personal`. An installed
+copy of `roblox-dev-toolkit` does not become Rodexbot automatically. Once you
+switch, disable or remove the older copy in your plugin settings to avoid
+loading both sets of skills. Do not edit the installed cache by hand.
+
+If project instructions name old skills, use the
+[migration table](docs/skill-migration.md) to update them. Start with `rodexbot`
+for mixed requests, or choose one of its seven specialist roles.
+
 ## What this plugin does
 
-- Routes Roblox questions to the smallest useful focused skill set.
-- Covers Studio organization, architecture, Luau, secure remotes, replication, DataStores, responsive UI, debugging, performance, automation, release, game design, onboarding, retention, analytics, monetization, liveops, and VFX/audio polish.
-- Adds room blueprints/world building, NPC behavior, scene review, and structural/gameplay playtesting.
-- Keeps client presentation separate from server-authoritative gameplay and persistence.
-- Gives practical code examples plus Studio, device, metric, and regression verification paths.
-- Defers version-sensitive API, limits, policies, and Studio-only behavior to current official Roblox documentation.
+- Eight broad roles with selectively loaded topic references.
+- Documentation lookup with official online fallback when a local snapshot is absent.
+- Server-authoritative gameplay, safe persistence, NPCs, maps, UI and polish.
+- Dated official documentation, community techniques and observable UI examples.
+- Separate static inspection, actual gameplay, device measurements and release evidence.
 
 ## Validate local changes
 
@@ -103,7 +117,11 @@ These checks validate plugin structure and documentation links. They do not run 
 
 ## What to edit first
 
-- `skills/roblox-dev-toolkit/SKILL.md` for routing behavior.
-- The specialist skill that matches your task.
-- `skills/roblox-polish/SKILL.md` for VFX, audio, camera, lighting, animation, and player-feedback guidance.
-- `scripts/validate_plugin.py` when adding or editing plugin skills.
+- `skills/rodexbot/SKILL.md` for coordination and role routing.
+- The relevant role's `SKILL.md` for topic selection and workflow.
+- Its `references/` folder for detailed guidance.
+- `docs/research/` for source coverage and freshness records.
+- `scripts/validate_plugin.py` for structural validation.
+
+CLI examples were checked against the installed Codex CLI help on 2026-09-29.
+Your app version and plugin availability may differ.

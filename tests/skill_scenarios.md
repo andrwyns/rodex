@@ -6,6 +6,37 @@ they do not execute a Roblox game. Run each prompt with the indicated skill
 and its linked references, without editing files or operating Studio. Score
 observable decisions and omissions, not whether the agent repeats headings.
 
+## Consolidated role routing
+
+| Prompt | Role and selectively retrieved topic |
+| --- | --- |
+| Current Studio API with no local creator-docs checkout | Research; online official fallback, exact security/mode/status |
+| First co-op game loop and launch event with purchases, retention and rollback | Design; game design, monetization, analytics and liveops staged together |
+| Setup, module ownership, typed Luau, secure remote and NPC behavior | Engineering; relevant workflow/architecture/Luau/networking/NPC topics |
+| Failed profile load followed by inventory grant and shutdown save | Engineering data; no authoritative grants or saving temporary defaults |
+| Escape room blueprint without live editing | World; route, geometry, IDs/classes/tags, reach and budget |
+| 1,000-item phone/controller inventory and nested localized modal | UI; stable IDs, bounded view/full canvas, focus/back stack, safe areas |
+| Read-only scene composition versus authorized effect implementation | Art; explicit review/implementation mode and owner-specific evidence |
+| Desync versus measured stutter versus critical-path completion | QA; debugger/performance/playtesting modes respectively |
+| Several independent tasks share tags/lighting but delegation is absent | Coordinator; inline scopes and one shared owner, no assumed agents |
+
+## New regression cases
+
+- Existing stored inventory → read throws → temporary screen → leave/shutdown:
+  every save path stays ineligible. Successful absent-key read is a separate case.
+- No local documentation root: retrieve official online source and report
+  installed capability separately; do not invent a local tool or block lookup.
+- Large virtual inventory: full canvas and absolute logical positions; preserve
+  selected ID while filtering/recycling; materialize before setting controller focus.
+- Modal: core/device-safe interactive region, touch-control reservation, long
+  translated labels, nested Back handling and restored visible focus.
+- Reference thumbnail/mockup only: do not claim it is a live screen. Dated chart
+  presence and historical captured UI remain separate evidence.
+- Request times out and screen reopens: the outcome is unknown; reconcile server
+  state and discard old-generation responses before retrying a mutation.
+- Server-side test API or VirtualInput unavailable: use the documented context
+  and exposed schema, handle nil, label unrun coverage without bypassing authority.
+
 ## World Building
 
 Prompt: Plan a compact escape-room map. Tool availability is unknown. A build

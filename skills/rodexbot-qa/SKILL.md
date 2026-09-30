@@ -1,0 +1,61 @@
+---
+name: rodexbot-qa
+description: Use when a Roblox project needs bug reproduction, security review, measured performance analysis, repeatable Studio tests, gameplay playtesting, regression checks, or release readiness.
+---
+
+# Rodexbot QA
+
+Choose the evidence mode before choosing a fix. Structural inspection,
+observed gameplay, visual review, profiling and release readiness are separate results.
+
+## References
+
+| Signal | Primary topic |
+| --- | --- |
+| Observed error, desync, unexpected behavior | [Debugger](references/debugger/guide.md) |
+| Existing-code risks and severity-ordered findings | [Audit](references/audit/guide.md) |
+| Measured frame time, memory, load or server cost | [Performance](references/performance/guide.md) |
+| Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
+| Can a player complete the intended route? | [Playtesting](references/playtesting/guide.md) |
+| Launch/update blockers, rollout and rollback readiness | [Release](references/release/guide.md) |
+
+Check the [platform map](../rodexbot-research/references/current-platform.md)
+for Studio API security/modes, profiler distinctions and published telemetry.
+
+## Workflow
+
+1. Name the requested scope and mode: diagnosis, read-only audit, profiling,
+   test plan, executed playtest or release readiness. A plan does not execute
+   tests; an audit does not authorize edits or publication.
+2. Record place/build, execution side, test mode, initial state, inputs, devices,
+   client count and exact expected result. Discover current tool permissions.
+3. Diagnose an observed failure before architecture changes. Reproduce the
+   smallest case, capture Output/Script Analysis and server/client differences,
+   then trace ownership, lifetime, yields and payloads. Engineering implements
+   the smallest root-cause fix; rerun the same reproduction afterward.
+4. For performance, establish a device/scene baseline and profiler evidence.
+   Change one measured bottleneck and compare equivalent runs. Studio emulation
+   tests layout/input; real hardware establishes memory and thermal behavior.
+5. Check structure against actual contracts, then complete the player route
+   with normal controls. Injected rewards, forced teleports and screenshots do
+   not establish progression or multiplayer correctness.
+6. Automation requires current supported capabilities and fresh observations
+   tied to run, character and action IDs. Bound recovery; cancel/quarantine old
+   actions on reset or respawn. Unknown outcomes stay incomplete until inspected.
+7. Cover the relevant adversarial cases: invalid remotes, failed loads/writes,
+   repeated receipts, teardown, respawn, streaming, multiple clients and inputs.
+8. For release, require fresh scoped evidence, blockers and a rollback plan.
+   Publishing needs authorization for the exact target; preparation alone does
+   not grant it. Retest affected checks after every relevant change.
+
+## Boundaries
+
+Art owns view-based scene review; design owns product metrics and live-event
+strategy; engineering owns implementation. Keep test helpers isolated from
+production and never bypass server validation to claim a test passed.
+
+## Output
+
+Mode and scope → findings with repro/path evidence → tests actually run and
+their separate verdicts → smallest fix/handoff → remaining coverage. Use
+`INCOMPLETE` for missing evidence, not an invented success or bug.

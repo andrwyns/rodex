@@ -1,5 +1,8 @@
 # Claudeblox Workflow Verification
 
+Historical 1.3.0 verification record. Current 2.0 evidence is in
+[Rodexbot verification](rodexbot-verification.md).
+
 ## Baseline
 
 Base toolkit commit: `c1091643aea82c82d822c4f5c9839ed780f88914`.

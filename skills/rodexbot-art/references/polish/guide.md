@@ -1,0 +1,202 @@
+# Roblox Polish
+
+## Topic scope
+
+Do not use for layout or flow design as the primary UI task, runtime debugging, or unmeasured optimization.
+
+Use this topic to make gameplay feel responsive and alive without hiding the real game state or spending unmeasured frame, memory, or network budget.
+
+## Focus
+
+- VFX: particles, beams, trails, impact bursts, hit flashes, pooling, and cleanup.
+- Audio: layered one-shots, spatial placement, priority, ducking, repetition limits, and mobile-safe loudness.
+- Camera and animation: anticipation, hit confirmation, restrained camera motion, cancelable tweens, and readable timing.
+- Scripted avatar animation: `Animator` playback, `AnimationTrack` blending, priorities, speeds, markers, replication, and custom-rig diagnosis.
+- Lighting and environment: contrast, color, atmosphere, and post-processing that support gameplay readability.
+- Feedback: action → response → reward; pair sound, motion, color, and text so one missing channel does not hide important information.
+- Accessibility: do not use color, camera motion, or audio as the only signal; provide readable UI and reduce-intensity options where motion is strong.
+
+## Workflow
+
+1. Name player action and desired feedback: anticipation, confirmation, impact, reward, warning, or failure.
+2. Identify authoritative result and presentation event. Server decides damage, reward, purchase, inventory, and progression; client presents confirmed outcomes.
+3. Choose exact asset and script placement. Keep shared cosmetic templates in `ReplicatedStorage/Assets/VFX` or `ReplicatedStorage/Assets/Audio`; keep playback in a client `LocalScript` such as `StarterPlayer/StarterPlayerScripts/CombatVfx.client.lua`.
+4. Build one bounded effect: explicit lifetime, capped particle burst, one-shot audio, and cleanup. Use pooling for frequent effects instead of cloning indefinitely.
+5. Test readability on desktop, touch, controller, narrow portrait, landscape, and low-end representative devices.
+6. Measure client frame time, memory, effect count, sound count, and remote rate before and after high-frequency polish.
+
+For room-wide lighting, ambient audio, or environmental effects, read the
+[environment pass](references/environment-pass.md). Geometry/interiors belong
+to `rodexbot-world`; read-only composition findings belong to
+`rodexbot-art`.
+
+## Scripted avatar animation
+
+- Load animations through an `Animator` that is already inside a `Workspace` model. Reuse an existing track when possible; repeated `Animator:LoadAnimation()` calls create new tracks and can add unnecessary work.
+- Use `AnimationTrack:Play(fadeTime, weight, speed)`, `AdjustWeight()`, `AdjustSpeed()`, and `Stop(fadeTime)` to create controlled transitions. Set `AnimationTrack.Priority` deliberately so locomotion, attacks, emotes, and overlays blend instead of fighting over the same joints.
+- Put impact, footstep, whoosh, and contact timing in animation markers. Connect `GetMarkerReachedSignal()` for presentation events, and disconnect or replace connections when the owning character or track is destroyed.
+- Do not let a marker or client animation decide damage, rewards, inventory, or hit confirmation. The server validates and applies gameplay; the client uses confirmed results for VFX and sound.
+- For player characters, the `Animator` must be created on the server and replicated before client playback can replicate correctly. For non-player models, load and start tracks from the server when other clients must see the animation.
+- Avoid deprecated `AnimationController:LoadAnimation()` and `Humanoid:LoadAnimation()` paths; use an `Animator` directly. `AnimationController` can still host an `Animator` for non-Humanoid models.
+
+```lua
+local function playAttack(animator, animation)
+	local track = animator:GetTrackByAnimationId(animation.AnimationId)
+	if not track then
+		track = animator:LoadAnimation(animation)
+	end
+
+	track.Priority = Enum.AnimationPriority.Action
+	track:Play(0.1, 1, 1)
+	return track
+end
+
+local attackTrack = playAttack(animator, attackAnimation)
+local impactConnection = attackTrack:GetMarkerReachedSignal("Impact"):Connect(function()
+	-- Trigger only local presentation. Server remains authoritative for gameplay.
+	playImpactVfx()
+end)
+
+attackTrack.Stopped:Once(function()
+	impactConnection:Disconnect()
+end)
+```
+
+If the same joint bends incorrectly in every clip, inspect the rig before retuning animation timing: verify rig type, bone or `Motor6D` hierarchy, joint orientation, rest pose, attachment alignment, skinning weights, and scale. If only one clip fails, inspect its imported keyframes and source rig. Test a known-good animation in Animation Editor and Avatar Setup before changing scripts. Use Adaptive Animation when custom body proportions need retargeting.
+
+## Safe Defaults
+
+- Cosmetic effects never decide damage, rewards, purchases, kill credit, inventory, or saved data.
+- Client listens for a server-confirmed result through a small explicit `RemoteEvent`; never accept client-supplied damage or reward values as proof.
+- Validate server-provided `Instance` references on the client before using them: check class, existence, and that the anchor is still in `Workspace`.
+- Prefer an `Attachment` or `BasePart` anchor that already exists in the replicated world. If streaming can hide it, send a validated position or use a client-visible anchor contract instead of guessing.
+- Keep effects bounded: cap `ParticleEmitter:Emit()` counts, avoid unbounded `Heartbeat` loops, clean temporary instances, and pool repeated bursts.
+- Keep audio intentional: use a sound group or priority policy, avoid stacking identical one-shots, and test volume on phone speakers and headphones.
+- Camera shake, blur, flash, and FOV changes must be brief, cancelable, and optional when they can cause discomfort.
+- If an API member, Studio-only feature, or platform limit is uncertain, consult `skills/rodexbot-research` and current official Creator Documentation before claiming it.
+
+## Example: Confirmed client cosmetic effect
+
+Assumptions:
+
+- `ReplicatedStorage/Remotes/ImpactConfirmed` is a `RemoteEvent` visible to server and clients.
+- Server fires it only after it validates an attack and applies the intended gameplay result.
+- `ReplicatedStorage/Assets/VFX/HitImpact` is a `Model` containing `ParticleEmitter` and/or `Sound` descendants.
+- Server passes an `Attachment` or `BasePart` that is replicated and located in `Workspace`.
+- The client does not choose the target, damage, reward, or hit position.
+
+Server-side confirmation shape:
+
+```lua
+-- ServerScriptService/CombatServer.server.lua
+-- Only after server validation and damage/reward mutation succeed:
+impactConfirmed:FireClient(player, impactAnchor)
+```
+
+Client playback:
+
+```lua
+-- StarterPlayer/StarterPlayerScripts/CombatVfx.client.lua
+local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local remotes = ReplicatedStorage:WaitForChild("Remotes")
+local impactConfirmed = remotes:WaitForChild("ImpactConfirmed")
+local impactTemplate = ReplicatedStorage
+	:WaitForChild("Assets")
+	:WaitForChild("VFX")
+	:WaitForChild("HitImpact")
+
+local MAX_LIFETIME = 2
+local MAX_PARTICLES_PER_EMITTER = 64
+
+local function getAnchorCFrame(anchor)
+	if typeof(anchor) ~= "Instance" or not anchor:IsDescendantOf(workspace) then
+		return nil
+	end
+
+	if anchor:IsA("Attachment") then
+		return anchor.WorldCFrame
+	end
+
+	if anchor:IsA("BasePart") then
+		return anchor.CFrame
+	end
+
+	return nil
+end
+
+impactConfirmed.OnClientEvent:Connect(function(anchor)
+	local anchorCFrame = getAnchorCFrame(anchor)
+
+	if not anchorCFrame or not impactTemplate:IsA("Model") then
+		return
+	end
+
+	local effect = impactTemplate:Clone()
+	effect:PivotTo(anchorCFrame)
+	effect.Parent = workspace
+
+	for _, descendant in ipairs(effect:GetDescendants()) do
+		if descendant:IsA("ParticleEmitter") then
+			local requestedBurst = tonumber(descendant:GetAttribute("BurstCount")) or 12
+			local burstCount = math.clamp(requestedBurst, 1, MAX_PARTICLES_PER_EMITTER)
+			descendant:Emit(burstCount)
+		elseif descendant:IsA("Sound") then
+			descendant:Play()
+		end
+	end
+
+	Debris:AddItem(effect, MAX_LIFETIME)
+end)
+```
+
+This is a low-frequency, easy-to-understand pattern. For repeated combat bursts, keep a small client-side pool of pre-cloned effects, reset emitters/sounds between uses, cap concurrent instances, and return unused effects to the pool instead of cloning every hit.
+
+## Output
+
+For polish guidance, return:
+
+1. Desired player feedback and timing: anticipation, confirmation, impact, reward, or warning.
+2. Exact asset/container placement and client/server ownership.
+3. Smallest effect implementation with bounded lifetime and cleanup.
+4. Mobile, controller, accessibility, and performance constraints.
+5. Test path and measurement before/after.
+6. Remaining risks, including unverified Studio behavior or missing asset conventions.
+
+## Verification
+
+- Play locomotion, attack, emote, and overlay tracks together; verify priorities, fade times, weights, speeds, and interruption behavior.
+- Confirm marker-driven VFX and audio line up with the animation without making the gameplay result client-authoritative.
+- Test player and NPC animation replication with `Test > Server & Clients`, respawn, join/leave, and missing or delayed `Animator` instances.
+- For custom rigs, compare a known-good animation, inspect deformation at each joint, then retest after rig or weight changes.
+- Run `Test > Server & Clients` with at least one server and two clients; confirm cosmetics follow confirmed server outcomes only.
+- Run Device Emulator for narrow portrait, notch, landscape, touch, and controller-supported flows.
+- Confirm invalid or fake client damage/reward arguments cannot create a gameplay result or a trusted effect.
+- Confirm missing/destroyed anchors, missing templates, respawn, streaming, and rapid repeated hits fail safely without errors.
+- Check particle count, concurrent effect count, audio stacking, client frame time, memory, and remote frequency on a representative low-end device.
+- Check that critical feedback still works with reduced sound, reduced camera motion, and color-vision limitations.
+
+## Common Mistakes
+
+- Playing a client effect before server confirmation, making a miss look like a hit.
+- Letting client-sent target, damage, or reward data drive gameplay.
+- Spawning a new emitter, sound, connection, or `Heartbeat` loop for every hit without cleanup or pooling.
+- Using flashing color, loud audio, or camera shake as the only feedback channel.
+- Testing only desktop Studio playtest and assuming mobile layout, audio, memory, and touch behavior match.
+
+## Docs to Check
+
+- [Animation in Roblox](https://create.roblox.com/docs/animation) for rigs, Animation Editor, inverse kinematics, and animation events.
+- [Use animations](https://create.roblox.com/docs/animation/using) for the supported scripted playback path.
+- [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator) for loading, reusing, and replicating `AnimationTrack` objects.
+- [AnimationTrack](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack) for playback, blending, priority, speed, and lifecycle members.
+- [Animation events](https://create.roblox.com/docs/animation/events) for marker-driven script timing.
+- [Rigging and skinning](https://create.roblox.com/docs/art/modeling/rigging) for bone structure and deformation fundamentals.
+- [Avatar Setup](https://create.roblox.com/docs/avatar-setup) for validating custom bodies and animations.
+- [Adaptive Animation](https://create.roblox.com/docs/characters/adaptive-animation) for remapping custom rigs with different proportions.
+- [RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent) for one-way server/client confirmation.
+- [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) for bounded `Emit()` bursts and clearing behavior.
+- [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris) for non-yielding temporary-instance cleanup and lifetime limits.
+- [Sound objects](https://create.roblox.com/docs/sound/objects) for spatial versus global playback choices.
+- [Model](https://create.roblox.com/docs/reference/engine/classes/Model) for `PivotTo()` placement.

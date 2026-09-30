@@ -1,0 +1,140 @@
+# Current Roblox knowledge map
+
+Reviewed 2026-09-29. Use this index to find the right evidence, then refresh
+changing APIs, permissions, limits, policies and release status before applying
+them. The [official review](../../../docs/research/official-docs-review.md) covers
+49 primary documents across 17 areas; its
+[source ledger](../../../docs/research/official-source-index.json) records claims,
+context/limitations and check dates. It is a bounded review, not the entire platform.
+
+## Execution and lifecycle
+
+Identify Script type, location and RunContext before diagnosing startup.
+Ordinary Scripts do not execute in ServerStorage; server-only ModuleScripts can
+be stored there and required by running server code. Shared modules run in
+separate server/client environments. Static types do not validate remote input.
+Inspect solver/mode, deferred event timing, yielding and cleanup ownership.
+Explicitly disconnect subscriptions and invalidate late asynchronous work.
+[Locations](https://create.roblox.com/docs/scripting/locations),
+[deferred events](https://create.roblox.com/docs/scripting/events/deferred),
+[type checking](https://create.roblox.com/docs/luau/type-checking).
+
+## Trust, remotes and physics
+
+Validate permission/context, shapes, finite numbers, ownership, range, state
+and application rate before mutation. Prompts, detectors, touch events and
+client-owned physics are client influence surfaces too. Keep confidential code
+and meaningful outcomes on the server. Reliable message dispatch order does
+not guarantee callback completion order after yielding. Avoid server
+`InvokeClient` dependencies: an unresponsive client can stall it indefinitely.
+Use request IDs/generations when replies overlap. Unreliable events suit
+replaceable cosmetics/snapshots, never the sole inventory/purchase transition.
+[Boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary),
+[remotes](https://create.roblox.com/docs/scripting/events/remote),
+[ownership](https://create.roblox.com/docs/physics/network-ownership).
+
+## Data and transactions
+
+Successful missing-key load and failed load are different states. Failed-load
+defaults are non-saveable; every mutation/save/grant checks valid load and
+active session ownership. Session loss invalidates access immediately. Bound
+retries/shutdown, stagger autosaves and reconcile unknown write outcomes.
+`UpdateAsync` callbacks cannot yield and may rerun; external side effects do not
+belong inside them. Atomic per-key transforms are not multi-key transactions.
+
+Receipts require durable idempotency and ownership-safe grant/history changes
+before acknowledgment. The checked API reference lists `BindReceiptHandler`,
+while the developer-product guide uses `ProcessReceipt`. Verify transaction
+type, available API, callback and decision enum in the target engine; never mix
+the contracts or migrate mechanically. `GetProductInfoAsync` is the current
+replacement for deprecated `GetProductInfo`; check error handling/signature.
+[Player data](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing),
+[limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits),
+[MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService),
+[developer products](https://create.roblox.com/docs/production/monetization/developer-products).
+
+## NPCs, streaming and performance
+
+Path computation needs current target/generation, bounded failure/repath,
+forward-blocked-waypoint checks and cleanup. Streaming changes client instance
+availability; Atomic/Persistent modes have different guarantees, and blanket
+Persistent use defeats memory goals. Cosmetic omission of a streamed-out anchor
+does not invalidate authoritative gameplay. Inspect server ownership cost.
+Use Actors/parallel phases only after profiling and checking each member's
+thread-safety; parallel code is not general write permission. Preserve client
+cosmetic animation and avoid high-frequency server replication where unnecessary.
+[Pathfinding](https://create.roblox.com/docs/characters/pathfinding),
+[streaming](https://create.roblox.com/docs/workspace/streaming),
+[parallel Luau](https://create.roblox.com/docs/scripting/multithreading),
+[performance](https://create.roblox.com/docs/performance-optimization/improve).
+
+## UI, input and communication
+
+Use core/device safe insets for foreground controls and deliberate full-bleed
+background policy; device cutouts and Roblox core UI are separate constraints.
+Use `PreferredInput` and action contexts for dynamic hardware, not TouchEnabled
+alone. Released IAS concepts and beta helper widgets have separate status.
+TextChatService handles its chat pipeline; arbitrary player-authored UI text
+needs its own documented filtering path. Non-yielding chat callbacks and
+repeat-safe appearance behavior matter. Verify accessibility preference APIs.
+[Input](https://create.roblox.com/docs/input),
+[IAS](https://create.roblox.com/docs/input/input-action-system),
+[chat](https://create.roblox.com/docs/chat/in-experience-text-chat),
+[ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui).
+
+## Animation, audio, lighting and assets
+
+Animator replication depends on its server creation and character ownership;
+non-player rigs have server playback requirements. Avoid repeatedly loading
+duplicate tracks. Markers drive presentation until the server validates a
+gameplay outcome. Preserve valid Sound code; modern audio can use AudioPlayer
+and Wire. Check rights, moderation and experience access separately from
+collaborator permission; asset classes have different privacy rules. Inspect
+imported models for scripts. Use current LightingStyle and project goals rather
+than old fixed Technology presets. Measure actual scene/device results.
+[Animator](https://create.roblox.com/docs/reference/engine/classes/Animator),
+[audio](https://create.roblox.com/docs/audio/assets),
+[privacy](https://create.roblox.com/docs/projects/assets/privacy),
+[lighting](https://create.roblox.com/docs/environment/lighting).
+
+## Studio tests, cloud and production
+
+Discover actual tool arguments, Studio ID, model side and permissions.
+StudioTestService launch is plugin-context work; active test management has
+server/client restrictions. CreateVirtualInput may return nil and cannot cover
+reserved CoreGui. Simulator APIs do not establish hardware performance.
+Paused physics/animations do not stop all scripts/Heartbeat. Every result names
+build, mode, side, device/client count and evidence.
+
+Open Cloud endpoints have specific auth, scopes and targets. Instance editing
+has beta/class constraints; it is not unrestricted live-world editing.
+Place-version upload, audience release, live server behavior and published-server
+analytics ingestion are separate evidence. A generic "analytics query API"
+requires a verified endpoint and permissions before it is promised.
+[Studio MCP](https://create.roblox.com/docs/studio/mcp),
+[testing](https://create.roblox.com/docs/studio/testing-modes),
+[Open Cloud](https://create.roblox.com/docs/cloud),
+[publishing](https://create.roblox.com/docs/production/publishing/publish-games-and-places),
+[analytics](https://create.roblox.com/docs/production/analytics).
+
+## Policy and feature status
+
+Check paid-random-item odds and per-player restrictions, including indirect paid
+currency and odds-changing boosts. Unknown eligibility remains unresolved.
+Experimental script capabilities do not replace application validation or
+harness permission. Roadmap dates are plans. Server Authority's implementation
+guide and older security wording differ; the July release announcement supplies
+newer status evidence, while actual installed-engine support still needs checking.
+InputActionLabel remains gated in the inspected September evidence; StyleQuery
+has a later full-release update. Use the latest dated evidence for each feature.
+[Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items),
+[capabilities](https://create.roblox.com/docs/scripting/capabilities),
+[DevForum status review](../../../docs/research/devforum-review.md).
+
+## Refresh procedure
+
+For the requested topic: select relevant sources → read current official page
+and exact API metadata → check dated release/status evidence → record URL/date,
+context and differences → update only applicable guidance → rerun its scenario.
+Keep community suggestions separate from API guarantees. Missing/conflicting
+evidence stays explicit; verify in the actual target environment when needed.

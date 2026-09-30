@@ -1,18 +1,18 @@
-# Roblox Dev Toolkit
+# Rodexbot
 
 A Codex plugin that helps you plan, build, and improve Roblox games.
 
-The toolkit gives the agent focused Roblox guidance, code examples, and practical
+Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 1.3.0 · 24 focused skills**
+**Version 2.0.0 · 8 skills · Detailed topic references**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Changelog](CHANGELOG.md)
 
 ## What can it help with?
 
-| Your task | How the toolkit helps |
+| Your task | How Rodexbot helps |
 | --- | --- |
 | Plan a game | Define the main gameplay loop, first-time player experience, and a manageable first version. |
 | Build the world | Plan maps, rooms, paths, interiors, props, and environmental details. |
@@ -32,6 +32,25 @@ bugs, or prepare an update.
 You can ask in plain language. A *skill* is a focused set of instructions for a
 particular task; the agent can select the relevant skills for your request.
 You can also name a skill directly when you want a specific workflow.
+
+## Eight clear roles
+
+| Role | What it helps with |
+| --- | --- |
+| [Rodexbot](skills/rodexbot/SKILL.md) | Pick the right workflow and coordinate larger tasks. |
+| [Research](skills/rodexbot-research/SKILL.md) | Check current Roblox documentation and developer techniques. |
+| [Design](skills/rodexbot-design/SKILL.md) | Plan gameplay, growth, purchases, metrics, and live updates. |
+| [Engineering](skills/rodexbot-engineering/SKILL.md) | Set up projects and build Luau, multiplayer, saves, and NPC systems. |
+| [World](skills/rodexbot-world/SKILL.md) | Build maps, rooms, terrain, paths, and props. |
+| [UI](skills/rodexbot-ui/SKILL.md) | Create clear menus, HUDs, inventories, and device controls. |
+| [Art](skills/rodexbot-art/SKILL.md) | Review scenes and improve lighting, animation, sound, and effects. |
+| [QA](skills/rodexbot-qa/SKILL.md) | Find bugs, measure performance, playtest, and prepare releases. |
+
+The previous 24 skills are organized into these roles. Their detailed topics
+remain available as references, loaded only when useful. See the
+[migration guide](docs/skill-migration.md) if you used the older skill names.
+Roles can support subagent work when your harness provides it and your task
+authorizes delegation. They also work with one agent.
 
 ## Example requests
 
@@ -53,7 +72,7 @@ assets, and intended game size.
 
 ## What to expect
 
-The toolkit guides the agent toward practical answers:
+Rodexbot guides the agent toward practical answers:
 
 - A clear recommendation and explanation.
 - Code or a plan that fits your existing project.
@@ -72,11 +91,19 @@ edit, or test the requested work.
 
 A Studio connection is configured separately. See Roblox's
 [official Studio MCP guide](https://create.roblox.com/docs/studio/mcp).
-The toolkit checks which tools are available before relying on them.
+Rodexbot checks which tools are available before relying on them.
 
 Runtime results require actual Studio testing. The agent should distinguish
 code inspection from tests it ran, and release preparation from publishing.
 The plugin does not automatically publish your game.
+
+## Research library
+
+The [knowledge index](docs/research/README.md) links to dated official Roblox
+documentation, recent DevForum discussions, and UI references from Roblox
+experiences. UI guidance explains how to build similar interaction patterns
+with your own assets. Changing APIs, policies, beta features, and popularity
+claims should be checked again when used.
 
 ## Credits
 
@@ -88,12 +115,12 @@ Some world-building, NPC, art-review, and playtesting workflows were adapted fro
 <details>
 <summary><strong>For contributors: technical guides and validation</strong></summary>
 
-The [workflow router](skills/roblox-dev-toolkit/SKILL.md) explains skill selection.
+The [workflow router](skills/rodexbot/SKILL.md) explains skill selection.
 The [compatibility matrix](docs/skill-compatibility.md) describes skill boundaries,
-and the [production workflow](skills/roblox-dev-toolkit/references/production-workflow.md)
+and the [production workflow](skills/rodexbot/references/production-workflow.md)
 covers handoffs for larger builds.
 
-For version-sensitive Roblox APIs, limits, and policies, use `roblox-docs` and
+For version-sensitive Roblox APIs, limits, and policies, use `rodexbot-research` and
 verify the current official Creator Documentation.
 
 Run these checks from the plugin directory:
@@ -106,6 +133,6 @@ git diff --check
 
 These checks validate the plugin's structure and documentation. They do not run
 a Roblox game. See the [skill application scenarios](tests/skill_scenarios.md)
-and [verification record](docs/claudeblox-verification.md) for additional evidence.
+and [verification record](docs/rodexbot-verification.md) for additional evidence.
 
 </details>
