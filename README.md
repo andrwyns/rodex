@@ -6,7 +6,7 @@ Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.0.0 · 8 skills · Detailed topic references**
+**Version 2.1.0 · 8 skills · Detailed topic references**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Changelog](CHANGELOG.md)
 
@@ -62,6 +62,8 @@ authorizes delegation. They also work with one agent.
 
 > My inventory menu is difficult to use on a phone. Help me improve it.
 
+> Build a rewards menu using the supplied playful simulator UI style. Match its fonts, outlines, gifts, and layout.
+
 > Players sometimes lose their saved progress. Help me find the cause and explain the fix.
 
 > Make a test plan to check whether a new player can complete the first level.
@@ -98,6 +100,13 @@ code inspection from tests it ran, and release preparation from publishing.
 The plugin does not automatically publish your game.
 
 ## Research library
+
+The [simulator UI reference](skills/rodexbot-ui/references/simulator-ui/guide.md)
+documents three supplied Studio interfaces: rewards, trading, and an item shop.
+It includes five screenshots, exact properties for 609 instances, image asset
+mappings, and the trade animation timings. Use it to match the examples or
+adapt their style to your game. Gameplay systems still need implementation
+and testing.
 
 The [knowledge index](docs/research/README.md) links to dated official Roblox
 documentation, recent DevForum discussions, and UI references from Roblox

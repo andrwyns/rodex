@@ -2,6 +2,13 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.1.0 — 2026-09-29
+
+- Added a simulator UI reference from three user-supplied StarterGui screens, with complete typed records for 609 instances and 31 image asset mappings.
+- Documented exact fonts, scaled strokes, gradients, hidden categories, layouts, duplicate-name nodes and the full trade animation source.
+- Added five Studio screenshots and faithful-reproduction guidance; distinguished visual fixtures, inspected scripts and untested runtime behavior.
+- Added archive integrity checks and a retrieval/application review for the UI skill.
+
 ## 2.0.0 — 2026-09-29
 
 - Renamed the plugin to `rodexbot`; kept the existing GitHub repository and submodule path.

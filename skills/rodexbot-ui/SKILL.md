@@ -1,15 +1,19 @@
 ---
 name: rodexbot-ui
-description: Use when designing or debugging Roblox HUDs, menus, inventories, shops, modals, responsive ScreenGui layouts, touch or gamepad flows, or adapting observed experience UI patterns.
+description: Use when designing or debugging Roblox HUDs, menus, inventories, shops, modals, responsive ScreenGui layouts, touch or gamepad flows, or reproducing supplied simulator UI references.
 ---
 
 # Rodexbot UI
 
-Design for player decisions and supported devices. Recreate an interaction
-pattern with original assets; separate reference observations from implementation inference.
+Design for player decisions and supported devices. Separate reference
+observations from implementation inference. Match supplied UI faithfully when
+requested; use original assets when adapting another experience's patterns.
 
 ## References
 
+- [Supplied simulator UI: rewards, trade and item shop](references/simulator-ui/guide.md).
+  Use for this basic, playful style; load the relevant screen's exact property
+  record and catalog for faithful reproduction, including hidden states.
 - [UI foundations and tween example](references/ui/guide.md).
 - [Inventory, modal and responsive implementation recipes](references/interface-patterns.md).
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
@@ -22,7 +26,9 @@ pattern with original assets; separate reference observations from implementatio
 2. For reference-driven work, record source, observed screen/state, date and
    confidence. A thumbnail or designer mockup is not evidence of live game UI.
    A game appearing in a dated chart does not establish a permanent rank or
-   reveal its UI code. Adapt hierarchy and behavior with original visual assets.
+   reveal its UI code. For supplied Studio references, preserve duplicate-name
+   nodes, typed properties, asset mappings and observed/scripted state separately.
+   Distinguish faithful reproduction from deliberate style adaptation.
 3. Define screen states, transitions, loading/empty/error states, modal stack,
    Back behavior and focus restoration before adding decoration.
 4. Use scale for relative placement plus deliberate offsets/constraints for
