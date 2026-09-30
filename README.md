@@ -1,83 +1,111 @@
-# roblox-dev-toolkit
+# Roblox Dev Toolkit
 
-Manual-use Codex plugin for Roblox game-development guidance: plan, structure, build, debug, test, optimize, polish, release, and operate live games.
+A Codex plugin that helps you plan, build, and improve Roblox games.
 
-## Capability map
+The toolkit gives the agent focused Roblox guidance, code examples, and practical
+checks to follow. Use it to develop a game idea, build a map, write scripts, fix
+bugs, or prepare an update.
 
-- `roblox-dev-toolkit`: workflow router, cross-skill composition, safety defaults, and concise response contract.
-- `roblox-workflow`, `roblox-architecture`, `roblox-engineer`: Studio organization, project structure, boundaries, refactoring strategy, and maintainability.
-- `roblox-world-building`: maps, traversal geometry, room blueprints, interiors, architectural details, props, and optional environmental storytelling.
-- `roblox-npc`: enemy and companion perception, behavior states, navigation, spawning, server authority, and lifecycle cleanup.
-- `roblox-art-direction`: read-only scene composition review, palette, focal hierarchy, scale, readability, and scoped showcase capture guidance.
-- `roblox-playtesting`: separate structural and gameplay QA, critical-path runs, fresh observations, and reproducible bug reports.
-- `roblox-docs`, `roblox-luau-assistant`, `roblox-audit`: Creator Documentation lookup, Luau code, review, security, and data/performance risk checks.
-- `roblox-networking`, `roblox-datastore`: server authority, remotes, replication, prediction, persistence, schemas, migrations, and save failure handling.
-- `roblox-ui`, `roblox-polish`: responsive ScreenGui design plus VFX, particles, beams, trails, audio, camera, animation, lighting, and player feedback.
-- `roblox-debugger`, `roblox-performance`, `roblox-automation`: Studio errors, runtime/multiplayer diagnosis, profiling, device emulation, and repeatable tests.
-- `roblox-release`: QA, publish readiness, cross-device checks, rollout, and update communication.
-- `roblox-game-design`, `build-roblox-hit-game`: core loop, onboarding, retention, discovery, packaging, launch, scope, and growth.
-- `roblox-analytics`, `roblox-monetization`, `roblox-liveops`: metrics, experiments, products/passes/subscriptions, events, configs, cadence, and rollback.
+**Version 1.3.0 · 24 focused skills**
 
-## Routing examples
+[Setup guide](SETUP.md) · [Browse the skills](skills/) · [Changelog](CHANGELOG.md)
 
-- Secure gameplay with saved progression: architecture → networking → DataStore → release.
-- Mobile feature with stronger feedback: networking → UI → polish → performance.
-- Multiplayer bug with uncertain API behavior: debugger → networking → docs.
-- Live update: analytics → liveops → release.
-- New playable area: world building → polish → art direction → playtesting.
-- NPC encounter: NPC behavior → Luau implementation → playtesting.
+## What can it help with?
 
-For a full build, use the [production workflow](skills/roblox-dev-toolkit/references/production-workflow.md)
-to keep handoffs, shared ownership, and acceptance criteria explicit.
+| Your task | How the toolkit helps |
+| --- | --- |
+| Plan a game | Define the main gameplay loop, first-time player experience, and a manageable first version. |
+| Build the world | Plan maps, rooms, paths, interiors, props, and environmental details. |
+| Create characters | Design enemy or companion behavior, movement, and interactions. |
+| Write gameplay scripts | Organize Luau code, handle multiplayer communication, and save player progress. |
+| Improve the experience | Refine menus, lighting, sound, effects, animations, and camera feedback. |
+| Find and fix problems | Investigate errors, slow performance, multiplayer issues, and broken gameplay. |
+| Test and prepare a release | Check player progression, mobile controls, multiplayer behavior, and launch readiness. |
+| Run a live game | Plan purchases, measure player behavior, and organize events and updates. |
 
-## Claudeblox-derived workflows
+## Getting started
 
-Version `1.3.0` adapts useful workflows from
-[Claudeblox](https://github.com/Claudeblox/claudeblox): room identity and object
-manifests, layered environment production, NPC state machines, read-only art
-review, and structural versus gameplay QA. See the
-[source and adaptation map](docs/claudeblox-adaptation.md) for the pinned
-revision and [MIT notice](third-party/claudeblox-LICENSE.txt).
+1. **Install the plugin.** Follow the [setup guide](SETUP.md) to add it through a Codex marketplace.
+2. **Open your Roblox project in Codex.** Give the agent access to the relevant project files or describe how your game is organized.
+3. **Describe what you need.** Include the goal, what already exists, and any problem you are seeing.
 
-These are portable guidance skills. Live work uses tools exposed by the
-current harness after [capability discovery](skills/roblox-dev-toolkit/references/studio-capabilities.md).
-The plugin adds no MCP server, control bridge, perpetual build loop, or
-automatic publication. Existing project models, conventions, and budgets guide
-implementation. Delegation follows user or project authorization.
+You can ask in plain language. A *skill* is a focused set of instructions for a
+particular task; the agent can select the relevant skills for your request.
+You can also name a skill directly when you want a specific workflow.
 
-## Safety defaults
+## Example requests
 
-- Server owns damage, rewards, purchases, inventory, progression, permissions, meaningful physics outcomes, and saved data.
-- Client owns input, presentation, prediction, and cosmetic responsiveness.
-- Treat remote arguments as hostile; validate type/shape, context, ownership, values, distance/state rules, and request rate on the server.
-- Use versioned persistence schemas, safe failure handling, `UpdateAsync` when merge safety matters, migrations, and Studio/live-data separation.
-- Test UI on touch, mouse, controller, narrow screens, safe areas, and landscape. Measure performance before optimizing.
+> Help me plan a small co-op Roblox game. Explain what I should build first.
 
-## Response contract
+> Plan a room where the player finds a key and unlocks a door. Keep the path clear and reuse my existing models.
 
-Router output aims for: recommendation; assumptions or one focused question; exact Studio/file placement; smallest safe implementation; copy-paste code when useful; verification; and remaining risks. Studio-dependent behavior is never claimed as run unless Roblox Studio was actually used.
+> Add an enemy that patrols, chases the player, and returns when it loses them.
 
-## Docs freshness
+> My inventory menu is difficult to use on a phone. Help me improve it.
 
-`roblox-docs` uses the local Creator Documentation snapshot as the starting source. Verify version-sensitive APIs, limits, policies, beta behavior, and Studio-only features against current official Roblox Creator Documentation before making definitive claims.
+> Players sometimes lose their saved progress. Help me find the cause and explain the fix.
 
-## Validation
+> Make a test plan to check whether a new player can complete the first level.
 
-Optional maintainer tooling exists for local structural validation after changing skills, docs, or metadata. It checks manifest shape, skill frontmatter, trigger boundaries, router coverage, required router/polish sections, and local Markdown links.
+For bug reports, include the exact error message, relevant script, and steps
+that cause the problem. For design work, include your target players, available
+assets, and intended game size.
 
-This validation is for maintainers only and does not affect plugin behavior or user-facing guidance.
+## What to expect
+
+The toolkit guides the agent toward practical answers:
+
+- A clear recommendation and explanation.
+- Code or a plan that fits your existing project.
+- Where to place scripts, models, or interface elements.
+- Steps to check that the result works, with remaining limitations stated.
+
+Important actions such as rewards, purchases, damage, and saved progress should
+be validated by the server—the part of the game that players cannot directly
+control. The guidance also covers mobile usability, cleanup, and performance.
+
+## Working with Roblox Studio
+
+The plugin provides planning and code guidance on its own. When Codex has
+connected Roblox Studio tools, the agent can use the available tools to inspect,
+edit, or test the requested work.
+
+A Studio connection is configured separately. See Roblox's
+[official Studio MCP guide](https://create.roblox.com/docs/studio/mcp).
+The toolkit checks which tools are available before relying on them.
+
+Runtime results require actual Studio testing. The agent should distinguish
+code inspection from tests it ran, and release preparation from publishing.
+The plugin does not automatically publish your game.
+
+## Credits
+
+Some world-building, NPC, art-review, and playtesting workflows were adapted from
+[Claudeblox](https://github.com/Claudeblox/claudeblox). See the
+[adaptation notes](docs/claudeblox-adaptation.md) and retained
+[MIT license notice](third-party/claudeblox-LICENSE.txt).
+
+<details>
+<summary><strong>For contributors: technical guides and validation</strong></summary>
+
+The [workflow router](skills/roblox-dev-toolkit/SKILL.md) explains skill selection.
+The [compatibility matrix](docs/skill-compatibility.md) describes skill boundaries,
+and the [production workflow](skills/roblox-dev-toolkit/references/production-workflow.md)
+covers handoffs for larger builds.
+
+For version-sensitive Roblox APIs, limits, and policies, use `roblox-docs` and
+verify the current official Creator Documentation.
+
+Run these checks from the plugin directory:
 
 ```sh
 python3 -m unittest discover -v
 python3 scripts/validate_plugin.py
+git diff --check
 ```
 
-Fresh-context [skill application scenarios](tests/skill_scenarios.md) exercise
-retrieval, missing tools, partial edits, lifecycle failures, and evidence limits.
-See the [adaptation verification record](docs/claudeblox-verification.md).
+These checks validate the plugin's structure and documentation. They do not run
+a Roblox game. See the [skill application scenarios](tests/skill_scenarios.md)
+and [verification record](docs/claudeblox-verification.md) for additional evidence.
 
-## Scope
-
-This plugin provides guidance, code examples, review, planning, and verification paths. It does not replace Roblox Studio, run Studio tests on the user’s behalf, or guarantee that a game is secure, performant, policy-compliant, or ready to publish without project-specific evidence.
-
-See [SETUP.md](SETUP.md) for repo-local marketplace installation. See [skills/roblox-dev-toolkit/SKILL.md](skills/roblox-dev-toolkit/SKILL.md) for routing behavior.
+</details>
