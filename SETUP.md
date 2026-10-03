@@ -14,7 +14,7 @@ It is not the home-directory personal marketplace at `~/.agents/plugins/marketpl
 
 - Marketplace root: `/path/to/codex-marketplace`
 - Marketplace file: `/path/to/codex-marketplace/.agents/plugins/marketplace.json`
-- Plugin folder: `/path/to/codex-marketplace/plugins/roblox-dev-toolkit`
+- Plugin folder: `/path/to/codex-marketplace/plugins/rodexbot`
 
 Replace `/path/to/codex-marketplace` with your marketplace's actual path.
 
@@ -34,7 +34,7 @@ Create this folder structure:
 ```text
 C:\Users\YOURNAME\Documents\codex-marketplace\
   .agents\plugins\marketplace.json
-  plugins\roblox-dev-toolkit
+  plugins\rodexbot
 ```
 
 Then:
@@ -52,7 +52,7 @@ Then:
       "name": "rodexbot",
       "source": {
         "source": "local",
-        "path": "./plugins/roblox-dev-toolkit"
+        "path": "./plugins/rodexbot"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -64,7 +64,7 @@ Then:
 }
 ```
 
-2. Clone the GitHub repo into `C:\Users\YOURNAME\Documents\codex-marketplace\plugins\roblox-dev-toolkit`.
+2. Clone `https://github.com/andrwyns/rodexbot.git` into `C:\Users\YOURNAME\Documents\codex-marketplace\plugins\rodexbot`.
 
 3. Run:
 
@@ -81,9 +81,11 @@ codex plugin add rodexbot@personal
 
 ## Upgrading from Roblox Dev Toolkit
 
-The plugin name changes to `rodexbot` in version 2.0.0. Keep the existing clone
-folder; only its marketplace entry name changes. The source path remains
-`./plugins/roblox-dev-toolkit`, matching the examples above.
+The plugin name changes to `rodexbot` in version 2.0.0. New clones use the
+`plugins/rodexbot` folder and `./plugins/rodexbot` marketplace source path.
+An existing clone can keep its older folder name if its marketplace source path
+matches. If you rename an existing folder, update that source path too; for a Git
+submodule, use `git mv` and keep `.gitmodules` aligned with the new path.
 
 Update your marketplace entry, then install `rodexbot@personal`. An installed
 copy of `roblox-dev-toolkit` does not become Rodexbot automatically. Once you

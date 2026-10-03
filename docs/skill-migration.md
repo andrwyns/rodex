@@ -1,7 +1,9 @@
 # Migrating to Rodexbot 2.0
 
-`roblox-dev-toolkit` is now `rodexbot`. The GitHub repository and clone folder
-keep their existing names. Plugin installation and skill names change.
+`roblox-dev-toolkit` is now `rodexbot`. The GitHub repository is
+`andrwyns/rodexbot`; new setup examples use `plugins/rodexbot`. Existing clone
+folders may keep their old names when the marketplace source path matches.
+Plugin installation and skill names change.
 
 Install `rodexbot@personal` from the updated marketplace. Disable or remove the
 older installed copy after switching. Update project instructions and saved
