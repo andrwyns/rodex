@@ -5,40 +5,52 @@ description: Use when planning or building Roblox maps, terrain, rooms, traversa
 
 # Rodexbot World
 
-Build spatially around the player's route and the script/world contract.
-Preserve existing meshes, terrain and models; primitives are a blockout option.
+Build around the player's route, genre identity and script/world contract.
+Preserve existing meshes, terrain and models. Choose the final medium from the
+brief; authored blocks can be finished art or a traversal blockout.
 
 ## References
 
-- [World-building workflow](references/world-building/guide.md).
-- [Room blueprint and manifest](references/world-building/references/room-blueprint.md).
+- [World-building workflow](references/world-building/guide.md): spatial planning, traversal and scoped batches.
+- [Room blueprint and manifest](references/world-building/references/room-blueprint.md): object, collision and script contracts.
+- [World composition and assets](references/production/world-composition-and-assets.md): focal hierarchy, sourced-asset quarantine/adaptation, player-camera critique and handoff.
 - [Current streaming, ownership and asset facts](../rodexbot-research/references/current-platform.md), relevant sections only.
 
 ## Workflow
 
-1. Inspect the requested area, avatar scale, map conventions, streaming and
-   script consumers. Planning-only work produces a blueprint without edits.
-2. Define room purpose/identity, bounds, entrances, route, interaction IDs,
-   classes, tags, typed attributes, collision rules and measured/estimated cost.
-3. Block out connected traversal first. Validate actual openings, floor joins,
-   ceiling clearance, spawn safety, reach distances and exit access.
-4. Separate functional geometry, interactables, architecture and decorative
-   props. Dress focal clusters while preserving routes and genre intent.
-5. Use scoped repeatable batches and stable IDs. Inspect partial results before
-   retrying; preserve neighboring objects and shared global settings.
-6. Verify script references → objects and objects → owning handlers, then
-   inspect actual traversal. Compare local distribution and total device cost
-   with the project's budget, never a universal part count.
-7. Hand view-based composition to art and critical-path gameplay to QA. Retest
-   encounters after geometry changes; a hierarchy alone does not prove playability.
+1. Inspect the requested area, avatar scale, map conventions, player cameras,
+   streaming and script consumers. Planning/review-only work produces a
+   blueprint or findings without edits or changed test state.
+2. Define area purpose/identity, route, bounds, focal and quiet regions,
+   interaction IDs/classes/tags/typed attributes, collision rules and budget
+   basis. Record restoration state and preserved geometry contracts.
+3. Block out connected traversal first. Validate openings, joins, clearance,
+   spawn safety, reach distances and exits with the actual avatar/controller.
+4. Separate functional geometry, interactables, architecture and decoration.
+   Dress purposeful clusters; preserve routes and subject visibility. Inspect
+   player-camera scale and background competition before adding detail.
+5. Isolate sourced candidates before activation. Inspect/remove unneeded code
+   and interactions, retain selected art and provenance, adapt scale/pivot/
+   materials, and test destination loading. Keep fallbacks at the failed asset.
+6. Use scoped repeatable batches and stable IDs. Inspect partial results before
+   retrying; preserve neighboring objects and shared global settings. Restore
+   temporary preview/capture overrides and remove owned helpers.
+7. Verify script references → objects and objects → owning handlers, then
+   traverse connected areas. Compare local distribution and total device cost
+   with the project's budget; counts alone prove neither readability nor cost.
+8. Hand affected player views to art and critical-path gameplay to QA. Retest
+   encounters after geometry changes. Keep measured routes, source contracts
+   and unverified devices/performance separate.
 
 ## Boundaries
 
 Engineering owns module structure and NPC behavior. Art owns lighting, effects,
-audio and read-only scene review. QA owns gameplay verdicts. For live operations,
-discover available Studio tools and scope before editing or changing test state.
+audio and read-only scene composition review. QA owns gameplay verdicts.
+For live operations, discover available Studio tools and scope before editing
+or changing test state.
 
 ## Output
 
-Blueprint or changed instance paths → script/world contract → budget basis →
-traversal evidence → remaining checks. Distinguish plans, estimates and actual results.
+Blueprint or changed instance paths → identity and script/world contract →
+asset/restoration record → budget basis and traversal/view evidence →
+remaining checks. Distinguish plans, estimates and observed results.

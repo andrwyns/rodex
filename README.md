@@ -6,7 +6,7 @@ Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.1.0 · 8 skills · Detailed topic references**
+**Version 2.2.0 · 8 skills · Detailed topic references**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Changelog](CHANGELOG.md)
 
@@ -18,7 +18,7 @@ bugs, or prepare an update.
 | Build the world | Plan maps, rooms, paths, interiors, props, and environmental details. |
 | Create characters | Design enemy or companion behavior, movement, and interactions. |
 | Write gameplay scripts | Organize Luau code, handle multiplayer communication, and save player progress. |
-| Improve the experience | Refine menus, lighting, sound, effects, animations, and camera feedback. |
+| Improve the experience | Develop a fitting visual identity and refine menus, lighting, sound, effects, animations, and camera feedback through actual player-view inspection. |
 | Find and fix problems | Investigate errors, slow performance, multiplayer issues, and broken gameplay. |
 | Test and prepare a release | Check player progression, mobile controls, multiplayer behavior, and launch readiness. |
 | Run a live game | Plan purchases, measure player behavior, and organize events and updates. |
@@ -60,6 +60,8 @@ authorizes delegation. They also work with one agent.
 
 > Add an enemy that patrols, chases the player, and returns when it loses them.
 
+> Build a cozy exploration game with a distinct visual identity. Complete one memorable player moment, inspect it in Studio, and use it to guide the rest of the experience.
+
 > My inventory menu is difficult to use on a phone. Help me improve it.
 
 > Build a rewards menu using the supplied playful simulator UI style. Match its fonts, outlines, gifts, and layout.
@@ -98,6 +100,21 @@ Rodexbot checks which tools are available before relying on them.
 Runtime results require actual Studio testing. The agent should distinguish
 code inspection from tests it ran, and release preparation from publishing.
 The plugin does not automatically publish your game.
+
+## Production guidance
+
+The [production guide index](docs/production-guide.md) connects ten reusable
+guides to the existing roles: creative direction, architecture, game feel,
+worlds, interfaces, animation/VFX, inspection, reference adaptation and QA.
+The method favors choices specific to your game, followed by a complete
+representative moment, player-view critique and targeted refinement.
+
+The accompanying [280-file Anime Bros audit](docs/research/anime-bros/FILE_INDEX.md)
+records the observed basis and its limits. Supplemental workspace findings
+include farming architecture and editable/portable UI integration. These are
+guidance and dated evidence; original game code and assets are not bundled.
+See [update verification](docs/production-guidance-verification.md) for the
+checks and fresh-context application review.
 
 ## Research library
 

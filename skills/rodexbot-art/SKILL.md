@@ -5,8 +5,9 @@ description: Use when Roblox work needs scene composition review, showcase frami
 
 # Rodexbot Art
 
-Choose review, implementation or showcase mode explicitly. Presentation should
-make gameplay readable and satisfy the project's device budget.
+Choose review, implementation or showcase mode explicitly. Derive visual
+identity from genre, player intent and the project's direction. Presentation
+should make gameplay readable and satisfy the device budget.
 
 ## References
 
@@ -15,6 +16,7 @@ make gameplay readable and satisfy the project's device budget.
 | Palette, focal hierarchy, scale, negative space, readability | [Art direction](references/art-direction/guide.md) |
 | Read-only scene review and showcase capture | [Review/capture contract](references/art-direction/references/review-and-capture.md) |
 | VFX, audio, animation, rig, camera and lighting implementation | [Polish](references/polish/guide.md) |
+| Authored action identity, pose/contact, layered VFX and cinematic handoff | [Animation, VFX and cinematics](references/production/animation-vfx-and-cinematics.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
 
 For current animation, lighting, audio or permission facts, read the relevant
@@ -22,33 +24,41 @@ For current animation, lighting, audio or permission facts, read the relevant
 
 ## Workflow
 
-1. Inspect genre, intent, player views, assets, feedback triggers and scope.
+1. Inspect genre, intent, player cameras, assets, feedback triggers and scope.
    Read-only review reports findings without changing objects, scripts,
    lighting, camera or gameplay. Use existing views unless capture changes
    are authorized. Missing images leave view-dependent judgments unverified.
-2. For review, connect each observation to room/view, object path, intended
-   purpose, player consequence, owning role and smallest correction. Separate
-   gameplay/readability blockers from aesthetic preference.
-3. For implementation, define effect trigger, owner, duration, cancellation,
-   cleanup and expected feedback. Keep cosmetics client-side and authoritative
-   outcomes server-side; an animation marker alone never grants damage/rewards.
-4. Preserve rigs and existing assets. Verify current animation, lighting and
-   audio APIs through research; avoid copying deprecated lighting presets.
-5. Compose motivated layers and intentional silence/negative space. Use
-   reusable assets, bounded bursts and measured coverage, not effects everywhere.
-6. For requested capture, record framing, camera settings, build and actual
-   output. Verify distinct shots and restore temporary settings afterward.
-7. Check supported inputs, readability, lifecycle cleanup and measured device
-   cost. Re-review affected views after authorized fixes.
+2. Connect each review finding to view/action, object path, intended purpose,
+   player consequence, owning role and smallest correction. Prioritize
+   readability and obstruction before taste; recheck actual player views.
+3. For implementation, define trigger, owner, timing, cancellation and cleanup.
+   Distinguish attempted action from confirmed outcome. Keep gameplay authority
+   on the server; an animation marker never grants damage or rewards.
+4. Author important actions with distinct silhouette, rhythm and contact.
+   Resolve representative poses and effects in the real camera before expanding
+   the library; check relevant facings, overlap and recovery. Hue alone is weak
+   identity. Preserve rigs and existing APIs.
+5. Inspect imported art before activation; retain selected sanitized content,
+   provenance and dependencies. Adapt axes, scale and framing deliberately.
+   Verify uncertain animation, lighting and audio APIs through research.
+6. Compose purposeful layers around a readable subject, with intentional
+   negative space, bounded bursts and one presentation owner per layer.
+   Preserve required controls and align cinematic handoff to live gameplay.
+7. For authorized capture/implementation, record and restore temporary camera,
+   actor, GUI and shared settings on completion, failure or cancellation.
+   Inspect actual outputs, then re-review affected views after fixes.
+8. Check lifecycle and settings, supported inputs and measured device cost.
+   Stills, numeric clip checks and preload success do not prove motion, input
+   feel, audible mix or performance.
 
 ## Boundaries
 
 UI owns menus/HUD layout and interface interactions; world owns geometry and
 interiors; engineering owns NPC decisions and gameplay authority. QA diagnoses
-observed runtime failures and establishes performance/gameplay evidence.
+runtime failures and establishes performance/gameplay evidence.
 Showcase images establish visible framing, not gameplay completion or release readiness.
 
 ## Output
 
-Mode → observations or changed paths → expected player feedback → evidence and
-device/cleanup checks → remaining limitations. Use exact inspected/proposed placement.
+Mode → observations or changed paths → intended player feedback and identity →
+evidence and restoration/device checks → remaining limitations.

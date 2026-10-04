@@ -19,8 +19,8 @@ Use this topic to make gameplay feel responsive and alive without hiding the rea
 ## Workflow
 
 1. Name player action and desired feedback: anticipation, confirmation, impact, reward, warning, or failure.
-2. Identify authoritative result and presentation event. Server decides damage, reward, purchase, inventory, and progression; client presents confirmed outcomes.
-3. Choose exact asset and script placement. Keep shared cosmetic templates in `ReplicatedStorage/Assets/VFX` or `ReplicatedStorage/Assets/Audio`; keep playback in a client `LocalScript` such as `StarterPlayer/StarterPlayerScripts/CombatVfx.client.lua`.
+2. Identify attempt cues separately from confirmed results. Server decides damage, reward, purchase, inventory and progression; client presentation follows the existing action and confirmation contracts.
+3. Inspect and reuse the project's asset containers and playback owner. Paths such as `ReplicatedStorage/Assets/VFX`, `ReplicatedStorage/Assets/Audio` and a client `CombatVfx.client.lua` are example placements, not required architecture. A fishing, racing or exploration project should keep its own names and existing modules.
 4. Build one bounded effect: explicit lifetime, capped particle burst, one-shot audio, and cleanup. Use pooling for frequent effects instead of cloning indefinitely.
 5. Test readability on desktop, touch, controller, narrow portrait, landscape, and low-end representative devices.
 6. Measure client frame time, memory, effect count, sound count, and remote rate before and after high-frequency polish.
@@ -52,9 +52,9 @@ local function playAttack(animator, animation)
 end
 
 local attackTrack = playAttack(animator, attackAnimation)
-local impactConnection = attackTrack:GetMarkerReachedSignal("Impact"):Connect(function()
-	-- Trigger only local presentation. Server remains authoritative for gameplay.
-	playImpactVfx()
+local impactConnection = attackTrack:GetMarkerReachedSignal("Whoosh"):Connect(function()
+	-- Attempt cue only. Confirmed contact feedback uses the server result.
+	playSwingVfx()
 end)
 
 attackTrack.Stopped:Once(function()
@@ -67,7 +67,7 @@ If the same joint bends incorrectly in every clip, inspect the rig before retuni
 ## Safe Defaults
 
 - Cosmetic effects never decide damage, rewards, purchases, kill credit, inventory, or saved data.
-- Client listens for a server-confirmed result through a small explicit `RemoteEvent`; never accept client-supplied damage or reward values as proof.
+- Receive confirmed outcomes through the project's existing validated event/replication contract; a small explicit `RemoteEvent` is one option, not a required new dependency. Never accept client-supplied damage or reward values as proof.
 - Validate server-provided `Instance` references on the client before using them: check class, existence, and that the anchor is still in `Workspace`.
 - Prefer an `Attachment` or `BasePart` anchor that already exists in the replicated world. If streaming can hide it, send a validated position or use a client-visible anchor contract instead of guessing.
 - Keep effects bounded: cap `ParticleEmitter:Emit()` counts, avoid unbounded `Heartbeat` loops, clean temporary instances, and pool repeated bursts.
@@ -170,7 +170,7 @@ For polish guidance, return:
 - Confirm marker-driven VFX and audio line up with the animation without making the gameplay result client-authoritative.
 - Test player and NPC animation replication with `Test > Server & Clients`, respawn, join/leave, and missing or delayed `Animator` instances.
 - For custom rigs, compare a known-good animation, inspect deformation at each joint, then retest after rig or weight changes.
-- Run `Test > Server & Clients` with at least one server and two clients; confirm cosmetics follow confirmed server outcomes only.
+- Run the applicable server/client test setup; confirm contact/reward feedback follows authoritative outcomes while attempt cues follow the declared action timeline. Record the actual client count and covered network cases.
 - Run Device Emulator for narrow portrait, notch, landscape, touch, and controller-supported flows.
 - Confirm invalid or fake client damage/reward arguments cannot create a gameplay result or a trusted effect.
 - Confirm missing/destroyed anchors, missing templates, respawn, streaming, and rapid repeated hits fail safely without errors.
@@ -179,7 +179,7 @@ For polish guidance, return:
 
 ## Common Mistakes
 
-- Playing a client effect before server confirmation, making a miss look like a hit.
+- Playing confirmed-hit feedback before server confirmation, making a miss look like a hit.
 - Letting client-sent target, damage, or reward data drive gameplay.
 - Spawning a new emitter, sound, connection, or `Heartbeat` loop for every hit without cleanup or pooling.
 - Using flashing color, loud audio, or camera shake as the only feedback channel.

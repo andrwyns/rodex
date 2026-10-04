@@ -1,7 +1,7 @@
 {
   "name": "rodexbot",
-  "version": "2.1.0",
-  "description": "Roblox development guidance with eight focused roles and a sourced knowledge library",
+  "version": "2.2.0",
+  "description": "Roblox development guidance with eight roles, genre-adaptive production methods and sourced research",
   "author": {
     "name": "andrewnguyen"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Rodexbot",
     "shortDescription": "Plan, build, debug, polish, and ship Roblox games",
-    "longDescription": "Eight roles for coordination, current Roblox research, game design and live operations, engineering, world building, UI, art and polish, and quality assurance. Detailed topic references cover Luau, secure remotes, safe persistence, NPCs, cross-device interfaces, measured performance, and evidence-backed testing. Studio integration is configured separately.",
+    "longDescription": "Eight roles for coordination, Roblox research, game design, engineering, world building, UI, art and QA. Reusable production guides connect distinctive creative direction with authored game feel, animation/VFX, player-view inspection, safe reference adaptation and evidence-backed validation. Includes dated workspace findings, farming patterns and secure gameplay guidance. Studio integration is configured separately.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
     "capabilities": [
@@ -21,7 +21,8 @@
       "Design or refactor server-authoritative Luau with secure remotes and safe DataStores.",
       "Debug a Roblox Studio multiplayer, UI, or performance issue and give repeatable verification steps.",
       "Polish Roblox VFX, audio, camera feedback, and responsive UI without breaking mobile performance.",
-      "Plan and build a Roblox map with room blueprints, NPC behavior, scene review, and critical-path playtests."
+      "Plan and build a Roblox map with room blueprints, NPC behavior, scene review, and critical-path playtests.",
+      "Build a distinctive Roblox experience with a fitting artistic brief, a complete representative player moment, and scoped inspection and refinement."
     ]
   }
 }

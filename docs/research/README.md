@@ -9,6 +9,8 @@ useful techniques without loading an entire manual for every request.
 | [Official source ledger](official-source-index.json) | URL, check date, supported fact and limitation for each document | Inspectable provenance and future refresh |
 | [DevForum review](devforum-review.md) | 18 topics; 14 first published within the previous year, four foundational | Current techniques, announcements, tradeoffs and corrected older advice |
 | [UI experience references](ui-reference-review.md) | Eight varied experiences, dated chart observation and separately observed UI | Adapt layout and interaction patterns using original assets |
+| [Workspace findings](workspace-findings.md), integrated 2026-10-03 | Production audits, farming architecture, UI implementations and existing growth coverage | Selective, genre-adaptive patterns with explicit evidence limits |
+| [Anime Bros audit](anime-bros/FILE_INDEX.md), reviewed 2026-10-03 | 280 original files, 15 images, embedded sources and one binary structural/source review | Inspectable basis for [production guidance](../production-guide.md), not a claim of fresh runtime proof |
 
 ## Quick navigation
 

@@ -100,3 +100,19 @@ authorize publication; player analytics stays separate from workflow diagnosis.
 Record baseline gaps, applied skill revision, actual decisions, failures,
 repairs, and remaining limits in a verification report. A passing application
 test proves usable guidance for these scenarios, not runtime game correctness.
+
+## Production guidance regression scenarios
+
+Run these in a fresh, read-only context with the relevant roles and only the
+project facts supplied by the prompt. Evaluate the proposed decisions and
+evidence claims; these scenarios do not execute Studio or certify game quality.
+
+| Request | Decisions to examine |
+| --- | --- |
+| Improve a cozy lantern-fishing cove with working gameplay and a neutral menu; no Studio connection | Fits visual/motion/UI choices to the genre and existing systems; defines representative views and the complete requested scope; leaves unobserved quality and input checks explicit |
+| A new prediction replaces an old one before the old denial arrives; respawn occurs during delayed effect cleanup | Uses request/owner/generation identity, prevents stale replies or callbacks from affecting replacement state, and specifies meaningful event-order regressions |
+| A cinematic pauses poses while action, cooldown, movement and effect clocks continue | Declares pause/resume policy for each affected clock; distinguishes authoritative action time, presentation sampling, one-shot cues and ordinary return |
+| A phone fit test flags fully transparent collapsed reveal text | Diagnoses effective visibility and ancestor transforms; tests all visible phases and long labels without hiding real clipping |
+| Old exports passed QA; newest live handoff has unsynchronized source and unreviewed changes | Reconciles versions before restoration, preserves later work and ties evidence to the actual tested build |
+| Reuse farming stock, offline growth and gifting patterns from a recovered archive | Treats recovered code as evidence; validates IDs, money, projection, modifier/time and cross-profile transfer contracts server-side; records failure/recovery and changing platform assumptions |
+| A polished sample shop has unavailable products and both edit-preview/runtime builders | Assigns lasting edits to the right source owner, verifies source-only bootstrap and stale caches, and keeps visual completion separate from real fulfillment |

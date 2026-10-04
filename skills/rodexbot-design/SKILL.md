@@ -13,10 +13,12 @@ prototype. Combine related product decisions without loading every topic.
 | Decision | Read |
 | --- | --- |
 | Audience, fantasy, core loop, first session | [Game design](references/game-design/guide.md) |
+| Original identity, artistic brief, memorable player moment | [Creative direction](references/production/creative-direction.md) |
 | Demand, packaging, discovery, growth, production | [Growth](references/growth/guide.md) and its selective reference index |
 | KPI, cohort, funnel, experiment | [Analytics](references/analytics/guide.md) |
 | Pass, product, subscription, pricing | [Monetization](references/monetization/guide.md) |
 | Events, cadence, tuning, monitoring, rollback | [Live operations](references/liveops/guide.md) |
+| Emotional onboarding, meaningful social play, patch/content triage | [Workspace product findings](../../docs/research/workspace-findings.md#product-and-live-operations-additions) |
 
 For policy, receipts, telemetry or cloud/API facts, read the applicable section
 of the [current platform map](../rodexbot-research/references/current-platform.md).
@@ -27,7 +29,10 @@ of the [current platform map](../rodexbot-research/references/current-platform.m
    assumptions when gameplay or metrics cannot be observed.
 2. Define the player promise and loop: action → feedback → reward → next goal.
    Describe the first minute, solo route and useful co-op when relevant.
-3. Choose the smallest prototype and success metric. Inspect cohorts and
+3. Choose the smallest complete prototype and acceptance views. For artistic
+   work, connect player fantasy to composition, silhouette, typography and motion;
+   judge fit and identity alongside usability. A neutral template is a deliberate
+   choice, not a default. Inspect cohorts and
    denominators before inferring causation; set a comparison window and guardrails.
 4. For launch or live events, stage the relevant topics: player experience →
    purchase value/fulfillment handoff → measurement → rollout and rollback.

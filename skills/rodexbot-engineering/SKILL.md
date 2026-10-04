@@ -16,12 +16,15 @@ Read only the topics the task needs, in dependency order.
 | --- | --- |
 | Studio, Rojo/Wally, setup | [Workflow](references/workflow/guide.md) |
 | Modules, containers, dependency direction | [Architecture](references/architecture/guide.md) |
+| Integration ownership, rig/data migration, rollback | [Systems and ownership](references/production/systems-and-ownership.md) |
 | Cross-cutting implementation | [Engineering](references/engineer/guide.md) and its selective reference index |
 | Types, modules, controllers, refactoring | [Luau](references/luau-assistant/guide.md) |
 | Remote contracts, authority, prediction | [Networking](references/networking/guide.md) |
+| Timed actions, prediction responses, hit-stop/cinematics | [Actions and game feel](references/production/actions-and-game-feel.md) |
 | Loading, saving, migration, session safety | [Data stores](references/datastore/guide.md) |
 | Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
 | ECS, session wrappers, streaming and native/parallel tradeoffs | [Community techniques](references/community-techniques.md) |
+| Persistent world entities, offline/modifier clocks, stock epochs, recoverable transfers | [Workspace patterns](references/workspace-patterns.md) |
 
 For changing API/status questions, load only the matching section of the
 [current platform map](../rodexbot-research/references/current-platform.md).
@@ -32,6 +35,7 @@ For changing API/status questions, load only the matching section of the
    inspected paths separately from assumed conventional placement.
 2. Define state owner, inputs, outputs, dependencies and cleanup owner. For
    world integration, specify IDs/classes/tags/typed attributes on both ends.
+   For timed actions, define gameplay/presentation clocks and pause/resume policy.
 3. Resolve remote validation before persistence or presentation. The server
    owns damage, inventory, rewards, purchases, permissions and saved data.
    Validate finite values, shape, ownership, context, range and request rate.
@@ -39,14 +43,17 @@ For changing API/status questions, load only the matching section of the
 4. For persistence, distinguish a successful missing-key read from a failed
    load. Failed-load defaults are never save-eligible or purchase-ready.
    Track session ownership and invalidation; bound retry and shutdown work.
-5. Implement the smallest typed module/API that fits the project. Keep
-   asynchronous work tied to its current owner/generation; cancel stale paths,
-   requests, effects and subscriptions on replacement or teardown.
+5. Implement the smallest typed module/API that fits the project. Tie
+   prediction replies and asynchronous work to request/owner/generation identity;
+   stale denials must not cancel newer actions. Cancel transient work on
+   interruption, replacement or teardown.
 6. Verify version-sensitive APIs through `rodexbot-research`. Reproduce observed
    failures through `rodexbot-qa` before changing architecture. Profile before
    introducing ECS, parallel execution or a networking rewrite.
 7. Run targeted static checks and actual server/client tests available in scope.
    Retest adversarial inputs, load failures, respawn, teardown and multiple clients.
+   Separate source checks from runtime, device, audio and performance evidence;
+   missing capabilities leave those checks unrun.
 
 ## Boundaries
 

@@ -18,6 +18,7 @@ observed gameplay, visual review, profiling and release readiness are separate r
 | Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
 | Can a player complete the intended route? | [Playtesting](references/playtesting/guide.md) |
 | Launch/update blockers, rollout and rollback readiness | [Release](references/release/guide.md) |
+| Fixture evidence, integration acceptance, production handoff | [Validation and handoff](references/production/validation-and-handoff.md) |
 
 Check the [platform map](../rodexbot-research/references/current-platform.md)
 for Studio API security/modes, profiler distinctions and published telemetry.
@@ -29,16 +30,19 @@ for Studio API security/modes, profiler distinctions and published telemetry.
    tests; an audit does not authorize edits or publication.
 2. Record place/build, execution side, test mode, initial state, inputs, devices,
    client count and exact expected result. Discover current tool permissions.
+   Missing capabilities yield explicit unrun coverage and project-specific next steps.
 3. Diagnose an observed failure before architecture changes. Reproduce the
    smallest case, capture Output/Script Analysis and server/client differences,
    then trace ownership, lifetime, yields and payloads. Engineering implements
    the smallest root-cause fix; rerun the same reproduction afterward.
+   For pause/timing failures, compare affected gameplay, animation/blend, movement,
+   effect and round clocks.
 4. For performance, establish a device/scene baseline and profiler evidence.
    Change one measured bottleneck and compare equivalent runs. Studio emulation
    tests layout/input; real hardware establishes memory and thermal behavior.
 5. Check structure against actual contracts, then complete the player route
-   with normal controls. Injected rewards, forced teleports and screenshots do
-   not establish progression or multiplayer correctness.
+   with normal controls. Disclose injected state/test hooks as fixtures; keep
+   isolated checks separate from natural-route completion.
 6. Automation requires current supported capabilities and fresh observations
    tied to run, character and action IDs. Bound recovery; cancel/quarantine old
    actions on reset or respawn. Unknown outcomes stay incomplete until inspected.
@@ -58,4 +62,6 @@ production and never bypass server validation to claim a test passed.
 
 Mode and scope → findings with repro/path evidence → tests actually run and
 their separate verdicts → smallest fix/handoff → remaining coverage. Use
-`INCOMPLETE` for missing evidence, not an invented success or bug.
+`INCOMPLETE` for missing evidence, not an invented success or bug. Distinguish
+historical claims from fresh checks; report runtime, device input, audible mix
+and performance coverage separately.

@@ -27,13 +27,19 @@ project and requested outcome before assigning ownership.
 2. Diagnose observed failures through QA before implementation or a rewrite.
    Read-only scene review belongs to art. Spatial geometry belongs to world;
    module structure and NPC decisions belong to engineering.
-3. Resolve server authority, validation and save eligibility before UI/polish.
-   Measure performance before optimization. Verify changing facts through research.
+3. Resolve server authority, validation and save eligibility as shared contracts.
+   For new games or substantial presentation work, use [game development](references/production/game-development.md):
+   establish genre-specific identity, finish an authored representative moment,
+   inspect the player view and refine scoped mismatches. A functional generic draft
+   does not complete a requested artistic target. Measure before optimization.
 4. For larger builds, use the [production workflow](references/production-workflow.md)
    and [role handoff](references/role-handoff.md). Stage dependent topics rather
    than skipping required decisions to satisfy an arbitrary loading cap.
 5. Before live edits/tests, read the [Studio capability contract](references/studio-capabilities.md).
    Discover actual tool schemas, place, mode and execution side; none are assumed installed.
+   Use [build, inspect, refine](references/production/build-inspect-refine.md) for
+   bounded preview helpers and [reference adaptation](references/production/reference-adaptation.md)
+   for comparison work. Reconcile the newest live/export version before restoring a mirror.
 6. Work inline by default. When user/project authorization and harness support
    permit subagents, assign disjoint bounded tasks, read their results and verify
    each handoff. A skill's interface metadata does not create an agent runtime.

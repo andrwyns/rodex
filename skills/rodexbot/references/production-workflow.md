@@ -8,7 +8,11 @@ and QA. Skip stages that do not serve the requested acceptance criteria.
 Keep one project-owned brief with core loop and first playable route; module
 and state ownership; remote contracts; room connections and typed world IDs;
 target devices and measured budgets; required assets; acceptance cases; and
-current blockers. Existing project documents take precedence over new folders
+current blockers. For substantial artistic work, include palette roles, shape
+language, typography, motion rhythm, focal hierarchy and actual acceptance views.
+Use [the game-development method](production/game-development.md) and the
+[topic index](../../../docs/production-guide.md) for selective detail.
+Existing project documents take precedence over new folders
 such as `gamemaster/`. Record unresolved assumptions rather than inventing
 inspected facts.
 
@@ -24,6 +28,13 @@ inspected facts.
 | NPC/narrative | Required encounters or optional story beats | Navigation, server authority, lifecycle, route readability |
 | Review/playtest | Code findings plus separate structural/gameplay results | Critical player route completed; unresolved coverage explicit |
 | Release | Target, fresh evidence, blockers, rollout/rollback | Readiness and authorized publication scope established |
+
+For a new game or presentation pass, build a complete representative player
+moment early: interaction, authority, pose/effect/UI and return. Inspect it in
+the intended view before expanding the content. Finish the rest of the requested
+scope at that established bar; the slice alone is not the whole deliverable.
+Record observe → diagnose → revise → verify decisions against the largest
+specific mismatches rather than adding decoration without resolving hierarchy.
 
 Ordering follows dependencies, not a fixed genre pipeline. NPC implementation
 can start from agreed geometry; encounters must be retested after geometry

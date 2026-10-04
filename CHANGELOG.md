@@ -2,6 +2,14 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.2.0 — 2026-10-03
+
+- Integrated ten portable production guides into the existing eight roles, with selective routing for creative direction, ownership, actions, world composition, interfaces, motion/VFX, inspection, reference adaptation and validation.
+- Added the complete 280-file Anime Bros audit, dated evidence reports and a provenance manifest without bundling game source or assets. Preserved authorship, binary inspection and historical-test limits.
+- Strengthened authored player moments, actual-view critique, timing/request identity, temporary-state restoration and visibility-aware layout checks.
+- Added supplemental workspace findings and farming lifecycle patterns; preserved existing growth and simulator UI coverage rather than duplicating it.
+- Distinguished live, exported and saved revisions, including a later live-build handoff with no refreshed source mirrors.
+
 ## 2.1.0 — 2026-09-29
 
 - Added a simulator UI reference from three user-supplied StarterGui screens, with complete typed records for 609 instances and 31 image asset mappings.

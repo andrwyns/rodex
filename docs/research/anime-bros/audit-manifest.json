@@ -1,0 +1,1540 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-03",
+  "source_workspace": "RobloxStudioGames",
+  "source_project": "projects/anime-bros",
+  "scope": "Documentation extraction; original game files and assets are not included. Historical Studio tests were not rerun.",
+  "guides": [
+    {
+      "source_path": "projects/anime-bros/production-guides/ROBLOX_GAME_DEVELOPMENT.md",
+      "destination_path": "skills/rodexbot/references/production/game-development.md",
+      "source_bytes": 11093,
+      "source_sha256": "7d62d5d1dee6a7c189ee44e7def982aa68d46b520d99efb70c6685d2e9f61165",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/design/CREATIVE_DIRECTION_AND_PLAYER_EXPERIENCE.md",
+      "destination_path": "skills/rodexbot-design/references/production/creative-direction.md",
+      "source_bytes": 5450,
+      "source_sha256": "d40a0ae744675669b88acdee15aec2b053d4b4e212aa9ee02e28aee411c644c0",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/architecture/SYSTEMS_AND_OWNERSHIP.md",
+      "destination_path": "skills/rodexbot-engineering/references/production/systems-and-ownership.md",
+      "source_bytes": 15369,
+      "source_sha256": "f3a969bf4fb5afcb11a942e06a104539bbc3069826328375382bec331c22d635",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/gameplay/ACTIONS_AND_GAME_FEEL.md",
+      "destination_path": "skills/rodexbot-engineering/references/production/actions-and-game-feel.md",
+      "source_bytes": 12892,
+      "source_sha256": "1aa2cccca14f035f9b553f94f7e07404ae891db615bd924b93647dec61f1d0ca",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/art/WORLD_COMPOSITION_AND_ASSETS.md",
+      "destination_path": "skills/rodexbot-world/references/production/world-composition-and-assets.md",
+      "source_bytes": 10796,
+      "source_sha256": "aad2c5a60244b094ae655c98bfc71dc7f66edd9298ec246290ef64f1c1c1194c",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/art/INTERFACE_AND_PRESENTATION.md",
+      "destination_path": "skills/rodexbot-ui/references/production/interface-and-presentation.md",
+      "source_bytes": 15271,
+      "source_sha256": "d8cc730ae1f929b30d4e365e5177cf2e85bc377ccebf27d7e44802d882fe0a4a",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/art/ANIMATION_VFX_AND_CINEMATICS.md",
+      "destination_path": "skills/rodexbot-art/references/production/animation-vfx-and-cinematics.md",
+      "source_bytes": 15478,
+      "source_sha256": "da60a2d7bd7d45b823901ecbaba82893c85e14f92f81f2a7381f6f8a46d7aefe",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/execution/BUILD_INSPECT_REFINE.md",
+      "destination_path": "skills/rodexbot/references/production/build-inspect-refine.md",
+      "source_bytes": 7235,
+      "source_sha256": "fed7ae424daf10b581222e532d9995d3e8f23a219491ce92bd151aede369c803",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/execution/REFERENCE_ADAPTATION.md",
+      "destination_path": "skills/rodexbot/references/production/reference-adaptation.md",
+      "source_bytes": 6178,
+      "source_sha256": "72964ff78304d0874716233bc3e812f44d7e002ea1cf6a8241ed78a2bb0c57f9",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/quality/VALIDATION_AND_HANDOFF.md",
+      "destination_path": "skills/rodexbot-qa/references/production/validation-and-handoff.md",
+      "source_bytes": 12934,
+      "source_sha256": "a478a929d479ef58f9ddd7208bb4d018acf6cd36b993615dfa7f4eeeb2f19b7f",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/evidence/CLAUDE_CONTINUATION_REVIEW.md",
+      "destination_path": "docs/research/anime-bros/CLAUDE_CONTINUATION_REVIEW.md",
+      "source_bytes": 46760,
+      "source_sha256": "b95527716211e4771dd9d1df2625e3db7cf43bae70a75246a32faedf763d1c8d",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/evidence/REVIVAL_AND_ULTIMATES_REVIEW.md",
+      "destination_path": "docs/research/anime-bros/REVIVAL_AND_ULTIMATES_REVIEW.md",
+      "source_bytes": 25812,
+      "source_sha256": "4d13d2b69c4d12c764a73ca514faeccfec07aa95070daffbfa85a593886edb87",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/evidence/FLUID_PUSH_REVIEW.md",
+      "destination_path": "docs/research/anime-bros/FLUID_PUSH_REVIEW.md",
+      "source_bytes": 27483,
+      "source_sha256": "5e9eff4e54727b35a72a8741464219145d6476bb56ba4a13cd1ae7a6497156a8",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/evidence/V4_AND_BINARY_REVIEW.md",
+      "destination_path": "docs/research/anime-bros/V4_AND_BINARY_REVIEW.md",
+      "source_bytes": 14072,
+      "source_sha256": "3d342e02812ea8b9bc8a57c4b4a3025343639263cfd68708655b9162bb4ac31b",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/evidence/FILE_INDEX.md",
+      "destination_path": "docs/research/anime-bros/FILE_INDEX.md",
+      "source_bytes": 49295,
+      "source_sha256": "30909bd19eb0cfa06b8468428b0268e27c0216a71ebf3571ecb8a7fc9e5bb79d",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    },
+    {
+      "source_path": "projects/anime-bros/production-guides/README.md",
+      "destination_path": "docs/production-guide.md",
+      "source_bytes": 4865,
+      "source_sha256": "95e34081602207ce1cab3cb43f7a03892d50a0474474a5eceb7d88afec63c055",
+      "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
+    }
+  ],
+  "original_files": [
+    {
+      "path": "claude-continuation/Anime Bros 100x cooler - R15.rbxl",
+      "bytes": 1719115,
+      "sha256": "d1e6b86f88f11d9223d8206a74498d7fc5530c92afec40e7f580cfdc773d5511"
+    },
+    {
+      "path": "claude-continuation/before-scripts.json",
+      "bytes": 422423,
+      "sha256": "88cda76276fdf98507a40ca9232ccdd0430bc9766c5e5dff7f0fa328df40f17a"
+    },
+    {
+      "path": "claude-continuation/convert-animations.luau",
+      "bytes": 4777,
+      "sha256": "9036e09fe220af06a5cc7c8c8166348b67ac0ee3262607cb6cbaec8c21656c3d"
+    },
+    {
+      "path": "claude-continuation/convert-rigs.luau",
+      "bytes": 5097,
+      "sha256": "b7daf1c04403dfd77ee569783b85776317a936194caa037bd98bd6a8fa9759a6"
+    },
+    {
+      "path": "claude-continuation/polish-effects.luau",
+      "bytes": 3047,
+      "sha256": "f4faa8369c092d9335249e34387383a4b34ae30c359089c0bff76583bbab44ca"
+    },
+    {
+      "path": "claude-continuation/qa-multiplayer-client.luau",
+      "bytes": 1501,
+      "sha256": "b283ee8a541ef9a05a6948917cff3d41fb1f6fbde9fa775b6a6a3d8f3bcd6e4d"
+    },
+    {
+      "path": "claude-continuation/qa-multiplayer-server.luau",
+      "bytes": 3196,
+      "sha256": "eea3e4061d933bfe9ee85d6414f460f7416e2c88530bd067e5dbaa2a62c42b8f"
+    },
+    {
+      "path": "claude-continuation/r15-animations.json",
+      "bytes": 822872,
+      "sha256": "b9a103ba9d9fd206669dfca0e887878e8f5091270cdcb961c62c34d7ecbd3adc"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.AirDodge.luau",
+      "bytes": 12118,
+      "sha256": "7da41926e0cb4c3cf6dc2d1dc9ecccc4a11cfb40f7e69be5d17528b3c510265a"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.AirKick.luau",
+      "bytes": 13091,
+      "sha256": "7ff228fc0335938615d04d1b5f55ba1b310a585ceee7dbf2d662c804d449eab5"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.AirSpin.luau",
+      "bytes": 14886,
+      "sha256": "a6958e21277d43baa60235b5de8d1aed6c68459b59e656360a5bc0b396987931"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.AirStomp.luau",
+      "bytes": 13941,
+      "sha256": "bdb51dbf3c27f0272d24b58a1b840171b04c8c39f07c6fce48042d601b0071cd"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.AirUp.luau",
+      "bytes": 13028,
+      "sha256": "042a04c652f85be393d45b3e8a865e5b87e4a4ac8709fbe3a59ad9c1c922864d"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.CastCharge.luau",
+      "bytes": 7671,
+      "sha256": "b2750afa1719870f3bb05b654dce1129f872f0934d77f6a92cee0f6edd1b6611"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.CastForward.luau",
+      "bytes": 34813,
+      "sha256": "bacda4f260b05adfe64f006bc5ec1c176e2397892c694350d32f0d313dcb6194"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.CastUp.luau",
+      "bytes": 17569,
+      "sha256": "489baa56da6f9e61a9e24af8336ec1effaa089dc4f4b1b68910400bc8393f410"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Crouch.luau",
+      "bytes": 4065,
+      "sha256": "2f02f8d353c1315a7c91bf7fcbdef9fa51a470082200779598330f2c86916df0"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.DashStrike.luau",
+      "bytes": 33181,
+      "sha256": "57dc5b71dd97d1b8c3b312b346274ceefc5ac0d66160f6892a7011a70c339b85"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Defeat.luau",
+      "bytes": 28283,
+      "sha256": "e241e52d851bd18efcbc8bbb7290d893b5ae4b63ff9075c22c271b19294e3f13"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.DoubleJump.luau",
+      "bytes": 12980,
+      "sha256": "085d58a855cc031af23b384b442ebf3a434b4ffdb19a665a1cee61da3d25ea3d"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Fall.luau",
+      "bytes": 12079,
+      "sha256": "70c54425dd0bbd4a4777515ced505d9294de99140940872f749148836a739d4f"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.GroundSlam.luau",
+      "bytes": 19415,
+      "sha256": "047b504e86ccfd8517bb1e0b62b82d109e24963ebf525e68ee852d39d511aa7f"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.HandSign.luau",
+      "bytes": 29241,
+      "sha256": "a4eef92b69ded6fca9cd4f1545a853181d48b8a152f4095a30e9d5f9fd5771fd"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.HeavyDown.luau",
+      "bytes": 19400,
+      "sha256": "bbd9e6ca797a09e9f9881a4456f3f35f4507f8c40b2d53f35e1de2e587f98ef8"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.HeavyPunch.luau",
+      "bytes": 53966,
+      "sha256": "06a381a6deeaa4239be4aff577c851c55dcf42c7a3e746b294373b178e942d1a"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.HeavyUp.luau",
+      "bytes": 20270,
+      "sha256": "867944f0e0d0a266832e94b14c2036f9e1305563f5aa17b58cc6b44b47741028"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Hitstun.luau",
+      "bytes": 10330,
+      "sha256": "f7fe24068906ee535dc982daa2c733adade37621d9da4155a5c08eca5a149ec3"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Idle.luau",
+      "bytes": 22022,
+      "sha256": "dec74d56d5771deedefff9b81629b9bc836c096ce79a2b36ad6d681d09d93c15"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Jump.luau",
+      "bytes": 9393,
+      "sha256": "4bfdb9ad27e57aa1e37bf45115836209e747b7fc728c97eb5347151c555e2681"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Kick.luau",
+      "bytes": 17658,
+      "sha256": "fe6fc1a8a0d62de710194ff2491316e05f9d0333fb25d39e2eb10c5ca1bccd30"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.KO.luau",
+      "bytes": 15661,
+      "sha256": "040b27a0b6c515534428445af5eecd906c9269cf12763b10471d7a895a56b666"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Land.luau",
+      "bytes": 6781,
+      "sha256": "f8ea7b68fffff3b0bb7d2fc0a9b3a581761a6f129a0efea3df6a8da335ab633c"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Punch1.luau",
+      "bytes": 9483,
+      "sha256": "41c5d79614276469d5c468f34bf512e6433d1db80047d679b02129f18295cd22"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Punch2.luau",
+      "bytes": 9487,
+      "sha256": "d4ec80a81dfefac1ff94ac85c702d564e8a13be0440aab9a72a5bd35eb04cd31"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Punch3.luau",
+      "bytes": 11298,
+      "sha256": "ffaff1d02ffe63890a5f94fa9f3afe15321cb12b1bd3824b37d4c3c554ac0192"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.RisingStrike.luau",
+      "bytes": 18463,
+      "sha256": "deb76d59ee57af5cb3636dd178ffb4301952dc4ffe65807ab5f54d23a64f2449"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Roll.luau",
+      "bytes": 13002,
+      "sha256": "de5a84fbfa7623febf1d8cb5c276dc1141ac2792f5966b9775bb41f1f4a89f1a"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Run.luau",
+      "bytes": 14889,
+      "sha256": "367102540d38e6a6a814169373423e58dc152b7229f40ef2218de7727c71fb79"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Shield.luau",
+      "bytes": 4067,
+      "sha256": "5b32e12cbadc1d2629df47531450314152e6aeeb0a6b680a505cde4cdce8de30"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Slash1.luau",
+      "bytes": 9543,
+      "sha256": "5400e20503b353f18e3af250446e934eff4c6a0032c62dadbba7d23cff9afb8e"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Slash2.luau",
+      "bytes": 9513,
+      "sha256": "c67553a4015790b1acac85c65a54cbb4b237bc14a6bf5b48c469c4297185c730"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Slash3.luau",
+      "bytes": 12238,
+      "sha256": "6ac2cadbf9d1568b9957f66594419ac2c509945e0591346dee787ef9bb51ddf3"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashAirDown.luau",
+      "bytes": 14052,
+      "sha256": "c1265c8bc28afd3a37eedaf12d5e92a5d9a4dba88778b0528be9891dab751c80"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashHeavy.luau",
+      "bytes": 20411,
+      "sha256": "352bdea676a3faf2e240a2f0530609982c9b709bb87af09c6cecd33daefed3e4"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashHeavyUp.luau",
+      "bytes": 20365,
+      "sha256": "3241627ceaac5cefc3032d81b350d2725f0fa0a9a1394a6407957cf2ed0c8ede"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashLow.luau",
+      "bytes": 13171,
+      "sha256": "0e581959ed09dc6c8e79ed382f168436431a0c3e0ac10fa8ca993af25cc9351d"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashSpin.luau",
+      "bytes": 14905,
+      "sha256": "5dda212831ad1a6c97e2a5b53a0ca801cd69553ea82555237c9fbd6c7744c8a9"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SlashUp.luau",
+      "bytes": 13130,
+      "sha256": "883e92b44902b03956e218e7c260954c43378538548b92774c19a564454d595c"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.SweepKick.luau",
+      "bytes": 20445,
+      "sha256": "404822176d141c318ef12ae7ca2d36851e178cdc31ae63bd92a9dde88d16f2aa"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Taunt.luau",
+      "bytes": 31881,
+      "sha256": "b7201bcc0a1ec473b2e6087a0ada0173074051e40f9b035c895a30bbac6c2038"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Thrust.luau",
+      "bytes": 13157,
+      "sha256": "f66a28a9f49cc39f9f7c850dddef3eb5dc610b6c980071fefa51ca0bb9a64c1b"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Tumble.luau",
+      "bytes": 12126,
+      "sha256": "1d7d7049149ea265f3e6cc1e1f6d2be158e15349182bcc20e78ec51426b2afd0"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Ultimate.luau",
+      "bytes": 38132,
+      "sha256": "ea14a0615462cf0599eada4994bb995f1768978e5d9d51ba87ab7889122f9fc9"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Uppercut.luau",
+      "bytes": 13082,
+      "sha256": "744db211fbaa4b9a9ba59472ed775ca4f1c3191fe4f29ef228cccd0e2cbfc125"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Assets.Animations.Victory.luau",
+      "bytes": 39091,
+      "sha256": "c7c0459d66ec0cea1c8faca39d3a92ee4188a1589a444dcf8cb8caf766977b41"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.AnimPlayer.luau",
+      "bytes": 28521,
+      "sha256": "62c44eb4375eb936cca97339b9cfd8d421a95617dc13d32c7334660aa67b0f10"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.ArenaAmbience.luau",
+      "bytes": 7652,
+      "sha256": "ffe1c1564261d0af90ac28d46cf6cf0f0ec8eb111832a24a164d1c3d0f5de0b0"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.CoreCamera.luau",
+      "bytes": 2555,
+      "sha256": "ef9f6a3405c372c0feab1398e5a17443b489c3009ce413f8163a366676eaa591"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.CoreInput.luau",
+      "bytes": 8336,
+      "sha256": "9fa9bbe3d600134875955feff3b3ba4cfcec146efff475366f48e162ecbd5689"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.SFX.luau",
+      "bytes": 6929,
+      "sha256": "b91e98a4516c660d04f1a49d4f8d835d3de06862bf9f28379c1a3ef2fbaad95d"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Background.luau",
+      "bytes": 5594,
+      "sha256": "184c12b6bfa7d45fd312420b62c49ca4b3e5c99a63b0122938715342222e8a8e"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.CharSelect.luau",
+      "bytes": 26117,
+      "sha256": "260a03de68390e65286bc06675161bf6d9190bd582d90eccc8d74c9c8dd51446"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Controls.luau",
+      "bytes": 2552,
+      "sha256": "d27b2a3f7bc6bdd01c12bba7b3e52118b2bdc19b61e77add22fce307ed85d769"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Data.luau",
+      "bytes": 6701,
+      "sha256": "c4d93d4adfd3628054ac62c6ea8da4879127b13342f20d911859b7539e2b8130"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.HUD.luau",
+      "bytes": 25944,
+      "sha256": "3245bccd363202db0cbd72a14968c2d7ac44839c8f8aebbdba06f058acedb07b"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Kit.luau",
+      "bytes": 25161,
+      "sha256": "10ff239189adb08deca552179de9a596213bc333bfeff2b55b06acd6b33a7c97"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.luau",
+      "bytes": 6185,
+      "sha256": "c0e6a0574d03c9e8535685a671d45c31b76df54fe3542ee3de40c43fa946409f"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.MainMenu.luau",
+      "bytes": 19909,
+      "sha256": "2483992d99aea675ad43aed696822f5f86d6a84b1dfcf41993cf696291f0f5ce"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Preview.luau",
+      "bytes": 4132,
+      "sha256": "aaea6511cd5c723eaaff563e66e60189a2cb2eef73d92983fdf4822aad6ac38c"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Results.luau",
+      "bytes": 9893,
+      "sha256": "acbf8629b3fb9505e926d095cb09a3497e280897be8e98179aad318c136331d4"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Roster.luau",
+      "bytes": 6101,
+      "sha256": "8ae8a3a6d5ec201b1939e521b71bb0a0519833b2948c1645f4221efaa1b34d2b"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Theme.luau",
+      "bytes": 4091,
+      "sha256": "289361685a27bd1cc630d130d185fc3ca8815c9153588efdbb2865fcc98aab6a"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.UI.Transition.luau",
+      "bytes": 2746,
+      "sha256": "c0c94060b7c199562f41f9a2a6cecf9cd7f7dd6e23eeb694a74f0d386845e3f9"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Client.VFX.luau",
+      "bytes": 20709,
+      "sha256": "f678e6e52eef7b32a6371fbc253f1491e2e655258911f236ad099b90f35276fe"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Data.Config.luau",
+      "bytes": 2381,
+      "sha256": "b5c527793fc80cab3384ab148a3f84cf940a10fa9204ff755a0be524aca69b18"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Shared.Motor.luau",
+      "bytes": 11444,
+      "sha256": "2bcb3588391e9fce7db0c706cfe08e65211cde459fb392ae1a65afe4391bfd2b"
+    },
+    {
+      "path": "claude-continuation/src/ReplicatedStorage.Smash.Shared.Roster.luau",
+      "bytes": 8650,
+      "sha256": "7c26c5824426300acbaf5a49e6fb48bf4627a3780a49bbb702dc61a85538ab4d"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.Bots.luau",
+      "bytes": 6918,
+      "sha256": "15557eb0a3b2ac527985d8545ff3c8224adb2d3e0a95bd5a62432b596d2c8c6d"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.Combat.luau",
+      "bytes": 15555,
+      "sha256": "d191a2e0815a39bb92b8f7ebe50af51ce43306ef34ca849b414cdbeb7afaab01"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.Fighters.luau",
+      "bytes": 9565,
+      "sha256": "a22ad11979435202275c50c575df7f3a2f4cb45bcc0f8210709fd34e85bcd27e"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.Main.luau",
+      "bytes": 3403,
+      "sha256": "c99f518a0d742dba13640710000c29702568985740708087922254556322ecbd"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.Match.luau",
+      "bytes": 10333,
+      "sha256": "fddc58ae78a448f5b296c57806b4e83cba42dda90398806710121e3801820e83"
+    },
+    {
+      "path": "claude-continuation/src/ServerScriptService.SmashServer.MovementGuard.luau",
+      "bytes": 1765,
+      "sha256": "c72e4d8f3c12c8f41a5d386d696d8413a17e3435f6b1391fd7c0ada037b83931"
+    },
+    {
+      "path": "claude-continuation/src/StarterPlayer.StarterPlayerScripts.SmashClient.luau",
+      "bytes": 28360,
+      "sha256": "48779a73689d2058ef823993efcb527158e23413d5789cde6cab6b904c8fcebb"
+    },
+    {
+      "path": "claude-continuation/updated-scripts.json",
+      "bytes": 183217,
+      "sha256": "e489b49f30e98bda625942f28f7f7bf33fa1ecb389c8614a451791efcb6013db"
+    },
+    {
+      "path": "claude-continuation/validation.json",
+      "bytes": 2557,
+      "sha256": "96a4708c6b52e02e46c09138b129cfc91eea51e838114b2f732c05db06002a4d"
+    },
+    {
+      "path": "fluid-push/anim/AdoptToolbox.luau",
+      "bytes": 2712,
+      "sha256": "718489a2f06a2b73345bd4155613ad06880ba29d193d0958ca14eeea7ee8349c"
+    },
+    {
+      "path": "fluid-push/anim/AnimPlayer.luau",
+      "bytes": 34782,
+      "sha256": "ab12750554c14fe7a1c613238d6f12ec00d09d42077c0199573b7313b75c3c20"
+    },
+    {
+      "path": "fluid-push/anim/Build.luau",
+      "bytes": 1916,
+      "sha256": "b3bdcba347a1250df3a63aac6446b061cf9274513fa8c59da9592e8cfe906958"
+    },
+    {
+      "path": "fluid-push/anim/Forge.luau",
+      "bytes": 16191,
+      "sha256": "1514ec3c425e63b2732038b3f10e39f62a2d518a0f1bfa1a444753131cc3009b"
+    },
+    {
+      "path": "fluid-push/anim/Lib.luau",
+      "bytes": 12338,
+      "sha256": "6ff106c05a0142e5138d5d5496072cad3e8c17aa2956dbfaedeac12f3eabd0f3"
+    },
+    {
+      "path": "fluid-push/anim/manifest.json",
+      "bytes": 62228,
+      "sha256": "bca18dad54dd40fbd2934de19ff20cb700be3d6c59a16c74b28dbda00d7e5e8e"
+    },
+    {
+      "path": "fluid-push/anim/Manifest.luau",
+      "bytes": 491,
+      "sha256": "6bcbcdbd64393e81c9ddb308e8bd1ce2072412fcab3527eb583894791eacd5b4"
+    },
+    {
+      "path": "fluid-push/anim/MoveAnims.luau",
+      "bytes": 7502,
+      "sha256": "4a58beeb17c98a1244cf597d8aae64ae575417afa988c30cc7b87d74fd306d6f"
+    },
+    {
+      "path": "fluid-push/anim/Set_combat.luau",
+      "bytes": 17750,
+      "sha256": "896a875ca1352c2403cece719d122d1d82279721bfcce9a4fd246e73ffafc85c"
+    },
+    {
+      "path": "fluid-push/anim/Set_loco.luau",
+      "bytes": 4991,
+      "sha256": "a74fe34ac6839e551e8f069394980e1adfff6d884248dc5bb3e23da8b18bc29d"
+    },
+    {
+      "path": "fluid-push/anim/Set_shared.luau",
+      "bytes": 7883,
+      "sha256": "1b868e57da3400bc123caba1b4bd5ab6eac5704d909494793902b58112ee4502"
+    },
+    {
+      "path": "fluid-push/anim/verify.json",
+      "bytes": 123,
+      "sha256": "92c1ac7104112f33b0fe08e200b0c3e692ae8ff55a281f2274e7cbe977b6a3b7"
+    },
+    {
+      "path": "fluid-push/anim/Verify.luau",
+      "bytes": 5623,
+      "sha256": "8fc8746ee29f851860f2741304c7f1279d87145bb6c611b69d9ca14f2ca4d4cf"
+    },
+    {
+      "path": "fluid-push/cine/asset-manifest.json",
+      "bytes": 14548,
+      "sha256": "106c5a939af4578734c50b85ad30f83d97ae75720d690398dd7e1bcd6ba4481f"
+    },
+    {
+      "path": "fluid-push/cine/before/ReplicatedStorage.Smash.Client.UI.UltimateTitles.luau",
+      "bytes": 15046,
+      "sha256": "d68ed89bdc3c11416c6eb4f934369e081fdcba0601439c845b5fe3b261ba377b"
+    },
+    {
+      "path": "fluid-push/cine/before/ReplicatedStorage.Smash.Client.UltimateDirector.luau",
+      "bytes": 26081,
+      "sha256": "164cfe9608153707a4467ab5ef05c7a63552f23b92ad790627c05eb3257f84bb"
+    },
+    {
+      "path": "fluid-push/cine/before/ReplicatedStorage.Smash.Client.UltimateEffects.luau",
+      "bytes": 35315,
+      "sha256": "d8d378df06f7cc3e79a011acde09e4f2dc605b78936da2a0ce30b12c8ca7c236"
+    },
+    {
+      "path": "fluid-push/cine/before/ReplicatedStorage.Smash.Data.UltimateProfiles.luau",
+      "bytes": 1633,
+      "sha256": "a3bdbe56955a7f52116b1d43b174fcaf2d256e0be8b8e1e3fd333968f26c59cc"
+    },
+    {
+      "path": "fluid-push/cine/captures/gojo-final.png",
+      "bytes": 331355,
+      "sha256": "ef9bda9378ae76d19a219abf040068296bc8e27e58011060617f6bb0cdbebbb9"
+    },
+    {
+      "path": "fluid-push/cine/captures/gojo.png",
+      "bytes": 296589,
+      "sha256": "1c3e59d72bd2d8c9b812b25e9cc4c7524b12eaa0be880803048b208b61c8025c"
+    },
+    {
+      "path": "fluid-push/cine/captures/megumi.png",
+      "bytes": 327062,
+      "sha256": "f43e13de76d8eec0dcb8672f5620b787ec3f248a585be7952159fe07bb8bd325"
+    },
+    {
+      "path": "fluid-push/cine/captures/tanjiro.png",
+      "bytes": 324564,
+      "sha256": "717cd0e64e7e2ec32fe6dded3a69561bfe7915656fa0bb4e4010e35dfd6e4424"
+    },
+    {
+      "path": "fluid-push/cine/captures/zoro.png",
+      "bytes": 333907,
+      "sha256": "0da0512a3944b8275ed5238b8b436cb1e861b24e3f41981c7c026113d05f8b18"
+    },
+    {
+      "path": "fluid-push/cine/multiplayer-first-pass.json",
+      "bytes": 5878,
+      "sha256": "41c8556314075b37147fdf6174a42720d2d316e9a6826bfe9caa331e632d96d3"
+    },
+    {
+      "path": "fluid-push/cine/multiplayer-validation.json",
+      "bytes": 5710,
+      "sha256": "adbc3dfbeed9380b3ab8172fc5f106b26f2febee84dc74d789019c9f25a13c01"
+    },
+    {
+      "path": "fluid-push/cine/qa-edit-preview.luau",
+      "bytes": 2623,
+      "sha256": "acfd366ce991d9b0167a44ff87acee686e531c7ffc0fc08b1de247b25f0450a9"
+    },
+    {
+      "path": "fluid-push/cine/qa-multiplayer-client.luau",
+      "bytes": 8371,
+      "sha256": "e171738bab70fbd27a4c1b7cf40bbfbacfe8128607654efe105708fcb2f54050"
+    },
+    {
+      "path": "fluid-push/cine/qa-multiplayer-server.luau",
+      "bytes": 3729,
+      "sha256": "a7441521f1d407a4511fe6ec66a7a31e4a4b0eef5fa4a604bad48bb66f799df9"
+    },
+    {
+      "path": "fluid-push/cine/sculpt-layers.luau",
+      "bytes": 10669,
+      "sha256": "d578e9c1c4743696da1662da3af1f2b1f2db12164d07aaa527bac644bc75cf0a"
+    },
+    {
+      "path": "fluid-push/cine/UltimateDirector.luau",
+      "bytes": 28091,
+      "sha256": "dd643228eac6c3d93566eb4602b06bc12f99a353c6c8be922975ec70a6c75ad3"
+    },
+    {
+      "path": "fluid-push/cine/UltimateEffects.luau",
+      "bytes": 46978,
+      "sha256": "8927fedc9a0066d3e64d013b572d6c20d7b9e084e8d59ac76c9507515099059a"
+    },
+    {
+      "path": "fluid-push/final-state.json",
+      "bytes": 486,
+      "sha256": "37cdb7c7606bfd7c3251747a100220b534708fb453d8d73da52bae36bf4d8c51"
+    },
+    {
+      "path": "fluid-push/gameplay/Bots.luau",
+      "bytes": 11870,
+      "sha256": "44dfe812327e9aa31e9b668fb0a12c1c8d961e3a1b2cfef9145d163f33c0e59c"
+    },
+    {
+      "path": "fluid-push/gameplay/Combat.luau",
+      "bytes": 30858,
+      "sha256": "12ca3e13fe40e14631b15011941668b905945938b006003dc5b333424f2ac739"
+    },
+    {
+      "path": "fluid-push/gameplay/complete_client.py",
+      "bytes": 6826,
+      "sha256": "938034233aadf68cd63531d817112c19c2ccfdccb023b781c7ceade8cca648ee"
+    },
+    {
+      "path": "fluid-push/gameplay/complete_server.py",
+      "bytes": 6773,
+      "sha256": "2abaa06e7ab43ac3575b3f3a33daea5425e00a69f947be3973092a852e405980"
+    },
+    {
+      "path": "fluid-push/gameplay/Config.luau",
+      "bytes": 6187,
+      "sha256": "f2fb455262860ed563efc8dcb6998eec29cff327642ba0ce0c9c5c6c6f812673"
+    },
+    {
+      "path": "fluid-push/gameplay/Controls.luau",
+      "bytes": 3361,
+      "sha256": "052d2ec9b2f7e64298aaa11936cbe670df2982f1697666023bbe12c433f92c14"
+    },
+    {
+      "path": "fluid-push/gameplay/cooldown-changes.json",
+      "bytes": 1274,
+      "sha256": "68f606ae26cf975c58741d607f28d3516a5ac55567e4e26a9391d0bd6684c2c4"
+    },
+    {
+      "path": "fluid-push/gameplay/CoreCamera.luau",
+      "bytes": 2556,
+      "sha256": "8141f448317193647be126fe848964d7c89ec01ad538e36208cf69eeb07fe663"
+    },
+    {
+      "path": "fluid-push/gameplay/CoreInput.luau",
+      "bytes": 9182,
+      "sha256": "9d074692e0d99f4e3ba3d28dbc5d7e932f3a71babf3ba4d6090fd62b02686a10"
+    },
+    {
+      "path": "fluid-push/gameplay/Fighters.luau",
+      "bytes": 11677,
+      "sha256": "36aa59d74c701429818655d88254026a62a456d6e0bce910eaf238789e732146"
+    },
+    {
+      "path": "fluid-push/gameplay/gojo.luau",
+      "bytes": 11920,
+      "sha256": "6b923fd3c5caf59f9b67749f830f2033324f24399b6b174c56712102afeaa930"
+    },
+    {
+      "path": "fluid-push/gameplay/Hotbar.luau",
+      "bytes": 6573,
+      "sha256": "b773269121cc11da1a7723ddea4339b32951112e308e33173234c843749b01a9"
+    },
+    {
+      "path": "fluid-push/gameplay/HUD.luau",
+      "bytes": 20268,
+      "sha256": "c6dfcd978475a7d293d90b567c310fb4d29b943e6be3999f3738d835423176d2"
+    },
+    {
+      "path": "fluid-push/gameplay/Kit.luau",
+      "bytes": 25162,
+      "sha256": "ad8578d436732a8d5a00de7f016c8cabab5160b5080cd7765fd676bcfcc39570"
+    },
+    {
+      "path": "fluid-push/gameplay/live-validation.json",
+      "bytes": 2349,
+      "sha256": "4aba8fba7ec00e6bcf490f81ede8cdc31d4d1b60c6e884baec1483af657f3bda"
+    },
+    {
+      "path": "fluid-push/gameplay/luffy.luau",
+      "bytes": 11738,
+      "sha256": "d4b3230aaeda9d370ae8d9f864c5b270a5549a062b2aec93d6db81bf674b846e"
+    },
+    {
+      "path": "fluid-push/gameplay/Main.luau",
+      "bytes": 6538,
+      "sha256": "9261e1219f1527144f0e6338368b4502b88065300afb5c832d6a7dba20bbd0f9"
+    },
+    {
+      "path": "fluid-push/gameplay/Match.luau",
+      "bytes": 10369,
+      "sha256": "96301ad6b40650ac5e0b9f25ad80ca87e95aaa721d2e0ed011d0090a00b97f19"
+    },
+    {
+      "path": "fluid-push/gameplay/megumi.luau",
+      "bytes": 12625,
+      "sha256": "304632c3735eb7fc84c7f606c84fd440b24962e63e46b9dc020e6ee5b6a966e7"
+    },
+    {
+      "path": "fluid-push/gameplay/Motor.luau",
+      "bytes": 23654,
+      "sha256": "103c813fa560571398e9f1f80017167b0a1666e9bae51739470bb6f4819b7e0e"
+    },
+    {
+      "path": "fluid-push/gameplay/MovementGuard.luau",
+      "bytes": 2131,
+      "sha256": "6d703ee3f404218413e28924ed276ec44df961d45ecf5485bd2d56dd4a392eea"
+    },
+    {
+      "path": "fluid-push/gameplay/qa-late-move.luau",
+      "bytes": 2731,
+      "sha256": "2d6bd4b4c389795dd37d84839096311b9a67df336fcce9f3ab78be22d5ed94db"
+    },
+    {
+      "path": "fluid-push/gameplay/qa-pure.luau",
+      "bytes": 8076,
+      "sha256": "ecc629c8aa901962abef44841f0821175861894dc4c26b9a99a57b1d0ec3bbb8"
+    },
+    {
+      "path": "fluid-push/gameplay/Roster.luau",
+      "bytes": 14024,
+      "sha256": "e212bb079db7be60d9f3c10436403c6dfe8b5216a6fafb203c6ae78f716b5eba"
+    },
+    {
+      "path": "fluid-push/gameplay/Rules.luau",
+      "bytes": 3567,
+      "sha256": "39175635160671aa94fc061d1d3a3089085d54cb9f34793de6c7524c65141a9d"
+    },
+    {
+      "path": "fluid-push/gameplay/SmashClient.luau",
+      "bytes": 42409,
+      "sha256": "82d3c1d8906381c7a7455d9253c9b70e6e855136bd6b0eddd5e1678c9781a481"
+    },
+    {
+      "path": "fluid-push/gameplay/sukuna.luau",
+      "bytes": 12469,
+      "sha256": "d98bc47ab8fb8f496242bd5490646ec25c7c54316afa58430c432a231c5f7c2c"
+    },
+    {
+      "path": "fluid-push/gameplay/tanjiro.luau",
+      "bytes": 13519,
+      "sha256": "191e9ddae66a47737f2e111b005140dd41974081ab5a4f3170a9c9e72575f687"
+    },
+    {
+      "path": "fluid-push/gameplay/Theme.luau",
+      "bytes": 4092,
+      "sha256": "dddc09236aef7c7db90d47317806f5ab5aa541ba791d26bfdd507a46a1e20f34"
+    },
+    {
+      "path": "fluid-push/gameplay/tune_fighters.py",
+      "bytes": 2667,
+      "sha256": "02060fc54475ca7f8d1ab6a257265071a284ba680e7ff2b52d09a702c0df7474"
+    },
+    {
+      "path": "fluid-push/gameplay/yuji.luau",
+      "bytes": 11272,
+      "sha256": "72fec0fd6c2bd9eeeb7b1f3b2e0cced526a34ec7658b1c42c5bdcea08f2a2a1c"
+    },
+    {
+      "path": "fluid-push/gameplay/zenitsu.luau",
+      "bytes": 13696,
+      "sha256": "7a85997de25a1d1008c98cb6fe08f121ff471244a77dd0fe4b68a2e4417c8ef9"
+    },
+    {
+      "path": "fluid-push/gameplay/zoro.luau",
+      "bytes": 12619,
+      "sha256": "9a7edaedd2a22973e58e612e605b914ed0a6cb041648dfe6232f53f8f5885147"
+    },
+    {
+      "path": "fluid-push/HANDOFF.md",
+      "bytes": 11199,
+      "sha256": "0639d4e938186b6fb223f3448d149d9485f604f96ede344f01502fe61ba2fa5f"
+    },
+    {
+      "path": "fluid-push/titles/PreviewQA.luau",
+      "bytes": 4681,
+      "sha256": "0ed78c7fa5e8c1549325a9bd2ec599e61192b56c2b3e3b0adbc8f0273ff1d6ca"
+    },
+    {
+      "path": "fluid-push/titles/REPORT.md",
+      "bytes": 7050,
+      "sha256": "6b376a2e10f0b38d9509a501c476fde632db1f5155f9eb4e3452eaf2b9d718fa"
+    },
+    {
+      "path": "fluid-push/titles/sukuna-hidden-fit-probe.json",
+      "bytes": 5354,
+      "sha256": "13b83da7166b0f18e40eaf30be657d91e7ce255bafb7f9b999d06962b4157a38"
+    },
+    {
+      "path": "fluid-push/titles/UltimateTitles.luau",
+      "bytes": 14538,
+      "sha256": "362fa7acfeb47c879247e76f36fa21bf250c801a9657678bb61a68308b4bf0fe"
+    },
+    {
+      "path": "fluid-push/titles/verification.json",
+      "bytes": 620,
+      "sha256": "20c30f512079a75c23fb3409880d095719c989c9e46c155a5ec2761364199b30"
+    },
+    {
+      "path": "fluid-push/titles-alt/UltimateTitles.cutscene-alt.luau",
+      "bytes": 81950,
+      "sha256": "5b14fa8300a4158e74eb01a139af4b3b884b4889d1e38428e584b84849b7aaa4"
+    },
+    {
+      "path": "fluid-push/vfx/Build_gojo.luau",
+      "bytes": 12823,
+      "sha256": "d6b326f7e5d82bedfb3339b1eb1ec9b980c3d99461bfe24eec7edb4c73d41617"
+    },
+    {
+      "path": "fluid-push/vfx/Build_sukuna.luau",
+      "bytes": 13992,
+      "sha256": "a1dcdb751aa4cfc5ce318d9ee3e8b96730c615defdf71dfe75022771eb95c886"
+    },
+    {
+      "path": "fluid-push/vfx/Builder.luau",
+      "bytes": 16813,
+      "sha256": "9bf812d6d0d8286aeb609b6d24e50358ba6dd78010b3e786ee26cd0859caedec"
+    },
+    {
+      "path": "fluid-push/vfx/BuildOverlay.luau",
+      "bytes": 9018,
+      "sha256": "a6c9d1f5440b40ccfa972644edc4399d8f735fed164617bb43a76a7a8f0f16f2"
+    },
+    {
+      "path": "fluid-push/vfx/BuildRoster.luau",
+      "bytes": 13094,
+      "sha256": "e44e5bb30b8fc2e8bded60eb936a931849fdc9ded6ef2bdfe6f446288668854e"
+    },
+    {
+      "path": "fluid-push/vfx/MoveVfx.luau",
+      "bytes": 54835,
+      "sha256": "6a85557bdb349a42ec308eb77fc2f84fa94e25ce161deab27f84c864685bc823"
+    },
+    {
+      "path": "fluid-push/vfx/REPORT.md",
+      "bytes": 11778,
+      "sha256": "d59ae3fdc8a4eee49b86cc746d54304298cc7dec5167f189a6cb0ffa3abab7f1"
+    },
+    {
+      "path": "fluid-push/vfx/SFX.luau",
+      "bytes": 7884,
+      "sha256": "eb642e004891087018322f5a7287b89f7be854aff3edf5721803d4a2c84063c3"
+    },
+    {
+      "path": "fluid-push/vfx/verification.json",
+      "bytes": 69988,
+      "sha256": "d952aa212f99c1826031ab7c4f89d90e33205a4dc06da96afeec7251537f5f6e"
+    },
+    {
+      "path": "fluid-push/vfx/VFX.luau",
+      "bytes": 27029,
+      "sha256": "13035c1a23fff7933b82a80ec03746978bfeeea4cb6da7de3b990baa839f658e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3217,
+      "sha256": "3a88e388664dd7b6c5ad512a1b4618e8294d48881081fc17a6ebacd7197dda47"
+    },
+    {
+      "path": "revival/Audio.luau",
+      "bytes": 4386,
+      "sha256": "166b28370b2107f221a15a6ceeebc4dbe100789594bd03ea83779d7f6188b982"
+    },
+    {
+      "path": "revival/before-scripts.json",
+      "bytes": 71989,
+      "sha256": "c7a6610ddbac7ae9efaf8e95f00824fc01ab96ef4fe83dce47c05f793e1f23ba"
+    },
+    {
+      "path": "revival/combat/Animation.luau",
+      "bytes": 3956,
+      "sha256": "042db8313c46be52777f1415fb3b8220acd2317ef14c838259dd38a8cf9ac3aa"
+    },
+    {
+      "path": "revival/combat/backups/Animation.luau",
+      "bytes": 2709,
+      "sha256": "91ce2e1cdc2977993cb0ffa07d403d49bcb8f2271752ecd2ff945a70c83643ab"
+    },
+    {
+      "path": "revival/combat/backups/CombatService.luau",
+      "bytes": 6054,
+      "sha256": "92c8cd6278b2b96ba1817420207a7d0de3144dc1ae274667547eb4587c901f92"
+    },
+    {
+      "path": "revival/combat/backups/Hitbox.luau",
+      "bytes": 1052,
+      "sha256": "48463b06bb4f3941b02023789dc7e80195edd7ca1e553dc09b0cda8dab40a831"
+    },
+    {
+      "path": "revival/combat/backups/Input.luau",
+      "bytes": 6670,
+      "sha256": "cbbf204a840664ac1b50bbbc7f2930213ab3fabfce947d16a07eb73e9d9a358f"
+    },
+    {
+      "path": "revival/combat/backups/MatchService-before-AI.luau",
+      "bytes": 12698,
+      "sha256": "a874d4fbcb081e4bab6bf87362aa30b6dc195403fda5310748931c7b2e493edd"
+    },
+    {
+      "path": "revival/combat/BuildAnimations.luau",
+      "bytes": 9034,
+      "sha256": "23f1f782b7ea866d09930cd71fae6625a2df7d8b6feab2afb0319c008935aa4b"
+    },
+    {
+      "path": "revival/combat/CombatService.luau",
+      "bytes": 6477,
+      "sha256": "51655cfda10a9280ab2c2cf4a0af588c8d70bba84d432fd8d85aeb0776e9361f"
+    },
+    {
+      "path": "revival/combat/MatchService.luau",
+      "bytes": 14949,
+      "sha256": "a41c4f4fab520a7301c385ab234f8231bafda46cf4ed255b55515b4028450215"
+    },
+    {
+      "path": "revival/combat/MoveDefinitions.luau",
+      "bytes": 6464,
+      "sha256": "f80c41fe566de51e732ba0f344382d52c23f6b788887451e176948212922f05c"
+    },
+    {
+      "path": "revival/combat/PROVENANCE.md",
+      "bytes": 4514,
+      "sha256": "f2d07ed9af71de9b1cc31b2932380e30d014fe67041249d68057333104eca21e"
+    },
+    {
+      "path": "revival/combat/REVIEW.md",
+      "bytes": 1492,
+      "sha256": "fdae13ed2bd31d7ed152656797b2b4338c44a6065e47f7eb9af7d6532bd858f3"
+    },
+    {
+      "path": "revival/combat/TestAnimationClock.luau",
+      "bytes": 950,
+      "sha256": "b979098fe42416aa9295921411c4feec115c35ef88bbde825370ba1b891e8477"
+    },
+    {
+      "path": "revival/combat/TestBotPlan.luau",
+      "bytes": 2874,
+      "sha256": "7f35d649d1aa25f2763dc4db2b5aa188f52c315b09dc0d389f1b8f8fcdea1072"
+    },
+    {
+      "path": "revival/combat/TestCombat.luau",
+      "bytes": 3843,
+      "sha256": "177bfe75dfd7ab1218322a47a7b82541222b7ff33b40916b4351d0a67f8c2e33"
+    },
+    {
+      "path": "revival/Effects.luau",
+      "bytes": 20487,
+      "sha256": "0d00142d4ced3e15debbf9bd84dfd1e78cbeb60fb0c74e875a87d0f8922e1f82"
+    },
+    {
+      "path": "revival/final-scripts.json",
+      "bytes": 107722,
+      "sha256": "c26126da012739a356dcde140839ed7e6d04cc460579810d84cdb815e65ad022"
+    },
+    {
+      "path": "revival/PLAN.md",
+      "bytes": 2698,
+      "sha256": "ca3f8c5ef8ea39776b707d7647fcdeea4bc8267660f742d281d603e860e70dc2"
+    },
+    {
+      "path": "revival/QA-art.md",
+      "bytes": 9957,
+      "sha256": "4660cb59455fb32a417702f546ea454d2447e00451e2716259d375508b2bb431"
+    },
+    {
+      "path": "revival/screenshots/gameplay.png",
+      "bytes": 282131,
+      "sha256": "2342e910024867a6e2a61efe47534dbcd688e98a7d9bce22dc6c104f2324448b"
+    },
+    {
+      "path": "revival/screenshots/phone-gameplay-final.png",
+      "bytes": 171672,
+      "sha256": "23d723c4f95e7bc54777e5e975d6c919a979600bb2810132447eec927ce39d7b"
+    },
+    {
+      "path": "revival/screenshots/phone-selection.png",
+      "bytes": 159560,
+      "sha256": "9ae3c24107ef079d4551fb071af9794b420c78fbc20f225ee28efeba657c6c01"
+    },
+    {
+      "path": "revival/screenshots/purple-staged.png",
+      "bytes": 280398,
+      "sha256": "1058fc1a69e4edef51b42065dcd3e871480c7a41a47dd8b81465cb33cec771cf"
+    },
+    {
+      "path": "revival/screenshots/results-final.png",
+      "bytes": 176700,
+      "sha256": "4596ae057f9d756bc0d03f13e825c2872c5f88b739d12c34432ee3c9636863f1"
+    },
+    {
+      "path": "revival/screenshots/selection-final.png",
+      "bytes": 252147,
+      "sha256": "6e6ce69c30347a167658fe1e29c3f2f741947b762f25bf484faf616966fb553f"
+    },
+    {
+      "path": "revival/screenshots/selection.png",
+      "bytes": 254372,
+      "sha256": "a88ef1245382c90e7a20ec7d0cd7de6744e35bdbed4e20f30032c7972ceb61d3"
+    },
+    {
+      "path": "revival/screenshots/title-final.png",
+      "bytes": 217879,
+      "sha256": "b0bad5e58b979b1eaf9e1dc68f233d230d6ff5b5a385ae936678d6388f279343"
+    },
+    {
+      "path": "revival/screenshots/title.png",
+      "bytes": 219476,
+      "sha256": "20676a0358167208b6b0257612afa96e2b450ceddff147f2759174104a2b8eae"
+    },
+    {
+      "path": "revival/StudioFixture.server.luau",
+      "bytes": 1671,
+      "sha256": "3447c140ee7b99fa639260b9489d2e9d57c3a15cfb4ace1606a789acef4becf7"
+    },
+    {
+      "path": "revival/toolbox-vfx-source-audit.json",
+      "bytes": 29801,
+      "sha256": "6fa8e78c4f54e7c93db112b1aa53e0a5cace872afc4055c3c66a58460d32a8e7"
+    },
+    {
+      "path": "revival/TOOLBOX.md",
+      "bytes": 1594,
+      "sha256": "fa9f136fb3e7d1b9d917ea8b2118b2d25ddff23e1e73de11958739aee39737f6"
+    },
+    {
+      "path": "revival/ui/UI.luau",
+      "bytes": 30399,
+      "sha256": "410c5773b4847edc40e66c17de273b1a73566c54d7b80e01d404f6da1134da97"
+    },
+    {
+      "path": "revival/ui/UI.original.luau",
+      "bytes": 13800,
+      "sha256": "e618aa5d42c97fc029cf01abdee1768fa4c81aa54ca67a9237224ea047d2f9fc"
+    },
+    {
+      "path": "revival/VALIDATION.md",
+      "bytes": 5086,
+      "sha256": "48e8f570e367f9ffdda531caac7d6a4de30589a04a6bd47075c6e3fe28febe42"
+    },
+    {
+      "path": "revival/world/build-world.luau",
+      "bytes": 13599,
+      "sha256": "e6dbd2d0fd578c4b13d6f811257cdeaf4a1dcc9214fb706f3601587eabc3a593"
+    },
+    {
+      "path": "revival/world/provenance.json",
+      "bytes": 4713,
+      "sha256": "99a90caf9977e3b46d671820d64e9413fe0715146bb69821fd8fb5600e4939de"
+    },
+    {
+      "path": "src/ReplicatedStorage/AnimeClash/CombatMath.luau",
+      "bytes": 311,
+      "sha256": "b22dd1626fbee563cbe8e8ccdbaaa2a3033631f85b4234279664adaef97f57b2"
+    },
+    {
+      "path": "src/ReplicatedStorage/AnimeClash/MatchRules.luau",
+      "bytes": 1368,
+      "sha256": "c1cbd79cb29ab34e9b3d01a363bde7c898d8fd57ab5380edc47d1e2c6c8780d0"
+    },
+    {
+      "path": "src/ReplicatedStorage/AnimeClash/MoveDefinitions.luau",
+      "bytes": 6466,
+      "sha256": "6f21c1b71a41afe25b41490f3e09ba597fee32d4bde58ba53692c613e9f7d1e6"
+    },
+    {
+      "path": "src/ReplicatedStorage/AnimeClash/MovementProfile.luau",
+      "bytes": 1546,
+      "sha256": "2373ba93894cbb5cab2cde8cd0fd6e013221c3ddc5ec405be45883c40145c485"
+    },
+    {
+      "path": "src/ReplicatedStorage/AnimeClash/Roster.luau",
+      "bytes": 1295,
+      "sha256": "9803ff3dffb4bd5a552815eedcb0baacd6e802cf59b5b43af7267e706402ebd7"
+    },
+    {
+      "path": "src/ServerScriptService/AnimeClash/CombatService.luau",
+      "bytes": 6479,
+      "sha256": "6f04b6ff4af6030418a46b262d9c21164fa1667c205987c92df8eb6b154bac54"
+    },
+    {
+      "path": "src/ServerScriptService/AnimeClash/Hitbox.luau",
+      "bytes": 1052,
+      "sha256": "48463b06bb4f3941b02023789dc7e80195edd7ca1e553dc09b0cda8dab40a831"
+    },
+    {
+      "path": "src/ServerScriptService/AnimeClash/Main.luau",
+      "bytes": 45,
+      "sha256": "9eac060fb0fce84894e6af3e3c4b0b1fab130cdca4cc5fb16eeb58d69131d325"
+    },
+    {
+      "path": "src/ServerScriptService/AnimeClash/MatchService.luau",
+      "bytes": 14949,
+      "sha256": "a41c4f4fab520a7301c385ab234f8231bafda46cf4ed255b55515b4028450215"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/Animation.luau",
+      "bytes": 3958,
+      "sha256": "ee451d5c4a8b146b871e640c9f901691b1f30f9cb76f5b9e3a82e9b3dcc4668a"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/Audio.luau",
+      "bytes": 4387,
+      "sha256": "1031752c0973720b9411a3ece4258a094f4b016de2865f3779215553aa696c12"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/CameraFit.luau",
+      "bytes": 2854,
+      "sha256": "04d4a1f459cf0bc3a7fadbe91288d5123ec7d71b96088e7272ad030c5cf97280"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/Effects.luau",
+      "bytes": 20488,
+      "sha256": "391a029621782de35e09f2969cb17a9b366759232f92dd0860f1b918961a327e"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/Input.luau",
+      "bytes": 6670,
+      "sha256": "92d4efdb64ef1e074771cb3654d8476f3f69c3c8b651a3bcba97dce004424447"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/Main.luau",
+      "bytes": 2488,
+      "sha256": "dc017221d14ee8fe858624e0fa9b30670196f1f7207da7beaab7efd941da91a8"
+    },
+    {
+      "path": "src/StarterPlayer/StarterPlayerScripts/AnimeClash/UI.luau",
+      "bytes": 30399,
+      "sha256": "410c5773b4847edc40e66c17de273b1a73566c54d7b80e01d404f6da1134da97"
+    },
+    {
+      "path": "ultimate-push/effects/ARENA_ADOPTION.json",
+      "bytes": 3352,
+      "sha256": "0d33255e0238c7edaba5a18d04210aa300a49845fccf9a18fd322579cb2567cf"
+    },
+    {
+      "path": "ultimate-push/effects/install-assets.luau",
+      "bytes": 2336,
+      "sha256": "55a23aea1a4e506c177db061c01355ba73a974ceea51d7b20c8a8ece5a7e52ce"
+    },
+    {
+      "path": "ultimate-push/effects/install-toolbox-layers.luau",
+      "bytes": 2618,
+      "sha256": "d7930e97e1077bf88f8315bcfb99159e18f16ec9eed0ee2ab304972442d96668"
+    },
+    {
+      "path": "ultimate-push/effects/PROVENANCE.md",
+      "bytes": 5165,
+      "sha256": "726f9630f07f554eaf689893858e2f449d311737629f995a44eeccd82702bbe8"
+    },
+    {
+      "path": "ultimate-push/effects/UltimateEffects.luau",
+      "bytes": 35315,
+      "sha256": "d8d378df06f7cc3e79a011acde09e4f2dc605b78936da2a0ce30b12c8ca7c236"
+    },
+    {
+      "path": "ultimate-push/integration-scripts.json",
+      "bytes": 182955,
+      "sha256": "9a2a4a7765936efdd29d33325ab8211078241dd0a88892294f6034d918b2b726"
+    },
+    {
+      "path": "ultimate-push/live-core.json",
+      "bytes": 85102,
+      "sha256": "efeb2d4e32fc3695d76771b91063b37c203d93b1c04360964b22f3f45fac2aa4"
+    },
+    {
+      "path": "ultimate-push/multiplayer-validation.json",
+      "bytes": 4999,
+      "sha256": "94ac56f9f75fd6f48edc3c5eaa50be10b8d1b70117808e94c96b1856da8f294a"
+    },
+    {
+      "path": "ultimate-push/qa-live-arena.luau",
+      "bytes": 1748,
+      "sha256": "08c041aa1fe622dd5bed5c1fb415cd1b9e313fe147734e4f4aa51286cf2943ac"
+    },
+    {
+      "path": "ultimate-push/qa-multiplayer-client.luau",
+      "bytes": 4767,
+      "sha256": "1c52eae8c317c00fea2b2fecd4c9a42925add771c0632b306958506fd93997d5"
+    },
+    {
+      "path": "ultimate-push/qa-multiplayer-server.luau",
+      "bytes": 3725,
+      "sha256": "81a14184b779ac516667d01887e695dd2805a8462cefc5c1eb6d8c08fb28f5cf"
+    },
+    {
+      "path": "ultimate-push/README.md",
+      "bytes": 2621,
+      "sha256": "24adb7a69c03ac711326a52320d29f0bc2cc5266de3abb0bfdf23509aa572fb5"
+    },
+    {
+      "path": "ultimate-push/source-validation.json",
+      "bytes": 1125,
+      "sha256": "714158a16aa41fa1cde68af2b8b1df00a686a31aa17c6bfca5595876cd29b65c"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.CoreCamera.luau",
+      "bytes": 2555,
+      "sha256": "ef9f6a3405c372c0feab1398e5a17443b489c3009ce413f8163a366676eaa591"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.SFX.luau",
+      "bytes": 7033,
+      "sha256": "d3e5dfa7bcea58e172d576d92f833c4d3d69e25c79fddbdd8313e9c6d1fc3721"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.UI.HUD.luau",
+      "bytes": 20267,
+      "sha256": "7d1dac06b4c0e705879ec3b4123c6d974ba16edffb11cd4adab8467ca0d3fa89"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.UI.luau",
+      "bytes": 6185,
+      "sha256": "c0e6a0574d03c9e8535685a671d45c31b76df54fe3542ee3de40c43fa946409f"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.UI.UltimateTitles.luau",
+      "bytes": 15046,
+      "sha256": "d68ed89bdc3c11416c6eb4f934369e081fdcba0601439c845b5fe3b261ba377b"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.UltimateDirector.luau",
+      "bytes": 26503,
+      "sha256": "5d9950d5bf6656871044afa5abf3a819c785b504cdf943e19c9d7c81e5856c20"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Client.UltimateEffects.luau",
+      "bytes": 35315,
+      "sha256": "d8d378df06f7cc3e79a011acde09e4f2dc605b78936da2a0ce30b12c8ca7c236"
+    },
+    {
+      "path": "ultimate-push/src/ReplicatedStorage.Smash.Data.UltimateProfiles.luau",
+      "bytes": 1634,
+      "sha256": "6f47f770e61c4085d06c12c60ec0d6c31defb3a497c885771c9f19a1a7eaf911"
+    },
+    {
+      "path": "ultimate-push/src/ServerScriptService.SmashServer.Combat.luau",
+      "bytes": 16530,
+      "sha256": "12aefb95119dbede52e39d103934a914040a4edf0e4e96f5bdc9092f3125e533"
+    },
+    {
+      "path": "ultimate-push/src/ServerScriptService.SmashServer.Match.luau",
+      "bytes": 10368,
+      "sha256": "62a00dd8b2e6fc8347a19a598b93d5e2a112fc243348a9bf8f44635459d49a1b"
+    },
+    {
+      "path": "ultimate-push/src/StarterPlayer.StarterPlayerScripts.SmashClient.luau",
+      "bytes": 29737,
+      "sha256": "5a152b0e51f4c6b7ba546f4847f361fa2725e87cbcb8d634d621872c620df7a5"
+    },
+    {
+      "path": "ultimate-push/VALIDATION.md",
+      "bytes": 4552,
+      "sha256": "cb93098f1309b6125c2abe2fa21da554d0d94644b73bf89fd168a1446c7ce6f7"
+    },
+    {
+      "path": "v4-adaptation/assets/COMPARISON.txt",
+      "bytes": 5148,
+      "sha256": "7386302199920e12221c148e87b9c785e18184f72b9d6c67b76361df0978bccd"
+    },
+    {
+      "path": "v4-adaptation/assets/differences.json",
+      "bytes": 26862,
+      "sha256": "df7977515ea05973e3203ba1958afc18f139db3977402ddee679e8fd733b4e3f"
+    },
+    {
+      "path": "v4-adaptation/assets/donor-manifest.json",
+      "bytes": 950292,
+      "sha256": "da40ef4cbb0b0d988e918ebb6806744605deb5d52f0c88b1e6068095705864f3"
+    },
+    {
+      "path": "v4-adaptation/assets/inspect-template.luau",
+      "bytes": 4547,
+      "sha256": "b3bd49072c4d4eb971cfc4ada511cdcd93cb8f905281fd1232fd7bc263f1bca0"
+    },
+    {
+      "path": "v4-adaptation/assets/restore-variants.luau",
+      "bytes": 9264,
+      "sha256": "1370f751a7641523fe8dfda30abb86177f2eef8a6687ec38c85d0e100c0b361c"
+    },
+    {
+      "path": "v4-adaptation/assets/target-before-manifest.json",
+      "bytes": 960993,
+      "sha256": "8bc51ba7e7ef942a00b311a684559be0ab47bc641609b49a4027bbef96c571bf"
+    },
+    {
+      "path": "v4-adaptation/assets/template-mapping.json",
+      "bytes": 1760,
+      "sha256": "abccdf247be242b55911aaf72063cb8ae0ae700ea716243e58fbae7edee85213"
+    },
+    {
+      "path": "v4-adaptation/assets/template-summary.json",
+      "bytes": 49828,
+      "sha256": "b97a75b0f7ff2f6bffd92275469d860ca86ba564b41673d22e5509d5566a8dd9"
+    },
+    {
+      "path": "v4-adaptation/assets/variants-verified.json",
+      "bytes": 146280,
+      "sha256": "77d98104d5b9a6f43b4fe9b52a65cde0e0b0805c6ce6b7f79749a2ba2b8bbdf8"
+    },
+    {
+      "path": "v4-adaptation/donor/VFX.luau",
+      "bytes": 20705,
+      "sha256": "e6dc04be43084725b3f638a67440be750ec6497feae3b46f83d178759ee0b7a9"
+    },
+    {
+      "path": "v4-adaptation/final-state.json",
+      "bytes": 311,
+      "sha256": "20aefd674a042959b286669e3e8e18a7f743c1371eb0bf8dbf25a3a828d4fa89"
+    },
+    {
+      "path": "v4-adaptation/luffy-final.png",
+      "bytes": 337082,
+      "sha256": "ae22c609eac120a5f5902c1db3efc7a55f38480e98106e3c9bb7241f8ecdcda9"
+    },
+    {
+      "path": "v4-adaptation/qa-client.luau",
+      "bytes": 10346,
+      "sha256": "50659580ad3083d4e8bbc350282404b88239c0405fbb1b6652d925113ae90512"
+    },
+    {
+      "path": "v4-adaptation/qa-final-after-light-pass.json",
+      "bytes": 8204,
+      "sha256": "7209af13da0944d63b5d97d9f18db6cf6bed0e524730ce221dc5041052a47eb3"
+    },
+    {
+      "path": "v4-adaptation/qa-final-run.json",
+      "bytes": 8201,
+      "sha256": "5a39c3fa21180c43e294649e32233aea94183229460d29006a219fbfd54c92b7"
+    },
+    {
+      "path": "v4-adaptation/qa-first-run.json",
+      "bytes": 19280,
+      "sha256": "7b74d266366464185e5a74e5c908f7e44b2492e17341e6b4b4cb3c10ea34b241"
+    },
+    {
+      "path": "v4-adaptation/qa-preview.luau",
+      "bytes": 3409,
+      "sha256": "1cfba6078b41f583890075c0b07be67d0d84c2462789cc8960c436238a5a06ec"
+    },
+    {
+      "path": "v4-adaptation/qa-server.luau",
+      "bytes": 4207,
+      "sha256": "e40de91dfc76ce3d876d12df59ddd3c936e1713a130112b752eac05c7867079f"
+    },
+    {
+      "path": "v4-adaptation/REPORT.txt",
+      "bytes": 4502,
+      "sha256": "3cc64ed7f9789d387f12d99511a9ad9f5cb4360b3656392f60c04d5e2b9ef3fe"
+    },
+    {
+      "path": "v4-adaptation/runtime/MoveVfx.luau",
+      "bytes": 79561,
+      "sha256": "3f32538dca5fe9842a20d67e3dd04884c739553cd7170cfb036ca4869045e3b3"
+    },
+    {
+      "path": "v4-adaptation/runtime/RestoreNormalVfx.luau",
+      "bytes": 5894,
+      "sha256": "d4054cf4dc7ba38f956394b54332f3bd627065ba65061f66c8041dad0d5aea70"
+    },
+    {
+      "path": "v4-adaptation/runtime/SmashClient.luau",
+      "bytes": 43431,
+      "sha256": "7d80635de146facbb642cd3f4ffe424e844bb6cb73f6b0c9a698a5a2221bce5f"
+    },
+    {
+      "path": "v4-adaptation/runtime/UltimateDirector.luau",
+      "bytes": 28092,
+      "sha256": "39b19c866ab43b210e5e6825f22d1ac62e1aea75e85da61e71aee636adc8afeb"
+    },
+    {
+      "path": "v4-adaptation/runtime/UltimateEffects.luau",
+      "bytes": 50430,
+      "sha256": "37bcdf29a5700ae77222768d4d5de819ed8ff2099b68135ff0efdf0fabb605dd"
+    },
+    {
+      "path": "v4-adaptation/runtime/UltimateSequence.luau",
+      "bytes": 23511,
+      "sha256": "694f70c041b9869fdf29bdf417d29d6dc1cb0f1aca53bbefb6776a68c417c285"
+    },
+    {
+      "path": "v4-adaptation/runtime/VerifyVfxHandles.luau",
+      "bytes": 4336,
+      "sha256": "ae93d7df590fdad4b826ac07192f3aacc83e36c843bb72f001f483e6cdedc78e"
+    },
+    {
+      "path": "v4-adaptation/runtime/VFX.luau",
+      "bytes": 31092,
+      "sha256": "41eff6e285b5706c1f94a13ddd1e10f1600156155c885ffd4777778413f57e7f"
+    },
+    {
+      "path": "v4-adaptation/target/SmashClient.luau",
+      "bytes": 41295,
+      "sha256": "b1da43df4eec408a3e43914e1ff6e7a86125f821a7953dbb7e81c40bee6fd7d6"
+    },
+    {
+      "path": "v4-adaptation/target/UltimateDirector.luau",
+      "bytes": 28091,
+      "sha256": "dd643228eac6c3d93566eb4602b06bc12f99a353c6c8be922975ec70a6c75ad3"
+    },
+    {
+      "path": "v4-adaptation/target/UltimateEffects.luau",
+      "bytes": 46978,
+      "sha256": "8927fedc9a0066d3e64d013b572d6c20d7b9e084e8d59ac76c9507515099059a"
+    },
+    {
+      "path": "v4-adaptation/target/UltimateProfiles.luau",
+      "bytes": 1633,
+      "sha256": "a3bdbe56955a7f52116b1d43b174fcaf2d256e0be8b8e1e3fd333968f26c59cc"
+    },
+    {
+      "path": "v4-adaptation/target/VFX.luau",
+      "bytes": 27030,
+      "sha256": "ddf14b77d1455a7c24657b7c1003d6f93f2391a4f61253a64219ffdf027b2133"
+    }
+  ],
+  "original_count": 280,
+  "original_bytes": 13042713,
+  "post_audit_observations": [
+    {
+      "path": "fluid-push/HANDOFF.md",
+      "bytes": 13750,
+      "sha256": "075007b91bb072ea816e06507068a94c9490d65b039144b26e2a44b7a13bf49d",
+      "review_date": "2026-10-03",
+      "evidence": "Later handoff note read in full during plugin update. Describes a newer live Claude session with no refreshed source mirrors; reported live regression tests were not independently repeated.",
+      "findings": [
+        "The active place is newer than all source mirrors and must be inspected before any restoration.",
+        "Latest visual direction can supersede earlier fidelity decisions.",
+        "Fresh-press ledge inputs, targeted hit families and delayed-callback cleanup need explicit contracts.",
+        "Further VFX work and independent gameplay/visual review were unfinished."
+      ]
+    }
+  ]
+}

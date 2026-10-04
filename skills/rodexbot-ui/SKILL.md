@@ -5,57 +5,67 @@ description: Use when designing or debugging Roblox HUDs, menus, inventories, sh
 
 # Rodexbot UI
 
-Design for player decisions and supported devices. Separate reference
-observations from implementation inference. Match supplied UI faithfully when
-requested; use original assets when adapting another experience's patterns.
+Design for player decisions, genre identity and supported devices. Choose review,
+implementation or requested reference matching. Match supplied UI faithfully
+when requested; adapt another experience's patterns with original assets.
 
 ## References
 
-- [Supplied simulator UI: rewards, trade and item shop](references/simulator-ui/guide.md).
-  Use for this basic, playful style; load the relevant screen's exact property
-  record and catalog for faithful reproduction, including hidden states.
+- [Interface and presentation production](references/production/interface-and-presentation.md):
+  shared screen identity, state/owner contracts, previews, action feedback and critique.
+- [Supplied simulator UI: rewards, trade and item shop](references/simulator-ui/guide.md):
+  use when asked to match/adapt these references; load the relevant screen's
+  property record and catalog, including hidden states. Its style is not a default.
 - [UI foundations and tween example](references/ui/guide.md).
-- [Inventory, modal and responsive implementation recipes](references/interface-patterns.md).
+- [Inventory, modal and responsive recipes](references/interface-patterns.md).
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
+- [Broader UI construction families](../../docs/research/workspace-findings.md#broader-ui-construction-findings):
+  choose angular, native glossy or irregular art shells when those properties fit the brief.
+- [Preview and portable UI ownership](references/production/workspace-patterns.md):
+  use when editable Studio previews and runtime-generated content coexist.
 - [Current UI/input/status evidence](../rodexbot-research/references/current-platform.md), applicable sections only.
 
 ## Workflow
 
-1. Inspect the existing UI hierarchy, state owner, input bindings, target
-   devices and task. Identify the player's next action and information priority.
-2. For reference-driven work, record source, observed screen/state, date and
-   confidence. A thumbnail or designer mockup is not evidence of live game UI.
-   A game appearing in a dated chart does not establish a permanent rank or
-   reveal its UI code. For supplied Studio references, preserve duplicate-name
-   nodes, typed properties, asset mappings and observed/scripted state separately.
-   Distinguish faithful reproduction from deliberate style adaptation.
-3. Define screen states, transitions, loading/empty/error states, modal stack,
-   Back behavior and focus restoration before adding decoration.
-4. Use scale for relative placement plus deliberate offsets/constraints for
-   padding, readable text and touch targets. Choose safe insets explicitly;
-   protect Roblox controls and reflow for narrow screens and translated text.
-5. Use stable item IDs and a view model for inventory/search/sort. For large
-   collections, choose pagination or measured virtualization/pooling; preserve
-   scroll and selection, including gamepad focus on recycled cells.
-6. Keep client display state separate from authority. Equip/purchase actions
-   send validated requests; show pending/confirmed/denied states and recover
-   from timeouts. Local button feedback does not prove entitlement or saving.
-7. Bind semantic actions for keyboard/touch/gamepad. `GuiButton.Activated`
-   supports interface activation; manage selection and switching input modes.
-   Cancel conflicting tweens and clean up subscriptions with the screen owner.
-8. Test phone/tablet, desktop and controller paths, portrait/landscape, long
-   text, empty/full inventory, spam activation, reopen/respawn and slow replies.
-   Measure representative list cost and verify preferences/accessibility.
+1. Inspect hierarchy, state/content owners, inputs, cameras and target devices.
+   Name the player's next action and information priority. Review-only work
+   reports findings without changing UI, scripts or test state.
+2. Record reference source, observed state/date and confidence. A thumbnail
+   or mockup is not live UI evidence; dated popularity does not reveal code.
+   Preserve supplied duplicate-name nodes, typed properties and asset mappings.
+   Distinguish requested reproduction from deliberate adaptation.
+3. Define states, transitions, loading/empty/error states, modal stack, Back,
+   focus restoration and lifecycle. Carry purposeful type/shape/color/motion
+   choices across the requested route while keeping primary decisions clear.
+4. Reserve safe areas, core controls and persistent overlays. Use relative
+   placement with deliberate padding/constraints; recompose narrow layouts and
+   long text rather than shrinking everything. Fit probes must account for
+   ancestor visibility/scale, transparency, clipping and each visible motion
+   phase. Hidden entrance elements are not visible clipping failures.
+5. Use stable item IDs/view models for lists. Choose pages or measured pooling/
+   virtualization for costly collections; preserve scroll, selection and
+   controller focus as cells are recycled.
+6. Keep display state separate from authority. Equip/purchase actions send
+   validated requests and show pending/confirmed/denied/unknown outcomes.
+   Client labels, animation and prompt closure never prove grants or saving.
+7. Bind semantic actions across supported inputs; provide activation and focus
+   feedback without hover. Release held input on lost focus/owner. Cancel stale
+   tweens/replies and clean up subscriptions and temporary preview state.
+8. Inspect actual primary/secondary screens and transitions. Test relevant
+   narrow/orientation/long-text, empty/full, spam, reopen/respawn and slow-reply
+   cases; verify preferences, controls and same-device cost. Viewport/fit probes
+   prove layout only. Record actual input tests separately; a blocked automation
+   key is a tool limitation, not a passing controller test.
 
 ## Boundaries
 
 Art owns world VFX/audio/animation/camera. Engineering owns server gameplay,
 purchase grants and persistence. QA owns root-cause diagnosis and measured
 performance. Research verifies current APIs, beta availability and source claims.
-Do not extract another game's protected assets or present inferred code as its implementation.
+Do not extract protected assets or present inferred code as another game's implementation.
 
 ## Output
 
-Observed reference and uncertainty → hierarchy/state/input contract → exact
-placement and smallest implementation → device/authority/lifecycle checks run
-→ remaining coverage. Explain layout and behavior choices in plain language.
+Direction/reference and uncertainty → hierarchy/state/input/content contract →
+changed placement → rendered views, actual input/authority/lifecycle checks →
+remaining coverage. Explain choices in plain language.

@@ -33,6 +33,11 @@ all scripts or Heartbeat, so a paused frame is not a fully frozen test.
 
 ## Scoped Edits
 
+Reconcile the current session with source exports and the latest handoff first.
+A source mirror or saved place can be older than later authorized live edits;
+previous matches and passing checks apply only to the revision they inspected.
+When they diverge, read current state and preserve it before proposing restoration.
+
 Capture relevant existing values before changing them. Edit only the requested
 objects/scripts with bounded batches, stable IDs, and an explicit expected
 result. Inspect each result and read relevant Output/Script Analysis evidence.
