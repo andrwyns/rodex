@@ -1,6 +1,6 @@
 ---
 name: rodexbot-research
-description: Use when a Roblox answer depends on facts that change: current Creator Hub documentation, exact API members and signatures, limits and quotas, platform policy, beta or deprecation status, or Studio and Open Cloud capabilities. Not for writing game code.
+description: Use when a Roblox answer depends on changeable facts: current Creator Hub docs, exact API members and signatures, limits and quotas, policy, beta or deprecation status, Studio or Open Cloud capabilities.
 ---
 
 # Rodexbot Research

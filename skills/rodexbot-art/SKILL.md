@@ -1,6 +1,6 @@
 ---
 name: rodexbot-art
-description: Use when Roblox work is about how the game looks, sounds and feels: scene composition review, lighting, VFX and particles, audio, animation and rigs, camera shake or framing, showcase captures and polish. Not for gameplay logic or UI layout.
+description: Use when Roblox work concerns look, sound and feel: scene composition review, lighting, VFX, particles, audio, animation, rigs, camera shake or framing, showcase captures and polish.
 ---
 
 # Rodexbot Art

@@ -1,6 +1,6 @@
 ---
 name: rodexbot-qa
-description: Use when verifying or diagnosing a Roblox game: reproducing bugs and desyncs, auditing code for exploits, profiling measured performance, running automated checks (Lune specs, Rojo builds, lint, Open Cloud engine tests), playtesting, regression checks or release readiness.
+description: Use when verifying or diagnosing a Roblox game: reproducing bugs and desyncs, exploit audits, measured performance profiling, automated checks (Lune specs, Rojo builds, lint, Open Cloud tests), playtests, regressions, release readiness.
 ---
 
 # Rodexbot QA

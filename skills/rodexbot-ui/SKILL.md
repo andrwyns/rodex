@@ -1,6 +1,6 @@
 ---
 name: rodexbot-ui
-description: Use when designing, building or fixing Roblox 2D interfaces: HUDs, menus, inventories, shop screens, modals, responsive ScreenGui layouts, safe areas, touch, gamepad and keyboard navigation, or matching supplied UI references. Purchase granting belongs to engineering.
+description: Use when designing, building or fixing Roblox 2D interfaces: HUDs, menus, inventories, shop screens, modals, responsive ScreenGui layouts, safe areas, touch, gamepad and keyboard navigation, supplied UI references.
 ---
 
 # Rodexbot UI

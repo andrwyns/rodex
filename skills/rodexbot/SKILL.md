@@ -1,6 +1,6 @@
 ---
 name: rodexbot
-description: Use when a Roblox request spans several disciplines (for example design, code and UI together), when it is unclear which Rodexbot role owns it, or when planning a whole feature or game end to end. Not needed when one specialist role clearly fits.
+description: Use when a Roblox request spans several disciplines (design, code, UI, world, art, testing) or no single Rodexbot role clearly owns it, including whole-feature or whole-game planning.
 ---
 
 # Rodexbot
