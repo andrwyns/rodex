@@ -105,6 +105,39 @@ def _validate_manifest(root: Path) -> List[str]:
     return errors
 
 
+def _validate_claude_manifests(root: Path) -> List[str]:
+    """Claude Code support is optional; when present it must agree with the Codex manifest."""
+    plugin_path = root / ".claude-plugin" / "plugin.json"
+    if not plugin_path.exists():
+        return []
+    errors: List[str] = []
+    try:
+        plugin = json.loads(plugin_path.read_text(encoding="utf-8"))
+        codex = json.loads((root / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"{_relative(plugin_path, root)}: invalid JSON ({error})"]
+    if not isinstance(plugin, dict) or not isinstance(plugin.get("name"), str) or not NAME_PATTERN.fullmatch(plugin["name"]):
+        return [f"{_relative(plugin_path, root)}: name is required and must contain only letters, numbers, and hyphens"]
+    if isinstance(codex, dict):
+        for field in ("name", "version"):
+            if field in plugin and codex.get(field) != plugin.get(field):
+                errors.append(f"{_relative(plugin_path, root)}: {field} {plugin.get(field)!r} differs from .codex-plugin ({codex.get(field)!r})")
+    if "skills" in plugin:
+        errors.append(f"{_relative(plugin_path, root)}: omit skills; Claude Code scans ./skills by default and the key adds a second scan")
+    marketplace_path = root / ".claude-plugin" / "marketplace.json"
+    if marketplace_path.exists():
+        try:
+            marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            return errors + [f"{_relative(marketplace_path, root)}: invalid JSON ({error})"]
+        entries = [entry for entry in marketplace.get("plugins", []) if entry.get("name") == plugin["name"]]
+        if len(entries) != 1:
+            errors.append(f"{_relative(marketplace_path, root)}: must list plugin {plugin['name']!r} exactly once")
+        elif (root / entries[0].get("source", "")).resolve() != root.resolve():
+            errors.append(f"{_relative(marketplace_path, root)}: source for {plugin['name']!r} must point at the plugin root")
+    return errors
+
+
 def _validate_headings(path: Path, root: Path, required: Iterable[str]) -> List[str]:
     display_path = _relative(path, root)
     try:
@@ -233,6 +266,7 @@ def validate_plugin(root: Path) -> List[str]:
 
     root = root.resolve()
     errors = _validate_manifest(root)
+    errors.extend(_validate_claude_manifests(root))
     skill_paths = sorted((root / "skills").glob("*/SKILL.md"))
     if not skill_paths:
         errors.append("skills/: no skill directories containing SKILL.md were found")

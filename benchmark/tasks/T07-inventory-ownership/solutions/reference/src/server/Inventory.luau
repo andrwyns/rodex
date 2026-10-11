@@ -104,26 +104,20 @@ function Inventory.start(self: any)
 		end
 		return accepted, reason
 	end
-	table.insert(
-		self._connections,
-		(options.equip.OnServerEvent:Connect(function(player: Player, ...: any)
-			if checkEquip(...) then
-				local itemId: string = ...
-				if self:count(player, itemId) > 0 then
-					self._equipped[player] = itemId
-				end
+	table.insert(self._connections, (options.equip.OnServerEvent:Connect(function(player: Player, ...: any)
+		if checkEquip(...) then
+			local itemId: string = ...
+			if self:count(player, itemId) > 0 then
+				self._equipped[player] = itemId
 			end
-		end))
-	)
-	table.insert(
-		self._connections,
-		(Players.PlayerRemoving:Connect(function(player: Player)
-			self._items[player] = nil
-			self._equipped[player] = nil
-			self._incoming[player] = nil
-			self._limiter:remove(player)
-		end))
-	)
+		end
+	end)))
+	table.insert(self._connections, (Players.PlayerRemoving:Connect(function(player: Player)
+		self._items[player] = nil
+		self._equipped[player] = nil
+		self._incoming[player] = nil
+		self._limiter:remove(player)
+	end)))
 end
 
 return Inventory

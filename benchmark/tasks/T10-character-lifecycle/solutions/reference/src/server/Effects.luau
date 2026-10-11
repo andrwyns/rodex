@@ -5,7 +5,14 @@
 local Players = game:GetService("Players")
 
 type Effect = { expires: number, thread: thread?, cleanup: () -> () }
-type Session = { character: Model, humanoid: Humanoid, root: BasePart, effects: { [string]: Effect }, connections: { RBXScriptConnection }, ended: boolean }
+type Session = {
+	character: Model,
+	humanoid: Humanoid,
+	root: BasePart,
+	effects: { [string]: Effect },
+	connections: { RBXScriptConnection },
+	ended: boolean,
+}
 
 local BURN_DAMAGE = 5
 local HASTE_SPEED = 24
@@ -56,7 +63,14 @@ function Effects._beginSession(self: any, player: Player, character: Model)
 	if humanoid == nil or root == nil or player.Character ~= character then
 		return
 	end
-	local session: Session = { character = character, humanoid = humanoid :: Humanoid, root = root :: BasePart, effects = {}, connections = {}, ended = false }
+	local session: Session = {
+		character = character,
+		humanoid = humanoid :: Humanoid,
+		root = root :: BasePart,
+		effects = {},
+		connections = {},
+		ended = false,
+	}
 	self._sessions[player] = session
 	table.insert(session.connections, (session.humanoid.Died:Connect(function()
 		self:_endSession(player)

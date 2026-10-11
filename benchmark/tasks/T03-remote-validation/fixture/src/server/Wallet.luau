@@ -4,7 +4,10 @@ local Wallet = {}
 Wallet.__index = Wallet
 
 function Wallet.new()
-	return setmetatable({ coins = {} :: { [Player]: number }, items = {} :: { [Player]: { [string]: number } } }, Wallet)
+	return setmetatable(
+		{ coins = {} :: { [Player]: number }, items = {} :: { [Player]: { [string]: number } } },
+		Wallet
+	)
 end
 
 function Wallet.getCoins(self: any, player: Player): number

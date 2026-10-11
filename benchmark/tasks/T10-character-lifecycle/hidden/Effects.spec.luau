@@ -167,7 +167,16 @@ describe("T10", function()
 	it("[C9] invalid effects and durations are rejected", function()
 		local world, effects = boot()
 		local player = join(world)
-		for _, args in { { "Godmode", 5 }, { "Burning", -1 }, { "Burning", 0 / 0 }, { "Burning", math.huge }, { "Haste", "5" }, { nil, 5 } } do
+		for _, args in
+			{
+				{ "Godmode", 5 },
+				{ "Burning", -1 },
+				{ "Burning", 0 / 0 },
+				{ "Burning", math.huge },
+				{ "Haste", "5" },
+				{ nil, 5 },
+			}
+		do
 			expect(apply(world, effects, player, args[1], args[2])).toBe(false)
 		end
 		world:advance(3)

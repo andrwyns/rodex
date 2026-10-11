@@ -2,6 +2,17 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.3.0 — 2026-10-11
+
+- Added tested Luau reference modules in a Rojo template (`roblox/`): validated and rate-limited remotes, session-locked player data, idempotent developer-product fulfillment, and NPC lifecycle. 54 Lune specs run in a deterministic simulated DataModel, and 21 seeded defects are all detected by `scripts/mutation_check.py`.
+- Added executable QA: `scripts/qa.py` (StyLua, selene, strict `luau-analyze`, Lune specs, Rojo build and placement checks, mutation checks) with pinned tool versions; engine specs and an Open Cloud Luau-execution adapter (not yet run: needs credentials).
+- Added a baseline-vs-treatment benchmark (`benchmark/`): 12 tasks with hidden behavioral checks, a weighted rubric, stored reference and naive solutions that validate the checks, a randomized multi-trial runner with Claude Code (flags checked) and Codex (unverified) adapters, paired bootstrap and sign-flip statistics, and blinded human review. No live agent comparison has been run.
+- Added `docs/claims/claims.json` and `scripts/check_claims.py`: 31 API-, limit- and policy-sensitive claims with anchors, official sources, verification dates and drift and staleness checks. 17 were re-verified against the Creator Docs source on 2026-10-11.
+- Sharpened all eight skill descriptions and the router table for routing (shop, camera and NPC splits). Added 40 routing scenarios and an evaluator (lexical proxy run; live model evaluation not yet run).
+- Added Claude Code support (`.claude-plugin/plugin.json` and a single-plugin marketplace) reusing the same skills. The validator checks both manifests agree.
+- Consolidated four prose verification records into `docs/history/verification-records.md` and moved historical plans and specs to `docs/history/`. Added `docs/VALIDATION.md`.
+- Corrected the ProcessReceipt description: Roblox has no time-based retry after `NotProcessedYet`.
+
 ## 2.2.0 — 2026-10-03
 
 - Integrated ten portable production guides into the existing eight roles, with selective routing for creative direction, ownership, actions, world composition, interfaces, motion/VFX, inspection, reference adaptation and validation.

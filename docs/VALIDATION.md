@@ -1,0 +1,138 @@
+# Validation guide
+
+How to reproduce every result Rodexbot claims, and what each result does and
+does not prove. Run every command from the repository root.
+
+## Evidence map
+
+| Question | Command | Evidence location | Proves | Does not prove |
+| --- | --- | --- | --- | --- |
+| Is the plugin well-formed for Codex and Claude Code? | `python3 scripts/validate_plugin.py`; `claude plugin validate .` | – | Manifests, skill frontmatter, routing table and local links | That a harness loads or uses the skills well |
+| Do the repository tools work? | `python3 -m unittest discover -s tests` | – | Validator, benchmark runner, statistics, blinding, claims checker and Open Cloud client (offline) | Live agent or cloud behavior |
+| Is the Luau clean? | `python3 scripts/qa.py fmt lint types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
+| Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | 54 behavior specs in a simulated DataModel | Engine timing, physics, replication |
+| Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | 21 seeded defects are each detected | Defects outside that list |
+| Is placement correct? | `python3 scripts/qa.py build` | – | Rojo builds; scripts sit in valid containers | Gameplay |
+| Does the engine agree with the simulation? | `python3 scripts/qa.py cloud` | `roblox/tests/engine/` | Engine specs pass in a real Roblox server | Clients, devices. **Not run yet: needs credentials** |
+| Do the benchmark checks discriminate? | `python3 benchmark/harness/run_benchmark.py validate` | `benchmark/results/validation/` | Reference solutions score 1.0; flawed and unchanged code score lower | Anything about agents |
+| Does the comparison pipeline detect effects? | fixture runs (below) | `benchmark/results/harness-validation/` | A known difference is detected; no difference gives p = 1 | Anything about agents |
+| Does Rodexbot improve an agent? | `run_benchmark.py run --agent codex\|claude` | your results directory | Paired, randomized comparison with uncertainty | **Not run yet** |
+| Do requests load the right skills? | `benchmark/harness/routing.py proxy` / `live` | `benchmark/results/routing/` | Proxy: lexical regression signal. Live: model choice from the skill catalog | Proxy is not model routing. **Live not run yet** |
+| Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct |
+
+## Installing the pinned toolchain
+
+Versions are pinned in `roblox/rokit.toml`: Rojo 7.7.0, StyLua 2.5.2,
+selene 0.31.0, Lune 0.10.5, plus `luau-analyze` from Luau 0.736.
+
+```sh
+cd roblox && rokit install && cd ..          # rojo, stylua, selene, lune
+scripts/install_luau_tools.sh ~/.local/bin   # or build everything from source (cargo + cmake)
+python3 scripts/qa.py doctor                 # compares installed versions with the pins
+```
+
+selene downloads the Roblox API dump the first time it lints with
+`std = "roblox"` and caches it under your user cache directory.
+`scripts/gen_roblox_api_index.py` regenerates the member index that the Lune
+harness uses to reject misspelled Roblox members.
+
+## Benchmark
+
+`benchmark/tasks/` holds 12 tasks. Each has a prompt, constraints, a starting
+fixture, hidden Lune specs, scoring criteria, and stored reference and naive
+solutions used only to validate the checks. Scoring weights are in
+`benchmark/rubric.json`: functional 30%, security 25%, reliability 15%,
+architecture 15%, performance 10%, maintainability 5%. A criterion earns
+points only when its behavior is observed. Static "forbid" checks are gated
+on functional criteria, so empty or broken code cannot earn them.
+
+### Validate the checks (no agent)
+
+```sh
+python3 benchmark/harness/run_benchmark.py validate
+python3 benchmark/harness/run_benchmark.py run --agent fixture-split --trials 2 --out /tmp/split
+python3 benchmark/harness/run_benchmark.py report --results /tmp/split
+```
+
+### Compare an agent with and without Rodexbot
+
+```sh
+export ANTHROPIC_API_KEY=...        # claude adapter (uses --bare, so only --plugin-dir differs)
+python3 benchmark/harness/run_benchmark.py run --agent claude --model <exact-model-id> \
+    --effort high --trials 3 --seed 1 --plugin-ref HEAD --out benchmark/results/claude-<date>
+python3 benchmark/harness/run_benchmark.py report --results benchmark/results/claude-<date>
+```
+
+The Codex adapter in `benchmark/agents.json` is **unverified**. The Codex CLI
+was not available where the harness was built, so confirm its flags with
+`codex exec --help` before you use it. Each run gets a fresh workspace from the
+fixture and, for Codex, a fresh `CODEX_HOME` seeded only with your auth file.
+Run order is shuffled with a recorded seed. The plugin under test is exported
+from `--plugin-ref` with `benchmark/` removed, so the hidden tests are never
+visible to the agent. Agents run with full permissions inside their workspace,
+so use a disposable container.
+
+The report gives per-task means and standard deviations, the paired
+difference per task, a bootstrap 95% interval over tasks, an exact sign-flip
+test, category differences, criteria that regressed, duration and cost. It
+reports "insufficient data" below 6 paired tasks or 2 trials per cell. With
+12 tasks, only large and consistent effects will be distinguishable.
+
+### Blinded human review
+
+Six tasks include human criteria (readability, release notes, architecture).
+
+```sh
+python3 benchmark/harness/run_benchmark.py blind-prepare --results <dir> --out review/
+# reviewers fill review/<id>/scores.json using only the code and TASK.md
+python3 benchmark/harness/run_benchmark.py blind-merge --results <dir> --review review/
+```
+
+Packets use random IDs and code with "Rodexbot" redacted. The key is written
+to `<dir>/blinding-key.json`; do not share it with reviewers. Human scores are
+reported separately from machine scores, and as a combined score when present.
+
+### Threats to validity
+
+- **Author overlap.** The tasks, checks and plugin were written in the same
+  effort. Tasks cover the plugin's strongest areas, so results may overstate
+  general benefit. Add tasks written by someone else.
+- **Near-solutions in the treatment.** The plugin contains reference modules
+  that solve problems similar to tasks T01, T03, T05 and T06 (behind different
+  APIs). A treatment advantage on those tasks partly measures access to working
+  code. Report those tasks separately from the others.
+- **Simulation fidelity.** The Lune harness approximates the engine. Known gaps:
+  `Vector3` table keys compare by identity in Lune but by value in Roblox;
+  signals fire immediately; text, physics and animation are not simulated.
+  Unsimulated members are reported as `HARNESS_UNSUPPORTED` and excluded from
+  scores. Review failures before attributing them to the agent.
+- **Nondeterminism and cost.** Use at least 3 trials per cell. A full Claude run
+  is 72 agent sessions (12 tasks × 2 conditions × 3 trials).
+
+## Routing
+
+`benchmark/routing/cases.json` holds 40 requests: positive, negative
+(non-Roblox) and ambiguous ones, each with expected, allowed and forbidden
+skills. `routing.py proxy --ref 0004d70 --ref HEAD` compares description sets
+with a BM25 ranker. It is deterministic but lexical: it cannot judge project
+context or negation. `routing.py live --agent claude --model <id>` asks a model
+to pick skills from the same catalog the agent sees. That is the meaningful
+measurement, but it is not the harness's own loader.
+
+## Platform facts
+
+`docs/claims/claims.json` records each API-, limit- or policy-sensitive claim
+with the repository text it supports (an anchor), official source URLs,
+optional exact quotes from the Creator Docs source, and the date a maintainer
+verified it. To re-verify a claim, read the source, confirm the claim, update
+`last_verified` and `verified_by`, then run `check_claims.py check`. Never set a
+date for a claim you did not read. `check_claims.py scan` lists API-sensitive
+skill lines that are not yet registered, as a backlog.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs structure, Python tests, claims checks and the
+routing proxy on every push. In a separate job it installs the pinned Luau
+toolchain and runs `qa.py all --strict` and `run_benchmark.py validate`.
+Live agent, routing and Open Cloud evaluations are manual because they need
+credentials and cost money.

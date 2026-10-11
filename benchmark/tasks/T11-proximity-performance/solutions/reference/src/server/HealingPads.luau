@@ -81,7 +81,13 @@ function HealingPads._tick(self: any)
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-		if humanoid and root and humanoid.Health > 0 and humanoid.Health < humanoid.MaxHealth and self:_near(root.Position) then
+		if
+			humanoid
+			and root
+			and humanoid.Health > 0
+			and humanoid.Health < humanoid.MaxHealth
+			and self:_near(root.Position)
+		then
 			humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + amount)
 		end
 	end

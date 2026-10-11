@@ -18,7 +18,7 @@ ScreenGuis were inspected. Counts include each root.
 | `ScreenGui.ItemShop` | 364 | [Catalog](shop-catalog.md), [exact properties](shop.json), [Other](shop-other.jpg), [Cores](shop-cores.jpg), [Turrets](shop-turrets.jpg) |
 
 [Capture metadata and queried properties](capture.json) explain coverage.
-[Verification report](../../../../docs/simulator-ui-verification.md) records checks and limits.
+[Verification record](../../../../docs/history/verification-records.md#simulator-ui-reference-verification) records checks and limits.
 [Asset map](assets.md) maps 31 image IDs to every usage. The JSON contains
 all 609 instances, 135 strokes, 86 gradients, 53 corners, 25 aspect constraints,
 6 list layouts, 5 scrolling frames, 82 image labels and the only LocalScript.

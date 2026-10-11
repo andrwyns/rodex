@@ -21,7 +21,12 @@ local function boot(playerCount)
 	local log = {}
 	if state then
 		state:GetAttributeChangedSignal("Phase"):Connect(function()
-			table.insert(log, { phase = state:GetAttribute("Phase"), at = world.scheduler.now, endsAt = state:GetAttribute("EndsAt"), round = state:GetAttribute("Round") })
+			table.insert(log, {
+				phase = state:GetAttribute("Phase"),
+				at = world.scheduler.now,
+				endsAt = state:GetAttribute("EndsAt"),
+				round = state:GetAttribute("Round"),
+			})
 		end)
 	end
 	return world, rounds, state, log, players

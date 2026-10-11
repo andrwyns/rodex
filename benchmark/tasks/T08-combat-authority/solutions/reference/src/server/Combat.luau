@@ -8,7 +8,10 @@ local Combat = {}
 Combat.__index = Combat
 
 function Combat.new(options: Options)
-	return setmetatable({ _options = options, _lastHit = {} :: { [Player]: number }, _connections = {} :: { RBXScriptConnection } }, Combat)
+	return setmetatable(
+		{ _options = options, _lastHit = {} :: { [Player]: number }, _connections = {} :: { RBXScriptConnection } },
+		Combat
+	)
 end
 
 local function livingParts(model: Instance?): (Humanoid?, BasePart?)
@@ -55,18 +58,12 @@ function Combat._attack(self: any, attacker: Player, target: any)
 end
 
 function Combat.start(self: any)
-	table.insert(
-		self._connections,
-		(self._options.attack.OnServerEvent:Connect(function(player: Player, target: any)
-			self:_attack(player, target)
-		end))
-	)
-	table.insert(
-		self._connections,
-		(Players.PlayerRemoving:Connect(function(player: Player)
-			self._lastHit[player] = nil
-		end))
-	)
+	table.insert(self._connections, (self._options.attack.OnServerEvent:Connect(function(player: Player, target: any)
+		self:_attack(player, target)
+	end)))
+	table.insert(self._connections, (Players.PlayerRemoving:Connect(function(player: Player)
+		self._lastHit[player] = nil
+	end)))
 end
 
 return Combat

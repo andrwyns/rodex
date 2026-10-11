@@ -119,12 +119,18 @@ function Layout.compute(screenGui, viewport)
 			if item.Visible then
 				index += 1
 			end
-			local rect = { x = px, y = py, width = w, height = h, visible = visible and item.Visible, scroller = scroller }
+			local rect =
+				{ x = px, y = py, width = w, height = h, visible = visible and item.Visible, scroller = scroller }
 			rects[item] = rect
 			if item:IsA("ScrollingFrame") then
 				local canvasW, canvasH = resolve(item.CanvasSize, w, h, itemScale)
 				local automatic = item.AutomaticCanvasSize and item.AutomaticCanvasSize.Name or "None"
-				local canvas = { x = px, y = py, width = math.max(canvasW, if automatic ~= "None" then w else 0), height = math.max(canvasH, if automatic ~= "None" then h else 0) }
+				local canvas = {
+					x = px,
+					y = py,
+					width = math.max(canvasW, if automatic ~= "None" then w else 0),
+					height = math.max(canvasH, if automatic ~= "None" then h else 0),
+				}
 				place(item, canvas, itemScale, rect.visible, item)
 				local contentBottom = py
 				for _, descendant in item:GetChildren() do
@@ -135,7 +141,8 @@ function Layout.compute(screenGui, viewport)
 				end
 				rect.canvasHeight = canvas.height
 				rect.contentHeight = contentBottom - py
-				rect.canScrollToContent = (automatic == "Y" or automatic == "XY") or canvas.height + 0.5 >= rect.contentHeight
+				rect.canScrollToContent = (automatic == "Y" or automatic == "XY")
+					or canvas.height + 0.5 >= rect.contentHeight
 			else
 				place(item, rect, itemScale, rect.visible, scroller)
 			end

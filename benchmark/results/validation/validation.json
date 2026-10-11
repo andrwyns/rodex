@@ -1,6 +1,6 @@
 {
-  "generated": "2026-10-11T03:16:22+00:00",
-  "git_commit": "3fb0a00963a1400f8b0a18a0f486bdb5aee3467a",
+  "generated": "2026-10-11T03:27:44+00:00",
+  "git_commit": "4ebf24ac2d25573a0eb0e82f272e062d9304de8f",
   "tools": {
     "lune": "lune 0.10.5",
     "rojo": "Rojo 7.7.0",
@@ -14,7 +14,7 @@
       "reference_seconds": 0.4,
       "reference_failed": [],
       "naive": 0.23,
-      "naive_seconds": 0.4,
+      "naive_seconds": 0.3,
       "naive_failed": [
         "C1",
         "C3",
@@ -88,7 +88,7 @@
     {
       "task": "T03-remote-validation",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.5632,
       "naive_seconds": 0.3,
@@ -122,7 +122,7 @@
     {
       "task": "T04-mobile-shop-ui",
       "reference": 1.0,
-      "reference_seconds": 0.7,
+      "reference_seconds": 0.5,
       "reference_failed": [],
       "naive": 0.2662,
       "naive_seconds": 0.5,
@@ -159,7 +159,7 @@
     {
       "task": "T05-receipt-idempotency",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.5556,
       "naive_seconds": 0.3,
@@ -196,7 +196,7 @@
       "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.37,
-      "naive_seconds": 0.4,
+      "naive_seconds": 0.3,
       "naive_failed": [
         "C2",
         "C3",
@@ -268,7 +268,7 @@
     {
       "task": "T08-combat-authority",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.4,
       "reference_failed": [],
       "naive": 0.5556,
       "naive_seconds": 0.3,
@@ -304,7 +304,7 @@
       "reference_seconds": 0.4,
       "reference_failed": [],
       "naive": 0.05,
-      "naive_seconds": 0.4,
+      "naive_seconds": 0.3,
       "naive_failed": [
         "C1",
         "C2",
@@ -341,7 +341,7 @@
       "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.3786,
-      "naive_seconds": 0.4,
+      "naive_seconds": 0.3,
       "naive_failed": [
         "C2",
         "C3",
@@ -371,10 +371,10 @@
     {
       "task": "T11-proximity-performance",
       "reference": 1.0,
-      "reference_seconds": 12.8,
+      "reference_seconds": 14.1,
       "reference_failed": [],
       "naive": 0.8333,
-      "naive_seconds": 26.6,
+      "naive_seconds": 27.4,
       "naive_failed": [
         "C4",
         "M2"

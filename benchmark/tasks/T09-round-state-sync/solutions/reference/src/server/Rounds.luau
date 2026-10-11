@@ -13,7 +13,10 @@ local Rounds = {}
 Rounds.__index = Rounds
 
 function Rounds.new(options: Options)
-	return setmetatable({ _options = options, _phase = "Intermission", _round = 0, _endsAt = 0, _skip = false, _state = nil :: Folder? }, Rounds)
+	return setmetatable(
+		{ _options = options, _phase = "Intermission", _round = 0, _endsAt = 0, _skip = false, _state = nil :: Folder? },
+		Rounds
+	)
 end
 
 function Rounds.phase(self: any): string

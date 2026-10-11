@@ -149,7 +149,16 @@ describe("T03", function()
 			end)
 		end
 		expect(equipWith({ "sword", "potion" })).toEqual({ "sword", "potion" })
-		for _, bad in { { "shield" }, { "sword", "sword" }, { "sword", "potion", "sword", "potion" }, "sword", { [1] = "sword", [3] = "potion" }, { sword = true } } do
+		for _, bad in
+			{
+				{ "shield" },
+				{ "sword", "sword" },
+				{ "sword", "potion", "sword", "potion" },
+				"sword",
+				{ [1] = "sword", [3] = "potion" },
+				{ sword = true },
+			}
+		do
 			expect(equipWith(bad)).toEqual({ "sword", "potion" })
 		end
 	end)

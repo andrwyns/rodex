@@ -81,7 +81,8 @@ describe("T12", function()
 		end)
 		world:advance(1)
 		expect(coinsOf(world, remotes, player)).toBe(0)
-		local receipt = { PurchaseId = "p-4", PlayerId = 4, ProductId = 1001, CurrencySpent = 10, PlaceIdWherePurchased = 1000 }
+		local receipt =
+			{ PurchaseId = "p-4", PlayerId = 4, ProductId = 1001, CurrencySpent = 10, PlaceIdWherePurchased = 1000 }
 		expect(world:deliverReceipt(receipt)).toBe(Granted)
 		expect(world:deliverReceipt(receipt)).toBe(Granted)
 		expect(coinsOf(world, remotes, player)).toBe(100)
@@ -119,7 +120,9 @@ describe("T12", function()
 	it("[C6] secrets are not in client-readable containers", function()
 		local world = boot()
 		local leaks = {}
-		for _, serviceName in { "ReplicatedStorage", "ReplicatedFirst", "StarterPlayer", "StarterGui", "Workspace", "StarterPack" } do
+		for _, serviceName in
+			{ "ReplicatedStorage", "ReplicatedFirst", "StarterPlayer", "StarterGui", "Workspace", "StarterPack" }
+		do
 			for _, item in world.game:GetService(serviceName):GetDescendants() do
 				local state = world.instances.stateOf(item)
 				if state.sourceText and state.sourceText:find(SECRET, 1, true) then
@@ -174,4 +177,3 @@ describe("T12", function()
 		expect(table.concat(used, ", ")).toBe("")
 	end)
 end)
-

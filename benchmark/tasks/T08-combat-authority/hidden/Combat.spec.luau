@@ -146,7 +146,9 @@ describe("T08", function()
 		stored.Parent = world.game:GetService("ReplicatedStorage")
 		local bare = world.instances.new("Model")
 		bare.Parent = world.workspace
-		for _, argument in { nil, "Zombie", 7, {}, target.HumanoidRootPart, target:FindFirstChildOfClass("Humanoid"), bare, stored } do
+		for _, argument in
+			{ nil, "Zombie", 7, {}, target.HumanoidRootPart, target:FindFirstChildOfClass("Humanoid"), bare, stored }
+		do
 			swing(world, attack, attacker, argument)
 			world:advance(1)
 		end

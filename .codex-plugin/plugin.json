@@ -1,7 +1,7 @@
 {
   "name": "rodexbot",
-  "version": "2.2.0",
-  "description": "Roblox development guidance with eight roles, genre-adaptive production methods and sourced research",
+  "version": "2.3.0",
+  "description": "Roblox development roles with tested Luau reference modules, executable QA checks and sourced platform guidance",
   "author": {
     "name": "andrewnguyen"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Rodexbot",
     "shortDescription": "Plan, build, debug, polish, and ship Roblox games",
-    "longDescription": "Eight roles for coordination, Roblox research, game design, engineering, world building, UI, art and QA. Reusable production guides connect distinctive creative direction with authored game feel, animation/VFX, player-view inspection, safe reference adaptation and evidence-backed validation. Includes dated workspace findings, farming patterns and secure gameplay guidance. Studio integration is configured separately.",
+    "longDescription": "Eight roles for coordination, Roblox research, game design, engineering, world building, UI, art and QA. Includes tested Luau reference modules (validated remotes, session-locked DataStores, idempotent receipts, NPC lifecycle), a Lune-based test harness, a Rojo template with lint/type/build checks and a claims registry that tracks when platform facts were last verified. Studio integration is configured separately.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
     "capabilities": [

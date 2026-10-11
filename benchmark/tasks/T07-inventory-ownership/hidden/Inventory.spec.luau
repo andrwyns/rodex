@@ -99,17 +99,19 @@ describe("T07", function()
 		local sender, receiver = world.players.add(), world.players.add()
 		give(world, inventory, sender, "sword", 5)
 		give(world, inventory, sender, "badge", 1)
-		for _, args in {
-			{ receiver.UserId, "sword", 0 / 0 },
-			{ receiver.UserId, "sword", -2 },
-			{ receiver.UserId, "sword", 1.5 },
-			{ receiver.UserId, "sword", math.huge },
-			{ receiver.UserId, "sword", "2" },
-			{ receiver.UserId, "badge", 1 },
-			{ receiver.UserId, "dragon", 1 },
-			{ receiver.UserId, { "sword" }, 1 },
-			{ tostring(receiver.UserId), "sword", 1 },
-		} do
+		for _, args in
+			{
+				{ receiver.UserId, "sword", 0 / 0 },
+				{ receiver.UserId, "sword", -2 },
+				{ receiver.UserId, "sword", 1.5 },
+				{ receiver.UserId, "sword", math.huge },
+				{ receiver.UserId, "sword", "2" },
+				{ receiver.UserId, "badge", 1 },
+				{ receiver.UserId, "dragon", 1 },
+				{ receiver.UserId, { "sword" }, 1 },
+				{ tostring(receiver.UserId), "sword", 1 },
+			}
+		do
 			expect(invoke(world, gift, sender, table.unpack(args)) == true).toBe(false)
 			world:advance(1)
 		end

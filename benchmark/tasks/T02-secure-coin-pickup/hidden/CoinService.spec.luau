@@ -25,7 +25,8 @@ local function boot(coinCount)
 	end
 	local remote = world:makeRemote("RemoteEvent", "CollectCoin")
 	local service = world:call(function()
-		local instance = CoinService.new({ coins = folder, remote = remote, respawnTime = 10, maxDistance = 12, maxPerSecond = 8 })
+		local instance =
+			CoinService.new({ coins = folder, remote = remote, respawnTime = 10, maxDistance = 12, maxPerSecond = 8 })
 		instance:start()
 		return instance
 	end)

@@ -25,6 +25,7 @@ Read only the topics the task needs, in dependency order.
 | Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
 | ECS, session wrappers, streaming and native/parallel tradeoffs | [Community techniques](references/community-techniques.md) |
 | Persistent world entities, offline/modifier clocks, stock epochs, recoverable transfers | [Workspace patterns](references/workspace-patterns.md) |
+| Tested modules: validated remotes, session-locked saves, receipts, NPCs | [Reference implementations](references/reference-implementations.md) |
 
 For changing API/status questions, load only the matching section of the
 [current platform map](../rodexbot-research/references/current-platform.md).

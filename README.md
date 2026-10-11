@@ -6,9 +6,9 @@ Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.2.0 · 8 skills · Detailed topic references**
+**Version 2.3.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
-[Setup guide](SETUP.md) · [Browse the skills](skills/) · [Changelog](CHANGELOG.md)
+[Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
 ## What can it help with?
 
@@ -25,7 +25,9 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** Follow the [setup guide](SETUP.md) to add it through a Codex marketplace.
+1. **Install the plugin.** In Codex, follow the [setup guide](SETUP.md) to add it through a Codex marketplace.
+   In Claude Code, run `/plugin install rodexbot --marketplace andrwyns/rodexbot`
+   (or `/plugin marketplace add andrwyns/rodexbot`, then `/plugin install rodexbot@rodexbot`).
 2. **Open your Roblox project in Codex.** Give the agent access to the relevant project files or describe how your game is organized.
 3. **Describe what you need.** Include the goal, what already exists, and any problem you are seeing.
 
@@ -51,6 +53,31 @@ remain available as references, loaded only when useful. See the
 [migration guide](docs/skill-migration.md) if you used the older skill names.
 Roles can support subagent work when your harness provides it and your task
 authorizes delegation. They also work with one agent.
+
+## Tested building blocks
+
+Rodexbot ships complete Luau modules for the systems that are easiest to get
+wrong, in a [Rojo project](roblox/) you can copy from:
+
+- **Validated remotes** – argument checks, rate limits and safe error handling for every client request.
+- **Player data** – session-locked `UpdateAsync` saves that never overwrite real data after a failed load.
+- **Developer products** – purchases granted exactly once, even when Roblox delivers a receipt again.
+- **NPCs** – spawning, pathfinding, cancellation and cleanup.
+
+Each module has tests that run without Studio (`python3 scripts/qa.py test`),
+including data store outages, two servers editing the same player, server
+shutdown and malicious remote input. A check confirms the tests catch 21
+deliberately inserted bugs. The tests run in a simulation of Roblox, so a
+Studio or cloud run is still needed before calling something finished.
+
+## Does Rodexbot make agents better?
+
+That is measured, not assumed. The [benchmark](benchmark/) gives an agent 12
+realistic Roblox tasks with and without Rodexbot. Hidden tests then score
+functionality, security, reliability, architecture, performance and
+maintainability. The tests have been checked to tell good solutions from flawed
+ones. **No live comparison has been run yet**, so there is no result to report.
+See [VALIDATION.md](docs/VALIDATION.md) to run one.
 
 ## Example requests
 
@@ -113,8 +140,8 @@ The accompanying [280-file Anime Bros audit](docs/research/anime-bros/FILE_INDEX
 records the observed basis and its limits. Supplemental workspace findings
 include farming architecture and editable/portable UI integration. These are
 guidance and dated evidence; original game code and assets are not bundled.
-See [update verification](docs/production-guidance-verification.md) for the
-checks and fresh-context application review.
+The [historical verification records](docs/history/verification-records.md)
+describe the manual reviews made for this guidance.
 
 ## Research library
 
@@ -147,18 +174,20 @@ and the [production workflow](skills/rodexbot/references/production-workflow.md)
 covers handoffs for larger builds.
 
 For version-sensitive Roblox APIs, limits, and policies, use `rodexbot-research` and
-verify the current official Creator Documentation.
+verify the current official Creator Documentation. The [claims registry](docs/claims/claims.json)
+records which facts were checked, against which source, and when.
 
-Run these checks from the plugin directory:
+Run the quick checks from the plugin directory:
 
 ```sh
-python3 -m unittest discover -v
+python3 -m unittest discover -s tests
 python3 scripts/validate_plugin.py
-git diff --check
+python3 scripts/check_claims.py check
+python3 scripts/qa.py all        # needs the Luau toolchain; see docs/VALIDATION.md
 ```
 
-These checks validate the plugin's structure and documentation. They do not run
-a Roblox game. See the [skill application scenarios](tests/skill_scenarios.md)
-and [verification record](docs/rodexbot-verification.md) for additional evidence.
+[VALIDATION.md](docs/VALIDATION.md) explains what each check proves, how to
+install the pinned tools, and how to run the benchmark and routing evaluations.
+Older manual reviews are kept in the [historical records](docs/history/verification-records.md).
 
 </details>

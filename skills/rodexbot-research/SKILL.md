@@ -16,6 +16,7 @@ knowledge library. Report what the source establishes and what remains unknown.
 | Task-to-document navigation | [Development map](references/docs/references/development-map.md) |
 | Diagnostic evidence | [Debugging playbook](references/docs/references/debugging-playbook.md) |
 | Current topics, status and refresh procedure | [Platform knowledge map](references/current-platform.md) |
+| Which claims are verified, when, and against which source | [Claims registry](../../docs/claims/claims.json) (`python3 scripts/check_claims.py check`) |
 | Dated workspace observations and case-study provenance | [Workspace findings](../../docs/research/workspace-findings.md) and [production evidence](../../docs/production-guide.md) |
 
 ## Workflow

@@ -15,7 +15,9 @@ local function catalog(count)
 	for index = 1, count do
 		items[index] = {
 			id = "item" .. index,
-			name = if index == 1 then "Legendary Sword of the Extremely Long Name That Never Ends" else "Item " .. index,
+			name = if index == 1
+				then "Legendary Sword of the Extremely Long Name That Never Ends"
+				else "Item " .. index,
 			price = index * 10,
 		}
 	end

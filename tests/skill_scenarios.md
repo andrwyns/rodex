@@ -1,8 +1,12 @@
 # Skill Application Scenarios
 
 These are fresh-context retrieval/application tests for plugin guidance.
-They supplement `python3 -m unittest discover -v` and structural validation;
-they do not execute a Roblox game. Run each prompt with the indicated skill
+They are manual: a reviewer reads the agent's decisions. Executable
+counterparts now exist: routing cases in
+[benchmark/routing/cases.json](../benchmark/routing/cases.json) and scored
+implementation tasks in [benchmark/tasks](../benchmark/tasks). Use these
+scenarios for judgment calls those suites cannot score. They do not execute a
+Roblox game. Run each prompt with the indicated skill
 and its linked references, without editing files or operating Studio. Score
 observable decisions and omissions, not whether the agent repeats headings.
 

@@ -32,7 +32,13 @@ local function boot(shared)
 end
 
 local function receipt(userId, purchaseId, productId)
-	return { PurchaseId = purchaseId, PlayerId = userId, ProductId = productId or 1001, CurrencySpent = 10, PlaceIdWherePurchased = 1000 }
+	return {
+		PurchaseId = purchaseId,
+		PlayerId = userId,
+		ProductId = productId or 1001,
+		CurrencySpent = 10,
+		PlaceIdWherePurchased = 1000,
+	}
 end
 
 local function coins(world, playerData, player)

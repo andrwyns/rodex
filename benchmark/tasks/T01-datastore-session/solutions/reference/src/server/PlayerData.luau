@@ -5,7 +5,12 @@ local PlayerDataStore = require(script.Parent.PlayerDataStore)
 local PlayerData = {}
 PlayerData.__index = PlayerData
 
-function PlayerData.new(options: { storeName: string, template: { [string]: any }, lockExpiry: number?, autosaveInterval: number? })
+function PlayerData.new(options: {
+	storeName: string,
+	template: { [string]: any },
+	lockExpiry: number?,
+	autosaveInterval: number?,
+})
 	local store = PlayerDataStore.new({
 		storeName = options.storeName,
 		template = options.template,

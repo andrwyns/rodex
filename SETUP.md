@@ -104,18 +104,37 @@ for mixed requests, or choose one of its seven specialist roles.
 - Dated official documentation, community techniques and observable UI examples.
 - Separate static inspection, actual gameplay, device measurements and release evidence.
 
+## Install in Claude Code
+
+The repository is also a Claude Code plugin and a single-plugin marketplace
+(`.claude-plugin/`). Both reuse the same `skills/` folder.
+
+```text
+/plugin install rodexbot --marketplace andrwyns/rodexbot
+```
+
+Or, in two steps: `/plugin marketplace add andrwyns/rodexbot`, then
+`/plugin install rodexbot@rodexbot`. To try a local checkout without
+installing, run `claude --plugin-dir /path/to/rodexbot`. Disable older copies
+so the same skills are not loaded twice.
+
 ## Validate local changes
 
 From plugin root, run:
 
 ```bash
-python3 -m unittest -v tests/test_validate_plugin.py
+python3 -m unittest discover -s tests
 python3 scripts/validate_plugin.py
-python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+python3 scripts/check_claims.py check
 git diff --check
 ```
 
-These checks validate plugin structure and documentation links. They do not run Roblox Studio; use Studio `Server & Clients`, Device Emulator, profilers, and representative devices for runtime verification.
+These checks validate plugin structure, documentation links, the repository's
+tools and the freshness of recorded platform facts. To lint, type-check and
+test the Luau reference modules, install the pinned toolchain and run
+`python3 scripts/qa.py all`. See [docs/VALIDATION.md](docs/VALIDATION.md). None
+of these checks run Roblox Studio. Use Studio `Server & Clients`, Device
+Emulator, profilers and representative devices for runtime verification.
 
 ## What to edit first
 

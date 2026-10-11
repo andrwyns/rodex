@@ -103,19 +103,16 @@ function ShopUI.mount(playerGui: Instance, options: Options)
 		buy.Text = "Buy"
 		buy.Parent = card
 		buttons[item.id] = buy
-		table.insert(
-			connections,
-			(buy.Activated:Connect(function()
-				if pending[item.id] then
-					return
-				end
-				pending[item.id] = true
-				buy.Active = false
-				buy.AutoButtonColor = false
-				buy.Text = "..."
-				options.onPurchase(item.id)
-			end))
-		)
+		table.insert(connections, (buy.Activated:Connect(function()
+			if pending[item.id] then
+				return
+			end
+			pending[item.id] = true
+			buy.Active = false
+			buy.AutoButtonColor = false
+			buy.Text = "..."
+			options.onPurchase(item.id)
+		end)))
 	end
 
 	local handle = {}

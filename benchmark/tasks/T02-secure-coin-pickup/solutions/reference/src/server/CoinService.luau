@@ -65,19 +65,13 @@ function CoinService._collect(self: any, player: Player, coin: any)
 end
 
 function CoinService.start(self: any)
-	table.insert(
-		self._connections,
-		(self._options.remote.OnServerEvent:Connect(function(player: Player, coin: any)
-			self:_collect(player, coin)
-		end))
-	)
-	table.insert(
-		self._connections,
-		(Players.PlayerRemoving:Connect(function(player: Player)
-			self._balances[player] = nil
-			self._limiter:remove(player)
-		end))
-	)
+	table.insert(self._connections, (self._options.remote.OnServerEvent:Connect(function(player: Player, coin: any)
+		self:_collect(player, coin)
+	end)))
+	table.insert(self._connections, (Players.PlayerRemoving:Connect(function(player: Player)
+		self._balances[player] = nil
+		self._limiter:remove(player)
+	end)))
 end
 
 function CoinService.destroy(self: any)

@@ -1,6 +1,6 @@
 # Benchmark check validation
 
-Generated 2026-10-11T03:16:22+00:00 at commit `3fb0a00963`. Machine scores (0-1) of stored solutions; this shows the hidden checks discriminate, not that any agent is good.
+Generated 2026-10-11T03:27:44+00:00 at commit `4ebf24ac2d`. Machine scores (0-1) of stored solutions; this shows the hidden checks discriminate, not that any agent is good.
 
 | Task | Reference | Naive | Unchanged fixture | Naive fails |
 |---|---:|---:|---:|---|

@@ -231,5 +231,41 @@ class ValidatePluginTests(unittest.TestCase):
         self.assertTrue(any("duplicate skill description" in error for error in errors))
 
 
+class ClaudeManifestTests(unittest.TestCase):
+    make_valid_root = ValidatePluginTests.make_valid_root
+
+    def add_claude(self, root, **overrides):
+        manifest = {"name": "roblox-dev-toolkit", "version": "1.2.0"}
+        manifest.update(overrides)
+        (root / ".claude-plugin").mkdir(exist_ok=True)
+        (root / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    def test_matching_claude_manifest_is_valid(self):
+        root = self.make_valid_root()
+        self.add_claude(root)
+        (root / ".claude-plugin" / "marketplace.json").write_text(
+            json.dumps({"name": "m", "owner": {"name": "o"}, "plugins": [{"name": "roblox-dev-toolkit", "source": "./"}]}),
+            encoding="utf-8",
+        )
+        self.assertEqual(validate_plugin(root), [])
+
+    def test_claude_manifest_version_must_match_codex(self):
+        root = self.make_valid_root()
+        self.add_claude(root, version="9.9.9")
+        self.assertTrue(any("version" in error for error in validate_plugin(root)))
+
+    def test_marketplace_source_must_be_plugin_root(self):
+        root = self.make_valid_root()
+        self.add_claude(root)
+        (root / ".claude-plugin" / "marketplace.json").write_text(
+            json.dumps({"name": "m", "owner": {"name": "o"}, "plugins": [{"name": "roblox-dev-toolkit", "source": "./elsewhere"}]}),
+            encoding="utf-8",
+        )
+        self.assertTrue(any("source" in error for error in validate_plugin(root)))
+
+    def test_repository_plugin_validates(self):
+        self.assertEqual(validate_plugin(ROOT), [])
+
+
 if __name__ == "__main__":
     unittest.main()
