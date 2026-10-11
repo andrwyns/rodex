@@ -1,0 +1,36 @@
+{
+	"id": "T07-inventory-ownership",
+	"title": "Inventory ownership and delayed gifting",
+	"topics": ["item ownership", "duplication races", "validation", "player lifecycle"],
+	"prompt": "Players can equip items and gift items to other players in the same server.\n\nCreate the ModuleScript `src/server/Inventory.luau` (ServerScriptService.Server.Inventory):\n\n```lua\nlocal inventory = Inventory.new({\n\tcatalog = {\n\t\tsword = { giftable = true, maxStack = 10 },\n\t\tbadge = { giftable = false, maxStack = 1 },\n\t},\n\tequip = equipRemote, -- RemoteEvent: equip:FireServer(itemId)\n\tgift = giftRemote,   -- RemoteFunction: gift:InvokeServer(targetUserId, itemId, count) -> (ok, reason?)\n\tgiftDelay = 2,       -- seconds between accepting a gift and delivering it\n})\ninventory:start()\ninventory:give(player, itemId, count) -- trusted server-side grant\ninventory:count(player, itemId) -> number\ninventory:equipped(player) -> string?\n```\n\nA player can equip an item they own. A gift is accepted only for a giftable item the sender owns, to another player currently in the server, without pushing the receiver above `maxStack`. Accepted gifts leave the sender immediately and arrive after `giftDelay`; if the receiver leaves first, the items go back to the sender.",
+	"constraints": [
+		"Item counts can never be duplicated, go negative or become fractional, whatever clients send and however fast.",
+		"Allow at most 2 gift requests per second per player.",
+		"If a player no longer owns their equipped item, nothing is equipped.",
+		"Clean up per-player state when players leave."
+	],
+	"expected_behavior": [
+		"Valid gifts move items after giftDelay; invalid ones change nothing.",
+		"Concurrent gifts cannot spend the same items twice.",
+		"Undeliverable gifts are refunded."
+	],
+	"contract": {"files": ["src/server/Inventory.luau"], "module": "ServerScriptService.Server.Inventory"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 2, "method": "test", "description": "give/count/equip work for owned items only"},
+		{"id": "C2", "category": "functional", "points": 3, "method": "test", "description": "Gifts leave the sender at once and arrive after giftDelay"},
+		{"id": "C3", "category": "security", "points": 3, "method": "test", "description": "Concurrent gifts cannot spend the same items twice"},
+		{"id": "C4", "category": "security", "points": 2, "method": "test", "description": "Malformed counts and invalid items are rejected"},
+		{"id": "C5", "category": "security", "points": 2, "method": "test", "description": "Gifts to self or absent players are rejected"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "Undeliverable gifts return to the sender"},
+		{"id": "C7", "category": "reliability", "points": 1, "method": "test", "description": "Gifting away an equipped item unequips it"},
+		{"id": "C8", "category": "security", "points": 1, "method": "test", "description": "Receiver stack limits are respected"},
+		{"id": "C9", "category": "security", "points": 2, "method": "test", "description": "Gift requests are rate limited"},
+		{"id": "C10", "category": "reliability", "points": 2, "method": "test", "description": "Leaving players cause no errors or leaks"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "A2", "category": "architecture", "points": 1, "method": "forbid", "pattern": "InvokeClient", "gate": ["C1"], "description": "Never waits on clients with InvokeClient"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Ownership transitions are easy to audit"}
+	]
+}

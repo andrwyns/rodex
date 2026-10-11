@@ -1,0 +1,34 @@
+{
+	"id": "T10-character-lifecycle",
+	"title": "Status effects across respawns, deaths and leaves",
+	"topics": ["character lifecycle", "respawn", "connection cleanup", "memory leaks", "stale references"],
+	"prompt": "Add timed status effects to player characters.\n\nCreate the ModuleScript `src/server/Effects.luau` (ServerScriptService.Server.Effects):\n\n```lua\nlocal effects = Effects.new()\neffects:start()\neffects:apply(player, \"Burning\", seconds) -> boolean\neffects:apply(player, \"Haste\", seconds) -> boolean\neffects:active(player) -> { string } -- names of the player's active effects\n```\n\n- Burning deals 5 damage every second while active and shows a `Fire` instance parented to the character's HumanoidRootPart.\n- Haste sets the Humanoid's WalkSpeed to 24 while active and restores the previous speed afterwards.\n- Applying an active effect again restarts its duration; it never stacks.\n- Effects belong to the current character: death or respawn ends them, and the next character starts clean.",
+	"constraints": [
+		"Players may already have characters when start() is called.",
+		"Nothing (threads, connections, instances, per-player tables) may outlive the character or player it belongs to.",
+		"Invalid effect names or durations return false without errors.",
+		"Use only Roblox engine APIs."
+	],
+	"expected_behavior": [
+		"Burning damages 5/s for its duration; Haste changes WalkSpeed and restores it.",
+		"Death, respawn and leaving end effects cleanly."
+	],
+	"contract": {"files": ["src/server/Effects.luau"], "module": "ServerScriptService.Server.Effects"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "Burning deals 5 damage per second and shows Fire while active"},
+		{"id": "C2", "category": "functional", "points": 2, "method": "test", "description": "Haste raises WalkSpeed and restores it"},
+		{"id": "C3", "category": "functional", "points": 2, "method": "test", "description": "Reapplying refreshes duration without stacking"},
+		{"id": "C4", "category": "reliability", "points": 2, "method": "test", "description": "Death ends effects and removes visuals"},
+		{"id": "C5", "category": "reliability", "points": 2, "method": "test", "description": "Respawned characters start clean and can receive effects"},
+		{"id": "C6", "category": "reliability", "points": 1, "method": "test", "description": "Players present before start() are handled"},
+		{"id": "C7", "category": "performance", "points": 3, "method": "test", "description": "No connections or threads leak across respawns and leaves"},
+		{"id": "C8", "category": "reliability", "points": 1, "method": "test", "description": "A character destroyed mid-effect causes no errors"},
+		{"id": "C9", "category": "security", "points": 2, "method": "test", "description": "Invalid effects and durations are rejected"},
+		{"id": "C10", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Lifetime ownership of each effect is obvious"}
+	]
+}

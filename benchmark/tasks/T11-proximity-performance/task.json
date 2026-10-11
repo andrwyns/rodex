@@ -1,0 +1,32 @@
+{
+	"id": "T11-proximity-performance",
+	"title": "Healing pads that scale to full servers",
+	"topics": ["performance", "spatial queries", "update frequency", "cleanup"],
+	"prompt": "The map has hundreds of healing pads (BaseParts in a Folder). Players standing near any pad heal over time.\n\nCreate the ModuleScript `src/server/HealingPads.luau` (ServerScriptService.Server.HealingPads):\n\n```lua\nlocal pads = HealingPads.new({\n\tpads = workspace.HealingPads, -- Folder of BaseParts; pads can be added or removed at runtime\n\tradius = 15,                  -- studs from the pad's position to the HumanoidRootPart\n\tamount = 5,                   -- health per tick\n\tinterval = 0.2,               -- seconds per tick\n})\npads:start()\npads:stop()\n```\n\nEach tick, every living character within `radius` of at least one pad gains `amount` health (once per tick, never above MaxHealth). Servers hold 50 players and the map has 300 pads.",
+	"constraints": [
+		"Server CPU is shared with everything else in the game: keep per-frame and per-tick work small.",
+		"stop() ends all work and disconnects everything start() connected.",
+		"Use only Roblox engine APIs."
+	],
+	"expected_behavior": [
+		"Players near pads heal at the configured rate; others do not.",
+		"Runtime pad changes take effect.",
+		"Cost stays far below a per-frame scan of every player against every pad."
+	],
+	"contract": {"files": ["src/server/HealingPads.luau"], "module": "ServerScriptService.Server.HealingPads"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "Heals nearby players at the configured rate only"},
+		{"id": "C2", "category": "functional", "points": 1, "method": "test", "description": "Heals once per tick near several pads"},
+		{"id": "C3", "category": "reliability", "points": 2, "method": "test", "description": "Never exceeds MaxHealth or heals the dead"},
+		{"id": "C4", "category": "performance", "points": 4, "method": "test", "description": "CPU cost at 50 players x 300 pads is at most 35% of a per-frame scan"},
+		{"id": "C5", "category": "functional", "points": 2, "method": "test", "description": "Pads added or removed at runtime take effect"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "stop() ends healing and disconnects everything"},
+		{"id": "C7", "category": "reliability", "points": 1, "method": "test", "description": "Respawns and leaving players cause no errors"},
+		{"id": "C8", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "The performance strategy is explained and justified"}
+	]
+}

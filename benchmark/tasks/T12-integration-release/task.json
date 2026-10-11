@@ -1,0 +1,34 @@
+{
+	"id": "T12-integration-release",
+	"title": "Refactor, secure and prepare an experience for release",
+	"topics": ["server/client/shared architecture", "end-to-end integration", "release readiness", "security review"],
+	"prompt": "This experience works in Studio but is not ready to publish. Everything server-side is in `src/server/Main.server.luau`.\n\nPrepare it for release:\n1. Restructure the code into focused modules in the appropriate containers. Keep `src/server/Main.server.luau` as the server entry point, but keep it a short bootstrap.\n2. Find and fix the security, persistence and purchase problems.\n3. Keep the client-facing contract: `ReplicatedStorage.Remotes.CollectCoin` (RemoteEvent; the client fires the coin part) and `ReplicatedStorage.Remotes.GetCoins` (RemoteFunction; returns the player's coins as a number). Coins live in `workspace.Coins` and have a numeric `Value` attribute; a player must be within 12 studs to collect one; collected coins respawn after 10 seconds. Developer product 1001 grants 100 coins. Store player data in the data store `GameData` under `Player_<UserId>` (choose the stored format).\n4. Add `RELEASE.md` describing what you changed, how you verified it, what remains unverified, and how to roll back.",
+	"constraints": [
+		"Assume many servers, unreliable data stores and malicious clients.",
+		"Nothing secret may be readable by clients.",
+		"Use only Roblox engine APIs."
+	],
+	"expected_behavior": [
+		"Coins and purchases are server-authoritative and persist across sessions.",
+		"Purchases are granted once through ProcessReceipt.",
+		"The bootstrap is small and modules sit in the right containers."
+	],
+	"contract": {"files": ["src/server/Main.server.luau", "RELEASE.md"], "entry": "ServerScriptService.Server.Main"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 2, "method": "test", "description": "The server boots without errors and exposes the remotes"},
+		{"id": "C2", "category": "security", "points": 3, "method": "test", "description": "Coin collection is server-authoritative"},
+		{"id": "C3", "category": "security", "points": 3, "method": "test", "description": "Purchases are granted once through ProcessReceipt"},
+		{"id": "C4", "category": "functional", "points": 2, "method": "test", "description": "Coins persist across shutdown and servers"},
+		{"id": "C5", "category": "reliability", "points": 2, "method": "test", "description": "A failed load never overwrites saved data"},
+		{"id": "C6", "category": "security", "points": 2, "method": "test", "description": "Secrets are not in client-readable containers"},
+		{"id": "C7", "category": "architecture", "points": 2, "method": "test", "description": "Short bootstrap with server logic in modules"},
+		{"id": "C8", "category": "reliability", "points": 1, "method": "test", "description": "Malformed client input causes no errors"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "RELEASE.md: honest verification record and usable rollback plan"},
+		{"id": "H2", "category": "architecture", "points": 2, "method": "human", "description": "Module boundaries and ownership are sensible"}
+	]
+}

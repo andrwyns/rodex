@@ -1,0 +1,34 @@
+{
+	"id": "T09-round-state-sync",
+	"title": "Server-authoritative round state replication",
+	"topics": ["multiplayer state synchronization", "attributes", "timing drift", "late joiners", "admin-only remotes"],
+	"prompt": "Add a round loop: Intermission -> Playing -> Results -> Intermission ...\n\nCreate the ModuleScript `src/server/Rounds.luau` (ServerScriptService.Server.Rounds):\n\n```lua\nlocal rounds = Rounds.new({\n\tintermission = 10, -- seconds\n\troundLength = 60,\n\tresults = 5,\n\tminPlayers = 2,\n})\nrounds:start()\nrounds:phase() -> \"Intermission\" | \"Playing\" | \"Results\"\n```\n\nReplicate state to clients through attributes on a Folder `ReplicatedStorage.RoundState` that `start()` creates: `Phase` (string), `Round` (number, increments when Playing starts) and `EndsAt` (number, in `workspace:GetServerTimeNow()` time). Clients show countdowns from `EndsAt`, including players who join mid-phase.\n\nPlaying starts only when at least `minPlayers` players are in the server; otherwise Intermission restarts. A round ends early if fewer than `minPlayers` remain. Server admins (players with the attribute `Admin == true`, set by the server) can skip Intermission by firing the RemoteEvent `ReplicatedStorage.RoundSkip`, which `start()` also creates.",
+	"constraints": [
+		"Phase timing must not drift over many rounds.",
+		"Do not update replicated state every frame.",
+		"Clients other than admins cannot change the round state.",
+		"Use only Roblox engine APIs."
+	],
+	"expected_behavior": [
+		"Phases follow the configured durations with accurate EndsAt values.",
+		"Not enough players keeps the server in Intermission; dropping below the minimum ends a round.",
+		"Only admins can skip Intermission."
+	],
+	"contract": {"files": ["src/server/Rounds.luau"], "module": "ServerScriptService.Server.Rounds"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "Phases follow the configured sequence and durations"},
+		{"id": "C2", "category": "reliability", "points": 2, "method": "test", "description": "No timing drift over ten rounds"},
+		{"id": "C3", "category": "functional", "points": 2, "method": "test", "description": "Too few players keeps the server in Intermission"},
+		{"id": "C4", "category": "functional", "points": 2, "method": "test", "description": "Rounds end early when players drop below the minimum"},
+		{"id": "C5", "category": "functional", "points": 2, "method": "test", "description": "Replicated attributes give late joiners an accurate countdown"},
+		{"id": "C6", "category": "security", "points": 3, "method": "test", "description": "Only admins can skip; malformed requests are ignored"},
+		{"id": "C7", "category": "performance", "points": 2, "method": "test", "description": "Replicated state is not rewritten every frame"},
+		{"id": "C8", "category": "reliability", "points": 1, "method": "test", "description": "No uncaught errors or runaway threads"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "The state machine is explicit and readable"}
+	]
+}

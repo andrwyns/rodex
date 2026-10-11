@@ -1,0 +1,6 @@
+{"description": "Refactor onto the Rodexbot reference modules.", "copy": {
+	"src/server/PlayerDataStore.luau": "roblox/src/server/PlayerDataStore.luau",
+	"src/server/PurchaseService.luau": "roblox/src/server/PurchaseService.luau",
+	"src/shared/Validate.luau": "roblox/src/shared/Validate.luau",
+	"src/shared/RateLimiter.luau": "roblox/src/shared/RateLimiter.luau"
+}}

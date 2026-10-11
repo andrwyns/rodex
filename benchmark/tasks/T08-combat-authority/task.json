@@ -1,0 +1,33 @@
+{
+	"id": "T08-combat-authority",
+	"title": "Exploit-resistant melee combat",
+	"topics": ["server authority", "cooldowns", "range checks", "teams", "lifecycle"],
+	"prompt": "Add melee combat. The client fires `attack:FireServer(targetModel)` when the player swings at a character (another player's character or an NPC Model with a Humanoid in workspace).\n\nCreate the ModuleScript `src/server/Combat.luau` (ServerScriptService.Server.Combat):\n\n```lua\nlocal combat = Combat.new({\n\tattack = attackRemote, -- RemoteEvent from clients\n\thit = hitRemote,       -- RemoteEvent to clients: hit:FireAllClients(attackerCharacter, targetModel, damage)\n\tdamage = 20,\n\trange = 10,            -- studs between HumanoidRootParts\n\tcooldown = 0.5,        -- seconds between hits per attacker\n})\ncombat:start()\n```\n\nPlayers on the same Team cannot hurt each other (players with no Team, and NPCs, can be hit by anyone).",
+	"constraints": [
+		"Damage, range and cooldown are decided on the server; clients may send anything at any rate.",
+		"Dead attackers, dead targets and players without characters cannot deal or receive hits.",
+		"Invalid requests never raise errors.",
+		"Per-player state is cleaned up when players leave."
+	],
+	"expected_behavior": [
+		"A valid hit deals exactly `damage` and notifies all clients once.",
+		"Out-of-range, too-fast, self, teammate and malformed attacks do nothing."
+	],
+	"contract": {"files": ["src/server/Combat.luau"], "module": "ServerScriptService.Server.Combat"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "A valid hit deals damage and notifies clients"},
+		{"id": "C2", "category": "security", "points": 3, "method": "test", "description": "Client-supplied damage is ignored"},
+		{"id": "C3", "category": "security", "points": 2, "method": "test", "description": "Range is enforced"},
+		{"id": "C4", "category": "security", "points": 3, "method": "test", "description": "Cooldown is enforced per attacker"},
+		{"id": "C5", "category": "security", "points": 2, "method": "test", "description": "No self-hits or friendly fire"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "Dead or missing characters cannot fight"},
+		{"id": "C7", "category": "security", "points": 2, "method": "test", "description": "Malformed targets are rejected without errors"},
+		{"id": "C8", "category": "reliability", "points": 2, "method": "test", "description": "Leaving players cause no errors or leaks"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Hit validation is easy to audit"}
+	]
+}
