@@ -1,6 +1,6 @@
 ---
 name: rodexbot-design
-description: Use when deciding what a Roblox game offers players: concept, audience, core loop, onboarding, progression, monetization and pricing, analytics metrics, launches and live events.
+description: Use when deciding what a Roblox game should be: concept, target audience, core loop, onboarding, progression, monetization and pricing, analytics metrics, launches and live events.
 ---
 
 # Rodexbot Design

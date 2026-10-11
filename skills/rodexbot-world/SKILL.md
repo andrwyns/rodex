@@ -1,6 +1,6 @@
 ---
 name: rodexbot-world
-description: Use when building or planning Roblox 3D spaces: maps, terrain, rooms and interiors, traversal routes, collision geometry, props, level layout and environmental storytelling.
+description: Use when building or planning Roblox 3D spaces: maps, terrain, rooms and interiors, traversal routes, collision geometry, props, level blockouts and environmental storytelling.
 ---
 
 # Rodexbot World
