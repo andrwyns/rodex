@@ -1,0 +1,5 @@
+std = "roblox"
+
+[lints]
+# Roblox-specific deprecated globals (wait, spawn, delay) are reported by the std.
+shadowing = "allow"

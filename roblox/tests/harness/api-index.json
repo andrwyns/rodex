@@ -1,0 +1,4512 @@
+{
+ "classes": {
+  "Accessory": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AccessoryType": []
+   },
+   "service": false,
+   "superclass": "Accoutrement"
+  },
+  "Accoutrement": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AttachmentForward": [
+     "Hidden"
+    ],
+    "AttachmentPoint": [],
+    "AttachmentPos": [
+     "Hidden"
+    ],
+    "AttachmentRight": [
+     "Hidden"
+    ],
+    "AttachmentUp": [
+     "Hidden"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Animation": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AnimationContent": [],
+    "AnimationId": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "AnimationTrack": {
+   "callbacks": {},
+   "events": {
+    "DidLoop": [],
+    "Ended": [],
+    "KeyframeReached": [],
+    "ParameterChanged": [],
+    "Stopped": []
+   },
+   "functions": {
+    "AdjustSpeed": [],
+    "AdjustWeight": [],
+    "GetDebugData": [],
+    "GetMarkerReachedSignal": [],
+    "GetParameter": [],
+    "GetParameterDefaults": [],
+    "GetTargetInstance": [],
+    "GetTargetNames": [],
+    "GetTimeOfKeyframe": [],
+    "Play": [],
+    "ResetGraph": [],
+    "SetParameter": [],
+    "SetTargetInstance": [],
+    "Stop": [],
+    "UpdateGraphNodeDefinition": [],
+    "UpdateGraphNodeProperty": []
+   },
+   "properties": {
+    "Animation": [],
+    "IsPlaying": [],
+    "Length": [],
+    "Looped": [],
+    "Priority": [],
+    "Speed": [],
+    "TimePosition": [],
+    "WeightCurrent": [],
+    "WeightTarget": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Animator": {
+   "callbacks": {},
+   "events": {
+    "AnimationPlayed": [],
+    "AnimationPlayedCoreScript": [],
+    "AnimationStreamTrackPlayed": []
+   },
+   "functions": {
+    "ApplyJointVelocities": [],
+    "GetPlayingAnimationTracks": [],
+    "GetPlayingAnimationTracksCoreScript": [],
+    "GetTrackByAnimationId": [],
+    "LoadAnimation": [],
+    "LoadAnimationCoreScript": [],
+    "LoadStreamAnimation": [],
+    "LoadStreamAnimationForSelfieView_deprecated": [],
+    "LoadStreamAnimationV2": [],
+    "RegisterEvaluationParallelCallback": [],
+    "StepAnimations": [],
+    "StepAnimationsInternal": [],
+    "SynchronizeWith": []
+   },
+   "properties": {
+    "EvaluationThrottled": [],
+    "PreferLodEnabled": [],
+    "RootMotion": [
+     "NotBrowsable"
+    ],
+    "RootMotionWeight": [
+     "NotBrowsable"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Attachment": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetAxis": [
+     "Deprecated"
+    ],
+    "GetConstraints": [],
+    "GetSecondaryAxis": [
+     "Deprecated"
+    ],
+    "SetAxis": [
+     "Deprecated"
+    ],
+    "SetSecondaryAxis": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "Axis": [],
+    "CFrame": [],
+    "Orientation": [
+     "Hidden"
+    ],
+    "Position": [
+     "Hidden"
+    ],
+    "Rotation": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "SecondaryAxis": [],
+    "Visible": [],
+    "WorldAxis": [],
+    "WorldCFrame": [],
+    "WorldOrientation": [
+     "Hidden"
+    ],
+    "WorldPosition": [
+     "Hidden"
+    ],
+    "WorldRotation": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "WorldSecondaryAxis": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Backpack": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "BackpackItem": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "TextureContent": [],
+    "TextureId": []
+   },
+   "service": false,
+   "superclass": "Model"
+  },
+  "BadgeService": {
+   "callbacks": {},
+   "events": {
+    "BadgeAwarded": [],
+    "OnBadgeAwarded": []
+   },
+   "functions": {
+    "AwardBadge": [
+     "Yields",
+     "Deprecated"
+    ],
+    "AwardBadgeAsync": [
+     "Yields"
+    ],
+    "CheckUserBadgesAsync": [
+     "Yields"
+    ],
+    "GetBadgeInfoAsync": [
+     "Yields"
+    ],
+    "GetUserBadgesAsync": [
+     "Yields"
+    ],
+    "IsDisabled": [
+     "Yields",
+     "Deprecated"
+    ],
+    "IsLegal": [
+     "Yields",
+     "Deprecated"
+    ],
+    "UserHasBadge": [
+     "Yields",
+     "Deprecated"
+    ],
+    "UserHasBadgeAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "BasePart": {
+   "callbacks": {},
+   "events": {
+    "LocalSimulationTouched": [
+     "Deprecated"
+    ],
+    "OutfitChanged": [
+     "Deprecated"
+    ],
+    "StoppedTouching": [
+     "Deprecated"
+    ],
+    "TouchEnded": [],
+    "Touched": []
+   },
+   "functions": {
+    "AngularAccelerationToTorque": [],
+    "ApplyAngularImpulse": [],
+    "ApplyImpulse": [],
+    "ApplyImpulseAtPosition": [],
+    "BindToCollisionSummaries": [],
+    "BreakJoints": [
+     "Deprecated"
+    ],
+    "CanCollideWith": [],
+    "CanSetNetworkOwnership": [],
+    "GetClosestPointOnSurface": [],
+    "GetConnectedParts": [],
+    "GetJoints": [],
+    "GetMass": [],
+    "GetNetworkOwner": [],
+    "GetNetworkOwnershipAuto": [],
+    "GetNoCollisionConstraints": [],
+    "GetPhysicsCost": [],
+    "GetRenderCFrame": [
+     "Deprecated"
+    ],
+    "GetRootPart": [
+     "Deprecated"
+    ],
+    "GetTouchingParts": [],
+    "GetVelocityAtPosition": [],
+    "IntersectAsync": [
+     "Yields"
+    ],
+    "IsGrounded": [],
+    "MakeJoints": [
+     "Deprecated"
+    ],
+    "Resize": [],
+    "SetNetworkOwner": [],
+    "SetNetworkOwnershipAuto": [],
+    "SubtractAsync": [
+     "Yields"
+    ],
+    "TorqueToAngularAcceleration": [],
+    "UnionAsync": [
+     "Yields"
+    ],
+    "breakJoints": [
+     "Deprecated"
+    ],
+    "getMass": [
+     "Deprecated"
+    ],
+    "makeJoints": [
+     "Deprecated"
+    ],
+    "resize": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "Anchored": [],
+    "AssemblyAngularVelocity": [],
+    "AssemblyCenterOfMass": [],
+    "AssemblyLinearVelocity": [],
+    "AssemblyMass": [],
+    "AssemblyRootPart": [],
+    "AudioCanCollide": [],
+    "BackParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BackParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BackSurface": [],
+    "BackSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BottomParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BottomParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BottomSurface": [],
+    "BottomSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BrickColor": [],
+    "CFrame": [],
+    "CanCollide": [],
+    "CanQuery": [],
+    "CanTouch": [],
+    "CastShadow": [],
+    "CenterOfMass": [],
+    "CollisionGroup": [],
+    "CollisionGroupId": [
+     "Deprecated"
+    ],
+    "Color": [],
+    "CurrentPhysicalProperties": [],
+    "CustomPhysicalProperties": [],
+    "Elasticity": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "EnableFluidForces": [],
+    "ExtentsCFrame": [],
+    "ExtentsSize": [],
+    "Friction": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "FrontParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "FrontParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "FrontSurface": [],
+    "FrontSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "LeftParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "LeftParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "LeftSurface": [],
+    "LeftSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "LocalTransparencyModifier": [
+     "Hidden"
+    ],
+    "Locked": [],
+    "Mass": [],
+    "Massless": [],
+    "Material": [],
+    "MaterialVariant": [],
+    "Orientation": [
+     "Hidden"
+    ],
+    "PivotOffset": [],
+    "Position": [
+     "Hidden"
+    ],
+    "ReceiveAge": [
+     "Hidden"
+    ],
+    "Reflectance": [],
+    "ResizeIncrement": [],
+    "ResizeableFaces": [],
+    "RightParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "RightParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "RightSurface": [],
+    "RightSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "RootPriority": [],
+    "RotVelocity": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "Rotation": [],
+    "Size": [],
+    "SpecificGravity": [
+     "Deprecated"
+    ],
+    "TopParamA": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "TopParamB": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "TopSurface": [],
+    "TopSurfaceInput": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "Transparency": [],
+    "Velocity": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "brickColor": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "PVInstance"
+  },
+  "BasePlayerGui": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetGuiObjectsAtPosition": [],
+    "GetGuiObjectsInCircle": []
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "BaseRemoteEvent": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "BaseScript": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Disabled": [],
+    "Enabled": [],
+    "LinkedSource": [
+     "Deprecated"
+    ],
+    "RunContext": []
+   },
+   "service": false,
+   "superclass": "LuaSourceContainer"
+  },
+  "BindableEvent": {
+   "callbacks": {},
+   "events": {
+    "Event": []
+   },
+   "functions": {
+    "Fire": []
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "BindableFunction": {
+   "callbacks": {
+    "OnInvoke": []
+   },
+   "events": {},
+   "functions": {
+    "Invoke": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "BoolValue": {
+   "callbacks": {},
+   "events": {
+    "Changed": [],
+    "changed": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "Value": []
+   },
+   "service": false,
+   "superclass": "ValueBase"
+  },
+  "Camera": {
+   "callbacks": {},
+   "events": {
+    "FirstPersonTransition": [],
+    "InterpolationFinished": []
+   },
+   "functions": {
+    "GetLargestCutoffDistance": [
+     "Deprecated"
+    ],
+    "GetPanSpeed": [
+     "Deprecated"
+    ],
+    "GetPartsObscuringTarget": [],
+    "GetRenderCFrame": [],
+    "GetRoll": [],
+    "GetTiltSpeed": [
+     "Deprecated"
+    ],
+    "Interpolate": [
+     "Deprecated"
+    ],
+    "PanUnits": [
+     "Deprecated"
+    ],
+    "ScreenPointToRay": [],
+    "SetCameraPanMode": [
+     "Deprecated"
+    ],
+    "SetImageServerView": [],
+    "SetRoll": [],
+    "TiltUnits": [
+     "Deprecated"
+    ],
+    "ViewportPointToRay": [],
+    "WorldToScreenPoint": [],
+    "WorldToViewportPoint": [],
+    "Zoom": [],
+    "ZoomToExtents": []
+   },
+   "properties": {
+    "CFrame": [],
+    "CameraSubject": [],
+    "CameraType": [],
+    "CoordinateFrame": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "DiagonalFieldOfView": [],
+    "FieldOfView": [],
+    "FieldOfViewMode": [],
+    "Focus": [],
+    "HeadLocked": [],
+    "HeadScale": [],
+    "MaxAxisFieldOfView": [],
+    "NearPlaneZ": [],
+    "OrthographicMode": [],
+    "OrthographicSize": [],
+    "ProjectionType": [],
+    "VRTiltAndRollEnabled": [],
+    "ViewStretch": [],
+    "ViewportSize": [],
+    "focus": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "PVInstance"
+  },
+  "ClickDetector": {
+   "callbacks": {},
+   "events": {
+    "MouseClick": [],
+    "MouseHoverEnter": [],
+    "MouseHoverLeave": [],
+    "RightMouseClick": [],
+    "mouseClick": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "CursorIcon": [],
+    "CursorIconContent": [],
+    "MaxActivationDistance": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "CollectionService": {
+   "callbacks": {},
+   "events": {
+    "ItemAdded": [
+     "Deprecated"
+    ],
+    "ItemRemoved": [
+     "Deprecated"
+    ],
+    "TagAdded": [],
+    "TagRemoved": []
+   },
+   "functions": {
+    "AddTag": [],
+    "CreateCollection": [],
+    "GetAllTags": [],
+    "GetCollection": [
+     "Deprecated"
+    ],
+    "GetInstanceAddedSignal": [],
+    "GetInstanceRemovedSignal": [],
+    "GetTagAddedSignal": [],
+    "GetTagRemovedSignal": [],
+    "GetTagged": [],
+    "GetTags": [],
+    "HasTag": [],
+    "RemoveTag": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Configuration": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "ContextActionService": {
+   "callbacks": {},
+   "events": {
+    "BoundActionAdded": [],
+    "BoundActionChanged": [],
+    "BoundActionRemoved": [],
+    "GetActionButtonEvent": [],
+    "InputContextsChanged": [],
+    "LocalToolEquipped": [],
+    "LocalToolUnequipped": []
+   },
+   "functions": {
+    "BindAction": [],
+    "BindActionAtPriority": [],
+    "BindActionToInputTypes": [
+     "Deprecated"
+    ],
+    "BindActivate": [],
+    "BindCoreAction": [],
+    "BindCoreActionAtPriority": [],
+    "BindCoreActivate": [],
+    "CallFunction": [],
+    "FireActionButtonFoundSignal": [],
+    "GetAllBoundActionInfo": [],
+    "GetAllBoundCoreActionInfo": [],
+    "GetBoundActionInfo": [],
+    "GetBoundCoreActionInfo": [],
+    "GetButton": [
+     "Yields"
+    ],
+    "GetCurrentLocalToolIcon": [],
+    "GetInputContexts": [],
+    "GetInputSchemaKeyCodeTree": [],
+    "SetDescription": [],
+    "SetImage": [],
+    "SetPosition": [],
+    "SetTitle": [],
+    "UnbindAction": [],
+    "UnbindActivate": [],
+    "UnbindAllActions": [],
+    "UnbindCoreAction": [],
+    "UnbindCoreActivate": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "DataModel": {
+   "callbacks": {
+    "OnClose": [
+     "Deprecated"
+    ]
+   },
+   "events": {
+    "AllowedGearTypeChanged": [
+     "Deprecated"
+    ],
+    "GraphicsQualityChangeRequest": [],
+    "ItemChanged": [
+     "Deprecated"
+    ],
+    "Loaded": [],
+    "ScreenshotReady": [],
+    "ScreenshotSavedToAlbum": [],
+    "ServerLifecycleChanged": [],
+    "ServerLowMemoryWarning": [],
+    "ServerRestartScheduled": [],
+    "UniverseMetadataLoaded": []
+   },
+   "functions": {
+    "BindToClose": [],
+    "DefineFastFlag": [],
+    "DefineFastInt": [],
+    "DefineFastString": [],
+    "GetEngineFeature": [],
+    "GetFastFlag": [],
+    "GetFastInt": [],
+    "GetFastString": [],
+    "GetJobsInfo": [],
+    "GetMessage": [
+     "Deprecated"
+    ],
+    "GetObjects": [],
+    "GetObjectsAllOrNone": [],
+    "GetObjectsAsync": [
+     "Yields"
+    ],
+    "GetObjectsList": [],
+    "GetPioneerRootPlaceId": [],
+    "GetPioneerSource": [],
+    "GetPlaySessionId": [],
+    "GetRemoteBuildMode": [
+     "Deprecated"
+    ],
+    "HttpGetAsync": [
+     "Yields"
+    ],
+    "HttpPostAsync": [
+     "Yields"
+    ],
+    "InsertObjectsAndJoinIfLegacyAsync": [
+     "Yields"
+    ],
+    "IsContentLoaded": [],
+    "IsGearTypeAllowed": [
+     "Deprecated"
+    ],
+    "IsLoaded": [],
+    "IsPioneerApp": [],
+    "IsUniverseMetadataLoaded": [],
+    "Load": [],
+    "OpenLogsFolder": [],
+    "OpenScreenshotsFolder": [],
+    "OpenVideosFolder": [],
+    "SavePlace": [
+     "Yields",
+     "Deprecated"
+    ],
+    "SetFastFlagForTesting": [],
+    "SetFastIntForTesting": [],
+    "SetFastStringForTesting": [],
+    "SetFlagVersion": [],
+    "SetIsLoaded": [],
+    "SetPlaceId": [],
+    "SetUniverseId": [],
+    "Shutdown": [],
+    "getGameTime": []
+   },
+   "properties": {
+    "CreatorId": [],
+    "CreatorType": [],
+    "Environment": [],
+    "GameId": [],
+    "GearGenreSetting": [
+     "Deprecated"
+    ],
+    "Genre": [],
+    "IsPioneerBuild": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "IsSFFlagsLoaded": [
+     "Hidden"
+    ],
+    "JobId": [],
+    "MatchmakingType": [],
+    "PioneerSource": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "PlaceId": [],
+    "PlaceVersion": [],
+    "PrivateServerId": [],
+    "PrivateServerOwnerId": [],
+    "RunService": [],
+    "VIPServerId": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "VIPServerOwnerId": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "Workspace": [],
+    "lighting": [
+     "Deprecated"
+    ],
+    "workspace": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "ServiceProvider"
+  },
+  "DataStore": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetVersionAsync": [
+     "Yields"
+    ],
+    "GetVersionAtTimeAsync": [
+     "Yields"
+    ],
+    "ListKeysAsync": [
+     "Yields"
+    ],
+    "ListVersionsAsync": [
+     "Yields"
+    ],
+    "RemoveVersionAsync": [
+     "Yields",
+     "Deprecated"
+    ]
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "GlobalDataStore"
+  },
+  "DataStoreKeyInfo": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetMetadata": [],
+    "GetUserIds": []
+   },
+   "properties": {
+    "CreatedTime": [],
+    "UpdatedTime": [],
+    "Version": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "DataStoreService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetDataStore": [],
+    "GetGlobalDataStore": [],
+    "GetOrderedDataStore": [],
+    "GetRequestBudgetForRequestType": [],
+    "ListDataStoresAsync": [
+     "Yields"
+    ],
+    "SetRateLimitForRequestType": []
+   },
+   "properties": {
+    "AutomaticRetry": [],
+    "LegacyNamingScheme": [
+     "Hidden",
+     "Deprecated"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Debris": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "AddItem": [],
+    "SetLegacyMaxItems": [],
+    "addItem": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "MaxItems": [
+     "Deprecated"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Folder": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "IconTint": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "FormFactorPart": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "FormFactor": [
+     "Deprecated"
+    ],
+    "formFactor": [
+     "Hidden",
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "BasePart"
+  },
+  "Frame": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Style": []
+   },
+   "service": false,
+   "superclass": "GuiObject"
+  },
+  "GlobalDataStore": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "BatchGetAsync": [
+     "Yields"
+    ],
+    "GetAsync": [
+     "Yields"
+    ],
+    "IncrementAsync": [
+     "Yields"
+    ],
+    "OnUpdate": [
+     "Deprecated"
+    ],
+    "RemoveAsync": [
+     "Yields"
+    ],
+    "SetAsync": [
+     "Yields"
+    ],
+    "UpdateAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "GuiBase": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "GuiBase2d": {
+   "callbacks": {},
+   "events": {
+    "SelectionChanged": []
+   },
+   "functions": {},
+   "properties": {
+    "AbsolutePosition": [],
+    "AbsoluteRotation": [],
+    "AbsoluteSize": [],
+    "AutoLocalize": [],
+    "ClippedRect": [
+     "Hidden"
+    ],
+    "IsNotOccluded": [
+     "Hidden"
+    ],
+    "Localize": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "RawRect2D": [
+     "Hidden"
+    ],
+    "RootLocalizationTable": [],
+    "SelectionBehaviorDown": [],
+    "SelectionBehaviorLeft": [],
+    "SelectionBehaviorRight": [],
+    "SelectionBehaviorUp": [],
+    "SelectionGroup": [],
+    "TotalGroupScale": [
+     "Hidden"
+    ]
+   },
+   "service": false,
+   "superclass": "GuiBase"
+  },
+  "GuiButton": {
+   "callbacks": {},
+   "events": {
+    "Activated": [],
+    "MouseButton1Click": [],
+    "MouseButton1Down": [],
+    "MouseButton1Up": [],
+    "MouseButton2Click": [],
+    "MouseButton2Down": [],
+    "MouseButton2Up": [],
+    "SecondaryActivated": []
+   },
+   "functions": {},
+   "properties": {
+    "AutoButtonColor": [],
+    "HoverHapticEffect": [],
+    "Modal": [],
+    "PressHapticEffect": [],
+    "Selected": [],
+    "Style": []
+   },
+   "service": false,
+   "superclass": "GuiObject"
+  },
+  "GuiLabel": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "GuiObject"
+  },
+  "GuiObject": {
+   "callbacks": {},
+   "events": {
+    "DragBegin": [
+     "Deprecated"
+    ],
+    "DragStopped": [
+     "Deprecated"
+    ],
+    "InputBegan": [],
+    "InputChanged": [],
+    "InputEnded": [],
+    "MouseEnter": [],
+    "MouseLeave": [],
+    "MouseMoved": [],
+    "MouseWheelBackward": [],
+    "MouseWheelForward": [],
+    "SelectionGained": [],
+    "SelectionLost": [],
+    "TouchLongPress": [],
+    "TouchPan": [],
+    "TouchPinch": [],
+    "TouchRotate": [],
+    "TouchSwipe": [],
+    "TouchTap": []
+   },
+   "functions": {
+    "TweenPosition": [
+     "Deprecated"
+    ],
+    "TweenPositionInternal": [],
+    "TweenSize": [
+     "Deprecated"
+    ],
+    "TweenSizeAndPosition": [
+     "Deprecated"
+    ],
+    "TweenSizeAndPositionInternal": [],
+    "TweenSizeInternal": []
+   },
+   "properties": {
+    "Active": [],
+    "AnchorPoint": [],
+    "AutomaticSize": [],
+    "BackgroundColor": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BackgroundColor3": [],
+    "BackgroundTransparency": [],
+    "BorderColor": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "BorderColor3": [],
+    "BorderMode": [],
+    "BorderSizePixel": [],
+    "ClipsDescendants": [],
+    "Draggable": [
+     "Deprecated"
+    ],
+    "GuiState": [],
+    "InputSink": [],
+    "Interactable": [],
+    "LayoutOrder": [],
+    "NextSelectionDown": [],
+    "NextSelectionLeft": [],
+    "NextSelectionRight": [],
+    "NextSelectionUp": [],
+    "Position": [],
+    "Rotation": [],
+    "Selectable": [],
+    "SelectionImageObject": [],
+    "SelectionOrder": [],
+    "SelectionRect2D": [
+     "Hidden"
+    ],
+    "Size": [],
+    "SizeConstraint": [],
+    "Transparency": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "Visible": [],
+    "ZIndex": []
+   },
+   "service": false,
+   "superclass": "GuiBase2d"
+  },
+  "GuiService": {
+   "callbacks": {
+    "SendCoreUiNotification": []
+   },
+   "events": {
+    "BrowserWindowClosed": [
+     "Deprecated"
+    ],
+    "CloseInspectMenuRequest": [],
+    "CoreGuiRenderOverflowed": [],
+    "EmotesMenuOpenChanged": [],
+    "ErrorMessageChanged": [
+     "Deprecated"
+    ],
+    "GuiVisibilityChangedSignal": [],
+    "InspectMenuEnabledChangedSignal": [],
+    "InspectPlayerFromHumanoidDescriptionRequest": [],
+    "InspectPlayerFromUserIdWithCtxRequest": [],
+    "KeyPressed": [],
+    "MenuClosed": [],
+    "MenuOpened": [],
+    "NativeClose": [],
+    "NetworkPausedEnabledChanged": [],
+    "Open9SliceEditor": [],
+    "OpenStyleEditor": [],
+    "PurchasePromptShown": [],
+    "SafeZoneOffsetsChanged": [],
+    "ScrollStateChanged": [],
+    "ShowLeaveConfirmation": [],
+    "SpecialKeyPressed": [],
+    "UiMessageChanged": []
+   },
+   "functions": {
+    "AddCenterDialog": [],
+    "AddKey": [],
+    "AddSelectionParent": [
+     "Deprecated"
+    ],
+    "AddSelectionTuple": [
+     "Deprecated"
+    ],
+    "AddSpecialKey": [],
+    "BroadcastNotification": [],
+    "ClearError": [],
+    "CloseInspectMenu": [],
+    "CloseStatsBasedOnInputString": [],
+    "DismissNotification": [],
+    "ForceTenFootInterface": [],
+    "GetAutoUIScaleHundredths": [],
+    "GetBrickCount": [],
+    "GetClosestDialogToPosition": [],
+    "GetClosestVisibleDialogToPosition": [],
+    "GetEffectiveUIScaleHundredths": [],
+    "GetEmotesMenuOpen": [],
+    "GetErrorCode": [],
+    "GetErrorDetails": [],
+    "GetErrorMessage": [
+     "Deprecated"
+    ],
+    "GetErrorType": [],
+    "GetGameplayPausedNotificationEnabled": [],
+    "GetGuiInset": [],
+    "GetGuiIsVisible": [],
+    "GetHardwareSafeViewport": [],
+    "GetInsetArea": [],
+    "GetInspectMenuEnabled": [],
+    "GetNotificationTypeList": [],
+    "GetRawScreenScale": [],
+    "GetResolutionScale": [],
+    "GetSafeZoneOffsets": [],
+    "GetScreenResolution": [
+     "Yields"
+    ],
+    "GetUiMessage": [],
+    "InspectPlayerFromHumanoidDescription": [],
+    "InspectPlayerFromUserId": [],
+    "InspectPlayerFromUserIdWithCtx": [],
+    "IsMemoryTrackerEnabled": [],
+    "IsTenFootInterface": [],
+    "OnNotificationDisplayed": [],
+    "OnNotificationInteraction": [],
+    "OpenBrowserWindow": [
+     "Deprecated"
+    ],
+    "OpenNativeOverlay": [
+     "Deprecated"
+    ],
+    "RemoveCenterDialog": [],
+    "RemoveKey": [],
+    "RemoveSelectionGroup": [
+     "Deprecated"
+    ],
+    "RemoveSpecialKey": [],
+    "Select": [],
+    "SendNotification": [],
+    "SendUIOcclusionMetricsForQueryRegion": [],
+    "SetEmotesMenuOpen": [],
+    "SetGameplayPausedNotificationEnabled": [],
+    "SetGlobalGuiInset": [],
+    "SetHardwareSafeAreaInsets": [],
+    "SetInspectMenuEnabled": [],
+    "SetMenuIsOpen": [],
+    "SetPurchasePromptIsShown": [],
+    "SetSafeZoneOffsets": [],
+    "SetTopbarInset": [],
+    "SetUIScaleMultiplier": [],
+    "SetUiMessage": [],
+    "ShowStatsBasedOnInputString": [],
+    "ToggleFullscreen": [],
+    "ToggleGuiIsVisibleForCaptures": [],
+    "ToggleGuiIsVisibleIfAllowed": []
+   },
+   "properties": {
+    "AutoSelectGuiEnabled": [],
+    "CoreEffectFolder": [
+     "Hidden"
+    ],
+    "CoreGuiFolder": [
+     "Hidden"
+    ],
+    "CoreGuiNavigationEnabled": [
+     "Hidden"
+    ],
+    "DisplayScalingMode": [
+     "Hidden"
+    ],
+    "GuiNavigationEnabled": [],
+    "IsModalDialog": [
+     "Deprecated"
+    ],
+    "IsWindows": [
+     "Deprecated"
+    ],
+    "MenuIsOpen": [],
+    "PreferredTextSize": [],
+    "PreferredTransparency": [
+     "Hidden"
+    ],
+    "ReducedMotionEnabled": [
+     "Hidden"
+    ],
+    "SelectedCoreObject": [
+     "Hidden"
+    ],
+    "SelectedObject": [],
+    "TopbarInset": [],
+    "TouchControlsEnabled": [],
+    "ViewportDisplaySize": [],
+    "ViewportSizeInMM": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Highlight": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Adornee": [],
+    "DepthMode": [],
+    "Enabled": [],
+    "FillColor": [],
+    "FillTransparency": [],
+    "LineThickness": [
+     "Hidden"
+    ],
+    "OutlineColor": [],
+    "OutlineTransparency": [],
+    "ReservedId": [
+     "Hidden"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "HttpService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "CreateWebStreamClient": [],
+    "CreateWebStreamClientInternal": [],
+    "GenerateGUID": [],
+    "GetAsync": [
+     "Yields"
+    ],
+    "GetHttpEnabled": [],
+    "GetSecret": [],
+    "GetUserAgent": [],
+    "JSONDecode": [],
+    "JSONDecodeAsync": [
+     "Yields"
+    ],
+    "JSONEncode": [],
+    "JSONEncodeAsync": [
+     "Yields"
+    ],
+    "PostAsync": [
+     "Yields"
+    ],
+    "RequestAccessTokenScopesAsync": [
+     "Yields"
+    ],
+    "RequestAsync": [
+     "Yields"
+    ],
+    "RequestInternal": [],
+    "SetHttpEnabled": [],
+    "UrlEncode": []
+   },
+   "properties": {
+    "HttpEnabled": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Humanoid": {
+   "callbacks": {},
+   "events": {
+    "AnimationPlayed": [
+     "Deprecated"
+    ],
+    "ApplyDescriptionFinished": [],
+    "Climbing": [],
+    "ClusterCompositionFinished": [],
+    "CustomStatusAdded": [
+     "Deprecated"
+    ],
+    "CustomStatusRemoved": [
+     "Deprecated"
+    ],
+    "Died": [],
+    "EmoteTriggered": [],
+    "FallingDown": [],
+    "FreeFalling": [],
+    "GettingUp": [],
+    "HealthChanged": [],
+    "Jumping": [],
+    "MoveToFinished": [],
+    "PlatformStanding": [],
+    "Ragdoll": [],
+    "Running": [],
+    "Seated": [],
+    "StateChanged": [],
+    "StateEnabledChanged": [],
+    "StatusAdded": [
+     "Deprecated"
+    ],
+    "StatusRemoved": [
+     "Deprecated"
+    ],
+    "Strafing": [],
+    "Swimming": [],
+    "Touched": []
+   },
+   "functions": {
+    "AddAccessory": [],
+    "AddCustomStatus": [
+     "Deprecated"
+    ],
+    "AddStatus": [
+     "Deprecated"
+    ],
+    "ApplyAvatarRules": [
+     "Yields"
+    ],
+    "ApplyDescription": [
+     "Yields",
+     "Deprecated"
+    ],
+    "ApplyDescriptionAsync": [
+     "Yields"
+    ],
+    "ApplyDescriptionReset": [
+     "Yields",
+     "Deprecated"
+    ],
+    "ApplyDescriptionResetAsync": [
+     "Yields"
+    ],
+    "BuildRigFromAttachments": [],
+    "CacheDefaults": [],
+    "ChangeState": [],
+    "ComputeOriginalSizeForPart": [],
+    "ComputeR15BodyBoundingBox": [],
+    "EquipTool": [],
+    "GetAccessories": [],
+    "GetAccessoryHandleScale": [],
+    "GetAppliedDescription": [],
+    "GetBodyPartR15": [],
+    "GetLimb": [],
+    "GetMoveVelocity": [],
+    "GetPlayingAnimationTracks": [
+     "Deprecated"
+    ],
+    "GetRelativeVelocityAtFloor": [],
+    "GetState": [],
+    "GetStateEnabled": [],
+    "GetStatuses": [
+     "Deprecated"
+    ],
+    "HasCustomStatus": [
+     "Deprecated"
+    ],
+    "HasStatus": [
+     "Deprecated"
+    ],
+    "LoadAnimation": [
+     "Deprecated"
+    ],
+    "Move": [],
+    "MoveTo": [],
+    "PlayEmote": [
+     "Yields",
+     "Deprecated"
+    ],
+    "PlayEmoteAndGetAnimTrackById": [
+     "Yields"
+    ],
+    "PlayEmoteAsync": [
+     "Yields"
+    ],
+    "RemoveAccessories": [],
+    "RemoveCustomStatus": [
+     "Deprecated"
+    ],
+    "RemoveStatus": [
+     "Deprecated"
+    ],
+    "ReplaceBodyPartR15": [],
+    "SetClickToWalkEnabled": [],
+    "SetStateEnabled": [],
+    "TakeDamage": [],
+    "UnequipTools": [],
+    "loadAnimation": [
+     "Deprecated"
+    ],
+    "takeDamage": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "AutoJumpEnabled": [],
+    "AutoRotate": [],
+    "AutomaticScalingEnabled": [],
+    "BreakJointsOnDeath": [],
+    "CameraOffset": [],
+    "CollisionType": [
+     "Deprecated"
+    ],
+    "DisplayDistanceType": [],
+    "DisplayName": [],
+    "EvaluateStateMachine": [],
+    "FloorMaterial": [],
+    "Health": [],
+    "HealthDisplayDistance": [],
+    "HealthDisplayType": [],
+    "HipHeight": [],
+    "InternalDisplayName": [
+     "Hidden"
+    ],
+    "Jump": [],
+    "JumpHeight": [],
+    "JumpPower": [],
+    "LeftLeg": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "MaxHealth": [],
+    "MaxSlopeAngle": [],
+    "MoveDirection": [],
+    "NameDisplayDistance": [],
+    "NameOcclusion": [],
+    "PlatformStand": [],
+    "RequiresNeck": [],
+    "RigType": [],
+    "RightLeg": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "RootPart": [],
+    "SeatPart": [],
+    "Sit": [],
+    "TargetPoint": [],
+    "Torso": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "UseJumpPower": [],
+    "WalkSpeed": [],
+    "WalkToPart": [],
+    "WalkToPoint": [],
+    "maxHealth": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "ImageButton": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "SetEnableContentImageSizeChangedEvents": []
+   },
+   "properties": {
+    "ContentImageSize": [
+     "Hidden"
+    ],
+    "HoverImage": [],
+    "HoverImageContent": [],
+    "Image": [],
+    "ImageColor3": [],
+    "ImageContent": [],
+    "ImageRectOffset": [],
+    "ImageRectSize": [],
+    "ImageTransparency": [],
+    "IsLoaded": [],
+    "LocalizedImageContent": [],
+    "PressedImage": [],
+    "PressedImageContent": [],
+    "ResampleMode": [],
+    "ScaleType": [],
+    "SliceCenter": [],
+    "SliceScale": [],
+    "TileSize": []
+   },
+   "service": false,
+   "superclass": "GuiButton"
+  },
+  "ImageLabel": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "SetEnableContentImageSizeChangedEvents": []
+   },
+   "properties": {
+    "ContentImageSize": [
+     "Hidden"
+    ],
+    "Image": [],
+    "ImageColor3": [],
+    "ImageContent": [],
+    "ImageRectOffset": [],
+    "ImageRectSize": [],
+    "ImageTransparency": [],
+    "IsLoaded": [],
+    "LocalizedImageContent": [],
+    "ResampleMode": [],
+    "ScaleType": [],
+    "SliceCenter": [],
+    "SliceScale": [],
+    "TileSize": []
+   },
+   "service": false,
+   "superclass": "GuiLabel"
+  },
+  "Instance": {
+   "callbacks": {},
+   "events": {
+    "AncestryChanged": [],
+    "AttributeChanged": [],
+    "ChildAdded": [],
+    "ChildRemoved": [],
+    "DescendantAdded": [],
+    "DescendantRemoving": [],
+    "Destroying": [],
+    "StyledPropertiesChanged": [],
+    "childAdded": [
+     "Deprecated"
+    ]
+   },
+   "functions": {
+    "AddTag": [],
+    "ClearAllChildren": [],
+    "Clone": [],
+    "Destroy": [],
+    "FindFirstAncestor": [],
+    "FindFirstAncestorOfClass": [],
+    "FindFirstAncestorWhichIsA": [],
+    "FindFirstChild": [],
+    "FindFirstChildOfClass": [],
+    "FindFirstChildWhichIsA": [],
+    "FindFirstDescendant": [],
+    "GetActor": [],
+    "GetAttribute": [],
+    "GetAttributeChangedSignal": [],
+    "GetAttributes": [],
+    "GetChildren": [],
+    "GetDebugId": [
+     "NotBrowsable"
+    ],
+    "GetDescendants": [],
+    "GetFullName": [],
+    "GetStyled": [],
+    "GetStyledPropertyChangedSignal": [],
+    "GetTags": [],
+    "HasTag": [],
+    "IsAncestorOf": [],
+    "IsDescendantOf": [],
+    "IsPropertyModified": [],
+    "QueryDescendants": [],
+    "Remove": [
+     "Deprecated"
+    ],
+    "RemoveTag": [],
+    "ResetPropertyToDefault": [],
+    "SetAttribute": [],
+    "WaitForChild": [],
+    "children": [
+     "Deprecated"
+    ],
+    "clone": [
+     "Deprecated"
+    ],
+    "destroy": [
+     "Deprecated"
+    ],
+    "findFirstChild": [
+     "Deprecated"
+    ],
+    "getChildren": [
+     "Deprecated"
+    ],
+    "isDescendantOf": [
+     "Deprecated"
+    ],
+    "remove": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "Archivable": [],
+    "Capabilities": [],
+    "DataCost": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "IsInSandbox": [],
+    "Name": [],
+    "Parent": [],
+    "PredictionMode": [],
+    "RobloxLocked": [
+     "Hidden"
+    ],
+    "Sandboxed": [],
+    "SourceAssetId": [
+     "Hidden"
+    ],
+    "UniqueId": [],
+    "archivable": [
+     "Hidden",
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "Object"
+  },
+  "IntValue": {
+   "callbacks": {},
+   "events": {
+    "Changed": [],
+    "changed": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "Value": []
+   },
+   "service": false,
+   "superclass": "ValueBase"
+  },
+  "LayerCollector": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetGuiObjectsAtPosition": [],
+    "GetLayoutNodeTree": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "Enabled": [],
+    "ResetOnSpawn": [],
+    "TabKeyboardNavigation": [
+     "Hidden"
+    ],
+    "ZIndexBehavior": []
+   },
+   "service": false,
+   "superclass": "GuiBase2d"
+  },
+  "Lighting": {
+   "callbacks": {},
+   "events": {
+    "LightingChanged": []
+   },
+   "functions": {
+    "GetMinutesAfterMidnight": [],
+    "GetMoonDirection": [],
+    "GetMoonPhase": [],
+    "GetSunDirection": [],
+    "SetMinutesAfterMidnight": [],
+    "getMinutesAfterMidnight": [
+     "Deprecated"
+    ],
+    "setMinutesAfterMidnight": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "Ambient": [],
+    "Brightness": [],
+    "ClockTime": [],
+    "ColorShift_Bottom": [],
+    "ColorShift_Top": [],
+    "EnvironmentDiffuseScale": [],
+    "EnvironmentSpecularScale": [],
+    "ExposureCompensation": [],
+    "ExtendLightRangeTo120": [],
+    "FogColor": [],
+    "FogEnd": [],
+    "FogStart": [],
+    "GeographicLatitude": [],
+    "GlobalShadows": [],
+    "LightingStyle": [],
+    "OutdoorAmbient": [],
+    "Outlines": [
+     "Deprecated"
+    ],
+    "PrioritizeLightingQuality": [],
+    "ShadowColor": [
+     "Deprecated"
+    ],
+    "ShadowSoftness": [],
+    "Technology": [],
+    "TimeOfDay": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "LocalScript": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Script"
+  },
+  "LocalizationService": {
+   "callbacks": {},
+   "events": {
+    "AutoTranslateWillRun": []
+   },
+   "functions": {
+    "GetCorescriptLocalizations": [],
+    "GetCountryRegionForPlayerAsync": [
+     "Yields"
+    ],
+    "GetIsLoadingInternalTranslations": [],
+    "GetTableEntries": [],
+    "GetTranslatorForLocaleAsync": [
+     "Yields"
+    ],
+    "GetTranslatorForPlayer": [
+     "Deprecated"
+    ],
+    "GetTranslatorForPlayerAsync": [
+     "Yields"
+    ],
+    "IsLoadingInternalTranslationsSettingChanged": [],
+    "PromptDownloadGameTableToCSV": [
+     "Yields"
+    ],
+    "PromptExportToCSVs": [
+     "Yields"
+    ],
+    "PromptImportFromCSVs": [
+     "Yields"
+    ],
+    "PromptUploadCSVToGameTable": [
+     "Yields"
+    ],
+    "SetRobloxLocaleId": [],
+    "StartTextScraper": [],
+    "StopTextScraper": []
+   },
+   "properties": {
+    "ForcePlayModeGameLocaleId": [
+     "Hidden"
+    ],
+    "ForcePlayModeRobloxLocaleId": [
+     "Hidden"
+    ],
+    "IsTextScraperRunning": [
+     "Hidden"
+    ],
+    "RobloxForcePlayModeGameLocaleId": [
+     "Hidden"
+    ],
+    "RobloxForcePlayModeRobloxLocaleId": [
+     "Hidden"
+    ],
+    "RobloxLocaleId": [],
+    "SystemLocaleId": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "LuaSourceContainer": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "MarketplaceService": {
+   "callbacks": {
+    "ProcessReceipt": []
+   },
+   "events": {
+    "ClientLuaDialogRequested": [],
+    "ClientPurchaseSuccess": [],
+    "NativePurchaseFinished": [],
+    "NativePurchaseFinishedV2": [],
+    "NativePurchaseFinishedWithLocalPlayer": [],
+    "NativePurchaseFinishedWithLocalPlayerV2": [],
+    "OpenShopRequested": [],
+    "PrepareCollectiblesPurchaseRequested": [],
+    "PromptBulkPurchaseFinished": [],
+    "PromptBulkPurchaseRefreshed": [],
+    "PromptBulkPurchaseRequested": [],
+    "PromptBulkPurchaseRequestedV2": [],
+    "PromptBulkPurchaseRequestedV3": [],
+    "PromptBundlePurchaseFinished": [],
+    "PromptBundlePurchaseRequested": [],
+    "PromptCancelSubscriptionRequested": [],
+    "PromptCollectibleBundlePurchaseRequested": [],
+    "PromptCollectiblesPurchaseRequested": [],
+    "PromptGamePassPurchaseFinished": [],
+    "PromptGamePassPurchaseRequested": [],
+    "PromptPremiumPurchaseFinished": [],
+    "PromptPremiumPurchaseRequested": [],
+    "PromptProductPurchaseFinished": [],
+    "PromptProductPurchaseRequested": [],
+    "PromptPurchaseFinished": [],
+    "PromptPurchaseRequested": [],
+    "PromptPurchaseRequestedV2": [],
+    "PromptRobloxPurchaseRequested": [],
+    "PromptRobloxSubscriptionPurchaseFinished": [],
+    "PromptRobloxSubscriptionPurchaseRequested": [],
+    "PromptRobuxTransferRequested": [],
+    "PromptRobuxTransferSubscriptionUpsellRequested": [],
+    "PromptSubscriptionPurchaseFinished": [],
+    "PromptSubscriptionPurchaseRequested": [],
+    "PromptVIPServerPurchaseRequested": [],
+    "RefreshBulkPurchaseRequested": [],
+    "RobuxTransferCompleted": [],
+    "ServerPurchaseVerification": [],
+    "ThirdPartyPurchaseFinished": [],
+    "UserSubscriptionStatusChanged": []
+   },
+   "functions": {
+    "BindReceiptHandler": [],
+    "CanUsersTransferRobuxAsync": [
+     "Yields"
+    ],
+    "ClearProductInfoCaches": [],
+    "GetAvailableSubscriptionProductsAsync": [
+     "Yields"
+    ],
+    "GetDeveloperProductsAsync": [
+     "Yields"
+    ],
+    "GetProductInfo": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetProductInfoAsync": [
+     "Yields"
+    ],
+    "GetRobloxSubscriptionDetailsAsync": [
+     "Yields"
+    ],
+    "GetRobuxBalance": [
+     "Yields"
+    ],
+    "GetSubscriptionProductInfoAsync": [
+     "Yields"
+    ],
+    "GetSubscriptionPurchaseInfoAsync": [
+     "Yields"
+    ],
+    "GetUserSubscriptionDetailsAsync": [
+     "Yields"
+    ],
+    "GetUserSubscriptionDetailsInternalAsync": [
+     "Yields"
+    ],
+    "GetUserSubscriptionPaymentHistoryAsync": [
+     "Yields"
+    ],
+    "GetUserSubscriptionStatusAsync": [
+     "Yields"
+    ],
+    "GetUsersPriceLevelsAsync": [
+     "Yields"
+    ],
+    "IsPurchaseSimulated": [],
+    "OpenShop": [],
+    "PerformBulkPurchase": [
+     "Yields"
+    ],
+    "PerformCancelSubscription": [
+     "Yields"
+    ],
+    "PerformPurchase": [
+     "Yields"
+    ],
+    "PerformPurchaseV2": [
+     "Yields"
+    ],
+    "PerformSubscriptionPurchase": [
+     "Yields"
+    ],
+    "PerformSubscriptionPurchaseV2": [
+     "Yields"
+    ],
+    "PerformSubscriptionPurchaseV3Async": [
+     "Yields"
+    ],
+    "PerformSubscriptionPurchaseWithRobuxAsync": [
+     "Yields"
+    ],
+    "PlayerCanMakePurchases": [],
+    "PlayerOwnsAsset": [
+     "Yields",
+     "Deprecated"
+    ],
+    "PlayerOwnsAssetAsync": [
+     "Yields"
+    ],
+    "PlayerOwnsBundle": [
+     "Yields",
+     "Deprecated"
+    ],
+    "PlayerOwnsBundleAsync": [
+     "Yields"
+    ],
+    "PrepareCollectiblesPurchase": [],
+    "PromptBulkPurchase": [],
+    "PromptBundlePurchase": [],
+    "PromptCancelSubscription": [],
+    "PromptCollectiblesPurchase": [],
+    "PromptGamePassPurchase": [],
+    "PromptNativePurchase": [],
+    "PromptNativePurchaseWithLocalPlayer": [],
+    "PromptNativePurchaseWithLocalPlayerWithPaymentSessionId": [],
+    "PromptNativePurchaseWithPaymentSessionId": [],
+    "PromptPremiumPurchase": [
+     "Deprecated"
+    ],
+    "PromptProductPurchase": [],
+    "PromptPurchase": [],
+    "PromptRobloxPurchase": [],
+    "PromptRobloxSubscriptionPurchase": [],
+    "PromptRobuxTransferAsync": [
+     "Yields"
+    ],
+    "PromptSubscriptionPurchase": [],
+    "PromptThirdPartyPurchase": [],
+    "PromptVIPServerPurchase": [],
+    "RankProductsAsync": [
+     "Yields"
+    ],
+    "RecommendTopProductsAsync": [
+     "Yields"
+    ],
+    "RefreshBulkPurchase": [],
+    "ReportAssetSale": [],
+    "ReportRobuxUpsellStarted": [],
+    "SignalAssetTypePurchased": [],
+    "SignalCheckPlayerHasRobloxSubscription": [],
+    "SignalClientPurchaseSuccess": [],
+    "SignalMockPurchasePremium": [],
+    "SignalMockPurchaseRobloxSubscription": [],
+    "SignalPromptBulkPurchaseFinished": [],
+    "SignalPromptBundlePurchaseFinished": [],
+    "SignalPromptGamePassPurchaseFinished": [],
+    "SignalPromptPremiumPurchaseFinished": [],
+    "SignalPromptProductPurchaseFinished": [],
+    "SignalPromptPurchaseFinished": [],
+    "SignalPromptRobloxSubscriptionPurchaseFinished": [],
+    "SignalPromptSubscriptionPurchaseFinished": [],
+    "SignalRobuxTransferCompleted": [],
+    "SignalServerLuaDialogClosed": [],
+    "SignalUserSubscriptionStatusChanged": [],
+    "UserOwnsGamePassAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "MemoryStoreService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetDistributedCounter": [],
+    "GetHashMap": [],
+    "GetQueue": [],
+    "GetSortedMap": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "MeshPart": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ApplyMesh": [],
+    "GetSurfaceSlotsAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {
+    "DoubleSided": [],
+    "HasJointOffset": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "HasSkinnedMesh": [
+     "Hidden"
+    ],
+    "JointOffset": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "MeshContent": [],
+    "MeshId": [],
+    "RenderFidelity": [],
+    "TextureContent": [],
+    "TextureID": []
+   },
+   "service": false,
+   "superclass": "TriangleMeshPart"
+  },
+  "MessagingService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "PublishAsync": [
+     "Yields"
+    ],
+    "SubscribeAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Model": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "AddPersistentPlayer": [],
+    "BreakJoints": [
+     "Deprecated"
+    ],
+    "GetBoundingBox": [],
+    "GetExtentsSize": [],
+    "GetModelCFrame": [
+     "Deprecated"
+    ],
+    "GetModelSize": [
+     "Deprecated"
+    ],
+    "GetPersistentPlayers": [],
+    "GetPrimaryPartCFrame": [
+     "Deprecated"
+    ],
+    "GetScale": [],
+    "MakeJoints": [
+     "Deprecated"
+    ],
+    "MoveTo": [],
+    "RemovePersistentPlayer": [],
+    "ResetOrientationToIdentity": [
+     "Deprecated"
+    ],
+    "ScaleTo": [],
+    "SetIdentityOrientation": [
+     "Deprecated"
+    ],
+    "SetPrimaryPartCFrame": [
+     "Deprecated"
+    ],
+    "TranslateBy": [],
+    "breakJoints": [
+     "Deprecated"
+    ],
+    "makeJoints": [
+     "Deprecated"
+    ],
+    "move": [
+     "Deprecated"
+    ],
+    "moveTo": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "LevelOfDetail": [],
+    "ModelStreamingMode": [],
+    "PrimaryPart": [],
+    "Scale": [],
+    "WorldPivot": []
+   },
+   "service": false,
+   "superclass": "PVInstance"
+  },
+  "ModuleScript": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "LinkedSource": [
+     "Deprecated"
+    ],
+    "Source": []
+   },
+   "service": false,
+   "superclass": "LuaSourceContainer"
+  },
+  "NumberValue": {
+   "callbacks": {},
+   "events": {
+    "Changed": [],
+    "changed": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "Value": []
+   },
+   "service": false,
+   "superclass": "ValueBase"
+  },
+  "Object": {
+   "callbacks": {},
+   "events": {
+    "Changed": []
+   },
+   "functions": {
+    "GetPropertyChangedSignal": [],
+    "IsA": [],
+    "isA": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "ClassName": [],
+    "className": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "<<<ROOT>>>"
+  },
+  "ObjectValue": {
+   "callbacks": {},
+   "events": {
+    "Changed": [],
+    "changed": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "Value": []
+   },
+   "service": false,
+   "superclass": "ValueBase"
+  },
+  "PVInstance": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetPivot": [],
+    "PivotTo": []
+   },
+   "properties": {
+    "Origin": [],
+    "Pivot Offset": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Part": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Shape": []
+   },
+   "service": false,
+   "superclass": "FormFactorPart"
+  },
+  "ParticleEmitter": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "Clear": [],
+    "Emit": [],
+    "FastForward": []
+   },
+   "properties": {
+    "Acceleration": [],
+    "Brightness": [],
+    "Color": [],
+    "Drag": [],
+    "EmissionDirection": [],
+    "Enabled": [],
+    "FlipbookBlendFrames": [],
+    "FlipbookFramerate": [],
+    "FlipbookIncompatible": [],
+    "FlipbookLayout": [],
+    "FlipbookMode": [],
+    "FlipbookSizeX": [],
+    "FlipbookSizeY": [],
+    "FlipbookStartRandom": [],
+    "Lifetime": [],
+    "LightEmission": [],
+    "LightInfluence": [],
+    "LocalTransparencyModifier": [
+     "Hidden"
+    ],
+    "LockedToPart": [],
+    "Orientation": [],
+    "Rate": [],
+    "RotSpeed": [],
+    "Rotation": [],
+    "Shape": [],
+    "ShapeInOut": [],
+    "ShapePartial": [],
+    "ShapeStyle": [],
+    "Size": [],
+    "Speed": [],
+    "SpreadAngle": [],
+    "Squash": [],
+    "Texture": [],
+    "TextureContent": [],
+    "TimeScale": [],
+    "Transparency": [],
+    "VelocityInheritance": [],
+    "VelocitySpread": [
+     "Deprecated"
+    ],
+    "WindAffectsDrag": [],
+    "ZOffset": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Path": {
+   "callbacks": {},
+   "events": {
+    "Blocked": [],
+    "Unblocked": []
+   },
+   "functions": {
+    "CheckOcclusionAsync": [
+     "Yields"
+    ],
+    "ComputeAsync": [
+     "Yields"
+    ],
+    "GetPointCoordinates": [
+     "Deprecated"
+    ],
+    "GetWaypoints": []
+   },
+   "properties": {
+    "Status": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "PathfindingService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ComputeRawPathAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "ComputeSmoothPathAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "CreatePath": [],
+    "FindPathAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {
+    "EmptyCutoff": [
+     "Deprecated"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "PhysicsService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "CollisionGroupContainsPart": [
+     "Deprecated"
+    ],
+    "CollisionGroupSetCollidable": [],
+    "CollisionGroupsAreCollidable": [],
+    "CreateCollisionGroup": [
+     "Deprecated"
+    ],
+    "GetCollisionGroupId": [
+     "Deprecated"
+    ],
+    "GetCollisionGroupName": [
+     "Deprecated"
+    ],
+    "GetCollisionGroups": [
+     "Deprecated"
+    ],
+    "GetMaxCollisionGroups": [],
+    "GetRegisteredCollisionGroups": [],
+    "IkSolve": [],
+    "IsCollisionGroupRegistered": [],
+    "LocalIkSolve": [],
+    "RegisterCollisionGroup": [],
+    "RemoveCollisionGroup": [
+     "Deprecated"
+    ],
+    "RenameCollisionGroup": [],
+    "SetPartCollisionGroup": [
+     "Deprecated"
+    ],
+    "UnregisterCollisionGroup": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Player": {
+   "callbacks": {},
+   "events": {
+    "BlockListChanged": [],
+    "CharacterAdded": [],
+    "CharacterAppearanceLoaded": [],
+    "CharacterRemoving": [],
+    "Chatted": [],
+    "CloudEditSelectionChanged": [],
+    "FriendStatusChanged": [],
+    "Idled": [],
+    "InstancePinned": [],
+    "InstanceUnpinned": [],
+    "OnTeleport": [],
+    "SimulationRadiusChanged": [],
+    "StreamingPinComplete": []
+   },
+   "functions": {
+    "AddReplicationFocus": [],
+    "AddReplicationFocusPosition": [],
+    "AddToBlockList": [],
+    "ClearCachedAvatarAppearance": [],
+    "ClearCharacterAppearance": [],
+    "DistanceFromCharacter": [],
+    "GetBlockListInitialized": [],
+    "GetCameraState": [],
+    "GetCanManageAsync": [
+     "Yields"
+    ],
+    "GetData": [],
+    "GetFriendStatus": [],
+    "GetFriendsInServerAsync": [
+     "Yields"
+    ],
+    "GetFriendsInUniverseAsync": [
+     "Yields"
+    ],
+    "GetFriendsOnline": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetFriendsOnlineAsync": [
+     "Yields"
+    ],
+    "GetFriendsWhoPlayedAsync": [
+     "Yields"
+    ],
+    "GetGameSessionID": [],
+    "GetGlobalUserId": [],
+    "GetJoinData": [],
+    "GetMouse": [],
+    "GetNetworkPing": [],
+    "GetRankInGroup": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetRankInGroupAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetRoleInGroup": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetRoleInGroupAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetSeatRequested": [],
+    "GetToolRequested": [],
+    "GetUnder13": [],
+    "HasAppearanceLoaded": [],
+    "HasBlockedPlayer": [],
+    "IsBestFriendsWith": [
+     "Yields",
+     "Deprecated"
+    ],
+    "IsFriendsWith": [
+     "Yields",
+     "Deprecated"
+    ],
+    "IsFriendsWithAsync": [
+     "Yields"
+    ],
+    "IsInGroup": [
+     "Yields",
+     "Deprecated"
+    ],
+    "IsInGroupAsync": [
+     "Yields"
+    ],
+    "IsVerified": [],
+    "Kick": [],
+    "LoadBoolean": [
+     "Deprecated"
+    ],
+    "LoadCharacter": [
+     "Yields",
+     "Deprecated"
+    ],
+    "LoadCharacterAppearance": [
+     "Deprecated"
+    ],
+    "LoadCharacterAsync": [
+     "Yields"
+    ],
+    "LoadCharacterBlocking": [
+     "Yields"
+    ],
+    "LoadCharacterWithAvatarRules": [
+     "Yields"
+    ],
+    "LoadCharacterWithHumanoidDescription": [
+     "Yields",
+     "Deprecated"
+    ],
+    "LoadCharacterWithHumanoidDescriptionAsync": [
+     "Yields"
+    ],
+    "LoadData": [
+     "Deprecated"
+    ],
+    "LoadInstance": [
+     "Deprecated"
+    ],
+    "LoadNumber": [
+     "Deprecated"
+    ],
+    "LoadString": [
+     "Deprecated"
+    ],
+    "Move": [],
+    "NotifyAgeCheckPassed": [],
+    "OverrideStreamingRadii": [],
+    "PinStreamingForInstance": [],
+    "PinStreamingForInstanceByUniqueId": [],
+    "PromptAgeCheck": [],
+    "PromptSecurityChallengeAsync": [
+     "Yields"
+    ],
+    "RemoveCharacter": [],
+    "RemoveReplicationFocus": [],
+    "RemoveReplicationFocusPosition": [],
+    "RequestFriendship": [],
+    "RequestSeat": [],
+    "RequestStreamAroundAsync": [
+     "Yields"
+    ],
+    "RequestTool": [],
+    "RevokeFriendship": [],
+    "SaveBoolean": [
+     "Deprecated"
+    ],
+    "SaveData": [
+     "Deprecated"
+    ],
+    "SaveInstance": [
+     "Deprecated"
+    ],
+    "SaveNumber": [
+     "Deprecated"
+    ],
+    "SaveString": [
+     "Deprecated"
+    ],
+    "SetAccountAge": [],
+    "SetBlockListInitialized": [],
+    "SetCharacterAppearanceJson": [],
+    "SetChatTranslationSettingsLocaleId": [],
+    "SetExperienceSettingsLocaleId": [],
+    "SetHasRobloxSubscription": [],
+    "SetMembershipType": [],
+    "SetModerationAccessKey": [],
+    "SetSuperSafeChat": [],
+    "SetUnder13": [
+     "Deprecated"
+    ],
+    "UnpinStreamingForInstance": [],
+    "UpdatePlayerBlocked": [],
+    "WaitForDataReady": [
+     "Yields",
+     "Deprecated"
+    ],
+    "isFriendsWith": [
+     "Yields",
+     "Deprecated"
+    ],
+    "loadBoolean": [
+     "Deprecated"
+    ],
+    "loadInstance": [
+     "Deprecated"
+    ],
+    "loadNumber": [
+     "Deprecated"
+    ],
+    "loadString": [
+     "Deprecated"
+    ],
+    "saveBoolean": [
+     "Deprecated"
+    ],
+    "saveInstance": [
+     "Deprecated"
+    ],
+    "saveNumber": [
+     "Deprecated"
+    ],
+    "saveString": [
+     "Deprecated"
+    ],
+    "waitForDataReady": [
+     "Yields",
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "AccountAge": [],
+    "AgeChecked": [],
+    "AppearanceDidLoad": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "AutoJumpEnabled": [],
+    "CameraMaxZoomDistance": [],
+    "CameraMinZoomDistance": [],
+    "CameraMode": [],
+    "CanLoadCharacterAppearance": [],
+    "Character": [],
+    "CharacterAppearance": [
+     "NotBrowsable",
+     "Deprecated"
+    ],
+    "CharacterAppearanceId": [],
+    "ChatAvailabilityStatus": [
+     "Hidden"
+    ],
+    "ChatMode": [
+     "Hidden"
+    ],
+    "DataComplexity": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "DataComplexityLimit": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "DataReady": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "DevCameraOcclusionMode": [],
+    "DevComputerCameraMode": [],
+    "DevComputerMovementMode": [],
+    "DevEnableMouseLock": [],
+    "DevTouchCameraMode": [],
+    "DevTouchMovementMode": [],
+    "DisplayName": [],
+    "FollowUserId": [],
+    "FrustumStreaming": [],
+    "GameplayPaused": [
+     "Hidden"
+    ],
+    "Guest": [
+     "Hidden"
+    ],
+    "HasRobloxSubscription": [],
+    "HasVerifiedBadge": [],
+    "HealthDisplayDistance": [],
+    "InputLatency": [],
+    "LocaleId": [
+     "Hidden"
+    ],
+    "MaximumSimulationRadius": [
+     "Hidden"
+    ],
+    "MembershipType": [],
+    "NameDisplayDistance": [],
+    "Neutral": [],
+    "OsPlatform": [
+     "Hidden"
+    ],
+    "PartyId": [
+     "Hidden"
+    ],
+    "PlatformName": [
+     "Hidden"
+    ],
+    "ReplicationFocus": [],
+    "RespawnLocation": [],
+    "SimulationRadius": [
+     "Hidden"
+    ],
+    "StepIdOffset": [],
+    "Team": [],
+    "TeamColor": [],
+    "Teleported": [
+     "Hidden"
+    ],
+    "TeleportedIn": [
+     "Hidden"
+    ],
+    "ThirdPartyTextChatRestrictionStatus": [],
+    "UnfilteredChat": [
+     "Hidden"
+    ],
+    "User": [],
+    "UserId": [],
+    "VRDevice": [
+     "Hidden"
+    ],
+    "VREnabled": [
+     "Hidden"
+    ],
+    "VoiceChatVolume": [
+     "Hidden"
+    ],
+    "userId": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "PlayerGui": {
+   "callbacks": {},
+   "events": {
+    "TopbarTransparencyChangedSignal": [
+     "Deprecated"
+    ]
+   },
+   "functions": {
+    "GetTopbarTransparency": [
+     "Deprecated"
+    ],
+    "SetTopbarTransparency": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "CurrentScreenOrientation": [],
+    "ScreenOrientation": [],
+    "SelectionImageObject": []
+   },
+   "service": false,
+   "superclass": "BasePlayerGui"
+  },
+  "Players": {
+   "callbacks": {},
+   "events": {
+    "FriendRequestEvent": [],
+    "PlayerAdded": [],
+    "PlayerChatted": [],
+    "PlayerConnecting": [],
+    "PlayerDisconnecting": [],
+    "PlayerMembershipChanged": [],
+    "PlayerRejoining": [],
+    "PlayerRemoving": [],
+    "PromptAgeCheckRequested": [],
+    "UserSubscriptionStatusChanged": []
+   },
+   "functions": {
+    "BanAsync": [
+     "Yields"
+    ],
+    "Chat": [],
+    "CreateHumanoidModelFromDescription": [
+     "Yields",
+     "Deprecated"
+    ],
+    "CreateHumanoidModelFromDescriptionAsync": [
+     "Yields"
+    ],
+    "CreateHumanoidModelFromUserId": [
+     "Yields",
+     "Deprecated"
+    ],
+    "CreateHumanoidModelFromUserIdAsync": [
+     "Yields"
+    ],
+    "CreateLocalPlayer": [],
+    "CreateThumbnailPlayer": [],
+    "GetBanHistoryAsync": [
+     "Yields"
+    ],
+    "GetCharacterAppearanceAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetCharacterAppearanceInfoAsync": [
+     "Yields"
+    ],
+    "GetFriendsAsync": [
+     "Yields"
+    ],
+    "GetHumanoidDescriptionFromOutfitId": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetHumanoidDescriptionFromOutfitIdAsync": [
+     "Yields"
+    ],
+    "GetHumanoidDescriptionFromUserId": [
+     "Yields",
+     "Deprecated"
+    ],
+    "GetHumanoidDescriptionFromUserIdAsync": [
+     "Yields"
+    ],
+    "GetNameFromUserIdAsync": [
+     "Yields"
+    ],
+    "GetPlayerByUserId": [],
+    "GetPlayerFromCharacter": [],
+    "GetPlayers": [],
+    "GetProfileConfigurationFromUserIdAsync": [
+     "Yields"
+    ],
+    "GetUserIdFromNameAsync": [
+     "Yields"
+    ],
+    "GetUserThumbnailAsync": [
+     "Yields"
+    ],
+    "ReportAbuse": [],
+    "ReportAbuseV3": [],
+    "ReportAvatarAbuse": [],
+    "ReportChatAbuse": [],
+    "ResetLocalPlayer": [],
+    "SetChatStyle": [],
+    "SetLocalPlayerInfo": [],
+    "TeamChat": [],
+    "UnbanAsync": [
+     "Yields"
+    ],
+    "WhisperChat": [],
+    "getPlayers": [
+     "Deprecated"
+    ],
+    "playerFromCharacter": [
+     "Deprecated"
+    ],
+    "players": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "BanningEnabled": [],
+    "BubbleChat": [],
+    "CharacterAutoLoads": [],
+    "ClassicChat": [],
+    "LocalPlayer": [],
+    "MaxPlayers": [],
+    "MaxPlayersInternal": [
+     "Hidden"
+    ],
+    "NumPlayers": [
+     "Deprecated"
+    ],
+    "PreferredPlayers": [],
+    "PreferredPlayersInternal": [
+     "Hidden"
+    ],
+    "RespawnTime": [],
+    "UseStrafingAnimations": [],
+    "localPlayer": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "numPlayers": [
+     "Hidden",
+     "Deprecated"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "PolicyService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "CanViewBrandProjectAsync": [
+     "Yields"
+    ],
+    "GetPolicyInfoForPlayerAsync": [
+     "Yields"
+    ],
+    "GetPolicyInfoForServerRobloxOnlyAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {
+    "IsLuobuServer": [
+     "Hidden"
+    ],
+    "LuobuWhitelisted": [
+     "Hidden"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "ProximityPrompt": {
+   "callbacks": {},
+   "events": {
+    "IndicatorHidden": [],
+    "IndicatorShown": [],
+    "PromptButtonHoldBegan": [],
+    "PromptButtonHoldEnded": [],
+    "PromptHidden": [],
+    "PromptShown": [],
+    "TriggerEnded": [],
+    "Triggered": []
+   },
+   "functions": {
+    "InputHoldBegin": [],
+    "InputHoldEnd": []
+   },
+   "properties": {
+    "ActionText": [],
+    "AutoLocalize": [],
+    "ClickablePrompt": [],
+    "Enabled": [],
+    "Exclusivity": [],
+    "GamepadKeyCode": [],
+    "HoldDuration": [],
+    "KeyboardKeyCode": [],
+    "MaxActivationDistance": [],
+    "MaxIndicatorDistance": [],
+    "ObjectText": [],
+    "RequiresLineOfSight": [],
+    "RootLocalizationTable": [],
+    "Style": [],
+    "UIOffset": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "RemoteEvent": {
+   "callbacks": {},
+   "events": {
+    "OnClientEvent": [],
+    "OnServerEvent": []
+   },
+   "functions": {
+    "FireAllClients": [],
+    "FireClient": [],
+    "FireServer": []
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "BaseRemoteEvent"
+  },
+  "RemoteFunction": {
+   "callbacks": {
+    "OnClientInvoke": [],
+    "OnServerInvoke": []
+   },
+   "events": {},
+   "functions": {
+    "InvokeClient": [
+     "Yields"
+    ],
+    "InvokeServer": [
+     "Yields"
+    ]
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "ReplicatedStorage": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "RunService": {
+   "callbacks": {},
+   "events": {
+    "Heartbeat": [],
+    "Misprediction": [],
+    "PostSimulation": [],
+    "PreAnimation": [],
+    "PreRender": [],
+    "PreSimulation": [],
+    "RenderStepped": [],
+    "RobloxGuiFocusedChanged": [],
+    "Rollback": [],
+    "Stepped": []
+   },
+   "functions": {
+    "BindToAnimation": [],
+    "BindToRenderStep": [],
+    "BindToSimulation": [],
+    "GetControlAndVariantRolloutFlags": [],
+    "GetCoreScriptVersion": [],
+    "GetPhysicsStepId": [],
+    "GetPredictionStatus": [],
+    "GetRobloxClientChannel": [],
+    "GetRobloxClientIxpEnrolledExperiments": [],
+    "GetRobloxGuiFocused": [],
+    "GetRobloxVersion": [],
+    "GetTotalScriptPlusExecutionTime": [],
+    "IsClient": [],
+    "IsEdit": [],
+    "IsResimulating": [],
+    "IsRunMode": [],
+    "IsRunning": [],
+    "IsServer": [],
+    "IsStudio": [],
+    "IsTeamTest": [],
+    "Pause": [],
+    "Reset": [
+     "Deprecated"
+    ],
+    "Run": [],
+    "Set3dRenderingEnabled": [],
+    "SetPredictionMode": [],
+    "SetRobloxGuiFocused": [],
+    "Stop": [],
+    "UnbindFromRenderStep": [],
+    "getThrottleFramerateEnabled": [],
+    "setThrottleFramerateEnabled": []
+   },
+   "properties": {
+    "ClientGitHash": [],
+    "FrameNumber": [],
+    "RunState": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "ScreenGui": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "ClipToDeviceSafeArea": [],
+    "DisplayOrder": [],
+    "IgnoreGuiInset": [],
+    "IgnoresTitleBarReservation": [
+     "Hidden"
+    ],
+    "OnTopOfCoreBlur": [
+     "Hidden"
+    ],
+    "SafeAreaCompatibility": [],
+    "ScreenInsets": []
+   },
+   "service": false,
+   "superclass": "LayerCollector"
+  },
+  "Script": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetHash": []
+   },
+   "properties": {
+    "Source": []
+   },
+   "service": false,
+   "superclass": "BaseScript"
+  },
+  "ScrollingFrame": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ClearInertialScrolling": [],
+    "GetSampledInertialVelocity": [],
+    "GetScrollVelocity": [],
+    "ResetScrollVelocity": [],
+    "ScrollToTop": []
+   },
+   "properties": {
+    "AbsoluteCanvasSize": [],
+    "AbsoluteWindowSize": [],
+    "AutomaticCanvasSize": [],
+    "BottomImage": [],
+    "BottomImageContent": [],
+    "CanvasPosition": [],
+    "CanvasSize": [],
+    "DraggingScrollBar": [
+     "Hidden"
+    ],
+    "ElasticBehavior": [],
+    "HorizontalBarRect": [
+     "Hidden"
+    ],
+    "HorizontalScrollBarInset": [],
+    "MaxCanvasPosition": [
+     "Hidden"
+    ],
+    "MidImage": [],
+    "MidImageContent": [],
+    "ScrollBarImageColor3": [],
+    "ScrollBarImageTransparency": [],
+    "ScrollBarThickness": [],
+    "ScrollRate": [
+     "Hidden"
+    ],
+    "ScrollVelocity": [
+     "Hidden"
+    ],
+    "ScrollingDirection": [],
+    "ScrollingEnabled": [],
+    "SmoothScroll": [
+     "Hidden"
+    ],
+    "TopImage": [],
+    "TopImageContent": [],
+    "VerticalBarRect": [
+     "Hidden"
+    ],
+    "VerticalScrollBarInset": [],
+    "VerticalScrollBarPosition": []
+   },
+   "service": false,
+   "superclass": "GuiObject"
+  },
+  "ServerScriptService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "LoadStringEnabled": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "ServerStorage": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "ServiceProvider": {
+   "callbacks": {},
+   "events": {
+    "Close": [],
+    "CloseLate": [],
+    "ServiceAdded": [],
+    "ServiceRemoving": []
+   },
+   "functions": {
+    "FindService": [],
+    "GetService": [],
+    "getService": [
+     "Deprecated"
+    ],
+    "service": [
+     "Deprecated"
+    ]
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Sound": {
+   "callbacks": {},
+   "events": {
+    "DidLoop": [],
+    "Ended": [],
+    "Loaded": [],
+    "Paused": [],
+    "Played": [],
+    "Resumed": [],
+    "Stopped": []
+   },
+   "functions": {
+    "GetPlaybackState": [],
+    "GetUnderlyingAudioPlayer": [],
+    "GetWorldCFrame": [],
+    "Pause": [],
+    "Play": [],
+    "Resume": [],
+    "Stop": [],
+    "pause": [
+     "Deprecated"
+    ],
+    "play": [
+     "Deprecated"
+    ],
+    "stop": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "AcousticSimulationEnabled": [],
+    "AssetRepresentation": [
+     "Hidden"
+    ],
+    "AudioContent": [
+     "Hidden"
+    ],
+    "ChannelCount": [
+     "Hidden"
+    ],
+    "EmitterSize": [
+     "Deprecated"
+    ],
+    "IsLoaded": [],
+    "IsPaused": [
+     "Hidden"
+    ],
+    "IsPlaying": [
+     "Hidden"
+    ],
+    "IsSpatial": [
+     "Hidden"
+    ],
+    "LoopRegion": [],
+    "Looped": [],
+    "MaxDistance": [
+     "Deprecated"
+    ],
+    "MinDistance": [
+     "Deprecated"
+    ],
+    "Pitch": [
+     "Deprecated"
+    ],
+    "PlayOnRemove": [],
+    "PlaybackLoudness": [],
+    "PlaybackRegion": [],
+    "PlaybackRegionsEnabled": [],
+    "PlaybackSpeed": [],
+    "Playing": [],
+    "RollOffGain": [
+     "Hidden"
+    ],
+    "RollOffMaxDistance": [],
+    "RollOffMinDistance": [],
+    "RollOffMode": [],
+    "SoundGroup": [],
+    "SoundId": [],
+    "TimeLength": [],
+    "TimePosition": [],
+    "UsageContextPermission": [
+     "Hidden"
+    ],
+    "Volume": [],
+    "isPlaying": [
+     "Deprecated"
+    ]
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "SoundService": {
+   "callbacks": {},
+   "events": {
+    "AudioInstanceAdded": [],
+    "DeviceListChanged": [],
+    "OpenAttenuationCurveEditorSignal": [],
+    "OpenAudioCompressorEditorSignal": [],
+    "OpenAudioEqualizerEditorSignal": [],
+    "OpenDirectionalCurveEditorSignal": []
+   },
+   "functions": {
+    "BeginRecording": [],
+    "EndRecording": [
+     "Yields"
+    ],
+    "GetAudioApiByDefault": [],
+    "GetAudioInstances": [],
+    "GetInputDevice": [],
+    "GetInputDevices": [],
+    "GetListener": [],
+    "GetListenerWorldCFrame": [],
+    "GetMixerTime": [],
+    "GetOutputDevice": [],
+    "GetOutputDevices": [],
+    "GetRecordingDevices": [
+     "Yields"
+    ],
+    "GetSoundMemoryData": [],
+    "InsertAsset": [],
+    "OpenAttenuationCurveEditor": [],
+    "OpenDirectionalCurveEditor": [],
+    "PlayLocalSound": [],
+    "SetAudioApiByDefault": [],
+    "SetInputDevice": [],
+    "SetListener": [],
+    "SetOutputDevice": [],
+    "SetRecordingDevice": [],
+    "SetSoundEnabled": []
+   },
+   "properties": {
+    "AcousticSimulationEnabled": [],
+    "AmbientReverb": [],
+    "AudioApiByDefault": [
+     "Hidden"
+    ],
+    "CharacterSoundsUseNewApi": [],
+    "DefaultListenerLocation": [],
+    "DiffractionEnabled": [],
+    "DistanceFactor": [],
+    "DopplerScale": [],
+    "IsNewExpForAudioApiByDefault": [
+     "Hidden"
+    ],
+    "ListenerCFrame": [],
+    "ListenerObject": [],
+    "ListenerType": [],
+    "OcclusionEnabled": [],
+    "RespectFilteringEnabled": [],
+    "ReverbEnabled": [],
+    "RolloffScale": [],
+    "VolumetricAudio": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "SpawnLocation": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AllowTeamChangeOnTouch": [],
+    "Duration": [],
+    "Enabled": [],
+    "Neutral": [],
+    "TeamColor": []
+   },
+   "service": false,
+   "superclass": "Part"
+  },
+  "StarterCharacterScripts": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "StarterPlayerScripts"
+  },
+  "StarterGui": {
+   "callbacks": {},
+   "events": {
+    "CoreGuiChangedSignal": []
+   },
+   "functions": {
+    "GetCore": [
+     "Yields"
+    ],
+    "GetCoreGuiEnabled": [],
+    "RegisterGetCore": [],
+    "RegisterSetCore": [],
+    "SetCore": [],
+    "SetCoreGuiEnabled": []
+   },
+   "properties": {
+    "ClipsDescendantsSupportsRotation": [],
+    "ProcessUserInput": [
+     "Hidden"
+    ],
+    "ResetPlayerGuiOnSpawn": [
+     "Deprecated"
+    ],
+    "RtlTextSupport": [],
+    "ScreenOrientation": [],
+    "ShowDevelopmentGui": [],
+    "StudioDefaultStyleSheet": [
+     "Hidden"
+    ],
+    "StudioInsertWidgetLayerCollectorAutoLinkStyleSheet": [
+     "Hidden"
+    ],
+    "VirtualCursorMode": []
+   },
+   "service": true,
+   "superclass": "BasePlayerGui"
+  },
+  "StarterPlayer": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ClearDefaults": []
+   },
+   "properties": {
+    "AllowCustomAnimations": [
+     "Hidden"
+    ],
+    "AutoJumpEnabled": [],
+    "AvatarJointUpgrade": [],
+    "CameraMaxZoomDistance": [],
+    "CameraMinZoomDistance": [],
+    "CameraMode": [],
+    "CharacterBreakJointsOnDeath": [],
+    "CharacterJumpHeight": [],
+    "CharacterJumpPower": [],
+    "CharacterMaxSlopeAngle": [],
+    "CharacterUseJumpPower": [],
+    "CharacterWalkSpeed": [],
+    "ClassicDeath": [],
+    "CreateDefaultPlayerModule": [],
+    "DevCameraOcclusionMode": [],
+    "DevComputerCameraMovementMode": [],
+    "DevComputerMovementMode": [],
+    "DevTouchCameraMovementMode": [],
+    "DevTouchMovementMode": [],
+    "EnableDynamicHeads": [],
+    "EnableMouseLockOption": [],
+    "GameSettingsAvatar": [
+     "Hidden"
+    ],
+    "GameSettingsR15Collision": [
+     "Hidden"
+    ],
+    "HealthDisplayDistance": [],
+    "LoadCharacterAppearance": [],
+    "LoadCharacterLayeredClothing ": [],
+    "LuaCharacterController": [],
+    "NameDisplayDistance": [],
+    "PlaceAvatarRules": [
+     "Hidden"
+    ],
+    "PlayerModuleStatus": [
+     "Hidden"
+    ],
+    "UserEmotesEnabled": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "StarterPlayerScripts": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "StringValue": {
+   "callbacks": {},
+   "events": {
+    "Changed": [],
+    "changed": [
+     "Deprecated"
+    ]
+   },
+   "functions": {},
+   "properties": {
+    "Value": []
+   },
+   "service": false,
+   "superclass": "ValueBase"
+  },
+  "Team": {
+   "callbacks": {},
+   "events": {
+    "PlayerAdded": [],
+    "PlayerRemoved": []
+   },
+   "functions": {
+    "GetPlayers": []
+   },
+   "properties": {
+    "AutoAssignable": [],
+    "AutoColorCharacters": [
+     "Deprecated"
+    ],
+    "ChildOrder": [
+     "Hidden"
+    ],
+    "Score": [
+     "Deprecated"
+    ],
+    "TeamColor": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Teams": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetTeams": [],
+    "RebalanceTeams": [
+     "Deprecated"
+    ]
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "TeleportService": {
+   "callbacks": {},
+   "events": {
+    "LocalPlayerArrivedFromTeleport": [],
+    "MenuTeleportAttempt": [],
+    "OpenExperienceDetailsPrompt": [],
+    "ReconnectTeleportInitFailed": [],
+    "TeleportInitFailed": []
+   },
+   "functions": {
+    "Block": [],
+    "GetArrivingTeleportGui": [],
+    "GetLocalPlayerTeleportData": [],
+    "GetPlayerPlaceInstanceAsync": [
+     "Yields"
+    ],
+    "GetTeleportSetting": [],
+    "GetThirdPartyTeleportInfo": [],
+    "PromptExperienceDetailsAsync": [
+     "Yields"
+    ],
+    "PromptExperienceDetailsCompleted": [],
+    "ReserveServer": [
+     "Yields",
+     "Deprecated"
+    ],
+    "ReserveServerAsync": [
+     "Yields"
+    ],
+    "SetTeleportGui": [],
+    "SetTeleportSetting": [],
+    "Teleport": [],
+    "TeleportAsync": [
+     "Yields"
+    ],
+    "TeleportCancel": [],
+    "TeleportPartyAsync": [
+     "Yields",
+     "Deprecated"
+    ],
+    "TeleportReconnect": [],
+    "TeleportSwitchServer": [],
+    "TeleportToPlaceInstance": [
+     "Deprecated"
+    ],
+    "TeleportToPrivateServer": [
+     "Deprecated"
+    ],
+    "TeleportToSpawnByName": [
+     "Deprecated"
+    ],
+    "TeleportTrustedBackForth": [],
+    "TeleportTrustedBackHistory": [],
+    "TeleportedPlacesBackHistory": [],
+    "TeleportedUniversesBackHistory": [],
+    "UnblockAsync": [
+     "Yields"
+    ]
+   },
+   "properties": {
+    "CustomizedTeleportUI": [
+     "Deprecated"
+    ]
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "TextBox": {
+   "callbacks": {},
+   "events": {
+    "FocusLost": [],
+    "Focused": [],
+    "ReturnPressedFromOnScreenKeyboard": []
+   },
+   "functions": {
+    "CaptureFocus": [],
+    "IsFocused": [],
+    "ReleaseFocus": [],
+    "ResetKeyboardMode": [],
+    "SetTextFromInput": []
+   },
+   "properties": {
+    "ClearTextOnFocus": [],
+    "ContentText": [],
+    "CursorPosition": [],
+    "Font": [
+     "Hidden"
+    ],
+    "FontFace": [],
+    "FontSize": [
+     "Deprecated"
+    ],
+    "LineHeight": [],
+    "LocalizationMatchIdentifier": [
+     "Hidden"
+    ],
+    "LocalizationMatchedSourceText": [
+     "Hidden"
+    ],
+    "ManualFocusRelease": [
+     "Hidden"
+    ],
+    "MaxVisibleGraphemes": [],
+    "MultiLine": [],
+    "OpenTypeFeatures": [],
+    "OpenTypeFeaturesError": [],
+    "OverlayNativeInput": [
+     "Hidden"
+    ],
+    "PlaceholderColor3": [],
+    "PlaceholderText": [],
+    "ReturnKeyType": [
+     "Hidden"
+    ],
+    "RichText": [],
+    "SelectionStart": [],
+    "ShouldEmitReturnEvents": [
+     "Hidden"
+    ],
+    "ShouldEmitTabEvents": [
+     "Hidden"
+    ],
+    "ShouldEmitUpAndDownArrowEvents": [
+     "Hidden"
+    ],
+    "ShowNativeInput": [],
+    "Text": [],
+    "TextBounds": [],
+    "TextColor": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "TextColor3": [],
+    "TextDirection": [],
+    "TextEditable": [],
+    "TextFits": [],
+    "TextInputType": [
+     "Hidden"
+    ],
+    "TextScaled": [],
+    "TextSize": [],
+    "TextStrokeColor3": [],
+    "TextStrokeTransparency": [],
+    "TextTransparency": [],
+    "TextTruncate": [],
+    "TextWrap": [
+     "Deprecated"
+    ],
+    "TextWrapped": [],
+    "TextXAlignment": [],
+    "TextYAlignment": []
+   },
+   "service": false,
+   "superclass": "GuiObject"
+  },
+  "TextButton": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "SetTextFromInput": []
+   },
+   "properties": {
+    "ContentText": [],
+    "Font": [
+     "Hidden"
+    ],
+    "FontFace": [],
+    "FontSize": [
+     "Deprecated"
+    ],
+    "LineHeight": [],
+    "LocalizationMatchIdentifier": [
+     "Hidden"
+    ],
+    "LocalizationMatchedSourceText": [
+     "Hidden"
+    ],
+    "LocalizedText": [
+     "Hidden"
+    ],
+    "MaxVisibleGraphemes": [],
+    "OpenTypeFeatures": [],
+    "OpenTypeFeaturesError": [],
+    "RichText": [],
+    "Text": [],
+    "TextBounds": [],
+    "TextColor": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "TextColor3": [],
+    "TextDirection": [],
+    "TextFits": [],
+    "TextScaled": [],
+    "TextSize": [],
+    "TextStrokeColor3": [],
+    "TextStrokeTransparency": [],
+    "TextTransparency": [],
+    "TextTruncate": [],
+    "TextWrap": [
+     "Deprecated"
+    ],
+    "TextWrapped": [],
+    "TextXAlignment": [],
+    "TextYAlignment": []
+   },
+   "service": false,
+   "superclass": "GuiButton"
+  },
+  "TextChatService": {
+   "callbacks": {
+    "OnBubbleAdded": [],
+    "OnChatWindowAdded": [],
+    "OnIncomingMessage": []
+   },
+   "events": {
+    "BubbleDisplayed": [],
+    "ChatActionReceived": [],
+    "ExpChatFeatureValueChanged": [],
+    "MessageReceived": [],
+    "OnIncomingMessageEvent": [],
+    "SendingMessage": [],
+    "SendingUniverseChatMessage": [],
+    "TextChannelWindowAdded": [],
+    "TextChannelWindowRemoved": [],
+    "UniverseChatChannelAllocated": [],
+    "UniverseChatMessageReceived": [],
+    "UserMessageIntentSent": []
+   },
+   "functions": {
+    "CanUserChatAsync": [
+     "Yields"
+    ],
+    "CanUsersChatAsync": [
+     "Yields"
+    ],
+    "CanUsersDirectChatAsync": [
+     "Yields"
+    ],
+    "CanUsersWhisperAsync": [
+     "Yields"
+    ],
+    "DisplayBubble": [],
+    "GetChatGroupsAsync": [
+     "Yields"
+    ],
+    "GetChatableUserCountAsync": [
+     "Yields"
+    ],
+    "GetPresetsAsync": [
+     "Yields"
+    ],
+    "GetTextChannelWindows": [],
+    "HasAllocatedUniverseChatContext": [],
+    "IsProtectedChatEnabled": [],
+    "OnUserChatSettingUpdateAsync": [
+     "Yields"
+    ],
+    "SendDictatedSpeechUniverseChatAsync": [
+     "Yields"
+    ],
+    "SendEnableChatButtonClicked": [],
+    "SendEnableChatButtonShown": [],
+    "SendExpChatLoadSuccess": [],
+    "SendExpChatMessageClientRendered": [],
+    "SendExpChatWindowScroll": [],
+    "SendExpChatWindowStatusChange": [],
+    "SendTextChatCommandClientSent": [],
+    "SendUniverseChatMessageAsync": [
+     "Yields"
+    ],
+    "SendUniverseChatPresetAsync": [
+     "Yields"
+    ],
+    "setModerationModeEnabled": []
+   },
+   "properties": {
+    "ChatTranslationEnabled": [],
+    "ChatTranslationFTUXShown": [
+     "Hidden"
+    ],
+    "ChatTranslationToggleEnabled": [
+     "Hidden"
+    ],
+    "ChatVersion": [],
+    "CreateDefaultCommands": [],
+    "CreateDefaultTextChannels": [],
+    "HasSeenDeprecationDialog": [
+     "Hidden"
+    ],
+    "IsLegacyChatDisabled": [
+     "Hidden"
+    ],
+    "PlatformIntegratedChat": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "TextLabel": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "SetTextFromInput": []
+   },
+   "properties": {
+    "ContentText": [],
+    "Font": [
+     "Hidden"
+    ],
+    "FontFace": [],
+    "FontSize": [
+     "Deprecated"
+    ],
+    "LineHeight": [],
+    "LocalizationMatchIdentifier": [
+     "Hidden"
+    ],
+    "LocalizationMatchedSourceText": [
+     "Hidden"
+    ],
+    "LocalizedText": [
+     "Hidden"
+    ],
+    "MaxVisibleGraphemes": [],
+    "OpenTypeFeatures": [],
+    "OpenTypeFeaturesError": [],
+    "RichText": [],
+    "Text": [],
+    "TextBounds": [],
+    "TextColor": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "TextColor3": [],
+    "TextDirection": [],
+    "TextFits": [],
+    "TextScaled": [],
+    "TextSize": [],
+    "TextStrokeColor3": [],
+    "TextStrokeTransparency": [],
+    "TextTransparency": [],
+    "TextTruncate": [],
+    "TextWrap": [
+     "Deprecated"
+    ],
+    "TextWrapped": [],
+    "TextXAlignment": [],
+    "TextYAlignment": []
+   },
+   "service": false,
+   "superclass": "GuiLabel"
+  },
+  "TextService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "FilterAndTranslateStringAsync": [
+     "Yields"
+    ],
+    "FilterStringAsync": [
+     "Yields"
+    ],
+    "GetFamilyInfoAsync": [
+     "Yields"
+    ],
+    "GetFontMemoryData": [],
+    "GetTextBoundsAsync": [
+     "Yields"
+    ],
+    "GetTextSize": [],
+    "GetTextSizeOffsetAsync": [
+     "Yields"
+    ],
+    "SetResolutionScale": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "Tool": {
+   "callbacks": {},
+   "events": {
+    "Activated": [],
+    "Deactivated": [],
+    "Equipped": [],
+    "Unequipped": []
+   },
+   "functions": {
+    "Activate": [],
+    "Deactivate": []
+   },
+   "properties": {
+    "CanBeDropped": [],
+    "Enabled": [],
+    "Grip": [],
+    "GripForward": [
+     "Hidden"
+    ],
+    "GripPos": [
+     "Hidden"
+    ],
+    "GripRight": [
+     "Hidden"
+    ],
+    "GripUp": [
+     "Hidden"
+    ],
+    "ManualActivationOnly": [],
+    "RequiresHandle": [],
+    "ToolTip": []
+   },
+   "service": false,
+   "superclass": "BackpackItem"
+  },
+  "TriangleMeshPart": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "CollisionFidelity": [],
+    "CollisionPrecision": [],
+    "FluidFidelity": [],
+    "MeshSize": [],
+    "UnscaledCofm": [
+     "Hidden"
+    ],
+    "UnscaledVolInertiaDiags": [
+     "Hidden"
+    ],
+    "UnscaledVolInertiaOffDiags": [
+     "Hidden"
+    ],
+    "UnscaledVolume": [
+     "Hidden"
+    ]
+   },
+   "service": false,
+   "superclass": "BasePart"
+  },
+  "Tween": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Instance": [],
+    "TweenInfo": []
+   },
+   "service": false,
+   "superclass": "TweenBase"
+  },
+  "TweenBase": {
+   "callbacks": {},
+   "events": {
+    "Completed": []
+   },
+   "functions": {
+    "Cancel": [],
+    "Pause": [],
+    "Play": []
+   },
+   "properties": {
+    "PlaybackState": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
+  "TweenService": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "Create": [],
+    "GetValue": [],
+    "SmoothDamp": []
+   },
+   "properties": {},
+   "service": true,
+   "superclass": "Instance"
+  },
+  "UIAspectRatioConstraint": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AspectRatio": [],
+    "AspectType": [],
+    "DominantAxis": []
+   },
+   "service": false,
+   "superclass": "UIConstraint"
+  },
+  "UIBase": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "UIComponent": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "UIBase"
+  },
+  "UIConstraint": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UICorner": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "BottomLeftRadius": [],
+    "BottomRightRadius": [],
+    "CornerRadius": [],
+    "TopLeftRadius": [],
+    "TopRightRadius": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UIFlexItem": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "FlexMode": [],
+    "GrowRatio": [],
+    "ItemLineAlignment": [],
+    "ShrinkRatio": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UIGradient": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Color": [],
+    "Enabled": [],
+    "Offset": [],
+    "Rotation": [],
+    "Scale": [],
+    "TileMode": [],
+    "Transparency": [],
+    "Type": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UIGridLayout": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "AbsoluteCellCount": [],
+    "AbsoluteCellSize": [],
+    "CellPadding": [],
+    "CellSize": [],
+    "FillDirectionMaxCells": [],
+    "StartCorner": []
+   },
+   "service": false,
+   "superclass": "UIGridStyleLayout"
+  },
+  "UIGridStyleLayout": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ApplyLayout": [
+     "Deprecated"
+    ],
+    "SetCustomSortFunction": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "AbsoluteContentSize": [],
+    "FillDirection": [],
+    "HorizontalAlignment": [],
+    "SortOrder": [],
+    "VerticalAlignment": []
+   },
+   "service": false,
+   "superclass": "UILayout"
+  },
+  "UILayout": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UIListLayout": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "HorizontalFlex": [],
+    "ItemLineAlignment": [],
+    "Padding": [],
+    "VerticalFlex": [],
+    "Wraps": []
+   },
+   "service": false,
+   "superclass": "UIGridStyleLayout"
+  },
+  "UIPadding": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "PaddingBottom": [],
+    "PaddingLeft": [],
+    "PaddingRight": [],
+    "PaddingTop": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UIScale": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "Scale": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UISizeConstraint": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "MaxSize": [],
+    "MinSize": []
+   },
+   "service": false,
+   "superclass": "UIConstraint"
+  },
+  "UIStroke": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "ApplyStrokeMode": [],
+    "BorderOffset": [],
+    "BorderStrokePosition": [],
+    "Color": [],
+    "Enabled": [],
+    "LineJoinMode": [],
+    "StrokeSizingMode": [],
+    "Thickness": [],
+    "Transparency": [],
+    "ZIndex": []
+   },
+   "service": false,
+   "superclass": "UIComponent"
+  },
+  "UITextSizeConstraint": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {
+    "MaxTextSize": [],
+    "MinTextSize": []
+   },
+   "service": false,
+   "superclass": "UIConstraint"
+  },
+  "UnreliableRemoteEvent": {
+   "callbacks": {},
+   "events": {
+    "OnClientEvent": [],
+    "OnServerEvent": []
+   },
+   "functions": {
+    "FireAllClients": [],
+    "FireClient": [],
+    "FireServer": []
+   },
+   "properties": {},
+   "service": false,
+   "superclass": "BaseRemoteEvent"
+  },
+  "UserInputService": {
+   "callbacks": {},
+   "events": {
+    "DeviceAccelerationChanged": [],
+    "DeviceGravityChanged": [],
+    "DeviceRotationChanged": [],
+    "GamepadConnected": [],
+    "GamepadDisconnected": [],
+    "InputBegan": [],
+    "InputChanged": [],
+    "InputEnded": [],
+    "JumpRequest": [],
+    "LastInputTypeChanged": [],
+    "PointerAction": [],
+    "StatusBarTapped": [],
+    "TextBoxFocusReleased": [],
+    "TextBoxFocused": [],
+    "TouchDrag": [],
+    "TouchEnded": [],
+    "TouchLongPress": [],
+    "TouchMoved": [],
+    "TouchPan": [],
+    "TouchPinch": [],
+    "TouchRotate": [],
+    "TouchStarted": [],
+    "TouchSwipe": [],
+    "TouchTap": [],
+    "TouchTapInWorld": [],
+    "UserCFrameChanged": [
+     "Deprecated"
+    ],
+    "WindowFocusReleased": [],
+    "WindowFocused": []
+   },
+   "functions": {
+    "CreateVirtualInput": [],
+    "GamepadSupports": [],
+    "GetConnectedGamepads": [],
+    "GetDeviceAcceleration": [],
+    "GetDeviceGravity": [],
+    "GetDeviceLevel": [],
+    "GetDeviceRotation": [],
+    "GetDeviceType": [],
+    "GetFocusedTextBox": [],
+    "GetGamepadConnected": [],
+    "GetGamepadState": [],
+    "GetImageForKeyCode": [],
+    "GetKeysPressed": [],
+    "GetLastInputType": [],
+    "GetMouseButtonsPressed": [],
+    "GetMouseDelta": [],
+    "GetMouseLocation": [],
+    "GetNavigationGamepads": [],
+    "GetPasteText": [],
+    "GetPlatform": [],
+    "GetStringForKeyCode": [],
+    "GetSupportedGamepadKeyCodes": [],
+    "GetUserCFrame": [
+     "Deprecated"
+    ],
+    "IsGamepadButtonDown": [],
+    "IsKeyDown": [],
+    "IsMouseButtonPressed": [],
+    "IsNavigationGamepad": [],
+    "RecenterUserHeadCFrame": [],
+    "SendAppUISizes": [],
+    "SetNavigationGamepad": []
+   },
+   "properties": {
+    "AccelerometerEnabled": [],
+    "BottomBarSize": [
+     "Hidden"
+    ],
+    "GamepadEnabled": [],
+    "GyroscopeEnabled": [],
+    "KeyboardEnabled": [],
+    "LegacyInputEventsEnabled": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "ModalEnabled": [
+     "Deprecated"
+    ],
+    "MouseBehavior": [],
+    "MouseDeltaSensitivity": [],
+    "MouseEnabled": [],
+    "MouseIcon": [],
+    "MouseIconContent": [],
+    "MouseIconEnabled": [],
+    "NavBarSize": [
+     "Hidden"
+    ],
+    "OnScreenKeyboardAnimationDuration": [
+     "Hidden"
+    ],
+    "OnScreenKeyboardPosition": [],
+    "OnScreenKeyboardSize": [],
+    "OnScreenKeyboardVisible": [],
+    "OverrideMouseIconBehavior": [
+     "Hidden"
+    ],
+    "PreferredInput": [],
+    "RightBarSize": [
+     "Hidden"
+    ],
+    "StatusBarSize": [
+     "Hidden"
+    ],
+    "TouchEnabled": [],
+    "TouchScreenEnabled": [],
+    "UserHeadCFrame": [
+     "Deprecated"
+    ],
+    "VREnabled": []
+   },
+   "service": true,
+   "superclass": "Instance"
+  },
+  "ValueBase": {
+   "callbacks": {},
+   "events": {},
+   "functions": {},
+   "properties": {},
+   "service": false,
+   "superclass": "Instance"
+  },
+  "Workspace": {
+   "callbacks": {},
+   "events": {
+    "PersistentLoaded": []
+   },
+   "functions": {
+    "ApplyRecommendedStreamingSettings": [],
+    "BreakJoints": [
+     "Deprecated"
+    ],
+    "CalculateJumpDistance": [],
+    "CalculateJumpHeight": [],
+    "CalculateJumpPower": [],
+    "ExperimentalSolverIsEnabled": [],
+    "GetNumAwakeParts": [],
+    "GetPhysicsThrottling": [],
+    "GetRealPhysicsFPS": [],
+    "GetServerTimeNow": [],
+    "JoinToOutsiders": [],
+    "MakeJoints": [
+     "Deprecated"
+    ],
+    "PGSIsEnabled": [],
+    "SetAvatarUnificationMode": [],
+    "SetMeshPartHeadsAndAccessories": [],
+    "SetPhysicsThrottleEnabled": [],
+    "UnjoinFromOutsiders": [],
+    "ZoomToExtents": []
+   },
+   "properties": {
+    "AirDensity": [],
+    "AirTurbulenceIntensity": [],
+    "AllowThirdPartySales": [],
+    "AuthorityMode": [],
+    "AvatarUnificationMode": [],
+    "ClientAnimatorThrottling": [],
+    "CurrentCamera": [],
+    "DistributedGameTime": [],
+    "EnableSLIMAvatars": [],
+    "ExpandedTerrain": [],
+    "FallHeightEnabled": [],
+    "FallenPartsDestroyHeight": [],
+    "FilteringEnabled": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "FluidForces": [],
+    "GlobalWind": [],
+    "Gravity": [],
+    "IKControlConstraintSupport": [],
+    "ImprovedAnimationConstraint": [],
+    "ImprovedPhysicsReplication": [],
+    "InsertPoint": [],
+    "InterpolationThrottling": [
+     "Hidden",
+     "Deprecated"
+    ],
+    "LayeredClothingCacheOptimizations": [],
+    "LuauTypeCheckMode": [],
+    "MapTVRemoteToGamepadKeycodes": [],
+    "MeshPartHeadsAndAccessories": [],
+    "MeshStreamingAndImprovedLods": [],
+    "ModelStreamingBehavior": [],
+    "NextGenerationReplication": [],
+    "NextGenerationReplicationAlias": [],
+    "PathfindingUseImprovedSearch": [],
+    "PhysicsSteppingMethod": [],
+    "PlayerCharacterDestroyBehavior": [],
+    "PlayerScriptsUseInputActionSystem": [],
+    "PlayerScriptsUseInputActionSystemAlias": [],
+    "PredictiveStreamingMode": [],
+    "PrimalPhysicsSolver": [],
+    "RejectCharacterDeletions": [],
+    "RenderingCacheOptimizations": [],
+    "ReplicateInstanceDestroySetting": [],
+    "ReplicationFrequency": [],
+    "ReplicationThroughput": [],
+    "Retargeting": [],
+    "SandboxedInstanceMode": [],
+    "SignalBehavior": [],
+    "SignalBehaviorAlias": [],
+    "StreamOutBehavior": [],
+    "StreamingAdaptiveRadius": [],
+    "StreamingEnabled": [],
+    "StreamingEnabledAlias": [],
+    "StreamingIntegrityMode": [],
+    "StreamingMinRadius": [],
+    "StreamingTargetRadius": [],
+    "Terrain": [],
+    "TouchEventsUseCollisionGroups": [],
+    "TouchesUseCollisionGroups": [],
+    "UseFixedSimulation": [],
+    "UseFixedSimulationAlias": [],
+    "UseInputSink": [],
+    "UseNewLuauTypeSolver": [],
+    "ValidateEnabledProximityPrompt": []
+   },
+   "service": true,
+   "superclass": "WorldRoot"
+  },
+  "WorldRoot": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "ArePartsTouchingOthers": [],
+    "Blockcast": [],
+    "BulkMoveTo": [],
+    "CacheCurrentTerrain": [],
+    "ClearCachedTerrain": [],
+    "CollisionGroupSetCollidable": [],
+    "CollisionGroupsAreCollidable": [],
+    "FindPartOnRay": [
+     "Deprecated"
+    ],
+    "FindPartOnRayWithIgnoreList": [
+     "Deprecated"
+    ],
+    "FindPartOnRayWithWhitelist": [
+     "Deprecated"
+    ],
+    "FindPartsInRegion3": [
+     "Deprecated"
+    ],
+    "FindPartsInRegion3WithIgnoreList": [
+     "Deprecated"
+    ],
+    "FindPartsInRegion3WithWhiteList": [
+     "Deprecated"
+    ],
+    "GetAwakeContactNormals": [],
+    "GetAwakeContactParts": [],
+    "GetAwakeContactPositions": [],
+    "GetAwakeRootParts": [],
+    "GetMaxCollisionGroups": [],
+    "GetPartBoundsInBox": [],
+    "GetPartBoundsInRadius": [],
+    "GetPartsInPart": [],
+    "GetRegisteredCollisionGroups": [],
+    "IKMoveTo": [],
+    "IsCollisionGroupRegistered": [],
+    "IsRegion3Empty": [
+     "Deprecated"
+    ],
+    "IsRegion3EmptyWithIgnoreList": [
+     "Deprecated"
+    ],
+    "Raycast": [],
+    "RaycastCachedTerrain": [],
+    "RegisterCollisionGroup": [],
+    "RenameCollisionGroup": [],
+    "SetInsertPoint": [],
+    "Shapecast": [],
+    "Simulate": [],
+    "Spherecast": [],
+    "StepPhysics": [],
+    "UnregisterCollisionGroup": [],
+    "findPartOnRay": [
+     "Deprecated"
+    ],
+    "findPartsInRegion3": [
+     "Deprecated"
+    ]
+   },
+   "properties": {
+    "AutoSimulate": [
+     "Hidden"
+    ],
+    "GravityDirection": [
+     "Hidden"
+    ],
+    "PhysicsStepTime": [
+     "Hidden"
+    ],
+    "SimulationRate": [
+     "Hidden"
+    ],
+    "Wind": [
+     "Hidden"
+    ],
+    "WindDirection": [
+     "Hidden"
+    ]
+   },
+   "service": false,
+   "superclass": "Model"
+  }
+ },
+ "engine_version": "0.742.0.7421053",
+ "generated": "2026-10-11",
+ "source": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump.json"
+}

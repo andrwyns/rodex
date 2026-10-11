@@ -1,0 +1,169 @@
+{
+  "source": {
+    "git_commit": "0004d70a1b61d6a06e230acf616606f0518b6161"
+  },
+  "markdown_files": 105,
+  "markdown_files_under_skills": 76,
+  "markdown_words": 102516,
+  "markdown_words_under_skills": 55592,
+  "approx_tokens_under_skills": 110371,
+  "skills": [
+    {
+      "name": "rodexbot",
+      "description": "Use when Roblox Studio or game-development work spans several areas, needs role coordination, or has no clear specialist owner.",
+      "description_tokens": 32,
+      "skill_md_tokens": 843,
+      "reference_files": 6,
+      "reference_tokens": 8727
+    },
+    {
+      "name": "rodexbot-art",
+      "description": "Use when Roblox work needs scene composition review, showcase framing, lighting, VFX, particles, audio, camera feedback, animation, rig presentation, or player-feel polish.",
+      "description_tokens": 43,
+      "skill_md_tokens": 926,
+      "reference_files": 5,
+      "reference_tokens": 9101
+    },
+    {
+      "name": "rodexbot-design",
+      "description": "Use when choosing a Roblox game concept, target audience, core loop, onboarding, growth strategy, monetization, analytics experiment, launch plan, or live event.",
+      "description_tokens": 41,
+      "skill_md_tokens": 866,
+      "reference_files": 19,
+      "reference_tokens": 20532
+    },
+    {
+      "name": "rodexbot-engineering",
+      "description": "Use when setting up Roblox Studio or Rojo projects, organizing architecture, writing Luau, designing remotes or replication, saving player data, or implementing NPC behavior.",
+      "description_tokens": 44,
+      "skill_md_tokens": 1018,
+      "reference_files": 13,
+      "reference_tokens": 16975
+    },
+    {
+      "name": "rodexbot-qa",
+      "description": "Use when a Roblox project needs bug reproduction, security review, measured performance analysis, repeatable Studio tests, gameplay playtesting, regression checks, or release readiness.",
+      "description_tokens": 47,
+      "skill_md_tokens": 974,
+      "reference_files": 8,
+      "reference_tokens": 8402
+    },
+    {
+      "name": "rodexbot-research",
+      "description": "Use when Roblox work depends on current Creator Documentation, API signatures, limits, policies, beta availability, Studio capabilities, or evidence from developer discussions.",
+      "description_tokens": 44,
+      "skill_md_tokens": 667,
+      "reference_files": 4,
+      "reference_tokens": 4896
+    },
+    {
+      "name": "rodexbot-ui",
+      "description": "Use when designing or debugging Roblox HUDs, menus, inventories, shops, modals, responsive ScreenGui layouts, touch or gamepad flows, or reproducing supplied simulator UI references.",
+      "description_tokens": 46,
+      "skill_md_tokens": 1094,
+      "reference_files": 10,
+      "reference_tokens": 30350
+    },
+    {
+      "name": "rodexbot-world",
+      "description": "Use when planning or building Roblox maps, terrain, rooms, traversal geometry, interiors, architectural details, props, or environmental storytelling.",
+      "description_tokens": 38,
+      "skill_md_tokens": 804,
+      "reference_files": 3,
+      "reference_tokens": 4196
+    }
+  ],
+  "always_loaded_description_tokens": 335,
+  "description_overlaps": [
+    {
+      "pair": [
+        "rodexbot",
+        "rodexbot-research"
+      ],
+      "jaccard": 0.042,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot",
+        "rodexbot-engineering"
+      ],
+      "jaccard": 0.04,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot",
+        "rodexbot-qa"
+      ],
+      "jaccard": 0.04,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-engineering",
+        "rodexbot-research"
+      ],
+      "jaccard": 0.033,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-qa",
+        "rodexbot-research"
+      ],
+      "jaccard": 0.033,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-art",
+        "rodexbot-qa"
+      ],
+      "jaccard": 0.032,
+      "shared_terms": [
+        "review"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-engineering",
+        "rodexbot-qa"
+      ],
+      "jaccard": 0.032,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-engineering",
+        "rodexbot-ui"
+      ],
+      "jaccard": 0.031,
+      "shared_terms": [
+        "designing"
+      ]
+    }
+  ],
+  "fenced_luau_blocks_in_markdown": 4,
+  "luau_source_files": [
+    "skills/rodexbot-ui/references/simulator-ui/trade-animation.luau"
+  ],
+  "automated_test_cases": 20,
+  "ci_workflows": [],
+  "manifests": [
+    ".codex-plugin/plugin.json"
+  ],
+  "token_method": "approx: characters / 4"
+}

@@ -1,0 +1,10 @@
+{
+	"languageMode": "strict",
+	"globals": [
+		"game", "workspace", "script", "plugin", "Instance", "Enum", "Vector3", "Vector2", "CFrame", "Color3",
+		"UDim", "UDim2", "BrickColor", "NumberRange", "NumberSequence", "NumberSequenceKeypoint", "ColorSequence",
+		"ColorSequenceKeypoint", "Rect", "Font", "Ray", "Region3", "PhysicalProperties", "TweenInfo",
+		"RaycastParams", "OverlapParams", "DateTime", "Random", "task", "warn", "tick", "time", "elapsedTime",
+		"shared", "settings", "UserSettings", "PathWaypoint", "SharedTable", "Content"
+	]
+}

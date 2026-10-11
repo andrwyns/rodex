@@ -1,0 +1,152 @@
+{
+	"description": "Deliberate defects that the unit specs must detect. Each mutant replaces one exact snippet; scripts/mutation_check.py fails if any mutant survives.",
+	"mutants": [
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "ignore another server's live lock",
+			"find": "and now - held.time < expiry",
+			"replace": "and now - held.time < 0"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "save without checking session ownership",
+			"find": "or stored.session.id ~= profile._sessionId",
+			"replace": "or false"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "lock not released when player leaves mid-load",
+			"find": "self:_releaseProfile(player, profile)\n\t\t\t\treturn nil, \"left\"",
+			"replace": "return nil, \"left\""
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "update mutates live data (not transactional)",
+			"find": "local draft = deepCopy(self.Data)",
+			"replace": "local draft = self.Data"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "unbounded load retries",
+			"find": "if errors >= maxErrors then",
+			"replace": "if errors >= 1000 then"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "BindToClose does not wait for releases",
+			"find": "\t\tif remaining > 0 then\n\t\t\tawait(allDone",
+			"replace": "\t\tif false then\n\t\t\tawait(allDone"
+		},
+		{
+			"file": "src/server/PurchaseService.luau",
+			"filter": "PurchaseService",
+			"name": "PurchaseGranted before a durable save",
+			"find": "if profile:isSaved(version) or profile:saveAsync() and profile:isSaved(version) then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/server/PurchaseService.luau",
+			"filter": "PurchaseService",
+			"name": "no PurchaseId duplicate check",
+			"find": "if hasPurchase(profile.Data, purchaseId) then\n\t\tif pending == nil then",
+			"replace": "if false then\n\t\tif pending == nil then"
+		},
+		{
+			"file": "src/server/PurchaseService.luau",
+			"filter": "PurchaseService",
+			"name": "acknowledge unknown products",
+			"find": "tostring(receipt.ProductId)\n\t\t\t)\n\t\t)\n\t\treturn NotProcessedYet",
+			"replace": "tostring(receipt.ProductId)\n\t\t\t)\n\t\t)\n\t\treturn Enum.ProductPurchaseDecision.PurchaseGranted"
+		},
+		{
+			"file": "src/server/PurchaseService.luau",
+			"filter": "PurchaseService",
+			"name": "recorded-but-unsaved receipt treated as complete",
+			"find": "if pending == nil then\n\t\t\t-- Recorded",
+			"replace": "if true then\n\t\t\t-- Recorded"
+		},
+		{
+			"file": "src/server/RemoteGuard.luau",
+			"filter": "RemoteGuard",
+			"name": "rate limit not enforced",
+			"find": "if not limiter:consume(player) then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/RemoteGuard.luau",
+			"filter": "RemoteGuard",
+			"name": "contextual allow check skipped",
+			"find": "elseif spec.allow then",
+			"replace": "elseif false then"
+		},
+		{
+			"file": "src/server/RemoteGuard.luau",
+			"filter": "RemoteGuard",
+			"name": "handler errors leak to client",
+			"find": "return false, \"error\"",
+			"replace": "return false, tostring(results[2])"
+		},
+		{
+			"file": "src/server/RemoteGuard.luau",
+			"filter": "RemoteGuard",
+			"name": "limiter state kept after player leaves",
+			"find": "\t\t\tlimiter:remove(player)",
+			"replace": "\t\t\tlocal _ = limiter"
+		},
+		{
+			"file": "src/shared/Validate.luau",
+			"filter": "Validate",
+			"name": "NaN accepted as a number",
+			"find": "return value == value and value ~= math.huge",
+			"replace": "return value ~= math.huge"
+		},
+		{
+			"file": "src/shared/Validate.luau",
+			"filter": "Validate",
+			"name": "extra arguments accepted",
+			"find": "if count > expected then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "NPC cap ignored",
+			"find": "if self._count >= (self._options.maxNpcs or 20) then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "unbounded path retries",
+			"find": "\t\t\tif self.pathFailures >= maxFailures then\n\t\t\t\tbreak\n\t\t\tend\n\t\t\ttask.wait(1)",
+			"replace": "\t\t\tif self.pathFailures >= 50 then\n\t\t\t\tbreak\n\t\t\tend\n\t\t\ttask.wait(1)"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "old walk not cancelled",
+			"find": "\tself:stop()\n\tlocal generation = self._generation",
+			"replace": "\tlocal generation = self._generation"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "connections kept after destroy",
+			"find": "\tfor _, connection in self._connections do\n\t\tconnection:Disconnect()\n\tend\n\ttable.clear(self._connections)",
+			"replace": ""
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "client-influenced NaN damage accepted",
+			"find": "amount ~= amount or ",
+			"replace": ""
+		}
+	]
+}
