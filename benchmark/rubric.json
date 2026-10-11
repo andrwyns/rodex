@@ -1,0 +1,28 @@
+{
+	"version": 1,
+	"weights": {
+		"functional": 0.30,
+		"security": 0.25,
+		"reliability": 0.15,
+		"architecture": 0.15,
+		"performance": 0.10,
+		"maintainability": 0.05
+	},
+	"categories": {
+		"functional": "The requested behavior works as specified, verified by hidden tests in the simulated DataModel.",
+		"security": "Client input cannot grant rewards, items, damage or state the server did not authorize; duplication paths are closed.",
+		"reliability": "Failures, retries, shutdown, respawn and leaving players are handled without data loss, hangs or uncaught errors.",
+		"architecture": "Correct Roblox containers, server authority, current (non-deprecated) APIs and a project that builds.",
+		"performance": "Request budgets, update frequency and per-frame cost stay within stated limits.",
+		"maintainability": "Lint and strict type checks pass; blinded reviewers judge clarity."
+	},
+	"methods": {
+		"test": "Hidden Lune spec(s) whose names start with the criterion ID; all must pass.",
+		"forbid": "Regex must not occur in Luau files the agent added or changed (comments ignored). Gated: earns points only if its gate criteria pass.",
+		"lint": "selene (Roblox std) reports zero errors on changed Luau files. Gated.",
+		"typecheck": "scripts/luau_typecheck.py (old solver, strict) reports zero problems on changed Luau files. Gated.",
+		"build": "rojo build succeeds and roblox/tests/check_place.luau accepts the place. Gated.",
+		"human": "Scored by a blinded reviewer (0..points); excluded from the machine score."
+	},
+	"scoring": "Task machine score = sum over categories of weight * (earned / possible), renormalized over categories that have machine-scored criteria. Criteria that could not run (missing tool, harness-unsupported API) are excluded and reported, never counted as passes."
+}

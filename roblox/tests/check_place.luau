@@ -1,12 +1,13 @@
 --!nocheck
 -- Inspects a place file built by Rojo and checks script placement rules.
---   rojo build roblox -o build/place.rbxl && lune run roblox/tests/check_place build/place.rbxl
+--   rojo build roblox -o build/place.rbxl && lune run roblox/tests/check_place build/place.rbxl [--require-script]
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
 local path = process.args[1] or "build/place.rbxl"
+local requireScript = table.find(process.args, "--require-script") ~= nil
 local game = roblox.deserializePlace(fs.readFile(path))
 
 local failures = {}
@@ -50,7 +51,7 @@ for _, item in game:GetDescendants() do
 	end
 end
 
-if counts.Script == 0 then
+if requireScript and counts.Script == 0 then
 	fail("no server Script found")
 end
 

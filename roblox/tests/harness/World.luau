@@ -531,6 +531,12 @@ function World:_installServices()
 						world.scheduler:spawn(action.handler, name, inputState, inputObject)
 					end
 				end
+				local userInput = world.game:GetService("UserInputService")
+				local eventName = if inputState == Enum.UserInputState.Begin
+					then "InputBegan"
+					elseif inputState == Enum.UserInputState.End then "InputEnded"
+					else "InputChanged"
+				eventOf(userInput, eventName):Fire(inputObject, false)
 				return delivered
 			end,
 			_boundActions = function(service)

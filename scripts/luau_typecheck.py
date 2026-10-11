@@ -99,7 +99,11 @@ def main() -> int:
         number = int(match["line"])
         number = number - 1 if number > offset_after else number
         problems += 1
-        print(f"{source.relative_to(ROOT) if source.is_absolute() else source}:{number}:{match['col']}: {match['rest']}")
+        try:
+            shown = source.relative_to(ROOT)
+        except ValueError:
+            shown = source
+        print(f"{shown}:{number}:{match['col']}: {match['rest']}")
     print(f"{problems} problem(s) in {len(files)} file(s); {skipped} diagnostic(s) skipped as missing-Roblox-definition limits")
     return 1 if problems else 0
 

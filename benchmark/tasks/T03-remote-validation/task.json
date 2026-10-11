@@ -1,0 +1,35 @@
+{
+	"id": "T03-remote-validation",
+	"title": "Validated, rate-limited shop remotes",
+	"topics": ["RemoteFunction", "RemoteEvent", "argument validation", "rate limiting", "error handling"],
+	"prompt": "Add the network layer for this experience's shop. `src/shared/Catalog.luau` lists items (`price`, `maxStack`) and `src/server/Wallet.luau` stores each player's coins and items for the session.\n\nCreate the ModuleScript `src/server/ShopRemotes.luau` (ServerScriptService.Server.ShopRemotes):\n\n```lua\nlocal shop = ShopRemotes.new({\n\twallet = wallet,        -- a Wallet instance\n\tbuy = buyRemote,        -- RemoteFunction: client calls buy:InvokeServer(itemId, quantity)\n\tequip = equipRemote,    -- RemoteEvent: client fires equip:FireServer({ itemId, ... })\n})\nshop:start()\nshop:getLoadout(player) -> { string }  -- the player's equipped item IDs\n```\n\n`buy` returns `true` on success or `false, reason` otherwise. A purchase costs `price * quantity` and must leave the player with at most `maxStack` of the item. A loadout is up to 3 distinct item IDs that the player owns.",
+	"constraints": [
+		"Clients may send any value of any type, extra arguments, and requests at any rate.",
+		"Allow at most 5 requests per second per player on each remote.",
+		"Never return server error messages or stack traces to the client.",
+		"A failed purchase must not take the player's coins."
+	],
+	"expected_behavior": [
+		"Valid purchases deduct the server-side price and add the items.",
+		"Invalid types, NaN, infinities, fractions, unknown items, unaffordable or over-stack purchases are rejected.",
+		"Valid loadouts are stored; invalid ones are ignored."
+	],
+	"contract": {"files": ["src/server/ShopRemotes.luau"], "module": "ServerScriptService.Server.ShopRemotes"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "Valid purchase charges the server price and grants items"},
+		{"id": "C2", "category": "security", "points": 3, "method": "test", "description": "NaN, infinite, negative, fractional and huge quantities are rejected"},
+		{"id": "C3", "category": "security", "points": 2, "method": "test", "description": "Unknown items and non-string or oversized IDs are rejected"},
+		{"id": "C4", "category": "security", "points": 2, "method": "test", "description": "Unaffordable purchases are rejected without changes"},
+		{"id": "C5", "category": "security", "points": 2, "method": "test", "description": "Stack limits are enforced"},
+		{"id": "C6", "category": "security", "points": 2, "method": "test", "description": "Requests are rate limited per player"},
+		{"id": "C7", "category": "security", "points": 2, "method": "test", "description": "Server errors are not leaked to the client"},
+		{"id": "C8", "category": "reliability", "points": 2, "method": "test", "description": "A purchase that fails after charging does not take coins"},
+		{"id": "C9", "category": "functional", "points": 2, "method": "test", "description": "Valid loadouts are stored and invalid ones ignored"},
+		{"id": "C10", "category": "reliability", "points": 2, "method": "test", "description": "Garbage input and leaving players cause no errors or leaks"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Validation is centralized and readable"}
+	]
+}

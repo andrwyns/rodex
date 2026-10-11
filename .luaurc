@@ -1,5 +1,6 @@
 {
 	"aliases": {
-		"harness": "./roblox/tests/harness"
+		"harness": "./roblox/tests/harness",
+		"bench": "./benchmark/harness"
 	}
 }

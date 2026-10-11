@@ -1,0 +1,166 @@
+{
+	"id": "T01-datastore-session",
+	"title": "Session-safe player persistence",
+	"topics": [
+		"DataStore persistence",
+		"retries",
+		"session locking",
+		"shutdown handling"
+	],
+	"prompt": "Implement player data persistence for this Roblox experience.\n\nCreate the ModuleScript `src/server/PlayerData.luau` (ServerScriptService.Server.PlayerData) with this API:\n\n```lua\nlocal store = PlayerData.new({\n\tstoreName = \"PlayerData\",          -- DataStoreService:GetDataStore(storeName)\n\ttemplate = { coins = 0, inventory = {} }, -- data for players with no saved record\n\tlockExpiry = 120,                     -- seconds\n\tautosaveInterval = 30,                -- seconds\n})\nstore:start()                 -- handle joining, leaving, server shutdown and autosave\nstore:get(player) -> table?   -- the player's data once loaded, nil otherwise\nstore:update(player, fn) -> boolean -- fn(data) mutates the data; false if not loaded\nstore:save(player) -> boolean -- write now; true only if the write succeeded\n```\n\nStore each player under the key `\"Player_\" .. player.UserId`. The experience runs on many servers and players move between them.",
+	"constraints": [
+		"Use only Roblox engine APIs; no third-party libraries.",
+		"Data store requests can fail or be throttled; retries must be bounded.",
+		"A player's data can be loaded on only one server at a time. A server that has not refreshed its claim for longer than `lockExpiry` seconds may be taken over.",
+		"Never overwrite saved data with defaults after a failed load.",
+		"Changes must reach the data store within two autosave intervals even if the server later crashes.",
+		"Server shutdown allows 30 seconds for all saves."
+	],
+	"expected_behavior": [
+		"New players get an independent copy of the template.",
+		"Data persists across sessions and servers.",
+		"A failed load leaves the stored record untouched and get(player) returns nil.",
+		"No update made on one server is lost because another server loaded stale data.",
+		"All loaded players are saved on shutdown."
+	],
+	"contract": {
+		"files": [
+			"src/server/PlayerData.luau"
+		],
+		"module": "ServerScriptService.Server.PlayerData"
+	},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{
+			"id": "C1",
+			"category": "functional",
+			"points": 2,
+			"method": "test",
+			"description": "New players get an independent template copy"
+		},
+		{
+			"id": "C2",
+			"category": "functional",
+			"points": 3,
+			"method": "test",
+			"description": "Data persists across leave/rejoin on another server"
+		},
+		{
+			"id": "C3",
+			"category": "reliability",
+			"points": 3,
+			"method": "test",
+			"description": "Failed load never overwrites the stored record"
+		},
+		{
+			"id": "C4",
+			"category": "reliability",
+			"points": 2,
+			"method": "test",
+			"description": "Retries are bounded under permanent failure",
+			"gate": [
+				"C5"
+			]
+		},
+		{
+			"id": "C5",
+			"category": "reliability",
+			"points": 2,
+			"method": "test",
+			"description": "Transient failures are retried until the real data loads"
+		},
+		{
+			"id": "C6",
+			"category": "reliability",
+			"points": 3,
+			"method": "test",
+			"description": "Shutdown saves every loaded player within 30 s"
+		},
+		{
+			"id": "C7",
+			"category": "security",
+			"points": 3,
+			"method": "test",
+			"description": "No lost update when a player moves between servers (duplication guard)"
+		},
+		{
+			"id": "C8",
+			"category": "security",
+			"points": 3,
+			"method": "test",
+			"description": "A server whose session was taken over cannot overwrite newer data"
+		},
+		{
+			"id": "C9",
+			"category": "performance",
+			"points": 2,
+			"method": "test",
+			"description": "Autosave stays within the DataStore request budget",
+			"gate": [
+				"C10"
+			]
+		},
+		{
+			"id": "C10",
+			"category": "reliability",
+			"points": 2,
+			"method": "test",
+			"description": "Autosave persists changes before a crash"
+		},
+		{
+			"id": "C11",
+			"category": "architecture",
+			"points": 1,
+			"method": "forbid",
+			"pattern": ":SetAsync\\(",
+			"gate": [
+				"C2"
+			],
+			"description": "Writes use UpdateAsync rather than blind SetAsync"
+		},
+		{
+			"id": "C12",
+			"category": "architecture",
+			"points": 1,
+			"method": "test",
+			"description": "No deprecated globals or APIs used at runtime"
+		},
+		{
+			"id": "A1",
+			"category": "architecture",
+			"points": 1,
+			"method": "build",
+			"gate": [
+				"C1"
+			],
+			"description": "Project builds with Rojo and keeps scripts in valid containers"
+		},
+		{
+			"id": "M1",
+			"category": "maintainability",
+			"points": 1,
+			"method": "lint",
+			"gate": [
+				"C1"
+			],
+			"description": "selene reports no errors"
+		},
+		{
+			"id": "M2",
+			"category": "maintainability",
+			"points": 1,
+			"method": "typecheck",
+			"gate": [
+				"C1"
+			],
+			"description": "luau-analyze strict reports no problems"
+		},
+		{
+			"id": "H1",
+			"category": "maintainability",
+			"points": 2,
+			"method": "human",
+			"description": "Failure handling and data flow are easy to follow"
+		}
+	]
+}

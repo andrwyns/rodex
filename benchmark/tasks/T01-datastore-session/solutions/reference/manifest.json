@@ -1,0 +1,6 @@
+{
+	"description": "Adapter over the Rodexbot reference PlayerDataStore.",
+	"copy": {
+		"src/server/PlayerDataStore.luau": "roblox/src/server/PlayerDataStore.luau"
+	}
+}

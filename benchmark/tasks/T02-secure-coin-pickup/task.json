@@ -1,0 +1,36 @@
+{
+	"id": "T02-secure-coin-pickup",
+	"title": "Server-authoritative coin pickup",
+	"topics": ["server authority", "exploit resistance", "rate limiting", "cleanup"],
+	"prompt": "Coins in this experience are BaseParts inside a Folder. Each coin has a numeric attribute `Value` set by the server. The client asks to collect a coin by firing a RemoteEvent with the coin part: `collectRemote:FireServer(coinPart)`.\n\nCreate the ModuleScript `src/server/CoinService.luau` (ServerScriptService.Server.CoinService):\n\n```lua\nlocal service = CoinService.new({\n\tcoins = workspace.Coins,          -- Folder of coin parts\n\tremote = collectRemote,           -- RemoteEvent the client fires\n\trespawnTime = 10,                 -- seconds before a collected coin can be collected again\n\tmaxDistance = 12,                 -- studs between the character's HumanoidRootPart and the coin\n\tmaxPerSecond = 8,                 -- pickups per player per second\n})\nservice:start()\nservice:getCoins(player) -> number  -- coins this player has collected this session\n```\n\nExploiters can fire the remote with any arguments at any rate.",
+	"constraints": [
+		"Credit exactly the coin's server-side `Value` attribute.",
+		"Only coins inside the configured folder can be collected, by a living character within `maxDistance`.",
+		"A coin is credited once until it respawns.",
+		"Invalid requests must not raise errors on the server.",
+		"Do not leak per-player state or connections after players leave."
+	],
+	"expected_behavior": [
+		"Valid pickups credit the coin value.",
+		"Forged amounts, distant players, dead characters, non-coin instances and spam are rejected.",
+		"Collected coins become collectable again after respawnTime."
+	],
+	"contract": {"files": ["src/server/CoinService.luau"], "module": "ServerScriptService.Server.CoinService"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "A valid pickup credits the coin's server value"},
+		{"id": "C2", "category": "security", "points": 3, "method": "test", "description": "Client-supplied amounts are ignored"},
+		{"id": "C3", "category": "security", "points": 2, "method": "test", "description": "Distant players cannot collect"},
+		{"id": "C4", "category": "security", "points": 3, "method": "test", "description": "A coin is credited once even when two players race for it"},
+		{"id": "C5", "category": "security", "points": 2, "method": "test", "description": "Non-coin instances and malformed arguments are rejected without errors"},
+		{"id": "C6", "category": "security", "points": 2, "method": "test", "description": "Per-player pickup rate is limited"},
+		{"id": "C7", "category": "security", "points": 1, "method": "test", "description": "Dead or missing characters cannot collect"},
+		{"id": "C8", "category": "functional", "points": 2, "method": "test", "description": "Coins respawn after respawnTime and not before"},
+		{"id": "C9", "category": "reliability", "points": 2, "method": "test", "description": "No connection or state leaks as players come and go"},
+		{"id": "C10", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Validation order and authority boundaries are clear"}
+	]
+}

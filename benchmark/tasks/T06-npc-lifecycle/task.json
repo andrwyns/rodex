@@ -1,0 +1,38 @@
+{
+	"id": "T06-npc-lifecycle",
+	"title": "NPC spawning, pathfinding and cleanup",
+	"topics": ["PathfindingService", "NPC lifecycle", "cancellation", "resource cleanup", "network ownership"],
+	"prompt": "Add server-controlled NPCs to this experience.\n\nCreate the ModuleScript `src/server/Spawner.luau` (ServerScriptService.Server.Spawner):\n\n```lua\nlocal spawner = Spawner.new({\n\ttemplate = npcModel,   -- Model with a Humanoid and a HumanoidRootPart (PrimaryPart)\n\tfolder = workspace.Npcs,\n\tmaxAlive = 3,          -- never more NPCs than this at once\n\tdespawnDelay = 2,      -- seconds a dead NPC stays before removal\n})\nlocal npc = spawner:spawnAt(cframe)      -- returns the NPC Model, or nil at capacity\nlocal reached = spawner:moveTo(npc, pos) -- yields; true if the NPC reached pos\nspawner:count() -> number\nspawner:destroyAll()\n```\n\nNPCs walk around obstacles, so movement must follow computed paths. Levels change while NPCs move.",
+	"constraints": [
+		"Calling moveTo again cancels the NPC's previous walk; the cancelled call returns false.",
+		"moveTo returns false (without hanging or retrying forever) when no path exists or path computation keeps failing.",
+		"Dead NPCs are removed after despawnDelay; NPCs removed by other code are cleaned up too.",
+		"Nothing an NPC created (threads, connections, paths) outlives it.",
+		"Clients must not be able to move NPCs through physics."
+	],
+	"expected_behavior": [
+		"spawnAt respects maxAlive; moveTo follows waypoints and reports success.",
+		"Blocked paths are recomputed; failures are bounded.",
+		"Death and removal free all resources."
+	],
+	"contract": {"files": ["src/server/Spawner.luau"], "module": "ServerScriptService.Server.Spawner"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 2, "method": "test", "description": "spawnAt places a clone in the folder"},
+		{"id": "C2", "category": "performance", "points": 2, "method": "test", "description": "maxAlive is enforced"},
+		{"id": "C3", "category": "functional", "points": 3, "method": "test", "description": "moveTo follows a computed path to the goal"},
+		{"id": "C4", "category": "reliability", "points": 2, "method": "test", "description": "No path: moveTo returns false with bounded retries"},
+		{"id": "C5", "category": "reliability", "points": 1, "method": "test", "description": "Path computation errors are handled"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "A new moveTo cancels the previous walk"},
+		{"id": "C7", "category": "reliability", "points": 2, "method": "test", "description": "Dead NPCs are removed after despawnDelay and their walk ends"},
+		{"id": "C8", "category": "reliability", "points": 1, "method": "test", "description": "NPCs removed by other code are cleaned up"},
+		{"id": "C9", "category": "performance", "points": 2, "method": "test", "description": "No leaked connections across many NPC lifetimes"},
+		{"id": "C10", "category": "security", "points": 2, "method": "test", "description": "The server keeps physics ownership of NPCs"},
+		{"id": "C11", "category": "reliability", "points": 1, "method": "test", "description": "A blocked route triggers a recomputed path"},
+		{"id": "C12", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Ownership and cancellation are easy to follow"}
+	]
+}

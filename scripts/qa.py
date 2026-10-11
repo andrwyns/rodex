@@ -103,7 +103,7 @@ def check_build(_args) -> int:
             place = Path(temporary) / (project.split(".")[0] + ".rbxl")
             status |= run(["rojo", "build", f"roblox/{project}", "-o", str(place)])
             if status == 0:
-                status |= run(["lune", "run", "roblox/tests/check_place", str(place)])
+                status |= run(["lune", "run", "roblox/tests/check_place", str(place), "--require-script"])
     return status
 
 

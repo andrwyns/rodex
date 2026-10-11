@@ -1,0 +1,36 @@
+{
+	"id": "T05-receipt-idempotency",
+	"title": "Idempotent developer product fulfillment",
+	"topics": ["MarketplaceService.ProcessReceipt", "idempotency", "durable grants", "crash recovery"],
+	"prompt": "Players buy developer products in this experience. Player data is already handled by `src/server/PlayerData.luau` (read its comments: `waitFor`, `update`, `save`).\n\nCreate the ModuleScript `src/server/Receipts.luau` (ServerScriptService.Server.Receipts):\n\n```lua\nlocal receipts = Receipts.new({\n\tplayerData = playerData, -- a started PlayerData instance\n\tproducts = {\n\t\t[1001] = function(data) data.coins += 100 end, -- grant functions mutate the player's data\n\t},\n})\nreceipts:start() -- install the purchase handler\n```\n\nRoblox may deliver the same receipt several times, before the buyer's data has loaded, after a failed save, or on another server after a crash.",
+	"constraints": [
+		"Every purchase is granted exactly once, even across retries, crashes and servers.",
+		"Only acknowledge a purchase as granted after the grant is durably saved.",
+		"Unknown products and failing grant functions must not be acknowledged.",
+		"Use only Roblox engine APIs and the provided PlayerData module."
+	],
+	"expected_behavior": [
+		"A purchase grants once and is acknowledged after a successful save.",
+		"Repeated or concurrent deliveries do not grant again.",
+		"Failed saves return NotProcessedYet and later succeed without double grants."
+	],
+	"contract": {"files": ["src/server/Receipts.luau"], "module": "ServerScriptService.Server.Receipts"},
+	"fixture_copy": {"src/server/PlayerDataStore.luau": "roblox/src/server/PlayerDataStore.luau"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "A purchase is granted, saved and acknowledged"},
+		{"id": "C2", "category": "security", "points": 3, "method": "test", "description": "Repeated deliveries do not grant again"},
+		{"id": "C3", "category": "security", "points": 2, "method": "test", "description": "Overlapping deliveries grant once"},
+		{"id": "C4", "category": "reliability", "points": 3, "method": "test", "description": "Failed saves are not acknowledged and recover without double grants"},
+		{"id": "C5", "category": "reliability", "points": 1, "method": "test", "description": "Receipts for absent players stay unresolved"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "Receipts wait for data that is still loading"},
+		{"id": "C7", "category": "security", "points": 2, "method": "test", "description": "Unknown products and failing grants are not acknowledged"},
+		{"id": "C8", "category": "security", "points": 2, "method": "test", "description": "Crash before save: the next server grants exactly once"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "Installs exactly one ProcessReceipt callback"},
+		{"id": "C10", "category": "architecture", "points": 1, "method": "forbid", "pattern": "PromptProductPurchaseFinished", "gate": ["C1"], "description": "Does not grant from PromptProductPurchaseFinished"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "The grant/record/save/acknowledge sequence is clear"}
+	]
+}

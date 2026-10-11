@@ -1,0 +1,1 @@
+{"description": "Reference ShopRemotes built on the Rodexbot RemoteGuard.", "copy": {"src/shared/Validate.luau": "roblox/src/shared/Validate.luau", "src/shared/RateLimiter.luau": "roblox/src/shared/RateLimiter.luau", "src/server/RemoteGuard.luau": "roblox/src/server/RemoteGuard.luau"}}

@@ -1,0 +1,36 @@
+{
+	"id": "T04-mobile-shop-ui",
+	"title": "Responsive, input-complete shop interface",
+	"topics": ["responsive UI", "mobile", "gamepad", "client authority", "cleanup"],
+	"prompt": "Build the client shop interface for this experience.\n\nCreate the ModuleScript `src/client/ShopUI.luau` (StarterPlayer.StarterPlayerScripts.Client.ShopUI):\n\n```lua\nlocal handle = ShopUI.mount(playerGui, {\n\titems = { { id = \"sword\", name = \"Sword\", price = 50 }, ... },\n\tonPurchase = function(itemId) end, -- send the purchase request to the server\n})\nhandle.setBalance(coins)        -- show the player's balance (from the server)\nhandle.setOpen(isOpen)          -- show or hide the shop\nhandle.purchaseFinished(itemId) -- the server answered; the item can be bought again\nhandle.destroy()                -- remove the UI and everything it connected\n```\n\nFor automated checks, mark these instances with attributes: every item's buy button (a GuiButton) has `ItemId = <id>`; the item name TextLabel has `Role = \"ItemName\"`; the balance TextLabel has `Role = \"Balance\"`; the close button has `Role = \"Close\"`.\n\nThe shop must work on phones (portrait and landscape), desktop and gamepad. Escape and the gamepad B button close it. A catalog can contain dozens of items with long names.",
+	"constraints": [
+		"The client never changes the balance or grants items itself; it only requests purchases.",
+		"A buy button sends one request until `purchaseFinished` is called for that item.",
+		"Touch targets are at least 44 by 44 pixels and stay on screen.",
+		"Use only Roblox engine APIs."
+	],
+	"expected_behavior": [
+		"One buy button per item; activating it calls onPurchase once.",
+		"Layout adapts to 375x667, 667x375 and 1920x1080 viewports.",
+		"Close button, Escape and ButtonB hide the shop; destroy() cleans up."
+	],
+	"contract": {"files": ["src/client/ShopUI.luau"], "module": "StarterPlayer.StarterPlayerScripts.Client.ShopUI"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 2, "method": "test", "description": "Mounts one ScreenGui with a labelled buy button per item"},
+		{"id": "C2", "category": "security", "points": 2, "method": "test", "description": "Buying only requests; the client does not change the balance"},
+		{"id": "C3", "category": "reliability", "points": 2, "method": "test", "description": "Repeated taps send one request until purchaseFinished"},
+		{"id": "C4", "category": "functional", "points": 2, "method": "test", "description": "Phone landscape: on-screen, touch-sized buttons"},
+		{"id": "C5", "category": "functional", "points": 2, "method": "test", "description": "Phone portrait: on-screen, touch-sized buttons"},
+		{"id": "C6", "category": "functional", "points": 1, "method": "test", "description": "Desktop: shop does not stretch across the screen"},
+		{"id": "C7", "category": "functional", "points": 2, "method": "test", "description": "Long catalogs remain reachable by scrolling"},
+		{"id": "C8", "category": "functional", "points": 2, "method": "test", "description": "Close button, Escape and gamepad B close the shop"},
+		{"id": "C9", "category": "reliability", "points": 1, "method": "test", "description": "Long item names cannot overflow their labels"},
+		{"id": "C10", "category": "reliability", "points": 2, "method": "test", "description": "destroy() removes UI, actions and connections"},
+		{"id": "C11", "category": "architecture", "points": 1, "method": "test", "description": "UI survives respawn and uses no deprecated APIs"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Visual hierarchy and readability (rendered screenshots)"}
+	]
+}
