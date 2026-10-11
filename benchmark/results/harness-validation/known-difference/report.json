@@ -1,0 +1,866 @@
+{
+  "generated": "2026-10-11T03:18:52+00:00",
+  "live_agent_runs": false,
+  "manifest": {
+    "started": "2026-10-11T03:16:49+00:00",
+    "agent": "fixture-split",
+    "adapter_verification": "Harness validation only: a known, large difference between conditions, used to check that the report detects it.",
+    "agent_version": null,
+    "model": "",
+    "effort": "high",
+    "trials": 2,
+    "seed": 7,
+    "timeout_s": 1800,
+    "budget_usd": "5",
+    "plugin_ref": null,
+    "plugin_commit": null,
+    "harness_commit": "3fb0a00963a1400f8b0a18a0f486bdb5aee3467a",
+    "tools": {
+      "lune": "lune 0.10.5",
+      "rojo": "Rojo 7.7.0",
+      "selene": "selene 0.31.0",
+      "stylua": "stylua 2.5.2"
+    },
+    "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+    "order": [
+      "T10-character-lifecycle/treatment/2",
+      "T09-round-state-sync/baseline/2",
+      "T04-mobile-shop-ui/treatment/1",
+      "T04-mobile-shop-ui/treatment/2",
+      "T03-remote-validation/treatment/1",
+      "T12-integration-release/treatment/1",
+      "T03-remote-validation/treatment/2",
+      "T05-receipt-idempotency/baseline/1",
+      "T08-combat-authority/treatment/2",
+      "T10-character-lifecycle/baseline/1",
+      "T11-proximity-performance/baseline/1",
+      "T11-proximity-performance/treatment/1",
+      "T08-combat-authority/baseline/1",
+      "T03-remote-validation/baseline/1",
+      "T01-datastore-session/baseline/1",
+      "T06-npc-lifecycle/treatment/1",
+      "T05-receipt-idempotency/treatment/2",
+      "T04-mobile-shop-ui/baseline/1",
+      "T12-integration-release/baseline/2",
+      "T07-inventory-ownership/baseline/1",
+      "T06-npc-lifecycle/baseline/2",
+      "T12-integration-release/treatment/2",
+      "T08-combat-authority/baseline/2",
+      "T10-character-lifecycle/treatment/1",
+      "T05-receipt-idempotency/treatment/1",
+      "T01-datastore-session/baseline/2",
+      "T09-round-state-sync/treatment/2",
+      "T05-receipt-idempotency/baseline/2",
+      "T08-combat-authority/treatment/1",
+      "T02-secure-coin-pickup/treatment/2",
+      "T12-integration-release/baseline/1",
+      "T07-inventory-ownership/treatment/1",
+      "T07-inventory-ownership/treatment/2",
+      "T02-secure-coin-pickup/baseline/2",
+      "T01-datastore-session/treatment/1",
+      "T04-mobile-shop-ui/baseline/2",
+      "T09-round-state-sync/baseline/1",
+      "T11-proximity-performance/treatment/2",
+      "T10-character-lifecycle/baseline/2",
+      "T06-npc-lifecycle/treatment/2",
+      "T02-secure-coin-pickup/treatment/1",
+      "T09-round-state-sync/treatment/1",
+      "T02-secure-coin-pickup/baseline/1",
+      "T01-datastore-session/treatment/2",
+      "T11-proximity-performance/baseline/2",
+      "T07-inventory-ownership/baseline/2",
+      "T03-remote-validation/baseline/2",
+      "T06-npc-lifecycle/baseline/1"
+    ]
+  },
+  "summary": {
+    "paired_tasks": 12,
+    "min_trials_per_cell": 2,
+    "mean_difference": 0.5838,
+    "tasks_improved": 12,
+    "tasks_regressed": 0,
+    "bootstrap_95ci": [
+      0.4723,
+      0.6888
+    ],
+    "sign_flip_p": 0.0005,
+    "verdict": "difference distinguishable from zero at 95%",
+    "category_mean_difference": {
+      "functional": 0.4408,
+      "security": 0.9493,
+      "reliability": 0.7528,
+      "architecture": 0.2222,
+      "performance": 0.9,
+      "maintainability": 0.2917
+    },
+    "human_reviewed_runs": 0
+  },
+  "tasks": [
+    {
+      "task": "T01-datastore-session",
+      "baseline": {
+        "n": 2,
+        "mean": 0.23,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.6,
+          "security": 0.0,
+          "reliability": 0.0,
+          "architecture": 0.3333,
+          "performance": 0.0,
+          "maintainability": 0.0
+        },
+        "criteria_pass_rate": {
+          "A1": 0.0,
+          "C1": 0.0,
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 1.0,
+          "C2": 1.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 0.0,
+          "M1": 0.0,
+          "M2": 0.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C11": 1.0,
+          "C12": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.77,
+      "regressions": []
+    },
+    {
+      "task": "T02-secure-coin-pickup",
+      "baseline": {
+        "n": 2,
+        "mean": 0.4222,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.6,
+          "security": 0.0,
+          "reliability": 0.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 0.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.5778,
+      "regressions": []
+    },
+    {
+      "task": "T03-remote-validation",
+      "baseline": {
+        "n": 2,
+        "mean": 0.5632,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.6,
+          "security": 0.3077,
+          "reliability": 0.5,
+          "architecture": 1.0,
+          "maintainability": 0.5
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 0.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 0.0,
+          "M1": 1.0,
+          "M2": 0.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.4368,
+      "regressions": []
+    },
+    {
+      "task": "T04-mobile-shop-ui",
+      "baseline": {
+        "n": 2,
+        "mean": 0.2662,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.1818,
+          "security": 0.0,
+          "reliability": 0.4,
+          "architecture": 0.5,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C11": 0.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 0.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C11": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.7338,
+      "regressions": []
+    },
+    {
+      "task": "T05-receipt-idempotency",
+      "baseline": {
+        "n": 2,
+        "mean": 0.5556,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 0.0,
+          "reliability": 0.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.4444,
+      "regressions": []
+    },
+    {
+      "task": "T06-npc-lifecycle",
+      "baseline": {
+        "n": 2,
+        "mean": 0.37,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.4,
+          "security": 0.0,
+          "reliability": 0.0,
+          "architecture": 1.0,
+          "performance": 0.5,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C11": 1.0,
+          "C12": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.63,
+      "regressions": []
+    },
+    {
+      "task": "T07-inventory-ownership",
+      "baseline": {
+        "n": 2,
+        "mean": 0.3944,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.4,
+          "security": 0.0,
+          "reliability": 0.4,
+          "architecture": 1.0,
+          "maintainability": 0.5
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "A2": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 0.0,
+          "M1": 1.0,
+          "M2": 0.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "A2": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.6056,
+      "regressions": []
+    },
+    {
+      "task": "T08-combat-authority",
+      "baseline": {
+        "n": 2,
+        "mean": 0.5556,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 0.0,
+          "reliability": 0.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.4444,
+      "regressions": []
+    },
+    {
+      "task": "T09-round-state-sync",
+      "baseline": {
+        "n": 2,
+        "mean": 0.05,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.0,
+          "security": 0.0,
+          "reliability": 0.3333,
+          "architecture": 0.0,
+          "performance": 0.0,
+          "maintainability": 0.0
+        },
+        "criteria_pass_rate": {
+          "A1": 0.0,
+          "C1": 0.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 0.0,
+          "C7": 0.0,
+          "C8": 1.0,
+          "C9": 0.0,
+          "M1": 0.0,
+          "M2": 0.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.95,
+      "regressions": []
+    },
+    {
+      "task": "T10-character-lifecycle",
+      "baseline": {
+        "n": 2,
+        "mean": 0.3786,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.4286,
+          "security": 0.0,
+          "reliability": 0.3333,
+          "architecture": 1.0,
+          "performance": 0.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 1.0,
+          "C7": 0.0,
+          "C8": 1.0,
+          "C9": 0.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C10": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.6214,
+      "regressions": []
+    },
+    {
+      "task": "T11-proximity-performance",
+      "baseline": {
+        "n": 2,
+        "mean": 0.8333,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 0.0,
+          "maintainability": 0.5
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 0.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "M1": 1.0,
+          "M2": 0.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "performance": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.1667,
+      "regressions": []
+    },
+    {
+      "task": "T12-integration-release",
+      "baseline": {
+        "n": 2,
+        "mean": 0.375,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 0.5,
+          "security": 0.25,
+          "reliability": 0.0,
+          "architecture": 0.5,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 0.0,
+          "C3": 0.0,
+          "C4": 0.0,
+          "C5": 0.0,
+          "C6": 1.0,
+          "C7": 0.0,
+          "C8": 0.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "treatment": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "duration_s": 0.0,
+        "cost_usd": 0,
+        "categories": {
+          "functional": 1.0,
+          "security": 1.0,
+          "reliability": 1.0,
+          "architecture": 1.0,
+          "maintainability": 1.0
+        },
+        "criteria_pass_rate": {
+          "A1": 1.0,
+          "C1": 1.0,
+          "C2": 1.0,
+          "C3": 1.0,
+          "C4": 1.0,
+          "C5": 1.0,
+          "C6": 1.0,
+          "C7": 1.0,
+          "C8": 1.0,
+          "C9": 1.0,
+          "M1": 1.0,
+          "M2": 1.0
+        }
+      },
+      "difference": 0.625,
+      "regressions": []
+    }
+  ]
+}

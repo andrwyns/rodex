@@ -1,0 +1,709 @@
+{
+	"description": "Routing scenarios: which Rodexbot skills should load for a request. `primary`: at least one must load (empty = none should load). `allowed`: acceptable extras. `forbidden`: loading any is an error.",
+	"cases": [
+		{
+			"id": "R01",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "My DataStore code sometimes wipes players' coins when they server-hop. Fix the save code.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa",
+				"rodexbot-research"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R02",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Is the DataStore value limit still 4 MB per key, and what is the current request budget per server?",
+			"primary": [
+				"rodexbot-research"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R03",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Design a first-session onboarding for my tycoon so new players understand rebirths.",
+			"primary": [
+				"rodexbot-design"
+			],
+			"allowed": [
+				"rodexbot-ui"
+			],
+			"forbidden": [
+				"rodexbot-world",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R04",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Players say the shop button doesn't respond on phones in portrait mode.",
+			"primary": [
+				"rodexbot-ui"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-art"
+			]
+		},
+		{
+			"id": "R05",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Exploiters are giving themselves infinite coins through my CollectCoin remote. Fix it.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R06",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Audit this codebase for exploitable remotes before we launch.",
+			"primary": [
+				"rodexbot-qa"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R07",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Server heartbeat drops to 30 Hz when 40 players join. Find out why.",
+			"primary": [
+				"rodexbot-qa"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R08",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Build a spooky hospital level with three wings and a locked basement.",
+			"primary": [
+				"rodexbot-world"
+			],
+			"allowed": [
+				"rodexbot-art"
+			],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-design",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R09",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Make sword swings feel punchier with hit stop, screen shake and sparks.",
+			"primary": [
+				"rodexbot-art"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R10",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Write a camera script that locks onto the nearest enemy when the player presses Q.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-art"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R11",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Developer product purchases sometimes grant the item twice.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa",
+				"rodexbot-research"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R12",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "What price should our VIP game pass be, and should it be a subscription instead?",
+			"primary": [
+				"rodexbot-design"
+			],
+			"allowed": [
+				"rodexbot-research"
+			],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R13",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Set up a Rojo project with Wally and a folder layout for a team of three.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-research"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R14",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Create a responsive inventory grid that works with a gamepad.",
+			"primary": [
+				"rodexbot-ui"
+			],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-art"
+			]
+		},
+		{
+			"id": "R15",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Run our Luau tests in CI and fail the build when a spec breaks.",
+			"primary": [
+				"rodexbot-qa"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R16",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Plan a Halloween live event with limited-time rewards and a rollback plan.",
+			"primary": [
+				"rodexbot-design"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-world",
+				"rodexbot-art"
+			]
+		},
+		{
+			"id": "R17",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Zombie NPCs get stuck on doors and pile up in corridors.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa",
+				"rodexbot-world"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R18",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Place NPC vendors around the town square so players naturally find them.",
+			"primary": [
+				"rodexbot-world"
+			],
+			"allowed": [
+				"rodexbot-design"
+			],
+			"forbidden": [
+				"rodexbot-qa",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R19",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Light the cave so it feels dangerous but the path stays readable.",
+			"primary": [
+				"rodexbot-art"
+			],
+			"allowed": [
+				"rodexbot-world"
+			],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-design",
+				"rodexbot-qa",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R20",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Is TextChatService filtering enough for player-named pets shown on billboards?",
+			"primary": [
+				"rodexbot-research"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world"
+			]
+		},
+		{
+			"id": "R21",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "The game crashes on low-end Android phones since the new map update. How do we measure memory?",
+			"primary": [
+				"rodexbot-qa"
+			],
+			"allowed": [
+				"rodexbot-engineering",
+				"rodexbot-world"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R22",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Plan a co-op dungeon game end to end: core loop, maps, UI and server code.",
+			"primary": [
+				"rodexbot"
+			],
+			"allowed": [
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui"
+			],
+			"forbidden": []
+		},
+		{
+			"id": "R23",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Make a main menu with play, settings and shop buttons that matches this screenshot.",
+			"primary": [
+				"rodexbot-ui"
+			],
+			"allowed": [
+				"rodexbot-art"
+			],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R24",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Add footstep sounds that change with the floor material.",
+			"primary": [
+				"rodexbot-art"
+			],
+			"allowed": [
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R25",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Is it safe to grant items from PromptProductPurchaseFinished?",
+			"primary": [
+				"rodexbot-research",
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R26",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Refactor our 3,000-line server script into modules with clear ownership.",
+			"primary": [
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R27",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Check whether our game is ready to publish this weekend.",
+			"primary": [
+				"rodexbot-qa"
+			],
+			"allowed": [
+				"rodexbot-design"
+			],
+			"forbidden": [
+				"rodexbot-art",
+				"rodexbot-world"
+			]
+		},
+		{
+			"id": "R28",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Players who join late see the round timer jump around.",
+			"primary": [
+				"rodexbot-engineering",
+				"rodexbot-qa"
+			],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world"
+			]
+		},
+		{
+			"id": "R29",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Which metrics should we track in the first week after launch?",
+			"primary": [
+				"rodexbot-design"
+			],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R30",
+			"kind": "positive",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Add terrain water and caves to the island without breaking the spawn points.",
+			"primary": [
+				"rodexbot-world"
+			],
+			"allowed": [
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R31",
+			"kind": "negative",
+			"context": "Python utilities repository",
+			"prompt": "Write a Python script that renames photos by the date they were taken.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot",
+				"rodexbot-research",
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R32",
+			"kind": "negative",
+			"context": "Unity game project (C#)",
+			"prompt": "Fix this Unity C# PlayerController that jitters on slopes.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot",
+				"rodexbot-research",
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R33",
+			"kind": "negative",
+			"context": "React web application",
+			"prompt": "Explain how cleanup functions in React useEffect work.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot",
+				"rodexbot-research",
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R34",
+			"kind": "negative",
+			"context": "Personal documents folder",
+			"prompt": "Draft a cover letter for a game designer job at a mobile studio.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot",
+				"rodexbot-research",
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R35",
+			"kind": "negative",
+			"context": "TypeScript monorepo",
+			"prompt": "Set up GitHub Actions to lint a TypeScript monorepo.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodexbot",
+				"rodexbot-research",
+				"rodexbot-design",
+				"rodexbot-engineering",
+				"rodexbot-world",
+				"rodexbot-ui",
+				"rodexbot-art",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R36",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Build a shop: decide the items and prices, make the screen, and grant purchases securely.",
+			"primary": [
+				"rodexbot",
+				"rodexbot-design",
+				"rodexbot-ui",
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-design",
+				"rodexbot-ui",
+				"rodexbot-engineering",
+				"rodexbot-research",
+				"rodexbot-qa"
+			],
+			"forbidden": [
+				"rodexbot-world",
+				"rodexbot-art"
+			]
+		},
+		{
+			"id": "R37",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Our boss fight feels unfair and laggy.",
+			"primary": [
+				"rodexbot-qa",
+				"rodexbot-design"
+			],
+			"allowed": [
+				"rodexbot-art",
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R38",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Make the lobby look nicer.",
+			"primary": [
+				"rodexbot-art",
+				"rodexbot-world"
+			],
+			"allowed": [
+				"rodexbot-ui"
+			],
+			"forbidden": [
+				"rodexbot-engineering",
+				"rodexbot-qa"
+			]
+		},
+		{
+			"id": "R39",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Players lose progress sometimes. Investigate and fix it.",
+			"primary": [
+				"rodexbot-qa",
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-research"
+			],
+			"forbidden": [
+				"rodexbot-design",
+				"rodexbot-art",
+				"rodexbot-world",
+				"rodexbot-ui"
+			]
+		},
+		{
+			"id": "R40",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Rojo project, Luau)",
+			"prompt": "Add a daily login reward.",
+			"primary": [
+				"rodexbot",
+				"rodexbot-design",
+				"rodexbot-engineering"
+			],
+			"allowed": [
+				"rodexbot-ui",
+				"rodexbot-design",
+				"rodexbot-engineering"
+			],
+			"forbidden": [
+				"rodexbot-world",
+				"rodexbot-art"
+			]
+		}
+	]
+}

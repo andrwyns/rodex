@@ -3,11 +3,14 @@
 	PurchaseService: idempotent developer-product fulfillment.
 
 	Roblox calls MarketplaceService.ProcessReceipt for every unresolved
-	purchase when it completes, when the buyer joins a server, and again
-	after a NotProcessedYet decision. The same receipt can arrive several
-	times and, briefly, on two servers. This service returns PurchaseGranted
-	only after a data store write that contains both the granted item and the
-	receipt's PurchaseId has succeeded under the buyer's session lock:
+	purchase when it completes, when the buyer joins a server, and when the
+	buyer starts another purchase. There is no time-based retry after
+	NotProcessedYet. The same receipt can arrive several times and, briefly,
+	on two servers, and a PurchaseGranted decision can still fail to be
+	recorded by Roblox, leaving the receipt unresolved. This service returns
+	PurchaseGranted only after a data store write that contains both the
+	granted item and the receipt's PurchaseId has succeeded under the buyer's
+	session lock:
 
 	  1. Unknown product, absent player, or profile not loaded -> NotProcessedYet.
 	  2. PurchaseId already recorded and saved -> PurchaseGranted (no second grant).

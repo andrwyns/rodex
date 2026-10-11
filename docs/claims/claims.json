@@ -1,0 +1,707 @@
+{
+	"description": "API-, limit- and policy-sensitive statements made by Rodexbot, each tied to an official source. `last_verified` is the date a maintainer last confirmed the claim against its source; it is never set automatically. `scripts/check_claims.py` reports stale, unverified and drifted claims.",
+	"review_interval_days": 180,
+	"claims": [
+		{
+			"id": "datastore-updateasync-transform",
+			"area": "DataStore",
+			"claim": "UpdateAsync transform callbacks cannot yield, can be called again when another server writes the key between read and write, and returning nil cancels the write.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "`UpdateAsync` callbacks cannot yield and may rerun"
+				},
+				{
+					"file": "roblox/tests/harness/DataStoreBackend.luau",
+					"anchor": "UpdateAsync transform function yielded; data store callbacks cannot yield"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore#UpdateAsync",
+					"docs_source": "content/en-us/reference/engine/classes/GlobalDataStore.yaml",
+					"quote": "The callback function cannot yield"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore#UpdateAsync",
+					"docs_source": "content/en-us/reference/engine/classes/GlobalDataStore.yaml",
+					"quote": "will call the function again, discarding the result of the previous call"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore#UpdateAsync",
+					"docs_source": "content/en-us/reference/engine/classes/GlobalDataStore.yaml",
+					"quote": "If the callback returns `nil`, the write operation is cancelled"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-session-locking",
+			"area": "DataStore",
+			"claim": "Roblox's player-data guidance prevents stale overwrites by writing a session lock atomically inside the UpdateAsync call that reads the key.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-engineering/references/datastore/guide.md",
+					"anchor": "`UpdateAsync` supports atomic transforms, but does not alone establish"
+				},
+				{
+					"file": "roblox/src/server/PlayerDataStore.luau",
+					"anchor": "Loading atomically writes this server's session lock"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing",
+					"docs_source": "content/en-us/cloud-services/data-stores/player-data-purchasing.md",
+					"quote": "the server atomically writes a lock to the key's metadata inside the same `Class.GlobalDataStore:UpdateAsync()|UpdateAsync()` call"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-value-limit",
+			"area": "DataStore",
+			"claim": "A data store value can be at most 4,194,304 characters per key.",
+			"locations": [
+				{
+					"file": "roblox/tests/harness/DataStoreBackend.luau",
+					"anchor": "local MAX_VALUE_BYTES = 4194304"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "4,194,304 per key"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-request-budget",
+			"area": "DataStore",
+			"claim": "Per-server data store request budgets scale as 60 + numPlayers x 40 requests per minute.",
+			"locations": [
+				{
+					"file": "roblox/tests/harness/World.luau",
+					"anchor": "return 60 + 40 * #world.game:GetService(\"Players\"):GetPlayers()"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "60 + numPlayers × 40"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "bindtoclose-30-seconds",
+			"area": "Lifecycle",
+			"claim": "On shutdown, the server waits up to 30 seconds for all BindToClose callbacks combined.",
+			"locations": [
+				{
+					"file": "roblox/src/server/PlayerDataStore.luau",
+					"anchor": "Roblox allows 30 seconds for all BindToClose callbacks combined."
+				},
+				{
+					"file": "roblox/tests/harness/World.luau",
+					"anchor": "run BindToClose callbacks in parallel and wait"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/DataModel#BindToClose",
+					"docs_source": "content/en-us/reference/engine/classes/DataModel.yaml",
+					"quote": "The experience server waits 30 seconds for all bound functions to stop running before it shuts down"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-bindreceipthandler",
+			"area": "MarketplaceService",
+			"claim": "MarketplaceService:BindReceiptHandler is a documented newer alternative to ProcessReceipt; a matching bound handler takes precedence and unmatched receipts fall through to ProcessReceipt.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "The checked API reference lists `BindReceiptHandler`"
+				},
+				{
+					"file": "roblox/src/server/PurchaseService.luau",
+					"anchor": "Roblox also documents MarketplaceService:BindReceiptHandler as a newer"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#BindReceiptHandler",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "is a newer alternative that processes developer product receipts"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#BindReceiptHandler",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "A bound handler takes precedence; if no bound handler matches a developer product receipt, it falls through to `ProcessReceipt`"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-delivery-semantics",
+			"area": "MarketplaceService",
+			"claim": "ProcessReceipt has no time-based retry, can run for the same purchase on two servers at once, and a PurchaseGranted decision can fail to be recorded, leaving the purchase unresolved.",
+			"locations": [
+				{
+					"file": "roblox/src/server/PurchaseService.luau",
+					"anchor": "There is no time-based retry after NotProcessedYet."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#ProcessReceipt",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "`ProcessReceipt` has no time-based retry mechanism"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#ProcessReceipt",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "The `ProcessReceipt` callback for a specific purchase might run on two different servers at the same time"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#ProcessReceipt",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "When this happens, the purchase remains unresolved"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-single-callback",
+			"area": "MarketplaceService",
+			"claim": "ProcessReceipt should be set once, in one server-side Script, and handle every developer product.",
+			"locations": [
+				{
+					"file": "roblox/src/server/PurchaseService.luau",
+					"anchor": "Roblox supports exactly one callback"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#ProcessReceipt",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "You should only set the `ProcessReceipt` callback one time in a single server-side `Class.Script|Script`"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-durable-before-grant",
+			"area": "MarketplaceService",
+			"claim": "A PurchaseId recorded in memory but not yet saved must return NotProcessedYet; only a saved or loaded record justifies PurchaseGranted.",
+			"locations": [
+				{
+					"file": "roblox/src/server/PurchaseService.luau",
+					"anchor": "PurchaseId already recorded and saved -> PurchaseGranted"
+				},
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Receipts require durable idempotency"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing",
+					"docs_source": "content/en-us/cloud-services/data-stores/player-data-purchasing.md",
+					"quote": "If it is recorded as processed, but _not_ reflected in the `Class.GlobalDataStore|DataStore`, return `NotProcessedYet`"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-not-prompt-finished",
+			"area": "MarketplaceService",
+			"claim": "PromptProductPurchaseFinished does not prove a purchase and must not be used to grant developer products.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-design/SKILL.md",
+					"anchor": "purchase prompts or client completion events alone never establish entitlement"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/developer-products",
+					"docs_source": "content/en-us/production/monetization/developer-products.md",
+					"quote": "Do **not** use the `Class.MarketplaceService:PromptProductPurchaseFinished|PromptProductPurchaseFinished` event to process purchases"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "getproductinfo-deprecated",
+			"area": "MarketplaceService",
+			"claim": "MarketplaceService:GetProductInfo is deprecated and superseded by GetProductInfoAsync.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "`GetProductInfoAsync` is the current replacement for deprecated `GetProductInfo`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#GetProductInfo",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "This method has been superseded by `Class.MarketplaceService.GetProductInfoAsync|GetProductInfoAsync()`"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "remote-argument-limits",
+			"area": "Networking",
+			"claim": "Functions passed through remotes arrive as nil, and non-string table indices are converted to strings.",
+			"locations": [
+				{
+					"file": "roblox/tests/harness/Classes.luau",
+					"anchor": "functions become nil and non-string keys of dictionaries become strings"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote#argument-limitations",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "the resulting argument on the receiving side will be `nil`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote#argument-limitations",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "Roblox automatically converts those indices to strings"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "remote-unreliable",
+			"area": "Networking",
+			"claim": "UnreliableRemoteEvents guarantee neither delivery nor order, so they suit only disposable data.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-engineering/references/engineer/references/engineering-reference.md",
+					"anchor": "Use UnreliableRemoteEvent only for disposable high-frequency effects"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote#unreliableremoteevents",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "`Class.UnreliableRemoteEvent|UnreliableRemoteEvents` guarantee neither delivery nor order"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "remote-invokeclient-stall",
+			"area": "Networking",
+			"claim": "RemoteFunction:InvokeClient yields forever if the client never returns, so servers should not depend on it.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "an unresponsive client can stall it indefinitely"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction#InvokeClient",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteFunction.yaml",
+					"quote": "If the client doesn't return a value, the server yields forever"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "os-clock-monotonic",
+			"area": "Luau libraries",
+			"claim": "os.clock is unaffected by system clock adjustments, which makes it suitable for rate limits and cooldowns.",
+			"locations": [
+				{
+					"file": "roblox/src/shared/RateLimiter.luau",
+					"anchor": "Uses os.clock(), which is monotonic"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/os#clock",
+					"docs_source": "content/en-us/reference/engine/libraries/os.yaml",
+					"quote": "do not cause time to jump forwards or backwards"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "open-cloud-luau-execution",
+			"area": "Open Cloud",
+			"claim": "Open Cloud can run Luau against a place version through luau-execution-session-tasks (scope universe.place.luau-execution-session:write); creation returns before the task finishes.",
+			"locations": [
+				{
+					"file": "scripts/roblox_cloud_test.py",
+					"anchor": "luau-execution-session-tasks with roblox/tests/cloud_entry.luau"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/reference/LuauExecutionSessionTask",
+					"docs_source": "content/en-us/reference/cloud/cloud.docs.json",
+					"quote": "Creates a task but does not wait for the task to complete."
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "open-cloud-place-publishing",
+			"area": "Open Cloud",
+			"claim": "The Place Publishing API accepts versionType=Saved (save without publishing) or Published; the endpoint is labelled BETA in its OpenAPI spec.",
+			"locations": [
+				{
+					"file": "scripts/roblox_cloud_test.py",
+					"anchor": "\"Saved\" stores the version without publishing it to players."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+					"docs_source": "content/en-us/reference/cloud/universes-api/v1.json",
+					"quote": "Saved`: the place file should be saved, but not published"
+				}
+			],
+			"last_verified": "2026-10-11",
+			"verified_by": "Read in the official Roblox Creator Docs source (github.com/Roblox/creator-docs, main) during the Rodexbot quality pass",
+			"status": "verified"
+		},
+		{
+			"id": "script-locations",
+			"area": "Execution",
+			"claim": "Ordinary Scripts do not run in ServerStorage; server-only ModuleScripts can live there.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Ordinary Scripts do not execute in ServerStorage"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/locations",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S01); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "deferred-events",
+			"area": "Execution",
+			"claim": "Signal behavior (deferred vs immediate) changes handler timing; disconnecting and destroying affect queued handlers differently.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Inspect solver/mode, deferred event timing, yielding and cleanup ownership."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/deferred",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S04); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "network-ownership",
+			"area": "Physics",
+			"claim": "Client-owned physics and Touched can be manipulated by that client; server ownership changes cost and control.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "client-owned physics are client influence surfaces too"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S13); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "pathfinding-failures",
+			"area": "NPC",
+			"claim": "Pathfinding needs handling of ComputeAsync errors, unsuccessful status and blocked waypoints ahead of the agent.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Path computation needs current target/generation, bounded failure/repath"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S14); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "streaming-modes",
+			"area": "Streaming",
+			"claim": "Streaming changes client instance availability; Atomic and Persistent have different contracts.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Atomic/Persistent modes have different guarantees"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S15); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "parallel-luau",
+			"area": "Performance",
+			"claim": "Actors and serial/parallel phases constrain access; member thread-safety metadata matters.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Use Actors/parallel phases only after profiling"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/multithreading",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S16); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "preferred-input",
+			"area": "Input",
+			"claim": "PreferredInput represents the active input preference; TouchEnabled alone does not decide UI mode.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Use `PreferredInput` and action contexts for dynamic hardware, not TouchEnabled"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/UserInputService.yaml",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S26); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "screen-insets",
+			"area": "UI",
+			"claim": "ScreenGui.ScreenInsets controls safe areas; CoreUISafeInsets reserves device and core UI areas.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Use core/device safe insets for foreground controls"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/enums/ScreenInsets.yaml",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S29); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "text-chat-filtering",
+			"area": "Chat and moderation",
+			"claim": "TextChatService filters its own chat pipeline; other player-authored text needs its own filtering path.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "arbitrary player-authored UI text"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/chat/in-experience-text-chat",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S32); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "virtual-input",
+			"area": "Testing",
+			"claim": "CreateVirtualInput can return nil and cannot control reserved core UI.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "CreateVirtualInput may return nil and cannot cover"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/VirtualInput.yaml",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S25); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "paid-random-items",
+			"area": "Policy",
+			"claim": "Paid random items require odds disclosure, including indirect paid currency and luck modifiers; PolicyService restrictions differ by player.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Check paid-random-item odds and per-player restrictions"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S46); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "server-authority-status",
+			"area": "Policy",
+			"claim": "Server Authority documentation and older security wording differ; the newest dated evidence decides status.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Server Authority's implementation guide and older security wording differ"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/server-authority",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S47); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "capabilities-experimental",
+			"area": "Security",
+			"claim": "Script capability sandboxing is experimental/beta and does not replace server validation.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Experimental script capabilities do not replace application validation"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/capabilities",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S49); not re-checked in this change",
+			"status": "verified"
+		},
+		{
+			"id": "api-key-scopes",
+			"area": "Open Cloud",
+			"claim": "Open Cloud API keys act within owner permissions and configured scopes; credentials need protected storage.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-research/references/current-platform.md",
+					"anchor": "Open Cloud endpoints have specific auth, scopes and targets."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/auth/api-keys",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-09-29",
+			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S39); not re-checked in this change",
+			"status": "verified"
+		}
+	]
+}

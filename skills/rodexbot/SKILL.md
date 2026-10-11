@@ -1,6 +1,6 @@
 ---
 name: rodexbot
-description: Use when Roblox Studio or game-development work spans several areas, needs role coordination, or has no clear specialist owner.
+description: Use when a Roblox request spans several disciplines (for example design, code and UI together), when it is unclear which Rodexbot role owns it, or when planning a whole feature or game end to end. Not needed when one specialist role clearly fits.
 ---
 
 # Rodexbot
@@ -12,13 +12,18 @@ project and requested outcome before assigning ownership.
 
 | Request | Primary role |
 | --- | --- |
-| Current API, policy, beta, tool or source evidence | `skills/rodexbot-research` |
-| Concept, loop, growth, metrics, purchases, live events | `skills/rodexbot-design` |
-| Setup, architecture, Luau, remotes, saves, NPC behavior | `skills/rodexbot-engineering` |
-| Maps, terrain, rooms, interiors, paths and props | `skills/rodexbot-world` |
-| HUD, inventory, shop, modal, touch/controller interface | `skills/rodexbot-ui` |
-| Scene review, VFX, sound, animation, camera, lighting | `skills/rodexbot-art` |
-| Observed bug, audit, profiling, tests, release readiness | `skills/rodexbot-qa` |
+| Current API, limit, policy, beta/deprecation or tool facts | `skills/rodexbot-research` |
+| Concept, loop, progression, pricing, metrics, live events | `skills/rodexbot-design` |
+| Setup, architecture, Luau, remotes, saves, receipts, NPC and camera/input code | `skills/rodexbot-engineering` |
+| Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodexbot-world` |
+| HUD, inventory, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodexbot-ui` |
+| Scene review, lighting, VFX, sound, animation, camera shake/framing | `skills/rodexbot-art` |
+| Observed bug, exploit audit, profiling, automated tests, playtests, release | `skills/rodexbot-qa` |
+
+Common splits: a shop needs design (what and at what price), UI (the screen)
+and engineering (receipts and grants); "camera" is art when it is feel or
+framing and engineering when it is control code; "NPC" is engineering for
+behavior and world for placement.
 
 ## Behavior
 

@@ -1,6 +1,6 @@
 ---
 name: rodexbot-engineering
-description: Use when setting up Roblox Studio or Rojo projects, organizing architecture, writing Luau, designing remotes or replication, saving player data, or implementing NPC behavior.
+description: Use when writing or restructuring Roblox Luau code: Rojo or Studio project setup, server/client/module architecture, RemoteEvent validation and rate limits, DataStore persistence and session locking, developer-product receipt handling, NPC and pathfinding code, or camera and input control scripts. Includes tested reference modules.
 ---
 
 # Rodexbot Engineering

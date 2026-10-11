@@ -1,0 +1,45 @@
+{
+	"description": "Agent adapters for run_benchmark.py. {placeholders} are filled per run. Baseline and treatment share every argument except `treatment_args`/`treatment_setup`.",
+	"adapters": {
+		"fixture-reference": {
+			"kind": "fixture",
+			"solution": "reference",
+			"note": "Harness validation only: copies the stored reference solution in both conditions."
+		},
+		"fixture-naive": {
+			"kind": "fixture",
+			"solution": "naive",
+			"note": "Harness validation only: copies the stored naive solution in both conditions."
+		},
+		"fixture-split": {
+			"kind": "fixture",
+			"solution": {"baseline": "naive", "treatment": "reference"},
+			"note": "Harness validation only: a known, large difference between conditions, used to check that the report detects it."
+		},
+		"claude": {
+			"kind": "command",
+			"verification": "Flags checked against `claude --help` of Claude Code 2.1.296 on 2026-10-11. No live benchmark run has been executed with this adapter.",
+			"version_command": ["claude", "--version"],
+			"command": ["claude", "--bare", "-p", "--output-format", "json", "--model", "{model}", "--effort", "{effort}", "--permission-mode", "bypassPermissions", "--no-session-persistence", "--max-budget-usd", "{budget_usd}"],
+			"treatment_args": ["--plugin-dir", "{plugin_dir}"],
+			"prompt_via": "stdin",
+			"required_env": ["ANTHROPIC_API_KEY"],
+			"usage_parser": "claude-json",
+			"isolation_note": "--bare skips CLAUDE.md discovery, auto-memory and plugin sync, so only --plugin-dir differs between conditions. Run inside a disposable container: bypassPermissions lets the agent run any command."
+		},
+		"codex": {
+			"kind": "command",
+			"verification": "UNVERIFIED. The Codex CLI was not installed in the environment that built this harness and its documentation host was unreachable. The plugin commands mirror SETUP.md (checked by the maintainer against Codex CLI help on 2026-09-29); confirm every flag with `codex exec --help` before a real run.",
+			"version_command": ["codex", "--version"],
+			"command": ["codex", "exec", "--model", "{model}", "-c", "model_reasoning_effort={effort}", "--sandbox", "workspace-write", "--skip-git-repo-check", "-"],
+			"env": {"CODEX_HOME": "{agent_home}"},
+			"home_seed": ["auth.json", "config.toml"],
+			"treatment_setup": [
+				["codex", "plugin", "marketplace", "add", "{marketplace_root}"],
+				["codex", "plugin", "add", "rodexbot@personal"]
+			],
+			"prompt_via": "stdin",
+			"isolation_note": "Each run gets a fresh CODEX_HOME seeded only with the listed files from --codex-home-source, so earlier sessions and plugins cannot leak between runs."
+		}
+	}
+}
