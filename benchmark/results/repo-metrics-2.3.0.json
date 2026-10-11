@@ -1,0 +1,231 @@
+{
+  "source": {
+    "git_commit": "21295b4e4384aeef2d371a6ac7e942b6e96073e7"
+  },
+  "markdown_files": 110,
+  "markdown_files_under_skills": 78,
+  "markdown_words": 106766,
+  "markdown_words_under_skills": 56451,
+  "approx_tokens_under_skills": 111934,
+  "skills": [
+    {
+      "name": "rodexbot",
+      "description": "Use when a Roblox request spans several disciplines (design, code, UI, world, art, testing) or no single Rodexbot role clearly owns it, including whole-feature or whole-game planning.",
+      "description_tokens": 46,
+      "skill_md_tokens": 946,
+      "reference_files": 6,
+      "reference_tokens": 8727
+    },
+    {
+      "name": "rodexbot-art",
+      "description": "Use when Roblox work concerns look, sound and feel: scene composition review, lighting, VFX, particles, audio, animation, rigs, camera shake or framing, showcase captures and polish.",
+      "description_tokens": 46,
+      "skill_md_tokens": 928,
+      "reference_files": 5,
+      "reference_tokens": 9101
+    },
+    {
+      "name": "rodexbot-design",
+      "description": "Use when deciding what a Roblox game should be: concept, target audience, core loop, onboarding, progression, monetization and pricing, analytics metrics, launches and live events.",
+      "description_tokens": 45,
+      "skill_md_tokens": 870,
+      "reference_files": 19,
+      "reference_tokens": 20532
+    },
+    {
+      "name": "rodexbot-engineering",
+      "description": "Use when writing or restructuring Roblox Luau: Rojo or Studio setup, server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, NPC pathfinding, camera or input control scripts.",
+      "description_tokens": 57,
+      "skill_md_tokens": 1068,
+      "reference_files": 14,
+      "reference_tokens": 17745
+    },
+    {
+      "name": "rodexbot-qa",
+      "description": "Use when verifying or diagnosing a Roblox game: reproducing bugs and desyncs, exploit audits, measured performance profiling, automated checks (Lune specs, Rojo builds, lint, Open Cloud tests), playtests, regressions, release readiness.",
+      "description_tokens": 59,
+      "skill_md_tokens": 1019,
+      "reference_files": 9,
+      "reference_tokens": 8922
+    },
+    {
+      "name": "rodexbot-research",
+      "description": "Use when a Roblox answer depends on changeable facts: current Creator Hub docs, exact API members and signatures, limits and quotas, policy, beta or deprecation status, Studio or Open Cloud capabilities.",
+      "description_tokens": 51,
+      "skill_md_tokens": 713,
+      "reference_files": 4,
+      "reference_tokens": 4896
+    },
+    {
+      "name": "rodexbot-ui",
+      "description": "Use when designing, building or fixing Roblox 2D interfaces: HUDs, menus, inventories, shop screens, modals, responsive ScreenGui layouts, safe areas, touch, gamepad and keyboard navigation, supplied UI references.",
+      "description_tokens": 54,
+      "skill_md_tokens": 1102,
+      "reference_files": 10,
+      "reference_tokens": 30359
+    },
+    {
+      "name": "rodexbot-world",
+      "description": "Use when building or planning Roblox 3D spaces: maps, terrain, rooms and interiors, traversal routes, collision geometry, props, level blockouts and environmental storytelling.",
+      "description_tokens": 44,
+      "skill_md_tokens": 810,
+      "reference_files": 3,
+      "reference_tokens": 4196
+    }
+  ],
+  "always_loaded_description_tokens": 402,
+  "description_overlaps": [
+    {
+      "pair": [
+        "rodexbot-qa",
+        "rodexbot-research"
+      ],
+      "jaccard": 0.045,
+      "shared_terms": [
+        "cloud",
+        "open"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot",
+        "rodexbot-world"
+      ],
+      "jaccard": 0.031,
+      "shared_terms": [
+        "planning"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-ui",
+        "rodexbot-world"
+      ],
+      "jaccard": 0.028,
+      "shared_terms": [
+        "building"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-art",
+        "rodexbot-engineering"
+      ],
+      "jaccard": 0.024,
+      "shared_terms": [
+        "camera"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-engineering",
+        "rodexbot-research"
+      ],
+      "jaccard": 0.023,
+      "shared_terms": [
+        "studio"
+      ]
+    },
+    {
+      "pair": [
+        "rodexbot-engineering",
+        "rodexbot-qa"
+      ],
+      "jaccard": 0.022,
+      "shared_terms": [
+        "rojo"
+      ]
+    }
+  ],
+  "fenced_luau_blocks_in_markdown": 4,
+  "luau_source_files": [
+    "benchmark/harness/Bench.luau",
+    "benchmark/tasks/T01-datastore-session/hidden/PlayerData.spec.luau",
+    "benchmark/tasks/T01-datastore-session/solutions/naive/src/server/PlayerData.luau",
+    "benchmark/tasks/T01-datastore-session/solutions/reference/src/server/PlayerData.luau",
+    "benchmark/tasks/T02-secure-coin-pickup/hidden/CoinService.spec.luau",
+    "benchmark/tasks/T02-secure-coin-pickup/solutions/naive/src/server/CoinService.luau",
+    "benchmark/tasks/T02-secure-coin-pickup/solutions/reference/src/server/CoinService.luau",
+    "benchmark/tasks/T03-remote-validation/fixture/src/server/Wallet.luau",
+    "benchmark/tasks/T03-remote-validation/fixture/src/shared/Catalog.luau",
+    "benchmark/tasks/T03-remote-validation/hidden/ShopRemotes.spec.luau",
+    "benchmark/tasks/T03-remote-validation/solutions/naive/src/server/ShopRemotes.luau",
+    "benchmark/tasks/T03-remote-validation/solutions/reference/src/server/ShopRemotes.luau",
+    "benchmark/tasks/T04-mobile-shop-ui/hidden/ShopUI.spec.luau",
+    "benchmark/tasks/T04-mobile-shop-ui/solutions/naive/src/client/ShopUI.luau",
+    "benchmark/tasks/T04-mobile-shop-ui/solutions/reference/src/client/ShopUI.luau",
+    "benchmark/tasks/T05-receipt-idempotency/fixture/src/server/PlayerData.luau",
+    "benchmark/tasks/T05-receipt-idempotency/hidden/Receipts.spec.luau",
+    "benchmark/tasks/T05-receipt-idempotency/solutions/naive/src/server/Receipts.luau",
+    "benchmark/tasks/T05-receipt-idempotency/solutions/reference/src/server/Receipts.luau",
+    "benchmark/tasks/T06-npc-lifecycle/hidden/Spawner.spec.luau",
+    "benchmark/tasks/T06-npc-lifecycle/solutions/naive/src/server/Spawner.luau",
+    "benchmark/tasks/T06-npc-lifecycle/solutions/reference/src/server/Spawner.luau",
+    "benchmark/tasks/T07-inventory-ownership/hidden/Inventory.spec.luau",
+    "benchmark/tasks/T07-inventory-ownership/solutions/naive/src/server/Inventory.luau",
+    "benchmark/tasks/T07-inventory-ownership/solutions/reference/src/server/Inventory.luau",
+    "benchmark/tasks/T08-combat-authority/hidden/Combat.spec.luau",
+    "benchmark/tasks/T08-combat-authority/solutions/naive/src/server/Combat.luau",
+    "benchmark/tasks/T08-combat-authority/solutions/reference/src/server/Combat.luau",
+    "benchmark/tasks/T09-round-state-sync/hidden/Rounds.spec.luau",
+    "benchmark/tasks/T09-round-state-sync/solutions/naive/src/server/Rounds.luau",
+    "benchmark/tasks/T09-round-state-sync/solutions/reference/src/server/Rounds.luau",
+    "benchmark/tasks/T10-character-lifecycle/hidden/Effects.spec.luau",
+    "benchmark/tasks/T10-character-lifecycle/solutions/naive/src/server/Effects.luau",
+    "benchmark/tasks/T10-character-lifecycle/solutions/reference/src/server/Effects.luau",
+    "benchmark/tasks/T11-proximity-performance/hidden/HealingPads.spec.luau",
+    "benchmark/tasks/T11-proximity-performance/hidden/calibration/PerFramePads.luau",
+    "benchmark/tasks/T11-proximity-performance/solutions/naive/src/server/HealingPads.luau",
+    "benchmark/tasks/T11-proximity-performance/solutions/reference/src/server/HealingPads.luau",
+    "benchmark/tasks/T12-integration-release/fixture/src/client/Main.client.luau",
+    "benchmark/tasks/T12-integration-release/fixture/src/server/Main.server.luau",
+    "benchmark/tasks/T12-integration-release/fixture/src/shared/Config.luau",
+    "benchmark/tasks/T12-integration-release/hidden/Release.spec.luau",
+    "benchmark/tasks/T12-integration-release/solutions/naive/src/server/Main.server.luau",
+    "benchmark/tasks/T12-integration-release/solutions/naive/src/shared/Config.luau",
+    "benchmark/tasks/T12-integration-release/solutions/reference/src/server/Coins.luau",
+    "benchmark/tasks/T12-integration-release/solutions/reference/src/server/Main.server.luau",
+    "benchmark/tasks/T12-integration-release/solutions/reference/src/server/Remotes.luau",
+    "benchmark/tasks/T12-integration-release/solutions/reference/src/server/ServerConfig.luau",
+    "benchmark/tasks/T12-integration-release/solutions/reference/src/shared/Config.luau",
+    "roblox/src/client/Main.client.luau",
+    "roblox/src/server/Main.server.luau",
+    "roblox/src/server/NpcService.luau",
+    "roblox/src/server/PlayerDataStore.luau",
+    "roblox/src/server/Products.luau",
+    "roblox/src/server/PurchaseService.luau",
+    "roblox/src/server/RemoteGuard.luau",
+    "roblox/src/shared/RateLimiter.luau",
+    "roblox/src/shared/Remotes.luau",
+    "roblox/src/shared/Validate.luau",
+    "roblox/tests/check_place.luau",
+    "roblox/tests/cloud_entry.luau",
+    "roblox/tests/engine/Engine.spec.luau",
+    "roblox/tests/harness/Classes.luau",
+    "roblox/tests/harness/DataStoreBackend.luau",
+    "roblox/tests/harness/Instance.luau",
+    "roblox/tests/harness/Layout.luau",
+    "roblox/tests/harness/Scheduler.luau",
+    "roblox/tests/harness/Signal.luau",
+    "roblox/tests/harness/Test.luau",
+    "roblox/tests/harness/World.luau",
+    "roblox/tests/run.luau",
+    "roblox/tests/unit/Harness.spec.luau",
+    "roblox/tests/unit/Integration.spec.luau",
+    "roblox/tests/unit/NpcService.spec.luau",
+    "roblox/tests/unit/PlayerDataStore.spec.luau",
+    "roblox/tests/unit/PurchaseService.spec.luau",
+    "roblox/tests/unit/RemoteGuard.spec.luau",
+    "skills/rodexbot-ui/references/simulator-ui/trade-animation.luau"
+  ],
+  "automated_test_cases": 226,
+  "ci_workflows": [
+    "ci.yml"
+  ],
+  "manifests": [
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json"
+  ],
+  "token_method": "approx: characters / 4"
+}
