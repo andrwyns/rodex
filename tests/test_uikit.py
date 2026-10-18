@@ -127,7 +127,9 @@ class RenderTests(unittest.TestCase):
         image, *_ = rendered(capture)
         self.assertEqual(tuple(image[40, 40]), (255, 0, 0))  # higher ZIndex sibling on top
         self.assertEqual(tuple(image[45, 130]), (0, 0, 255))
-        self.assertEqual(tuple(image[60, 160]), (0, 0, 0))  # clipped by ClipsDescendants
+        # The blue child spans x 120-180; its parent clips at x 140. Probe at
+        # x 145, which no other element covers.
+        self.assertEqual(tuple(image[40, 145]), (0, 0, 0))  # clipped by ClipsDescendants
         yellow = (image[50:100, 150:200, 0] > 200) & (image[50:100, 150:200, 2] < 80)
         self.assertGreater(int(yellow.sum()), 30)  # outline drawn although the text is invisible
 
