@@ -147,6 +147,48 @@
 			"name": "client-influenced NaN damage accepted",
 			"find": "amount ~= amount or ",
 			"replace": ""
+		},
+		{
+			"file": "src/shared/StyleKit.luau",
+			"filter": "StyleKit",
+			"name": "treat any $-prefixed text as a token",
+			"find": "local TOKEN = \"^%$[%a_][%w_]*%.[%a_][%w_%.]*$\"",
+			"replace": "local TOKEN = \"^%$.+$\""
+		},
+		{
+			"file": "src/shared/StyleKit.luau",
+			"filter": "StyleKit",
+			"name": "outline rings do not accumulate thickness",
+			"find": "\t\ttotal += ring[2]\n",
+			"replace": "\t\ttotal = ring[2]\n"
+		},
+		{
+			"file": "src/shared/StyleKit.luau",
+			"filter": "StyleKit",
+			"name": "newer properties assigned without pcall",
+			"find": "\tif newer or typeName == nil then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/shared/StyleKit.luau",
+			"filter": "StyleKit",
+			"name": "unknown properties silently accepted",
+			"find": "\telseif isDatatype(resolved) then\n",
+			"replace": "\telseif true then\n"
+		},
+		{
+			"file": "src/shared/StyleKit.luau",
+			"filter": "StyleKit",
+			"name": "shine band edges are not hard",
+			"find": "\treturn { { low, 1 }, { low, 1 - opacity }, { high, 1 - opacity }, { high, 1 } }",
+			"replace": "\treturn { { low, 1 }, { (low + high) / 2, 1 - opacity }, { high, 1 } }"
+		},
+		{
+			"file": "tests/harness/Layout.luau",
+			"filter": "Layout",
+			"name": "wrapped lines ignore cross-axis padding",
+			"find": "\t\t\tcrossCursor += line.cross + lineGap\n",
+			"replace": "\t\t\tcrossCursor += line.cross\n"
 		}
 	]
 }

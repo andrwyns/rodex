@@ -33,7 +33,8 @@ ENGINE_TYPES = [
     "ImageButton", "ScrollingFrame", "GuiObject", "Camera", "Workspace", "Tween", "Sound", "Attachment",
     "ProximityPrompt", "Tool", "Random", "Vector3", "Vector2", "CFrame", "Color3", "UDim", "UDim2",
     "EnumItem", "RaycastResult", "RaycastParams", "OverlapParams", "TweenInfo", "DateTime", "InputObject",
-    "PathWaypoint", "ModuleScript", "Script", "LocalScript",
+    "PathWaypoint", "ModuleScript", "Script", "LocalScript", "ColorSequence", "NumberSequence",
+    "ColorSequenceKeypoint", "NumberSequenceKeypoint", "Font", "Rect",
 ]
 PRELUDE = " ".join(f"type {name} = any;" for name in ENGINE_TYPES) + "\n"
 # Diagnostics caused only by the missing Roblox definitions, not by the code.

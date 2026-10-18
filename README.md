@@ -66,9 +66,35 @@ wrong, in a [Rojo project](roblox/) you can copy from:
 
 Each module has tests that run without Studio (`python3 scripts/qa.py test`),
 including data store outages, two servers editing the same player, server
-shutdown and malicious remote input. A check confirms the tests catch 21
+shutdown and malicious remote input. A check confirms the tests catch 27
 deliberately inserted bugs. The tests run in a simulation of Roblox, so a
 Studio or cloud run is still needed before calling something finished.
+
+## Rebuilding a UI from screenshots
+
+Give the agent screenshots or mockups of a UI and it can rebuild them in
+Roblox, measured from the image rather than guessed. The
+[replication workflow](skills/rodexbot-ui/references/replication/workflow.md)
+covers it:
+
+- **Measure the reference.** Coordinate grids, pixel zooms, stroke
+  thicknesses, gradient keypoints, palettes, and pixel-to-Scale conversion.
+- **Write a style guide.** Colours, outline sizes, corners, fonts and
+  gradients become reusable tokens.
+- **Build natively.** [StyleKit](skills/rodexbot-ui/references/replication/stylekit.md)
+  turns a short spec into Frames, text, outlines, gradients, shine strips and
+  layouts, in Studio or at runtime.
+- **Check it without Studio.** A preview is rendered and compared with the
+  reference, with a colour-difference heat map.
+- **Make image pieces only where needed.** Studded or striped textures, glows,
+  shadows and 9-slice panels are generated as separate, reusable images. With
+  an Open Cloud API key the agent can upload them; nothing is sent without
+  your confirmation.
+
+Checked against the three captured simulator UIs, every element's position and
+size rebuilds within 1 pixel. Fonts in offline previews are stand-ins, so final
+text should be checked in Studio. Details are in
+[validation](skills/rodexbot-ui/references/replication/validation.md).
 
 ## Does Rodexbot make agents better?
 
@@ -92,6 +118,8 @@ See [VALIDATION.md](docs/VALIDATION.md) to run one.
 > My inventory menu is difficult to use on a phone. Help me improve it.
 
 > Build a rewards menu using the supplied playful simulator UI style. Match its fonts, outlines, gifts, and layout.
+
+> Here are screenshots of a shop UI. Rebuild it in my game with the same colors, outlines, and layout, and make it work on phones.
 
 > Players sometimes lose their saved progress. Help me find the cause and explain the fix.
 

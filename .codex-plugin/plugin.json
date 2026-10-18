@@ -1,6 +1,6 @@
 {
   "name": "rodexbot",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Roblox development roles with tested Luau reference modules, executable QA checks and sourced platform guidance",
   "author": {
     "name": "andrewnguyen"

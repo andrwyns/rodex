@@ -11,6 +11,16 @@ when requested; adapt another experience's patterns with original assets.
 
 ## References
 
+- [Replicate a reference UI](references/replication/workflow.md): use when the
+  user supplies screenshots or mockups to rebuild. Measure them with
+  `scripts/uitool.py`, write a StyleKit spec, preview and compare it offline,
+  then build in Studio. Make image pieces only for textures and icons. Read
+  [measurement](references/replication/measurement.md),
+  [cookbook](references/replication/style-cookbook.md),
+  [StyleKit](references/replication/stylekit.md),
+  [image pieces](references/replication/image-pieces.md),
+  [facts](references/replication/roblox-ui-facts.md) and
+  [validation limits](references/replication/validation.md) as needed.
 - [Interface and presentation production](references/production/interface-and-presentation.md):
   shared screen identity, state/owner contracts, previews, action feedback and critique.
 - [Supplied simulator UI: rewards, trade and item shop](references/simulator-ui/guide.md):

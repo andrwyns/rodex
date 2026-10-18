@@ -1,0 +1,190 @@
+{
+  "format": "rodexbot.ui-spec/1",
+  "about": "Idiomatic StyleKit rebuild of the captured ItemShop (header, tabs, one Other card) using the exact values recorded in ../../simulator-ui/shop.json. Asset ids are the user's captured images; replace them with your own pieces in a new game.",
+  "reference": {"image": "../../simulator-ui/shop-other.jpg", "imageSize": [1448, 1080], "logicalSize": [1058, 789]},
+  "tokens": {
+    "color": {
+      "ink": "#1d1d1d", "panel": "#160f00", "rim": "#76777d", "white": "#ffffff",
+      "gold": "#ffc800", "goldEdge": "#e28f00", "cyan": "#00b3ff", "pink": "#ff2a63",
+      "card": "#7a0f1c", "cardRim": "#ff2d55", "cardGlow": "#dd1d47", "selected": "#00ff26",
+      "grey": "#6e6e6e", "greyRim": "#747474", "greyText": "#ababab", "magenta": "#ff1af4",
+      "badge": "#508ce7", "name": "#f2f2f2", "stock": "#cfcfcf"
+    },
+    "font": {
+      "cartoon": {"family": "ComicNeueAngular", "weight": "Bold"},
+      "heavy": {"family": "SourceSansPro", "weight": "Heavy"}
+    },
+    "asset": {
+      "studs": "rbxassetid://104602770604106",
+      "icon": "rbxassetid://101290014620444",
+      "item": "rbxassetid://80301970308875"
+    },
+    "gradient": {
+      "goldBevel": {"rotation": -90, "color": [[0, "#ffaa00"], [0.422145, "#d0bf00"], [0.435986, "#ffffff"], [1, "#ffffff"]]},
+      "cyanBevel": {"rotation": -90, "color": [[0, "#008dcf"], [0.422145, "#00b9bc"], [0.435986, "#ffffff"], [1, "#ffffff"]]},
+      "pinkBevel": {"rotation": -90, "color": [[0, "#c12a7b"], [0.415225, "#ca3134"], [0.435986, "#ffffff"], [1, "#ffffff"]]},
+      "closeRed": {"rotation": 90, "color": [[0, "#ff39d1"], [0.608997, "#ff2b2f"], [0.67301, "#ff0004"], [1, "#ff191d"]]},
+      "robux": {"rotation": -90, "color": [[0, "#a600c3"], [0.17128, "#5e0083"], [0.33391, "#ffffff"], [1, "#ffffff"]]},
+      "panelFade": {"rotation": -90, "transparency": [[0, 0.1875], [1, 0.44375]]},
+      "cardShade": {"rotation": -90, "color": [[0, "#bababa"], [1, "#ffffff"]]},
+      "price": {"rotation": 90, "color": [[0, "#2cff3a"], [1, "#d0ff00"]]}
+    },
+    "stroke": {
+      "panelOuter": {"color": "$color.ink", "thickness": 0.007, "sizing": "scaled", "position": "outer", "zIndex": 1},
+      "panelInner": {"color": "$color.rim", "thickness": 0.005, "sizing": "scaled", "position": "inner", "zIndex": 5},
+      "chipOuter": {"color": "$color.ink", "thickness": 0.09, "sizing": "scaled", "position": "outer", "zIndex": 1},
+      "chipGloss": {"color": "$color.white", "thickness": 0.06, "transparency": 0.5, "sizing": "scaled", "position": "inner", "zIndex": 2},
+      "buttonOuter": {"color": "$color.ink", "thickness": 0.08, "sizing": "scaled", "position": "outer", "zIndex": 1},
+      "cardRim": {"color": "$color.cardRim", "thickness": 0.025, "sizing": "scaled", "position": "inner", "zIndex": 2},
+      "cardOuter": {"color": "$color.ink", "thickness": 0.02, "sizing": "scaled", "position": "outer", "zIndex": 1}
+    }
+  },
+  "styles": {
+    "fill": {"Size": [1, 0, 1, 0], "Position": [0.5, 0, 0.5, 0], "AnchorPoint": [0.5, 0.5]},
+    "centred": {"AnchorPoint": [0.5, 0.5], "BorderSizePixel": 0},
+    "clear": {"BackgroundTransparency": 1},
+    "label": {"style": ["centred", "clear"], "TextScaled": true, "TextColor3": "$color.white", "FontFace": "$font.heavy"},
+    "chip": {
+      "style": "centred", "Text": "", "AutoButtonColor": false, "corner": 0.1,
+      "strokes": ["$stroke.chipOuter", "$stroke.chipGloss"],
+      "children": [
+        {"recipe": "pattern", "name": "StudTexture", "image": "$asset.studs", "tile": [0.3, 0, 1.35, 0], "transparency": 0},
+        {"recipe": "shine", "name": "ShineFrame", "rotation": -73, "center": 0.5, "width": 0.193278, "corner": 0.1}
+      ]
+    },
+    "tab": {"style": "chip", "Size": [0.3, 0, 1, 0]},
+    "smallButton": {
+      "style": "centred", "Text": "", "AutoButtonColor": false, "corner": 0.1,
+      "children": [
+        {"recipe": "pattern", "name": "StudTexture", "image": "$asset.studs", "tile": [0.5, 0, 2, 0], "transparency": 0}
+      ]
+    },
+    "buttonText": {"style": "label", "Size": [0.9, 0, 0.900949, 0], "Position": [0.5, 0, 0.499525, 0], "ZIndex": 2,
+      "stroke": {"color": "$color.ink", "thickness": 0.08, "sizing": "scaled", "mode": "contextual"}},
+    "cardText": {"style": "label", "FontFace": "$font.cartoon", "TextXAlignment": "Left",
+      "stroke": {"color": "$color.ink", "thickness": 0.1, "sizing": "scaled", "mode": "contextual"}}
+  },
+  "root": {
+    "class": "ScreenGui", "name": "ShopGui", "ZIndexBehavior": "Sibling",
+    "children": [
+      {
+        "class": "Frame", "name": "ItemShop", "style": "centred",
+        "Position": [0.5, 0, 0.5, 0], "Size": [0.45, 0, 0.75, 0], "BackgroundColor3": "$color.panel",
+        "corner": 0.02, "strokes": ["$stroke.panelOuter", "$stroke.panelInner"], "gradient": "$gradient.panelFade",
+        "aspect": 1.015017,
+        "children": [
+          {
+            "class": "Frame", "name": "Header", "style": "centred",
+            "Size": [1, 0, 0.130363, 0], "Position": [0.5, 0, 0.065182, 0], "BackgroundColor3": "$color.gold",
+            "corner": 0.13, "gradient": "$gradient.goldBevel",
+            "strokes": [
+              {"name": "BlackOuterStroke", "color": "$color.ink", "thickness": 0.054, "sizing": "scaled", "position": "outer", "zIndex": 1},
+              {"name": "OrangeInnerStroke", "color": "$color.goldEdge", "thickness": 0.04, "sizing": "scaled", "position": "inner", "zIndex": 2},
+              {"name": "WhiteInnerStroke", "color": "$color.white", "thickness": 0.08, "transparency": 0.45, "sizing": "scaled", "position": "inner", "zIndex": 0}
+            ],
+            "children": [
+              {"recipe": "pattern", "name": "StudTexture", "style": "fill", "image": "$asset.studs", "tile": [0.12, 0, 1, 0], "transparency": 0.5},
+              {"recipe": "outlinedText", "name": "ShopLabel", "Text": "ITEM SHOP", "FontFace": "$font.cartoon", "ZIndex": 2,
+               "Size": [0.375476, 0, 0.721519, 0], "Position": [0.332785, 0, 0.5, 0], "AnchorPoint": [0.5, 0.5],
+               "rings": [["#1d1d1d", 0.07], ["#ffffff", 0.04]]},
+              {"class": "ImageLabel", "name": "Icon", "style": ["centred", "clear"], "Image": "$asset.icon", "ZIndex": 5,
+               "Size": [0.138396, 0, 0.946835, 0], "Position": [0.075, 0, 0.5, 0], "aspect": 0.95},
+              {
+                "class": "TextButton", "name": "Close", "style": "smallButton",
+                "Size": [0.75, 0, 0.75, 0], "Position": [0.93, 0, 0.5, 0], "BackgroundColor3": "$color.white",
+                "aspect": 1, "gradient": "$gradient.closeRed",
+                "strokes": [
+                  {"color": "$color.ink", "thickness": 0.054, "sizing": "scaled", "position": "outer", "zIndex": 1},
+                  {"color": "#bfbfbf", "thickness": 0.045, "transparency": 0.44, "sizing": "scaled", "position": "inner", "zIndex": 2}
+                ],
+                "children": [
+                  {"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "X",
+                   "stroke": {"color": "$color.ink", "thickness": 0.054, "sizing": "scaled", "mode": "contextual"}}
+                ]
+              }
+            ]
+          },
+          {
+            "class": "Frame", "name": "TabButtons", "style": ["centred", "clear"],
+            "Size": [0.945, 0, 0.069, 0], "Position": [0.5, 0, 0.19967, 0],
+            "list": {"direction": "horizontal", "padding": [0.05, 0], "halign": "center", "valign": "center"},
+            "children": [
+              {"class": "TextButton", "name": "Turrets", "style": "tab", "LayoutOrder": 0, "BackgroundColor3": "$color.gold", "gradient": "$gradient.goldBevel",
+               "children": [{"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "TURRETS",
+                             "stroke": {"color": "$color.ink", "thickness": 0.065, "sizing": "scaled", "mode": "contextual"}}]},
+              {"class": "TextButton", "name": "Cores", "style": "tab", "LayoutOrder": 1, "BackgroundColor3": "$color.cyan", "gradient": "$gradient.cyanBevel",
+               "children": [{"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "CORES",
+                             "stroke": {"color": "$color.ink", "thickness": 0.065, "sizing": "scaled", "mode": "contextual"}}]},
+              {"class": "TextButton", "name": "Other", "style": "tab", "LayoutOrder": 3, "BackgroundColor3": "$color.pink", "gradient": "$gradient.pinkBevel",
+               "strokes": ["$stroke.chipOuter", "$stroke.chipGloss",
+                           {"name": "SelectedStroke", "color": "$color.selected", "thickness": 0.14, "sizing": "scaled", "position": "outer", "zIndex": 0}],
+               "children": [{"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "OTHER",
+                             "stroke": {"color": "$color.ink", "thickness": 0.065, "sizing": "scaled", "mode": "contextual"}}]}
+            ]
+          },
+          {
+            "class": "CanvasGroup", "name": "Items", "style": ["centred", "clear"],
+            "Size": [0.999, 0, 0.733, 0], "Position": [0.5, 0, 0.631, 0],
+            "children": [
+              {"class": "Frame", "name": "Divider", "style": "centred", "Size": [1, 0, 0.01, 0], "Position": [0.5, 0, 0.0015, 0], "BackgroundColor3": "$color.rim"},
+              {
+                "class": "ScrollingFrame", "name": "Other", "style": ["fill", "clear", "centred"],
+                "CanvasSize": [0, 0, 2, 0], "ScrollBarThickness": 6, "ScrollBarImageColor3": "$color.white",
+                "list": {"direction": "vertical", "padding": [0.02, 0], "halign": "center", "valign": "top"},
+                "children": [
+                  {"class": "Frame", "name": "Spacer", "BackgroundTransparency": 1, "Size": [0.944, 0, 0.0001, 0], "LayoutOrder": -999},
+                  {
+                    "class": "Frame", "name": "OtherTemplate", "BorderSizePixel": 0,
+                    "Size": [0.955, 0, 0.221, 0], "BackgroundColor3": "$color.card", "BackgroundTransparency": 0.2,
+                    "corner": 0.05, "gradient": "$gradient.cardShade", "strokes": ["$stroke.cardRim", "$stroke.cardOuter"],
+                    "children": [
+                      {"recipe": "pattern", "name": "StudTexture", "image": "$asset.studs", "tile": [0.2, 0, 0.658, 0], "transparency": 0.75},
+                      {"recipe": "shine", "name": "ShineFrame", "rotation": -66, "width": 0.193278, "transparency": 0.95, "corner": 0.05},
+                      {
+                        "class": "Frame", "name": "Item", "style": ["centred", "clear"], "Size": [0.7, 0, 0.7, 0], "Position": [0.175, 0, 0.5, 0],
+                        "corner": 0.05, "aspect": 1, "strokes": ["$stroke.cardRim", "$stroke.cardOuter"],
+                        "children": [
+                          {"class": "ImageLabel", "name": "Icon", "style": ["centred", "clear"], "Image": "$asset.item",
+                           "Size": [0.7, 0, 0.7, 0], "Position": [0.5, 0, 0.5, 0]}
+                        ]
+                      },
+                      {"class": "TextLabel", "name": "ItemName", "style": "cardText", "Text": "Grappling Hook", "TextColor3": "$color.name",
+                       "Size": [0.391754, 0, 0.173623, 0], "Position": [0.515, 0, 0.21, 0]},
+                      {"class": "TextLabel", "name": "Stock", "style": "cardText", "Text": "OUT OF STOCK", "TextColor3": "$color.stock",
+                       "Size": [0.330806, 0, 0.121695, 0], "Position": [0.485, 0, 0.37, 0]},
+                      {"class": "TextLabel", "name": "Price", "style": "label", "Text": "$15000", "TextXAlignment": "Left", "ZIndex": 2,
+                       "Size": [0.354166, 0, 0.205086, 0], "Position": [0.49668, 0, 0.53339, 0], "gradient": "$gradient.price",
+                       "stroke": {"color": "$color.ink", "thickness": 0.08, "sizing": "scaled", "mode": "contextual"}},
+                      {"class": "TextButton", "name": "Buy", "style": "smallButton", "BackgroundColor3": "$color.grey",
+                       "Size": [0.242497, 0, 0.191458, 0], "Position": [0.444, 0, 0.752272, 0],
+                       "strokes": ["$stroke.buttonOuter", {"color": "$color.greyRim", "thickness": 0.04, "sizing": "scaled", "position": "inner", "zIndex": 2}],
+                       "children": [{"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "Buy", "TextColor3": "$color.greyText"}]},
+                      {"class": "TextButton", "name": "RobuxBuy", "style": "smallButton", "BackgroundColor3": "$color.magenta", "gradient": "$gradient.robux",
+                       "Size": [0.105535, 0, 0.191458, 0], "Position": [0.635, 0, 0.752, 0],
+                       "strokes": ["$stroke.buttonOuter", {"color": "$color.white", "thickness": 0.04, "transparency": 0.58, "sizing": "scaled", "position": "inner", "zIndex": 2}],
+                       "children": [
+                         {"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": " 14", "TextXAlignment": "Left",
+                          "Size": [0.788363, 0, 0.794538, 0]},
+                         {"recipe": "shine", "name": "ShineFrame", "rotation": -63, "width": 0.193278, "corner": 0.1}
+                       ]},
+                      {"class": "TextButton", "name": "Rarity", "style": "smallButton", "BackgroundColor3": "$color.badge",
+                       "Size": [0.20944, 0, 0.173623, 0], "Position": [0.859406, 0, 0.21, 0], "aspect": 4.380437,
+                       "gradient": {"transparency": [[0, 1], [0.047059, 1], [0.179832, 0], [1, 0]]},
+                       "strokes": [{"color": "$color.ink", "thickness": 0.1, "sizing": "scaled", "position": "outer", "zIndex": 1},
+                                   {"color": "$color.white", "thickness": 0.06, "transparency": 0.59, "sizing": "scaled", "position": "inner", "zIndex": 2}],
+                       "children": [
+                         {"class": "TextLabel", "name": "TextLabel", "style": "buttonText", "Text": "[Utility]",
+                          "Size": [0.822168, 0, 0.794538, 0], "Position": [0.540033, 0, 0.499525, 0]},
+                         {"recipe": "shine", "name": "ShineFrame", "rotation": -63, "width": 0.193278, "transparency": 0.45, "corner": 0.1}
+                       ]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

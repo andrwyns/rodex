@@ -1,0 +1,206 @@
+{
+  "generated": "2026-10-18T04:32:25+00:00",
+  "fonts": {
+    "ComicNeueAngular": "Comic Neue Bold (Angular cut unavailable)",
+    "SourceSansPro": "Source Sans 3",
+    "FredokaOne": "Fredoka variable (Fredoka One's successor)"
+  },
+  "layout": {
+    "rewards": {
+      "gui_objects": 77,
+      "within_tolerance": 77,
+      "tolerance_px": 1.0,
+      "fraction": 1.0,
+      "missing_nodes": 0,
+      "max_error_px": 0.0
+    },
+    "trade": {
+      "gui_objects": 93,
+      "within_tolerance": 93,
+      "tolerance_px": 1.0,
+      "fraction": 1.0,
+      "missing_nodes": 0,
+      "max_error_px": 0.0
+    },
+    "shop": {
+      "gui_objects": 130,
+      "within_tolerance": 130,
+      "tolerance_px": 1.0,
+      "fraction": 1.0,
+      "missing_nodes": 0,
+      "max_error_px": 0.0
+    }
+  },
+  "paint": {
+    "shop-other": {
+      "coverage": {
+        "ui_pixels": 431368,
+        "scored_pixels": 34717,
+        "unknown_asset_pixels": 337896,
+        "scored_fraction_of_ui": 0.08
+      },
+      "scored": {
+        "pixels": 34717,
+        "delta_e_mean": 8.13,
+        "delta_e_median": 2.46,
+        "within_10": 0.769,
+        "ssim_mean": 0.643
+      },
+      "all_opaque_ui": {
+        "pixels": 193522,
+        "delta_e_mean": 27.81,
+        "delta_e_median": 8.21,
+        "within_10": 0.527,
+        "ssim_mean": 0.502
+      },
+      "missing_assets": 7,
+      "notes": [
+        "U+E002 (Robux icon glyph) previewed as R$",
+        "scroll bars are not drawn"
+      ]
+    },
+    "shop-cores": {
+      "coverage": {
+        "ui_pixels": 431368,
+        "scored_pixels": 28825,
+        "unknown_asset_pixels": 208520,
+        "scored_fraction_of_ui": 0.067
+      },
+      "scored": {
+        "pixels": 28825,
+        "delta_e_mean": 6.35,
+        "delta_e_median": 1.63,
+        "within_10": 0.799,
+        "ssim_mean": 0.603
+      },
+      "all_opaque_ui": {
+        "pixels": 143660,
+        "delta_e_mean": 27.44,
+        "delta_e_median": 7.08,
+        "within_10": 0.554,
+        "ssim_mean": 0.489
+      },
+      "missing_assets": 6,
+      "notes": [
+        "U+E002 (Robux icon glyph) previewed as R$",
+        "scroll bars are not drawn"
+      ]
+    },
+    "shop-turrets": {
+      "coverage": {
+        "ui_pixels": 431368,
+        "scored_pixels": 28825,
+        "unknown_asset_pixels": 208520,
+        "scored_fraction_of_ui": 0.067
+      },
+      "scored": {
+        "pixels": 28825,
+        "delta_e_mean": 6.61,
+        "delta_e_median": 2.06,
+        "within_10": 0.799,
+        "ssim_mean": 0.591
+      },
+      "all_opaque_ui": {
+        "pixels": 146931,
+        "delta_e_mean": 28.15,
+        "delta_e_median": 7.26,
+        "within_10": 0.55,
+        "ssim_mean": 0.484
+      },
+      "missing_assets": 6,
+      "notes": [
+        "U+E002 (Robux icon glyph) previewed as R$",
+        "scroll bars are not drawn"
+      ]
+    },
+    "rewards": {
+      "coverage": {
+        "ui_pixels": 63573,
+        "scored_pixels": 230,
+        "unknown_asset_pixels": 61597,
+        "scored_fraction_of_ui": 0.004
+      },
+      "scored": {
+        "pixels": 230,
+        "delta_e_mean": 29.3,
+        "delta_e_median": 8.93,
+        "within_10": 0.513,
+        "ssim_mean": 0.22
+      },
+      "all_opaque_ui": {
+        "pixels": 31197,
+        "delta_e_mean": 45.31,
+        "delta_e_median": 39.28,
+        "within_10": 0.226,
+        "ssim_mean": 0.134
+      },
+      "missing_assets": 9,
+      "notes": []
+    },
+    "trade": {
+      "coverage": {
+        "ui_pixels": 83506,
+        "scored_pixels": 0,
+        "unknown_asset_pixels": 80141,
+        "scored_fraction_of_ui": 0.0
+      },
+      "scored": {
+        "pixels": 0
+      },
+      "all_opaque_ui": {
+        "pixels": 39504,
+        "delta_e_mean": 22.73,
+        "delta_e_median": 8.99,
+        "within_10": 0.528,
+        "ssim_mean": 0.505
+      },
+      "missing_assets": 13,
+      "notes": [
+        "scroll bars are not drawn"
+      ]
+    }
+  },
+  "example": {
+    "nodes": 122,
+    "matched_elements": 41,
+    "within_1px": 41,
+    "max_error_px": 0.0,
+    "paint_vs_shop_other": {
+      "coverage": {
+        "ui_pixels": 431394,
+        "scored_pixels": 22908,
+        "unknown_asset_pixels": 208520,
+        "scored_fraction_of_ui": 0.053
+      },
+      "scored": {
+        "pixels": 22908,
+        "delta_e_mean": 4.78,
+        "delta_e_median": 1.47,
+        "within_10": 0.874,
+        "ssim_mean": 0.578
+      },
+      "all_opaque_ui": {
+        "pixels": 136850,
+        "delta_e_mean": 27.41,
+        "delta_e_median": 8.13,
+        "within_10": 0.536,
+        "ssim_mean": 0.451
+      },
+      "missing_assets": 3,
+      "notes": [
+        "U+E002 (Robux icon glyph) previewed as R$",
+        "scroll bars are not drawn"
+      ]
+    }
+  },
+  "measurement": {
+    "panel_outer_stroke_px": {
+      "measured": 4.0,
+      "captured": 4.49
+    },
+    "panel_left_edge_px": {
+      "measured": 398.2,
+      "captured": 398.2
+    }
+  }
+}

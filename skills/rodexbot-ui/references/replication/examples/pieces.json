@@ -1,0 +1,17 @@
+{
+  "scale": 2,
+  "pieces": [
+    {"name": "studs_square", "type": "studs", "cell": 15, "count": [4, 4], "shape": "square", "stud": 0.72,
+     "background": false, "shadowOffset": [-0.09, 0.09], "shade": 0.35, "studOpacity": 0.0, "rimOpacity": 0.0, "shadowOpacity": 0.55},
+    {"name": "studs_round", "type": "studs", "cell": 24, "count": [2, 2]},
+    {"name": "panel_gold", "type": "panel", "size": [96, 96], "radius": 14,
+     "fill": [[0, "#ffe066"], [0.55, "#ffc800"], [0.56, "#ffaa00"], [1, "#e28f00"]],
+     "borders": [{"color": "#1d1d1d", "width": 4}], "innerBorders": [{"color": "#ffffff", "width": 2, "opacity": 0.45}],
+     "gloss": {"opacity": 0.3, "height": 0.45}, "shadow": {"offset": [0, 4], "blur": 4, "opacity": 0.35}},
+    {"name": "pill_white", "type": "pill", "size": [120, 40], "fill": "#ffffff", "borders": [{"color": "#1d1d1d", "width": 3}]},
+    {"name": "stripes", "type": "stripes", "size": [32, 32], "period": 16, "width": 6},
+    {"name": "glow", "type": "glow", "size": [128, 128], "color": "#ffffff"},
+    {"name": "rays", "type": "rays", "size": [256, 256], "count": 14},
+    {"name": "shadow", "type": "shadow", "size": [64, 64], "radius": 12, "blur": 8}
+  ]
+}

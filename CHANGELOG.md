@@ -2,6 +2,21 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.4.0 — 2026-10-18
+
+- Added a reference-UI replication workflow (`skills/rodexbot-ui/references/replication/`): intake and measurement sheet, style cookbook with the exact values of the captured shop, StyleKit spec reference, image-piece rules, and Roblox UI facts labelled by source (official docs, captures, community).
+- Added `StyleKit` (`roblox/src/shared/StyleKit.luau`): builds UI from JSON or Luau specs with tokens, styles, modifier shorthands (corners, stacked strokes, gradients, layouts, shadows) and recipes (shine strip, tiled pattern, layered outlined text, drop shadow). It also serializes UI to the capture format. Property types are generated from Roblox reflection data (`scripts/gen_stylekit_types.luau`). Covered by 13 Lune specs, including layout, and 6 new mutants.
+- Added `skills/rodexbot-ui/scripts/uitool.py`, which covers:
+  - measuring images: grid, zoom, sample, palette, stroke runs, gradient fitting, UDim2 conversion;
+  - an offline preview renderer and reference comparison (delta E and SSIM, per-element worst regions);
+  - capture → spec and token extraction;
+  - procedural image pieces with 9-slice and tile metadata and alpha bleeding;
+  - sprite-sheet packing;
+  - an Open Cloud asset uploader that defaults to a dry run.
+- Extended the Lune layout model: list alignment, `Wraps`, scrolling-canvas sizing, child-order ties, and accumulated rotation. Rebuilding the three captured UIs through StyleKit reproduces all 300 GUI rectangles within 1 px. This is an in-sample check; see `benchmark/results/ui-replication/`.
+- Registered 14 UI and Open Cloud claims with official quotes. 43 of 43 recorded quotes are present in the current Creator Docs source.
+- Not done: no Studio render, real upload, or analysis of the user's own `UI Reference` folder, which was not accessible to this session.
+
 ## 2.3.0 — 2026-10-11
 
 - Added tested Luau reference modules in a Rojo template (`roblox/`): validated and rate-limited remotes, session-locked player data, idempotent developer-product fulfillment, and NPC lifecycle. 54 Lune specs run in a deterministic simulated DataModel, and 21 seeded defects are all detected by `scripts/mutation_check.py`.

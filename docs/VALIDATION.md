@@ -10,14 +10,15 @@ does not prove. Run every command from the repository root.
 | Is the plugin well-formed for Codex and Claude Code? | `python3 scripts/validate_plugin.py`; `claude plugin validate .` | – | Manifests, skill frontmatter, routing table and local links | That a harness loads or uses the skills well |
 | Do the repository tools work? | `python3 -m unittest discover -s tests` | – | Validator, benchmark runner, statistics, blinding, claims checker and Open Cloud client (offline) | Live agent or cloud behavior |
 | Is the Luau clean? | `python3 scripts/qa.py fmt lint types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
-| Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | 54 behavior specs in a simulated DataModel | Engine timing, physics, replication |
-| Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | 21 seeded defects are each detected | Defects outside that list |
+| Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | 67 behavior specs (including StyleKit) in a simulated DataModel | Engine timing, physics, replication |
+| Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | 27 seeded defects are each detected | Defects outside that list |
 | Is placement correct? | `python3 scripts/qa.py build` | – | Rojo builds; scripts sit in valid containers | Gameplay |
 | Does the engine agree with the simulation? | `python3 scripts/qa.py cloud` | `roblox/tests/engine/` | Engine specs pass in a real Roblox server | Clients, devices. **Not run yet: needs credentials** |
 | Do the benchmark checks discriminate? | `python3 benchmark/harness/run_benchmark.py validate` | `benchmark/results/validation/` | Reference solutions score 1.0; flawed and unchanged code score lower | Anything about agents |
 | Does the comparison pipeline detect effects? | fixture runs (below) | `benchmark/results/harness-validation/` | A known difference is detected; no difference gives p = 1 | Anything about agents |
 | Does Rodexbot improve an agent? | `run_benchmark.py run --agent codex\|claude` | your results directory | Paired, randomized comparison with uncertainty | **Not run yet** |
 | Do requests load the right skills? | `benchmark/harness/routing.py proxy` / `live` | `benchmark/results/routing/` | Proxy: lexical regression signal. Live: model choice from the skill catalog | Proxy is not model routing. **Live not run yet** |
+| Does the UI toolkit reproduce captured UIs? | `python3 skills/rodexbot-ui/scripts/validate_toolkit.py` | `benchmark/results/ui-replication/` | Captured layouts rebuild within 1 px (in-sample); shop screenshots match on scored pixels (median delta E ≤ 2.5) | Studio rendering, real fonts, uploads, new references, agent skill |
 | Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct |
 
 ## Installing the pinned toolchain
@@ -119,6 +120,18 @@ context or negation. `routing.py live --agent claude --model <id>` asks a model
 to pick skills from the same catalog the agent sees. That is the meaningful
 measurement, but it is not the harness's own loader.
 
+## UI replication toolkit
+
+`python3 skills/rodexbot-ui/scripts/validate_toolkit.py` rebuilds the three
+captured simulator UIs through StyleKit in the Lune harness and compares
+every GUI rectangle with Studio's recorded values. It also renders each
+capture against its screenshot and checks the worked example spec. Results go
+to `benchmark/results/ui-replication/`. The layout rules were fitted to these
+captures, so a new Studio capture is the real test: export one with
+`StyleKit.serialize` and add it. Engine rendering, real fonts and Open Cloud
+uploads are not covered offline. See
+`skills/rodexbot-ui/references/replication/validation.md`.
+
 ## Platform facts
 
 `docs/claims/claims.json` records each API-, limit- or policy-sensitive claim
@@ -133,6 +146,7 @@ skill lines that are not yet registered, as a backlog.
 
 `.github/workflows/ci.yml` runs structure, Python tests, claims checks and the
 routing proxy on every push. In a separate job it installs the pinned Luau
-toolchain and runs `qa.py all --strict` and `run_benchmark.py validate`.
+toolchain and runs `qa.py all --strict`, the StyleKit type-table check, the UI
+toolkit tests and validation, and `run_benchmark.py validate`.
 Live agent, routing and Open Cloud evaluations are manual because they need
 credentials and cost money.

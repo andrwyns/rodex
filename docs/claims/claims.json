@@ -702,6 +702,354 @@
 			"last_verified": "2026-09-29",
 			"verified_by": "Prior review recorded in docs/research/official-source-index.json (S39); not re-checked in this change",
 			"status": "verified"
+		},
+		{
+			"id": "ui-stroke-scaled-size",
+			"area": "UI",
+			"claim": "UIStroke ScaledSize thickness is a fraction of the parent's smaller side, or of font size on text.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "Thickness is relative to minimum parent width or height. If stroke is on text, thickness is relative to font size."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/StrokeSizingMode",
+					"docs_source": "content/en-us/reference/engine/enums/StrokeSizingMode.yaml",
+					"quote": "is relative to minimum parent width or height. If stroke is on text, thickness is relative to font size."
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-stroke-zindex-order",
+			"area": "UI",
+			"claim": "Sibling UIStrokes render by ZIndex, lower behind; equal ZIndex order is undefined; some UIStroke properties may need the Improved UIStrokes beta.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "Sibling strokes layer by ZIndex, lower behind"
+				},
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "says \"Some properties may require enabling the Improved UIStrokes beta\""
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UIStroke",
+					"docs_source": "content/en-us/reference/engine/classes/UIStroke.yaml",
+					"quote": "Those with a lower `ZIndex` render under (behind) those with a higher `ZIndex`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UIStroke",
+					"docs_source": "content/en-us/reference/engine/classes/UIStroke.yaml",
+					"quote": "Some properties may require enabling the"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-gradient-limits",
+			"area": "UI",
+			"claim": "ColorSequence allows at most 20 keypoints; UIGradient guidance is at most 6 colour stops.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "The docs advise no more than 6 colour stops"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UIGradient",
+					"docs_source": "content/en-us/reference/engine/classes/UIGradient.yaml",
+					"quote": "Avoid using more than 6 color stops"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/ColorSequence",
+					"docs_source": "content/en-us/reference/engine/datatypes/ColorSequence.yaml",
+					"quote": "no more than 20"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-gradient-beta-types",
+			"area": "UI",
+			"claim": "UIGradient Type, Scale and TileMode require the Upgraded UIGradients beta.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "need the \"Upgraded UIGradients\" Studio beta"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/appearance-modifiers",
+					"docs_source": "content/en-us/ui/appearance-modifiers.md",
+					"quote": "Upgraded UIGradients"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-canvasgroup-sibling",
+			"area": "UI",
+			"claim": "CanvasGroup flattens descendants only when the LayerCollector uses ZIndexBehavior.Sibling.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "CanvasGroup only flattens under `ZIndexBehavior.Sibling`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/CanvasGroup",
+					"docs_source": "content/en-us/reference/engine/classes/CanvasGroup.yaml",
+					"quote": "rendered as a flattened texture only when the ancestor"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-clipping-corners",
+			"area": "UI",
+			"claim": "ClipsDescendants does not clip to rotated containers or UICorner rounding; CanvasGroup is the workaround.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "Clipping by a rotated container or by UICorner is not supported"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/frames",
+					"docs_source": "content/en-us/includes/ui/clipping.md",
+					"quote": "by rounded corners"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-image-transparent-black",
+			"area": "UI",
+			"claim": "Transparent pixels are set to black on upload, so UI images need alpha bleeding or blending.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "transparent pixels are set to black when uploading"
+				},
+				{
+					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"anchor": "Roblox documents that transparent pixels become black on upload"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ImageLabel",
+					"docs_source": "content/en-us/reference/engine/classes/ImageLabel.yaml",
+					"quote": "transparent pixels are set to black when uploading"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-image-size-guidance",
+			"area": "UI",
+			"claim": "UI images usually need at most 512x512; minor images under 256x256.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "UI images rarely need more than 512×512"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "it usually needs at most 512x512 pixels"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "open-cloud-assets-upload",
+			"area": "UI",
+			"claim": "Open Cloud creates image assets with POST /assets/v1/assets (multipart request + fileContent), returning an operation whose response carries assetId; images must be under 8000x8000 and 20 MB per call.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"anchor": "Calls `POST https://apis.roblox.com/assets/v1/assets` (beta)"
+				},
+				{
+					"file": "skills/rodexbot-ui/scripts/uikit/assets.py",
+					"anchor": "multipart: request (JSON) + fileContent"
+				},
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "Open Cloud image uploads must be under 8000×8000 and 20 MB per call"
+				},
+				{
+					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"anchor": "Open Cloud returns an `assetId` for a Decal upload"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+					"docs_source": "content/en-us/cloud/guides/usage-assets.md",
+					"quote": "https://apis.roblox.com/assets/v1/assets"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+					"docs_source": "content/en-us/cloud/guides/usage-assets.md",
+					"quote": "Must be smaller than 8000x8000 pixels"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+					"docs_source": "content/en-us/cloud/guides/usage-assets.md",
+					"quote": "one asset with the file size up to 20 MB"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-asset-moderation-time",
+			"area": "UI",
+			"claim": "Asset moderation generally completes within a few hours; queued assets are not visible.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "Moderation \"generally happens within a few hours\""
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/assets",
+					"docs_source": "content/en-us/projects/assets/index.md",
+					"quote": "generally happens within a few hours"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "fonts-gotham-removed",
+			"area": "UI",
+			"claim": "Gotham font enums were removed and map to Montserrat.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "now map to Montserrat"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/Font",
+					"docs_source": "content/en-us/reference/engine/enums/Font.yaml",
+					"quote": "has been removed. Using it will map to the `Montserrat` font family"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-textscaled-max",
+			"area": "UI",
+			"claim": "TextScaled scales up to font size 100 without constraints.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "TextScaled scales text up to size 100"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TextLabel",
+					"docs_source": "content/en-us/reference/engine/classes/TextLabel.yaml",
+					"quote": "maximum font size (100)"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "studio-mcp-ui-tools",
+			"area": "UI",
+			"claim": "The built-in Studio MCP server provides screen_capture of the viewport and upload_image from HTTP URLs, alongside execute_luau.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "`screen_capture` (the Studio viewport"
+				},
+				{
+					"file": "skills/rodexbot-ui/references/replication/workflow.md",
+					"anchor": "`screen_capture`, `inspect_instance` and `upload_image`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/mcp",
+					"docs_source": "content/en-us/studio/mcp.md",
+					"quote": "Captures the current Studio viewport and returns the image data"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/mcp",
+					"docs_source": "content/en-us/studio/mcp.md",
+					"quote": "Uploads a batch of images from HTTP URLs"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
+		},
+		{
+			"id": "ui-screeninsets-default",
+			"area": "UI",
+			"claim": "ScreenGui.ScreenInsets defaults to CoreUISafeInsets, the mode recommended for interactive or important UI.",
+			"locations": [
+				{
+					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"anchor": "`ScreenInsets.CoreUISafeInsets` is the default and is recommended for"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "The default of `Enum.ScreenInsets|CoreUISafeInsets` keeps all descendant"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/ScreenInsets",
+					"docs_source": "content/en-us/reference/engine/enums/ScreenInsets.yaml",
+					"quote": "This mode is recommended for any `Class.ScreenGui` that contains interactive and/or important UI elements"
+				}
+			],
+			"last_verified": "2026-10-18",
+			"verified_by": "Quote checked in the Roblox/creator-docs source (commit 70a0110, 2026-10-17) during the UI replication work",
+			"status": "verified"
 		}
 	]
 }

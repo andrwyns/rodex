@@ -58,9 +58,10 @@ class ClaimTests(unittest.TestCase):
 
     def test_repository_registry_is_valid_today(self):
         registry = json.loads((ROOT / "docs" / "claims" / "claims.json").read_text())
-        results = check_claims.evaluate(registry, ROOT, date(2026, 10, 11))
+        today = date.today()
+        results = check_claims.evaluate(registry, ROOT, today)
         self.assertTrue(all(r["status"] == "ok" for r in results), [r for r in results if r["status"] != "ok"])
-        self.assertTrue(all(c["last_verified"] <= "2026-10-11" for c in registry["claims"]))
+        self.assertTrue(all(c["last_verified"] <= today.isoformat() for c in registry["claims"]))
 
     def test_quote_check_uses_local_docs(self):
         docs = self.root / "docs"

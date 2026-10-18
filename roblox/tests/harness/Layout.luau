@@ -2,9 +2,10 @@
 -- Approximate GUI layout for tests: absolute rectangles of GuiObjects at a
 -- given viewport. Supports Size/Position/AnchorPoint, UIPadding,
 -- UIListLayout, UIGridLayout, UISizeConstraint, UIAspectRatioConstraint,
--- UIScale and ScrollingFrame canvases. It does not render text, apply
--- AutomaticSize to non-canvas objects, or model every engine rule; treat
--- results as a check of declared layout intent, not a screenshot.
+-- UIScale, ScrollingFrame canvases, list alignment and accumulated
+-- Rotation. It does not render text, apply AutomaticSize to non-canvas
+-- objects, or model every engine rule; treat results as a check of declared
+-- layout intent, not a screenshot.
 
 local Layout = {}
 
@@ -18,18 +19,26 @@ local function child(object, className)
 	return object:FindFirstChildOfClass(className)
 end
 
+-- Layout order: LayoutOrder, then Name, then child order. The docs do not
+-- define ties; captured Studio layouts with identical names and orders
+-- follow child order.
 local function guiChildren(object)
 	local list = {}
-	for _, item in object:GetChildren() do
+	local position = {}
+	for index, item in object:GetChildren() do
 		if item:IsA("GuiObject") then
 			table.insert(list, item)
+			position[item] = index
 		end
 	end
 	table.sort(list, function(a, b)
 		if a.LayoutOrder ~= b.LayoutOrder then
 			return a.LayoutOrder < b.LayoutOrder
 		end
-		return a.Name < b.Name
+		if a.Name ~= b.Name then
+			return a.Name < b.Name
+		end
+		return position[a] < position[b]
 	end)
 	return list
 end
@@ -60,12 +69,87 @@ local function constrain(object, width, height)
 	return width, height
 end
 
--- Returns { [GuiObject] = { x, y, width, height, visible, scroller } }.
-function Layout.compute(screenGui, viewport)
+local ALIGN = { Left = 0, Top = 0, Center = 0.5, Right = 1, Bottom = 1 }
+
+-- Alignment fraction of an enum property that may be unset in the harness.
+local function align(value): number
+	return if value then ALIGN[value.Name] or 0 else 0
+end
+
+-- Returns { [GuiObject] = { x, y, width, height, rotation, visible, scroller } }.
+-- `options.topInset` overrides the core UI inset applied when
+-- IgnoreGuiInset is false (Studio edit-mode captures have none).
+function Layout.compute(screenGui, viewport, options)
 	local rects = {}
-	local top = if screenGui.IgnoreGuiInset then 0 else TOP_INSET
-	local screen = { x = 0, y = top, width = viewport.X, height = viewport.Y - top, visible = screenGui.Enabled }
+	local inset = if options and options.topInset ~= nil then options.topInset else TOP_INSET
+	local top = if screenGui.IgnoreGuiInset then 0 else inset
+	local screen =
+		{ x = 0, y = top, width = viewport.X, height = viewport.Y - top, rotation = 0, visible = screenGui.Enabled }
 	rects[screenGui] = screen
+
+	-- Positions for the children of a UIListLayout, including Wraps: a line
+	-- breaks when the next item would overflow, and lines are separated by
+	-- Padding resolved against the cross axis.
+	-- `padArea` is the size list Padding resolves against (see the
+	-- ScrollingFrame note below); it defaults to the content area.
+	local function listPlacements(parent, list, x, y, width, height, scale, padArea)
+		local horizontal = list.FillDirection.Name == "Horizontal"
+		local mainLength = if horizontal then width else height
+		local crossLength = if horizontal then height else width
+		local padW = if padArea then padArea.width else width
+		local padH = if padArea then padArea.height else height
+		local gap = list.Padding.Scale * (if horizontal then padW else padH) + list.Padding.Offset * scale
+		local lineGap = list.Padding.Scale * (if horizontal then padH else padW) + list.Padding.Offset * scale
+		local wraps = list.Wraps == true
+		local lines = { { items = {}, main = 0, cross = 0 } }
+		for _, item in guiChildren(parent) do
+			local itemScale = scale
+			local uiScale = child(item, "UIScale")
+			if uiScale then
+				itemScale *= uiScale.Scale
+			end
+			local w, h = resolve(item.Size, width, height, itemScale)
+			w, h = constrain(item, w, h)
+			local main = if horizontal then w else h
+			local line = lines[#lines]
+			if item.Visible and wraps and #line.items > 0 and line.main + gap + main > mainLength + 0.01 then
+				line = { items = {}, main = 0, cross = 0 }
+				table.insert(lines, line)
+			end
+			if item.Visible then
+				line.main += (if #line.items > 0 then gap else 0) + main
+				line.cross = math.max(line.cross, if horizontal then h else w)
+			end
+			table.insert(line.items, { item = item, w = w, h = h, visible = item.Visible })
+		end
+		local placements = {}
+		local mainAlign = if horizontal then align(list.HorizontalAlignment) else align(list.VerticalAlignment)
+		local crossAlign = if horizontal then align(list.VerticalAlignment) else align(list.HorizontalAlignment)
+		local crossTotal = 0
+		for index, line in lines do
+			crossTotal += line.cross + (if index > 1 then lineGap else 0)
+		end
+		local crossCursor = if #lines > 1 then (crossLength - crossTotal) * crossAlign else 0
+		for _, line in lines do
+			local cursor = (mainLength - line.main) * mainAlign
+			local lineCross = if #lines > 1 then line.cross else crossLength
+			for _, entry in line.items do
+				local main = if horizontal then entry.w else entry.h
+				local cross = if horizontal then entry.h else entry.w
+				local offset = crossCursor + (lineCross - cross) * crossAlign
+				if horizontal then
+					placements[entry.item] = { x + cursor, y + offset }
+				else
+					placements[entry.item] = { x + offset, y + cursor }
+				end
+				if entry.visible then
+					cursor += main + gap
+				end
+			end
+			crossCursor += line.cross + lineGap
+		end
+		return placements
+	end
 
 	local function place(parent, area, scale, visible, scroller)
 		local padding = child(parent, "UIPadding")
@@ -79,7 +163,9 @@ function Layout.compute(screenGui, viewport)
 		end
 		local grid = child(parent, "UIGridLayout")
 		local list = child(parent, "UIListLayout")
-		local cursor = 0
+		local placements = if list and not grid
+			then listPlacements(parent, list, x, y, width, height, scale, area.padding)
+			else nil
 		local index = 0
 		for _, item in guiChildren(parent) do
 			local itemScale = scale
@@ -98,17 +184,8 @@ function Layout.compute(screenGui, viewport)
 			elseif list then
 				w, h = resolve(item.Size, width, height, itemScale)
 				w, h = constrain(item, w, h)
-				local horizontal = list.FillDirection.Name == "Horizontal"
-				local gap = if horizontal
-					then list.Padding.Scale * width + list.Padding.Offset * scale
-					else list.Padding.Scale * height + list.Padding.Offset * scale
-				if horizontal then
-					px, py = x + cursor, y
-					cursor += w + gap
-				else
-					px, py = x, y + cursor
-					cursor += h + gap
-				end
+				-- Invisible items take no space in a list.
+				px, py = placements[item][1], placements[item][2]
 			else
 				w, h = resolve(item.Size, width, height, itemScale)
 				w, h = constrain(item, w, h)
@@ -119,17 +196,38 @@ function Layout.compute(screenGui, viewport)
 			if item.Visible then
 				index += 1
 			end
-			local rect =
-				{ x = px, y = py, width = w, height = h, visible = visible and item.Visible, scroller = scroller }
+			local rect = {
+				x = px,
+				y = py,
+				width = w,
+				height = h,
+				rotation = area.rotation + item.Rotation,
+				visible = visible and item.Visible,
+				scroller = scroller,
+			}
 			rects[item] = rect
 			if item:IsA("ScrollingFrame") then
 				local canvasW, canvasH = resolve(item.CanvasSize, w, h, itemScale)
 				local automatic = item.AutomaticCanvasSize and item.AutomaticCanvasSize.Name or "None"
+				-- Child sizes resolve against the canvas, which is never smaller
+				-- than the window. List Padding resolves against the canvas too,
+				-- except on an AutomaticCanvasSize axis, where it resolves against
+				-- the window. Derived from captured Studio layouts (shop: fixed
+				-- canvas; trade: automatic Y with wrapping); the captures cannot
+				-- rule out that wrapped-line gaps always use the window instead.
+				local autoX = automatic == "X" or automatic == "XY"
+				local autoY = automatic == "Y" or automatic == "XY"
+				local canvasWidth, canvasHeight = math.max(canvasW, w), math.max(canvasH, h)
 				local canvas = {
 					x = px,
 					y = py,
-					width = math.max(canvasW, if automatic ~= "None" then w else 0),
-					height = math.max(canvasH, if automatic ~= "None" then h else 0),
+					rotation = rect.rotation,
+					width = canvasWidth,
+					height = canvasHeight,
+					padding = {
+						width = if autoX then w else canvasWidth,
+						height = if autoY then h else canvasHeight,
+					},
 				}
 				place(item, canvas, itemScale, rect.visible, item)
 				local contentBottom = py
