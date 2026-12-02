@@ -11,6 +11,10 @@ when requested; adapt another experience's patterns with original assets.
 
 ## References
 
+- [Measured HUD, modal and collection layouts](references/studio-layout-recipes.md) covers edge docks, list density, card construction and panel transitions.
+- [UI in three gameplay recordings](references/gameplay-ui-study.md) pairs timestamped observations with original inventory, customization and contextual interaction exercises.
+- [Interactive shop cards](references/shop-card-effects.md) includes a runnable specimen demo with hover, press, reveal and a recolorable item halo.
+
 - [Replicate a reference UI](references/replication/workflow.md): use when the
   user supplies screenshots or mockups to rebuild. Measure them with
   `scripts/uitool.py`, write a StyleKit spec, preview and compare it offline,

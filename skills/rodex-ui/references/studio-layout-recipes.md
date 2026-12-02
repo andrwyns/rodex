@@ -1,0 +1,27 @@
+# Building a Roblox screen from a measured reference
+
+The measurements below come from a Studio Edit-mode collection at 800 × 600. They describe authored proportions. Use your own artwork, names, palette and layout decisions. For a supplied design, record the viewport, inset, parent bounds and aspect constraints alongside each measurement.
+
+| Player task | Geometry observed at 800 × 600 | An original construction exercise |
+| --- | --- | --- |
+| Open a secondary panel | A 96 × 96 left dock, a 192 × 36 lower-left counter strip and a 90 × 90 right dock divide actions from persistent values. | For a diving HUD, anchor air and depth together at the lower edge. Group logbook actions on one side. Keep the central view of the dive clear. |
+| Browse offers | One 480 × 300 shop assigns 90% of its height to a list. Another 360 × 355 shop has a 13%-height header, category tabs, a 73%-height content group and cards about 95.5% of list width. | For a mineral exchange, place the heading and tabs outside the scrolling region. Give each row one specimen, a written grade, cost and action. Verify the final row is reachable at both viewport sizes. |
+| Compare players or destinations | Two 209 × 256 browsers share a shell. A player row uses 23% of its list height and a destination row uses 52%. | In a transit game, use compact rows for passenger names and taller route previews for scenery. Keep search and close accessible while the list scrolls. |
+| Claim a reward | A 352 × 256 daily panel splits its body into a 69% grid and a 28% featured slot. A separate 410 × 333 collection arranges twelve cells in four columns. | Sketch a six-stop expedition with a final destination beside it. Reserve a label region in each stop for time, claim or collected state. Put the state indicator above the art and test the longest timer. |
+| Compare two collections | A 529 × 286 two-party window has separate wrapping collections and a common readiness control. | For a museum loan, keep lender and borrower headings fixed. Test one long list opposite one short list. Keep each side's count and readiness visible when the lists scroll independently. |
+| Inspect unknown items | A 412 × 363 index combines six filters with a three-column grid. Cell width is 31.2% and horizontal gap is 3.2% of the grid parent. | Start with a field notebook. Use a distinct silhouette and written unknown state. Configure each specimen camera, then test the populated, unknown and empty states separately. |
+
+## Build the shell before decorating it
+
+1. At the reference viewport, draw rectangles for the overall panel, fixed actions and scrolling content. Record anchor, offset and resolved pixel dimensions. A small center anchor can have children several times its size. Measure the child that the player sees.
+2. For a beveled panel, stack a dark outer edge, colored inner edge and brighter header band. A three-stop gradient with matching end colors produces a central highlight. Add labels last and inspect the stroke at actual text size. For an illustrated shell, draw a new silhouette, isolate a repeatable center and preserve the corners when stretching. Keep captions and hit targets separate.
+3. Mount the decorated card inside a fixed button. Clip a moving highlight to the visual, keep the item halo behind the silhouette and let the input target stay still. The [specimen card demo](shop-card-effects.md) includes an original palette, native geometry and a working reveal.
+4. Give a transition one owner. Record its resting position and scale. A measured launcher grew about 4.5% and lifted 3 px on hover. Its window used a larger, two-stage opening motion. Try a small lift on a notebook tab and a larger entrance on the page it opens. Test open, close and immediate reopen. Restore the resting transform and input focus each time.
+5. Compare the full screen first, then isolate a panel with all its ancestors visible. Check what each image contributes by viewing it on a neutral background. An empty image slot, a transparent texture and a hidden ancestor can produce the same blank region. Check the image property, load result and ancestor chain before replacing art.
+6. Repeat at a narrow aspect ratio with long labels and populated lists. Capture resting, focused, pressed and revealed states. Test touch and controller navigation on their intended devices. Keep screen-reader labels, text contrast and availability cues independent of glow or motion.
+
+## Decide what belongs in an image
+
+Inspect the same asset in its neutral preview and in the assembled panel. In the Studio collection, several almost featureless lines became colored dividers at panel width. Square textures combined a repeating stud motif with a broad diagonal reflection. Some illustrated shells baked a ragged outer edge into the image. Reward icons had a heavy outer contour and a small off-center glint that survived at small sizes.
+
+For an original enamel badge, draw the silhouette at its intended tile size first. Check it in one color. Add a dark contour, one lighter face and a small highlight, then check it over both the lightest and darkest tile. Author a repeating surface independently from the badge. Clip that surface inside the card and place any moving glint above it, so replacing the item never changes the panel geometry. Use a native fill for a flat bar and reserve a texture for irregular detail that survives at the displayed size.

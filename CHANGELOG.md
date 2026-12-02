@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.1.0 — 2026-12-01
+
+- Added [Studio layout recipes](skills/rodex-ui/references/studio-layout-recipes.md) for edge HUDs, scrolling shops, rewards and trades, with measurements and a workflow for checking the rendered result.
+- Added [timestamped gameplay studies](skills/rodex-ui/references/gameplay-ui-study.md) of collection, appearance editing and contextual interaction.
+- Added [ShopCardEffects and a playable specimen card](skills/rodex-ui/references/shop-card-effects.md) with hover and press feedback, a tinted item halo, a reveal sweep and reduced-motion support.
+
 ## 3.0.0 — 2026-12-01
 
 - Renamed the plugin, marketplace and eight skills from Rodexbot to Rodex. See the [upgrade instructions](SETUP.md#upgrading-from-rodexbot) for existing installations and saved prompts.

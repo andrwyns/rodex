@@ -5,6 +5,7 @@ local effects = require(game:GetService("ReplicatedStorage"):WaitForChild("Share
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "ShopCardDemo"
+gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = playerGui
 
