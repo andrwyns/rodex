@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmark" / "harness"))
 
+import routing  # noqa: E402
 import run_benchmark as rb  # noqa: E402
 import score  # noqa: E402
 
@@ -44,7 +45,7 @@ class PromptTests(unittest.TestCase):
     def test_prompt_is_condition_independent_and_neutral(self):
         for task in rb.all_tasks("all"):
             prompt = rb.build_prompt(task)
-            self.assertNotIn("rodexbot", prompt.lower(), task["id"])
+            self.assertNotIn("rodex", prompt.lower(), task["id"])
             self.assertIn(task["constraints"][0], prompt)
 
     def test_every_task_has_valid_criteria(self):
@@ -70,6 +71,36 @@ class PromptTests(unittest.TestCase):
             rb.export_plugin("HEAD", Path(temporary) / "plugin")
             self.assertFalse((Path(temporary) / "plugin" / "benchmark").exists())
             self.assertTrue((Path(temporary) / "plugin" / "skills").exists())
+
+
+class RevisionTests(unittest.TestCase):
+    def test_codex_setup_installs_the_exported_plugin(self):
+        for name in ("rodex", "rodexbot"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary)
+                manifest = base / "export" / ".codex-plugin" / "plugin.json"
+                manifest.parent.mkdir(parents=True)
+                manifest.write_text(json.dumps({"name": name}))
+                adapter = rb.AGENTS["codex"]
+                values = rb.prepare_agent_home(adapter, base / "run", Namespace(codex_home_source=None), base / "export")
+                setup = rb.fill(adapter["treatment_setup"], values)
+                self.assertEqual(setup[-1], ["codex", "plugin", "add", f"{name}@personal"])
+                marketplace = Path(setup[0][-1])
+                entry, = json.loads((marketplace / ".agents/plugins/marketplace.json").read_text())["plugins"]
+                self.assertEqual(entry["name"], name)
+                installed = marketplace / entry["source"]["path"] / ".codex-plugin/plugin.json"
+                self.assertEqual(manifest.read_bytes(), installed.read_bytes())
+
+    def test_historical_routing_roles_match_current_gold(self):
+        case = {"kind": "positive", "primary": ["rodex"], "allowed": ["rodex-qa"], "forbidden": ["rodex-ui"]}
+        for name in ("rodex", "rodexbot"):
+            with self.subTest(name=name):
+                hit = routing.judge(case, [name, f"{name}-qa"])
+                self.assertTrue(hit["correct"])
+                self.assertEqual(hit["extra"], 0)
+                miss = routing.judge(case, [name, f"{name}-ui"])
+                self.assertTrue(miss["forbidden"])
+                self.assertFalse(miss["correct"])
 
 
 class StatisticsTests(unittest.TestCase):
@@ -117,7 +148,7 @@ class BlindingTests(unittest.TestCase):
             for record in records:
                 code = results / "runs" / record["run_id"] / "workspace" / "src" / "server"
                 code.mkdir(parents=True)
-                (code / "PlayerData.luau").write_text("-- written with the Rodexbot skill\nreturn {}\n")
+                (code / "PlayerData.luau").write_text("-- Rodex, formerly Rodexbot\nreturn {}\n")
             review = Path(temporary) / "review"
             rb.cmd_blind_prepare(Namespace(results=str(results), out=str(review), seed=3))
             packets = [p for p in review.iterdir() if p.is_dir()]
@@ -125,7 +156,7 @@ class BlindingTests(unittest.TestCase):
             self.assertFalse((review / "blinding-key.json").exists())
             for packet in packets:
                 text = (packet / "code" / "src" / "server" / "PlayerData.luau").read_text()
-                self.assertNotIn("Rodexbot", text)
+                self.assertIn("-- [REDACTED], formerly [REDACTED]", text)
                 self.assertFalse(any(c in packet.name for c in ("baseline", "treatment")))
             first = packets[0] / "scores.json"
             data = json.loads(first.read_text())

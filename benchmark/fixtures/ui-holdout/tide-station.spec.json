@@ -1,5 +1,5 @@
 {
-  "format": "rodexbot.ui-spec/1",
+  "format": "rodex.ui-spec/1",
   "about": "Original tide-station readout. The panel changes width with the viewport until it reaches its desktop cap.",
   "styles": {
     "label": {"BackgroundTransparency": 1, "FontFace": {"family": "SourceSansPro", "weight": "SemiBold"}, "TextColor3": "#f4f4e8", "TextXAlignment": "Left", "TextSize": 18},

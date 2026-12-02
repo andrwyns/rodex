@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controlled baseline-vs-treatment benchmark for Rodexbot.
+"""Controlled baseline-vs-treatment benchmark for Rodex.
 
     # 1. Check that every task's hidden checks separate good from bad code.
     python3 benchmark/harness/run_benchmark.py validate
@@ -15,8 +15,8 @@
     python3 benchmark/harness/run_benchmark.py blind-prepare --results benchmark/results/my-run --out review/
     python3 benchmark/harness/run_benchmark.py blind-merge --results benchmark/results/my-run --review review/
 
-Conditions: "baseline" runs the agent with no Rodexbot instructions;
-"treatment" adds the Rodexbot plugin at --plugin-ref. Everything else
+Conditions: "baseline" runs the agent with no Rodex instructions;
+"treatment" adds the Rodex plugin at --plugin-ref. Everything else
 (model, effort, prompt, fixture, permissions, timeout, budget) is identical.
 """
 
@@ -178,17 +178,22 @@ def prepare_agent_home(adapter: dict, run_dir: Path, args, plugin_dir: Optional[
         if source and (source / name).exists():
             shutil.copy(source / name, home / name)
     values = {"agent_home": str(home)}
-    if plugin_dir is not None:
+    if plugin_dir is not None and adapter.get("treatment_setup"):
+        manifest = plugin_dir / ".codex-plugin" / "plugin.json"
+        plugin_name = json.loads(manifest.read_text(encoding="utf-8"))["name"]
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]*", plugin_name):
+            raise ValueError(f"Invalid plugin name in {manifest}")
         marketplace = run_dir / "marketplace"
         (marketplace / ".agents" / "plugins").mkdir(parents=True, exist_ok=True)
         (marketplace / "plugins").mkdir(exist_ok=True)
-        shutil.copytree(plugin_dir, marketplace / "plugins" / "rodexbot", dirs_exist_ok=True)
+        shutil.copytree(plugin_dir, marketplace / "plugins" / plugin_name, dirs_exist_ok=True)
         (marketplace / ".agents" / "plugins" / "marketplace.json").write_text(json.dumps({
             "name": "personal", "interface": {"displayName": "Personal"},
-            "plugins": [{"name": "rodexbot", "source": {"source": "local", "path": "./plugins/rodexbot"},
+            "plugins": [{"name": plugin_name, "source": {"source": "local", "path": f"./plugins/{plugin_name}"},
                          "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}],
         }, indent=2), encoding="utf-8")
         values["marketplace_root"] = str(marketplace)
+        values["plugin_name"] = plugin_name
     return values
 
 
@@ -265,7 +270,7 @@ def cmd_run(args) -> int:
             raise SystemExit(f"missing environment variables: {', '.join(missing)}")
         if not args.model:
             raise SystemExit("--model is required for live agents (record the exact model ID)")
-    out = Path(args.out)
+    out = Path(args.out).resolve()
     (out / "runs").mkdir(parents=True, exist_ok=True)
     plugin_dir = None
     plugin_commit = None
@@ -411,13 +416,13 @@ def cmd_report(args) -> int:
 
 def render_markdown(report: dict) -> str:
     s, m = report["summary"], report["manifest"]
-    lines = ["# Rodexbot benchmark report", "",
+    lines = ["# Rodex benchmark report", "",
              f"Generated {report['generated']}. Agent: `{m.get('agent')}` ({m.get('agent_version') or 'version n/a'}), "
              f"model `{m.get('model')}`, effort `{m.get('effort')}`, plugin commit `{(m.get('plugin_commit') or 'n/a')[:10]}`, "
              f"seed {m.get('seed')}.", ""]
     if not report["live_agent_runs"]:
         lines += ["> **No live agent runs.** These results come from fixture adapters that copy stored solutions. "
-                  "They validate the harness and statistics; they say nothing about Rodexbot's effect on an agent.", ""]
+                  "They validate the harness and statistics; they say nothing about Rodex's effect on an agent.", ""]
     lines += ["## Summary", "",
               f"- Paired tasks: {s['paired_tasks']}; minimum trials per task and condition: {s['min_trials_per_cell']}",
               f"- Mean machine-score difference (treatment − baseline): {s.get('mean_difference', 'n/a')}",
@@ -467,7 +472,7 @@ def cmd_blind_prepare(args) -> int:
                 target = packet / "code" / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 # Redact condition-revealing mentions so reviewers stay blind.
-                text = re.sub(r"(?i)rodexbot", "[REDACTED]", source.read_text(encoding="utf-8", errors="replace"))
+                text = re.sub(r"(?i)rodex(?:bot)?", "[REDACTED]", source.read_text(encoding="utf-8", errors="replace"))
                 target.write_text(text, encoding="utf-8")
         (packet / "TASK.md").write_text(build_prompt(task), encoding="utf-8")
         (packet / "scores.json").write_text(json.dumps({
@@ -520,7 +525,7 @@ def main() -> int:
     run.add_argument("--seed", type=int, default=1)
     run.add_argument("--timeout", type=int, default=1800, help="seconds per agent run")
     run.add_argument("--budget-usd", default="5", help="per-run spend cap passed to adapters that support it")
-    run.add_argument("--plugin-ref", default="HEAD", help="git revision of Rodexbot used in the treatment condition")
+    run.add_argument("--plugin-ref", default="HEAD", help="git revision of Rodex used in the treatment condition")
     run.add_argument("--codex-home-source", default="~/.codex", help="directory providing home_seed files (auth)")
     run.add_argument("--out", required=True)
     run.add_argument("--force", action="store_true", help="rerun runs that already have results")

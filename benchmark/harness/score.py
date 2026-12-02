@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BENCH = ROOT / "benchmark"
 TASKS = BENCH / "tasks"
 RUBRIC = json.loads((BENCH / "rubric.json").read_text(encoding="utf-8"))
-HIDDEN_TIMEOUT = int(os.environ.get("RODEXBOT_HIDDEN_TIMEOUT", "600"))
+HIDDEN_TIMEOUT = int(os.environ.get("RODEX_HIDDEN_TIMEOUT", os.environ.get("RODEXBOT_HIDDEN_TIMEOUT", "600")))
 TEST_ID = re.compile(r"\[([A-Z]+\d+)\]")
 MACHINE_STATUSES = {"pass", "fail", "error", "gated"}
 
@@ -92,7 +92,8 @@ def run_hidden(task: dict, workspace: Path) -> Dict[str, dict]:
     spec_dir = task["_dir"] / task.get("hidden_specs", "hidden")
     with tempfile.TemporaryDirectory() as temporary:
         report = Path(temporary) / "hidden.json"
-        env = dict(os.environ, RODEXBOT_WORKSPACE=str(workspace.resolve()))
+        workspace_path = str(workspace.resolve())
+        env = dict(os.environ, RODEX_WORKSPACE=workspace_path, RODEXBOT_WORKSPACE=workspace_path)
         try:
             subprocess.run(
                 ["lune", "run", str(ROOT / "roblox" / "tests" / "run"), "--", "--dir", str(spec_dir), "--json", str(report)],

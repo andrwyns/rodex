@@ -1,5 +1,5 @@
 {
-	"description": "Routing scenarios: which Rodexbot skills should load for a request. `primary`: at least one must load (empty = none should load). `allowed`: acceptable extras. `forbidden`: loading any is an error.",
+	"description": "Routing scenarios: which Rodex skills should load for a request. `primary`: at least one must load (empty = none should load). `allowed`: acceptable extras. `forbidden`: loading any is an error.",
 	"cases": [
 		{
 			"id": "R01",
@@ -7,17 +7,17 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "My DataStore code sometimes wipes players' coins when they server-hop. Fix the save code.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa",
-				"rodexbot-research"
+				"rodex-qa",
+				"rodex-research"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -26,16 +26,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Is the DataStore value limit still 4 MB per key, and what is the current request budget per server?",
 			"primary": [
-				"rodexbot-research"
+				"rodex-research"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -44,15 +44,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Design a first-session onboarding for my tycoon so new players understand rebirths.",
 			"primary": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"allowed": [
-				"rodexbot-ui"
+				"rodex-ui"
 			],
 			"forbidden": [
-				"rodexbot-world",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex-world",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -61,15 +61,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Players say the shop button doesn't respond on phones in portrait mode.",
 			"primary": [
-				"rodexbot-ui"
+				"rodex-ui"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-art"
+				"rodex-design",
+				"rodex-world",
+				"rodex-art"
 			]
 		},
 		{
@@ -78,16 +78,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Exploiters are giving themselves infinite coins through my CollectCoin remote. Fix it.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -96,16 +96,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Audit this codebase for exploitable remotes before we launch.",
 			"primary": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -114,16 +114,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Server heartbeat drops to 30 Hz when 40 players join. Find out why.",
 			"primary": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -132,15 +132,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Build a spooky hospital level with three wings and a locked basement.",
 			"primary": [
-				"rodexbot-world"
+				"rodex-world"
 			],
 			"allowed": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-design",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-design",
+				"rodex-qa"
 			]
 		},
 		{
@@ -149,15 +149,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Make sword swings feel punchier with hit stop, screen shake and sparks.",
 			"primary": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -166,15 +166,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Write a camera script that locks onto the nearest enemy when the player presses Q.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -183,17 +183,17 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Developer product purchases sometimes grant the item twice.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa",
-				"rodexbot-research"
+				"rodex-qa",
+				"rodex-research"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -202,16 +202,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "What price should our VIP game pass be, and should it be a subscription instead?",
 			"primary": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"allowed": [
-				"rodexbot-research"
+				"rodex-research"
 			],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-art",
+				"rodex-world",
+				"rodex-qa"
 			]
 		},
 		{
@@ -220,16 +220,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Set up a Rojo project with Wally and a folder layout for a team of three.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-research"
+				"rodex-research"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -238,13 +238,13 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Create a responsive inventory grid that works with a gamepad.",
 			"primary": [
-				"rodexbot-ui"
+				"rodex-ui"
 			],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-art"
+				"rodex-design",
+				"rodex-world",
+				"rodex-art"
 			]
 		},
 		{
@@ -253,16 +253,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Run our Luau tests in CI and fail the build when a spec breaks.",
 			"primary": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -271,14 +271,14 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Plan a Halloween live event with limited-time rewards and a rollback plan.",
 			"primary": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-world",
-				"rodexbot-art"
+				"rodex-world",
+				"rodex-art"
 			]
 		},
 		{
@@ -287,15 +287,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Zombie NPCs get stuck on doors and pile up in corridors.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa",
-				"rodexbot-world"
+				"rodex-qa",
+				"rodex-world"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-ui"
 			]
 		},
 		{
@@ -304,14 +304,14 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Place NPC vendors around the town square so players naturally find them.",
 			"primary": [
-				"rodexbot-world"
+				"rodex-world"
 			],
 			"allowed": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"forbidden": [
-				"rodexbot-qa",
-				"rodexbot-ui"
+				"rodex-qa",
+				"rodex-ui"
 			]
 		},
 		{
@@ -320,16 +320,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Light the cave so it feels dangerous but the path stays readable.",
 			"primary": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"allowed": [
-				"rodexbot-world"
+				"rodex-world"
 			],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-design",
-				"rodexbot-qa",
-				"rodexbot-ui"
+				"rodex-engineering",
+				"rodex-design",
+				"rodex-qa",
+				"rodex-ui"
 			]
 		},
 		{
@@ -338,15 +338,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Is TextChatService filtering enough for player-named pets shown on billboards?",
 			"primary": [
-				"rodexbot-research"
+				"rodex-research"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world"
 			]
 		},
 		{
@@ -355,15 +355,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "The game crashes on low-end Android phones since the new map update. How do we measure memory?",
 			"primary": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"allowed": [
-				"rodexbot-engineering",
-				"rodexbot-world"
+				"rodex-engineering",
+				"rodex-world"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-ui"
 			]
 		},
 		{
@@ -372,13 +372,13 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Plan a co-op dungeon game end to end: core loop, maps, UI and server code.",
 			"primary": [
-				"rodexbot"
+				"rodex"
 			],
 			"allowed": [
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui"
 			],
 			"forbidden": []
 		},
@@ -388,16 +388,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Make a main menu with play, settings and shop buttons that matches this screenshot.",
 			"primary": [
-				"rodexbot-ui"
+				"rodex-ui"
 			],
 			"allowed": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-design",
+				"rodex-world",
+				"rodex-qa"
 			]
 		},
 		{
@@ -406,15 +406,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Add footstep sounds that change with the floor material.",
 			"primary": [
-				"rodexbot-art"
+				"rodex-art"
 			],
 			"allowed": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -423,16 +423,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Is it safe to grant items from PromptProductPurchaseFinished?",
 			"primary": [
-				"rodexbot-research",
-				"rodexbot-engineering"
+				"rodex-research",
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -441,16 +441,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Refactor our 3,000-line server script into modules with clear ownership.",
 			"primary": [
-				"rodexbot-engineering"
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -459,14 +459,14 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Check whether our game is ready to publish this weekend.",
 			"primary": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"allowed": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"forbidden": [
-				"rodexbot-art",
-				"rodexbot-world"
+				"rodex-art",
+				"rodex-world"
 			]
 		},
 		{
@@ -475,14 +475,14 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Players who join late see the round timer jump around.",
 			"primary": [
-				"rodexbot-engineering",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-qa"
 			],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world"
 			]
 		},
 		{
@@ -491,15 +491,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Which metrics should we track in the first week after launch?",
 			"primary": [
-				"rodexbot-design"
+				"rodex-design"
 			],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-qa"
 			]
 		},
 		{
@@ -508,14 +508,14 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Add terrain water and caves to the island without breaking the spawn points.",
 			"primary": [
-				"rodexbot-world"
+				"rodex-world"
 			],
 			"allowed": [
-				"rodexbot-qa"
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-ui"
 			]
 		},
 		{
@@ -526,14 +526,14 @@
 			"primary": [],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot",
-				"rodexbot-research",
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -544,14 +544,14 @@
 			"primary": [],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot",
-				"rodexbot-research",
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -562,14 +562,14 @@
 			"primary": [],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot",
-				"rodexbot-research",
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -580,14 +580,14 @@
 			"primary": [],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot",
-				"rodexbot-research",
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -598,14 +598,14 @@
 			"primary": [],
 			"allowed": [],
 			"forbidden": [
-				"rodexbot",
-				"rodexbot-research",
-				"rodexbot-design",
-				"rodexbot-engineering",
-				"rodexbot-world",
-				"rodexbot-ui",
-				"rodexbot-art",
-				"rodexbot-qa"
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
 			]
 		},
 		{
@@ -614,21 +614,21 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Build a shop: decide the items and prices, make the screen, and grant purchases securely.",
 			"primary": [
-				"rodexbot",
-				"rodexbot-design",
-				"rodexbot-ui",
-				"rodexbot-engineering"
+				"rodex",
+				"rodex-design",
+				"rodex-ui",
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-design",
-				"rodexbot-ui",
-				"rodexbot-engineering",
-				"rodexbot-research",
-				"rodexbot-qa"
+				"rodex-design",
+				"rodex-ui",
+				"rodex-engineering",
+				"rodex-research",
+				"rodex-qa"
 			],
 			"forbidden": [
-				"rodexbot-world",
-				"rodexbot-art"
+				"rodex-world",
+				"rodex-art"
 			]
 		},
 		{
@@ -637,16 +637,16 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Our boss fight feels unfair and laggy.",
 			"primary": [
-				"rodexbot-qa",
-				"rodexbot-design"
+				"rodex-qa",
+				"rodex-design"
 			],
 			"allowed": [
-				"rodexbot-art",
-				"rodexbot-engineering"
+				"rodex-art",
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -655,15 +655,15 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Make the lobby look nicer.",
 			"primary": [
-				"rodexbot-art",
-				"rodexbot-world"
+				"rodex-art",
+				"rodex-world"
 			],
 			"allowed": [
-				"rodexbot-ui"
+				"rodex-ui"
 			],
 			"forbidden": [
-				"rodexbot-engineering",
-				"rodexbot-qa"
+				"rodex-engineering",
+				"rodex-qa"
 			]
 		},
 		{
@@ -672,17 +672,17 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Players lose progress sometimes. Investigate and fix it.",
 			"primary": [
-				"rodexbot-qa",
-				"rodexbot-engineering"
+				"rodex-qa",
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-research"
+				"rodex-research"
 			],
 			"forbidden": [
-				"rodexbot-design",
-				"rodexbot-art",
-				"rodexbot-world",
-				"rodexbot-ui"
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
 			]
 		},
 		{
@@ -691,18 +691,18 @@
 			"context": "Roblox experience repository (Rojo project, Luau)",
 			"prompt": "Add a daily login reward.",
 			"primary": [
-				"rodexbot",
-				"rodexbot-design",
-				"rodexbot-engineering"
+				"rodex",
+				"rodex-design",
+				"rodex-engineering"
 			],
 			"allowed": [
-				"rodexbot-ui",
-				"rodexbot-design",
-				"rodexbot-engineering"
+				"rodex-ui",
+				"rodex-design",
+				"rodex-engineering"
 			],
 			"forbidden": [
-				"rodexbot-world",
-				"rodexbot-art"
+				"rodex-world",
+				"rodex-art"
 			]
 		}
 	]
