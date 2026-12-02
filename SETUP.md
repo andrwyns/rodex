@@ -13,7 +13,7 @@ Use a Codex CLI with the `codex plugin` command. To install the tagged release
 from GitHub, run these commands in a terminal.
 
 ```sh
-codex plugin marketplace add andrwyns/rodexbot --ref v2.4.0
+codex plugin marketplace add andrwyns/rodexbot --ref v2.4.1
 codex plugin add rodexbot@rodexbot
 codex plugin list --marketplace rodexbot --json
 ```
@@ -28,7 +28,7 @@ codex plugin add rodexbot@rodexbot
 codex plugin list --marketplace rodexbot --json
 ```
 
-In the output, look for `rodexbot@rodexbot`, version `2.4.0`, with both
+In the output, look for `rodexbot@rodexbot`, version `2.4.1`, with both
 `installed` and `enabled` set to `true`. Open a new Codex session in your
 Roblox project to use the skills.
 

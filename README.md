@@ -6,7 +6,7 @@ Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.4.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
+**Version 2.4.1 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
@@ -25,7 +25,7 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodexbot --ref v2.4.0`,
+1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodexbot --ref v2.4.1`,
    then `codex plugin add rodexbot@rodexbot`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
    In Claude Code, run `/plugin install rodexbot --marketplace andrwyns/rodexbot`
    (or `/plugin marketplace add andrwyns/rodexbot`, then `/plugin install rodexbot@rodexbot`).

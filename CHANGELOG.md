@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 2.4.1 — 2026-12-01
+
+- Added repository contributor instructions in [AGENTS.md](AGENTS.md) and a one-line [CLAUDE.md](CLAUDE.md) that directs readers to them.
+
 ## 2.4.0 — public release, 2026-12-01
 
 - Merged the 2.3.0 and 2.4.0 development work into `main`. The Mac install now uses the repository marketplace and tagged release. A clean Codex installation exposed all eight skills.
