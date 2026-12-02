@@ -84,7 +84,7 @@ Treat every RemoteEvent and RemoteFunction as a public API exposed to an adversa
 
 - Unit-test pure rules and validators; integration-test service boundaries and remote contracts; play-test replication, streaming, respawns, shutdown, and reconnects.
 - Test hostile inputs: wrong types, missing arguments, huge tables/strings, invalid Instances, out-of-range numbers, repeated requests, stale state, and cross-player targets.
-- Reproduce Rojo/Wally workflows in CI with formatting, linting, type checks, builds, and tests. Keep Studio-only checks explicit.
+- Check the project in CI with formatting, linting, type checks, builds, and tests. Keep Studio-only checks explicit.
 - Open Cloud or external execution tools require current API, permission, and secret-handling verification.
 
 ## 11. Source map

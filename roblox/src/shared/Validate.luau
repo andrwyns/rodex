@@ -1,20 +1,4 @@
 --!strict
---[[
-	Validate: runtime checks for values that cross the client-server boundary.
-
-	Luau type annotations are erased at runtime, so a RemoteEvent handler
-	receives whatever an exploiting client sends. Each validator returns
-	`true` or `false, reason`. Compose them per remote:
-
-		local check = Validate.args({
-			Validate.string({ maxLength = 32, pattern = "^[%w_]+$" }),
-			Validate.integer({ min = 1, max = 99 }),
-		})
-		local ok, reason = check(itemId, quantity)
-
-	Validation proves shape only. Ownership, range, cooldown and game state
-	still need contextual checks against server-owned data.
-]]
 
 export type Validator = (value: any) -> (boolean, string?)
 
@@ -39,7 +23,6 @@ function Validate.string(options: StringOptions?): Validator
 		if type(value) ~= "string" then
 			return false, "expected string, got " .. typeof(value)
 		end
-		-- Byte length first: utf8.len on a huge string is wasted work.
 		if #value > maxLength * 4 then
 			return false, "string too long"
 		end
@@ -93,7 +76,6 @@ function Validate.boolean(): Validator
 	end
 end
 
--- Membership in a fixed set of strings or numbers.
 function Validate.oneOf(allowed: { any }): Validator
 	local set = {}
 	for _, item in allowed do
@@ -123,8 +105,6 @@ function Validate.vector3(options: VectorOptions?): Validator
 	end
 end
 
--- An Instance of `className` that is still in the DataModel and, optionally,
--- under `descendantOf` (for example workspace or a specific folder).
 function Validate.instance(className: string, options: InstanceOptions?): Validator
 	local opts: InstanceOptions = options or {}
 	return function(value)
@@ -153,7 +133,6 @@ function Validate.optional(validator: Validator): Validator
 	end
 end
 
--- A sequential array with at most `maxLength` items, each valid.
 function Validate.array(item: Validator, options: { maxLength: number? }?): Validator
 	local maxLength = (options and options.maxLength) or 100
 	return function(value)
@@ -180,7 +159,6 @@ function Validate.array(item: Validator, options: { maxLength: number? }?): Vali
 	end
 end
 
--- A dictionary with exactly the declared fields (missing optional fields allowed).
 function Validate.struct(fields: { [string]: Validator }): Validator
 	return function(value)
 		if type(value) ~= "table" then
@@ -201,7 +179,6 @@ function Validate.struct(fields: { [string]: Validator }): Validator
 	end
 end
 
--- Validates a whole argument list, rejecting extra arguments.
 function Validate.args(validators: { Validator }): (...any) -> (boolean, string?)
 	local expected = #validators
 	return function(...)

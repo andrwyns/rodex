@@ -1,5 +1,4 @@
 --!nocheck
--- Runs the real server bootstrap (Main.server.luau) in a simulated server.
 local Test = require("@harness/Test")
 local World = require("@harness/World")
 local roblox = require("@lune/roblox")

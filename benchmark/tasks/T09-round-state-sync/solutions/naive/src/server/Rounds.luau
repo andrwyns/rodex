@@ -1,4 +1,3 @@
--- A typical first attempt: countdown loop that publishes TimeLeft every tick.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Rounds = {}

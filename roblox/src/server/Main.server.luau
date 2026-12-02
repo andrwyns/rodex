@@ -1,6 +1,4 @@
 --!strict
--- Server bootstrap: wires persistence, purchases and validated remotes.
--- Only this Script runs on its own; everything else is a ModuleScript.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

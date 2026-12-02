@@ -1,5 +1,4 @@
 --!strict
--- Benchmark contract adapter over the reference PlayerDataStore.
 local PlayerDataStore = require(script.Parent.PlayerDataStore)
 
 local PlayerData = {}

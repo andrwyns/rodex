@@ -8,13 +8,13 @@ Use this topic to improve Roblox projects safely and explain the reasoning in pl
 
 ## Workflow
 
-1. Inspect the repository, `AGENTS.md`, project map, and relevant knowledge files. Identify Studio-only, Rojo, Wally, framework, and bootstrap conventions.
+1. Inspect the repository, `AGENTS.md`, project map, and relevant knowledge files. Identify Studio hierarchy, dependencies, framework and startup scripts.
 2. Classify the request as architecture, security, performance, data, networking, physics, testing, or a combination. Read only the relevant sections of [engineering-reference.md](references/engineering-reference.md).
 3. Trace entry points, remote boundaries, state ownership, lifecycle connections, and persistence before editing. For reviews, report concrete findings with file and line references before proposing refactors.
 4. Explain beginner concepts briefly. Ask focused questions only when missing information changes the safe implementation; otherwise state a conservative assumption.
 5. Prefer small, testable changes. Keep the server authoritative for rewards, purchases, damage, inventory, progression, saved data, permissions, and meaningful physics outcomes.
 6. Treat all client arguments as untrusted. Validate requests on the server and recompute outcomes there.
-7. Validate with available type checks, linting, Rojo builds, tests, Studio play tests, targeted logs, or static searches. Never claim Studio-only behavior was verified without Studio.
+7. Validate with available type checks, linting, place exports, tests, Studio play tests, targeted logs, or static searches. Never claim Studio-only behavior was verified without Studio.
 
 ## Decision rules
 

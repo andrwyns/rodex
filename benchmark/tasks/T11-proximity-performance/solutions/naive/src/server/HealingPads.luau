@@ -1,5 +1,3 @@
--- Calibration baseline for C4: scans every player against every pad on every
--- frame. Candidates are measured relative to this in the same process.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 

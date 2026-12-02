@@ -1,31 +1,4 @@
 --!strict
---[[
-	PlayerDataStore: session-locked player persistence on GlobalDataStore.
-
-	Guarantees, given a working DataStoreService:
-	  * Every read and write goes through UpdateAsync. Loading atomically
-	    writes this server's session lock; saving succeeds only while the key
-	    still holds that lock, so a server that lost its session can never
-	    overwrite newer data written elsewhere.
-	  * A missing key (new player) and a failed read are different outcomes.
-	    A failed or refused load produces no profile, so there is nothing that
-	    could later save default data over a real record.
-	  * Locks held by another server are respected until they expire
-	    (`lockExpiry`, refreshed by every autosave). A crashed server's lock
-	    therefore blocks that player for up to `lockExpiry` seconds.
-	  * PlayerRemoving and BindToClose share one idempotent release, so a
-	    profile is saved and unlocked once even when both fire.
-	  * Request failures are retried with bounded exponential backoff.
-
-	Not provided (use a mature library such as ProfileStore if you need
-	them): cross-key transactions, global/offline updates, versioned
-	rollback, Messaging-based lock stealing, data size budgeting.
-
-	Schema migrations run inside UpdateAsync and must be pure and non-yielding.
-
-	Profile mutations go through `profile:update(fn)`, which applies `fn` to a
-	copy and commits only if it returns without error. `fn` must not yield.
-]]
 
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
@@ -68,7 +41,6 @@ local function resolve(waiter: Waiter, value: any)
 	end
 end
 
--- Yields until `waiter` resolves or `timeout` seconds pass (returns nil on timeout).
 local function await(waiter: Waiter, timeout: number?): any
 	if waiter.done then
 		return waiter.value
@@ -134,8 +106,6 @@ function Profile.isActive(self: Profile): boolean
 	return self._active and not self._releasing
 end
 
--- Applies `mutate` to a copy of Data and commits it if `mutate` succeeds.
--- Returns the new data version, or nil when the profile is not writable.
 function Profile.update(self: Profile, mutate: (data: { [string]: any }) -> ()): number?
 	if not self:isActive() then
 		return nil
@@ -147,13 +117,10 @@ function Profile.update(self: Profile, mutate: (data: { [string]: any }) -> ()):
 	return self._version
 end
 
--- True once a successful write includes the given data version.
 function Profile.isSaved(self: Profile, version: number): boolean
 	return self._savedVersion >= version
 end
 
--- Writes the current data. Returns true when the write succeeded under this
--- server's session lock.
 function Profile.saveAsync(self: Profile): boolean
 	if not self._active then
 		return false
@@ -207,8 +174,6 @@ function PlayerDataStore._key(self: PlayerDataStore, player: Player): string
 	return (self._options.keyPrefix or "player_") .. tostring(player.UserId)
 end
 
--- Loads the player's data and takes the session lock. Returns the profile, or
--- nil and a reason when the session or data cannot be opened.
 function PlayerDataStore.loadAsync(self: PlayerDataStore, player: Player): (Profile?, string?)
 	local existing = self._profiles[player]
 	if existing then
@@ -281,7 +246,6 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 						return nil, nil, nil
 					end
 					if fromVersion < schema and options.migrate then
-						-- A failed migration must leave both the data and its lock untouched.
 						local migrated, data = pcall(options.migrate, stored.data, fromVersion)
 						if not migrated or type(data) ~= "table" then
 							outcome = "migration failed"
@@ -328,7 +292,6 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 			end
 			self._profiles[player] = profile
 			if player.Parent ~= Players or self._closing then
-				-- The player left (or the server began closing) while loading.
 				self:_releaseProfile(player, profile)
 				return nil, "left"
 			end
@@ -351,7 +314,6 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 	end
 end
 
--- Serialized write of the current data. `release` also clears the lock.
 function PlayerDataStore._save(self: PlayerDataStore, profile: Profile, release: boolean): boolean
 	while profile._saving do
 		table.insert(profile._saveQueue, coroutine.running())
@@ -410,8 +372,7 @@ function PlayerDataStore._save(self: PlayerDataStore, profile: Profile, release:
 		profile._active = false
 	end
 	profile._saving = false
-	-- Wake every queued writer; the first to run takes the next turn and the
-	-- rest queue again (or return if the profile was released meanwhile).
+
 	local queued = profile._saveQueue
 	profile._saveQueue = {}
 	for _, thread in queued do
@@ -437,7 +398,6 @@ function PlayerDataStore._invalidate(self: PlayerDataStore, profile: Profile)
 	end
 end
 
--- Returns the loaded, writable profile for `player`, or nil.
 function PlayerDataStore.getProfile(self: PlayerDataStore, player: Player): Profile?
 	local profile = self._profiles[player]
 	if profile and profile:isActive() then
@@ -446,8 +406,6 @@ function PlayerDataStore.getProfile(self: PlayerDataStore, player: Player): Prof
 	return nil
 end
 
--- Waits for an in-progress load. Returns nil if loading failed, the player
--- left, or `timeout` passed.
 function PlayerDataStore.waitForProfile(self: PlayerDataStore, player: Player, timeout: number?): Profile?
 	local profile = self:getProfile(player)
 	if profile then
@@ -465,12 +423,9 @@ function PlayerDataStore.waitForProfile(self: PlayerDataStore, player: Player, t
 	return nil
 end
 
--- Final save and unlock. Safe to call repeatedly and from several threads;
--- all callers receive the same result.
 function PlayerDataStore.releaseAsync(self: PlayerDataStore, player: Player): boolean
 	local pendingLoad = self._loads[player]
 	if pendingLoad then
-		-- A load that finishes after the player left releases on its own.
 		await(pendingLoad)
 	end
 	local profile = self._profiles[player]
@@ -520,7 +475,6 @@ function PlayerDataStore._autosaveLoop(self: PlayerDataStore)
 		if #batch == 0 then
 			task.wait(interval)
 		else
-			-- Spread writes across the interval instead of bursting.
 			local gap = interval / #batch
 			for _, profile in batch do
 				if not self._running then
@@ -537,7 +491,6 @@ function PlayerDataStore._autosaveLoop(self: PlayerDataStore)
 	end
 end
 
--- Connects player lifecycle, shutdown and autosave. Call once on the server.
 function PlayerDataStore.start(self: PlayerDataStore)
 	assert(not self._running, "PlayerDataStore already started")
 	self._running = true
@@ -560,7 +513,6 @@ function PlayerDataStore.start(self: PlayerDataStore)
 		task.spawn(onPlayerAdded, player)
 	end
 	game:BindToClose(function()
-		-- Roblox allows 30 seconds for all BindToClose callbacks combined.
 		self._closing = true
 		self._running = false
 		local deadline = os.clock() + (self._options.shutdownBudget or 25)
@@ -576,7 +528,6 @@ function PlayerDataStore.start(self: PlayerDataStore)
 				end
 			end)
 		end
-		-- Loads in flight see `_closing` and release whatever they acquired.
 		for _, waiter in table.clone(self._loads) do
 			track(function()
 				await(waiter)

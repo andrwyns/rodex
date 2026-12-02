@@ -1,5 +1,4 @@
 --!strict
--- Benchmark contract adapter over the reference NpcService.
 local NpcService = require(script.Parent.NpcService)
 
 local Spawner = {}

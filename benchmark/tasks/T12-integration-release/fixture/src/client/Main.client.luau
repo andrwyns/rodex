@@ -1,4 +1,3 @@
--- Client: collects coins on touch and shows the balance.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

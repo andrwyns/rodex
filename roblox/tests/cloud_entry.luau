@@ -1,13 +1,10 @@
 --!nocheck
--- Entry script for Open Cloud Luau execution (or the Studio command bar
--- while a server is running). Requires the place built from
--- test.project.json. Returns a JSON string with every result.
 
 local HttpService = game:GetService("HttpService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local folder = ServerStorage:WaitForChild("RodexTests", 30)
-assert(folder, "ServerStorage.RodexTests is missing; publish the place built from test.project.json")
+assert(folder, "ServerStorage.RodexTests is missing; use the exported engine test place")
 local Test = require(folder.Test)
 for _, child in folder:GetChildren() do
 	if child:IsA("ModuleScript") and child.Name:match("%.spec$") then

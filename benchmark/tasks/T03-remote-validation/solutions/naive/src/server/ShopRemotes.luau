@@ -1,4 +1,3 @@
--- A typical first attempt: checks the item exists and trusts the rest.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Catalog = require(ReplicatedStorage.Shared.Catalog)
 

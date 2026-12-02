@@ -12,7 +12,7 @@ This guide transfers observable production practices from the Anime Bros archive
 
 Inspect the target project's instructions, source, existing place and useful references before choosing architecture or visuals. Identify the exact Studio session, place, edit/play state and execution side when using Studio tools. Inspect callable capabilities rather than assuming a remembered MCP schema or preview API exists.
 
-Separate live implementation, source mirrors, builders, backups, experiments and QA fixtures. A directory named `src` is not automatically a complete place or runnable Rojo project. Establish the authoritative version and the assets it needs. Preserve unrelated work.
+Separate live implementation, source mirrors, builders, backups, experiments and QA fixtures. A directory named `src` is not automatically a complete place. Establish the authoritative version and the assets it needs. Preserve unrelated work.
 
 Classify the request: new game, substantial feature, presentation improvement, reference recreation or narrow correction. Scale the workflow accordingly. Ask only for information that materially changes the outcome and cannot be inferred; continue independent work while it is pending.
 

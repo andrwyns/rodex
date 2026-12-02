@@ -26,7 +26,6 @@ local function richPlayer(world, wallet, coins)
 	return player
 end
 
--- Returns what the client observes: (transportOk, first, second)
 local function invoke(world, remote, player, ...)
 	local args = table.pack(...)
 	local results = table.pack(world:call(function()

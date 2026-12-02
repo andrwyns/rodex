@@ -1,5 +1,4 @@
 --!strict
--- Server-authoritative melee: the client only names a target.
 local Players = game:GetService("Players")
 
 type Options = { attack: RemoteEvent, hit: RemoteEvent, damage: number, range: number, cooldown: number }

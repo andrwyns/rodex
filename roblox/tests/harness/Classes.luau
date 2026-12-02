@@ -1,5 +1,4 @@
 --!nocheck
--- Runtime behavior for the Instance classes the harness simulates.
 
 local roblox = require("@lune/roblox")
 local Signal = require("./Signal")
@@ -8,9 +7,6 @@ local Vector3, CFrame, Vector2, Enum = roblox.Vector3, roblox.CFrame, roblox.Vec
 
 local Classes = {}
 
--- Copies a value across the simulated network boundary: tables are copied
--- without metatables, functions become nil and non-string keys of
--- dictionaries become strings, as documented for RemoteEvent arguments.
 function Classes.sanitizeForNetwork(instances, value, seen)
 	local kind = type(value)
 	if kind == "function" or kind == "thread" then
@@ -119,7 +115,6 @@ function Classes.install(world, instances)
 				local size = stateOf(self).props.Size
 				return size.X * size.Y * size.Z * 0.7
 			end,
-			-- Test helper: simulate a physics touch from another part.
 			_touch = function(self, other)
 				eventOf(self, "Touched"):Fire(other)
 			end,
@@ -256,7 +251,6 @@ function Classes.install(world, instances)
 			FireServer = function()
 				error("FireServer can only be called from the client", 2)
 			end,
-			-- Test helper: deliver a client's FireServer call to the server.
 			_clientFire = function(self, player, ...)
 				local args = sanitizeArgs(instances, ...)
 				eventOf(self, "OnServerEvent"):Fire(player, table.unpack(args, 1, args.n))
@@ -272,14 +266,12 @@ function Classes.install(world, instances)
 					world.network,
 					{ remote = self, direction = "invokeClient", player = player, args = sanitizeArgs(instances, ...) }
 				)
-				-- An unresponsive or malicious client can keep the server waiting forever.
 				return coroutine.yield()
 			end,
 			InvokeServer = function()
 				error("InvokeServer can only be called from the client", 2)
 			end,
-			-- Test helper: perform a client's InvokeServer and return
-			-- (ok, results...) as the client would observe them.
+
 			_clientInvoke = function(self, player, ...)
 				local callback = stateOf(self).props.OnServerInvoke
 				if callback == nil then
@@ -321,7 +313,6 @@ function Classes.install(world, instances)
 
 	behaviors.GuiButton = {
 		methods = {
-			-- Test helper: a player activates the button (click, tap or gamepad).
 			_activate = function(self)
 				eventOf(self, "Activated"):Fire(nil, 1)
 				eventOf(self, "MouseButton1Click"):Fire()
@@ -408,7 +399,6 @@ function Classes.install(world, instances)
 			CheckOcclusionAsync = function()
 				return -1
 			end,
-			-- Test helper: report a blocked waypoint.
 			_block = function(self, index)
 				eventOf(self, "Blocked"):Fire(index)
 			end,

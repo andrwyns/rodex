@@ -17,7 +17,6 @@ local function boot(playerCount)
 	end)
 	world:advance(0.01)
 	local state = world.game:GetService("ReplicatedStorage"):FindFirstChild("RoundState")
-	-- Record every Phase change with its virtual time.
 	local log = {}
 	if state then
 		state:GetAttributeChangedSignal("Phase"):Connect(function()

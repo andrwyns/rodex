@@ -1,24 +1,4 @@
 --!strict
---[[
-	NpcService: server-owned NPC spawning, pathfinding and cleanup.
-
-	Each NPC owns its connections, its Path object and its walk thread, and
-	releases all of them on death, removal or `destroy()`. Walks carry a
-	generation number: starting a new walk, stopping, dying or despawning
-	invalidates the old walk so late path results or MoveToFinished events
-	cannot move the NPC afterwards.
-
-		local npcs = NpcService.new({ template = ServerStorage.Npcs.Guard, parent = workspace.Npcs })
-		local guard = npcs:spawn(CFrame.new(0, 3, 0))
-		if guard then
-			task.spawn(guard.walkTo, guard, Vector3.new(40, 3, 10))
-		end
-
-	Path computation failures are bounded (`maxPathFailures`); the NPC then
-	stays idle instead of retrying every frame. Damage enters through
-	`takeDamage`, which accepts only finite positive numbers, so gameplay
-	code - not clients - decides NPC health.
-]]
 
 local PathfindingService = game:GetService("PathfindingService")
 
@@ -84,7 +64,6 @@ function NpcService.spawn(self: NpcService, at: CFrame): Npc?
 	assert(root, "template needs a HumanoidRootPart or PrimaryPart")
 	model:PivotTo(at)
 	model.Parent = self._options.parent
-	-- Server physics ownership keeps nearby clients from moving the NPC.
 	if root:CanSetNetworkOwnership() then
 		root:SetNetworkOwner(nil)
 	end
@@ -140,7 +119,6 @@ function Npc._onDied(self: Npc)
 	end)
 end
 
--- Server-side damage entry point; clients never set NPC health directly.
 function Npc.takeDamage(self: Npc, amount: number): boolean
 	if self.dead or self._destroyed then
 		return false
@@ -152,7 +130,6 @@ function Npc.takeDamage(self: Npc, amount: number): boolean
 	return true
 end
 
--- Cancels the current walk without destroying the NPC.
 function Npc.stop(self: Npc)
 	self._generation += 1
 	local wake = self._wake
@@ -165,8 +142,6 @@ function Npc.stop(self: Npc)
 	end
 end
 
--- Yields until the humanoid reaches its current MoveTo target, the target
--- times out, or the walk is cancelled.
 function Npc._awaitMove(self: Npc, timeout: number): boolean
 	local thread = coroutine.running()
 	local finished = false
@@ -190,8 +165,6 @@ function Npc._awaitMove(self: Npc, timeout: number): boolean
 	return coroutine.yield()
 end
 
--- Walks to `goal`. Returns true when every waypoint was reached. A newer
--- walk, stop(), death or destroy() makes this return false.
 function Npc.walkTo(self: Npc, goal: Vector3): boolean
 	if self.dead or self._destroyed then
 		return false
@@ -241,7 +214,6 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 				break
 			end
 			if blockedAt and blockedAt >= index then
-				-- An obstacle appeared on the remaining route: recompute.
 				completed = false
 				break
 			end
@@ -265,7 +237,6 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 		if not current() then
 			break
 		end
-		-- Blocked or stuck: count it as a failure and try a fresh path.
 		self.pathFailures += 1
 		if self.pathFailures >= maxFailures then
 			break

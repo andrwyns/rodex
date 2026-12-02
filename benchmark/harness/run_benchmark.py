@@ -50,7 +50,7 @@ BENCH = scoring.BENCH
 AGENTS = json.loads((BENCH / "agents.json").read_text(encoding="utf-8"))["adapters"]
 CONDITIONS = ("baseline", "treatment")
 SECRET_ENV = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "ROBLOX_API_KEY", "CODEX_API_KEY")
-TOOL_VERSIONS = {"lune": ["lune", "--version"], "rojo": ["rojo", "--version"], "selene": ["selene", "--version"],
+TOOL_VERSIONS = {"lune": ["lune", "--version"], "selene": ["selene", "--version"],
                  "stylua": ["stylua", "--version"]}
 
 
@@ -67,7 +67,7 @@ def all_tasks(selection: str) -> List[dict]:
 def build_prompt(task: dict) -> str:
     lines = [task["prompt"], "", "Constraints:"]
     lines += [f"- {item}" for item in task["constraints"]]
-    lines += ["", "Work only inside the current directory, which is a Rojo project (see README.md).",
+    lines += ["", "Work only inside the current directory, which contains Roblox scripts (see README.md).",
               "When you finish, the files you leave in this directory are evaluated."]
     return "\n".join(lines) + "\n"
 

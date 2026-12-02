@@ -1,4 +1,3 @@
--- Everything the game does on the server.
 local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")

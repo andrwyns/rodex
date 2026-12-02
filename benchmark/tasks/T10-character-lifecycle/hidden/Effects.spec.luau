@@ -78,7 +78,6 @@ describe("T10", function()
 		world:advance(1.5)
 		apply(world, effects, player, "Burning", 2)
 		world:advance(4)
-		-- One stream of 5 damage per second for 3.5 seconds: 3 ticks.
 		expect(humanoid(player).Health).toBe(85)
 		local fires = 0
 		for _, child in player.Character.HumanoidRootPart:GetChildren() do

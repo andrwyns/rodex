@@ -111,7 +111,6 @@ describe("T12", function()
 		world:advance(120)
 		world.backend:clearFaults()
 		world.players.remove(player)
-		-- Let any save started on leave finish before the server closes.
 		world:settle(60)
 		world:shutdown()
 		expect(world.backend:peek("GameData/global", "Player_6")).toEqual(before)

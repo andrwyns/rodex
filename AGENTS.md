@@ -11,7 +11,7 @@ Rodex is a Roblox development plugin for Codex and Claude Code. Both load the sa
 
 ## Roblox project conventions
 
-Use the engineering skill's [Explorer organization guide](skills/rodex-engineering/references/architecture/guide.md) for Roblox project setup and placement. Follow the UI skill's [Studio authoring workflow](skills/rodex-ui/references/ui/guide.md#author-a-screen-in-studio) for editable layouts. Scripted GUI construction requires an explicit user request. Keep scratch scripts, temporary captures and unused scaffolding out of releases.
+Write Roblox scripts without explanatory comments. Preserve functional directives such as `--!strict`. Use the engineering skill's [Explorer organization guide](skills/rodex-engineering/references/architecture/guide.md) for Roblox project setup and placement. Follow the UI skill's [Studio authoring workflow](skills/rodex-ui/references/ui/guide.md#author-a-screen-in-studio) for editable layouts. Scripted GUI construction requires an explicit user request. Keep scratch scripts, temporary captures and unused scaffolding out of releases.
 
 ## Checking a change
 

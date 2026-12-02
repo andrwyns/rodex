@@ -7,7 +7,6 @@ local describe, it, expect = Test.describe, Test.it, Test.expect
 
 local Vector3 = roblox.Vector3
 
--- Deterministic positions (Lune has no Roblox Random datatype).
 local function lcg(seed)
 	local state = seed
 	return function(low, high)

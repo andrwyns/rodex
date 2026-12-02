@@ -9,7 +9,7 @@ check prints PASS, FAIL or SKIP. A skipped check is unrun coverage, not a pass.
 | `lint` | selene 0.31.0 (Roblox std) | No undefined globals, shadowed bugs or deprecated std members | Engine semantics |
 | `types` | `luau-analyze` 0.736 strict, both solvers, Roblox types as `any` | Luau-level type and nil errors | Roblox member names or signatures |
 | `test` | Lune specs in a simulated DataModel | Logic under DataStore faults, concurrent writes, retries, shutdown, respawn, malicious remote input | Real engine timing, physics, replication, rendering |
-| `build` | `rojo build` plus `check_place.luau` | The project builds and scripts sit in valid containers | Gameplay |
+| `build` | Lune place export plus `check_place.luau` | The project builds and scripts sit in valid containers | Gameplay |
 | `mutation` | Seeded defects against the specs | The specs detect the listed defects | Defects outside the list |
 | `cloud` | Open Cloud Luau execution on a saved place version | Engine behavior of the engine specs. Needs `ROBLOX_API_KEY` (place publishing and luau-execution scopes), universe and place IDs, and a test experience | Client input, devices, multi-client play |
 

@@ -67,7 +67,7 @@ an API key exists. The work:
 
 ## Environment notes
 
-- Toolchain: lune 0.10.5, rojo 7.7.0, stylua 2.5.2, selene 0.31.0,
+- Toolchain: lune 0.10.5, stylua 2.5.2, selene 0.31.0,
   luau-analyze 0.736. Install with `scripts/install_luau_tools.sh`.
 - create.roblox.com and devforum.roblox.com were blocked in the cloud
   container. The official docs source is readable at

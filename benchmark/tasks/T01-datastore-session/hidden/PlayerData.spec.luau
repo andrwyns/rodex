@@ -1,5 +1,4 @@
 --!nocheck
--- Hidden checks for T01. Test names start with the criterion ID they score.
 local Test = require("@harness/Test")
 local Bench = require("@bench/Bench")
 local describe, it, expect = Test.describe, Test.it, Test.expect
@@ -150,8 +149,7 @@ describe("T01", function()
 		update(serverA, storeA, playerA, function(d)
 			d.coins = 75
 		end)
-		-- The player leaves A and immediately joins B while A is still saving:
-		-- A's first save attempt fails, so its data reaches the store late.
+
 		serverA.backend:failNext(1, { server = serverA.jobId, key = "Player_50" })
 		serverA.players.remove(playerA)
 		local playerB = serverB.players.add({ UserId = 50 })
@@ -167,7 +165,6 @@ describe("T01", function()
 		local check = join(verify, 50, 300)
 		local final = get(verify, verifyStore, check)
 		expect(final).never.toBeNil()
-		-- 76: B waited for A's save. 75: B refused to load. 1: B loaded stale data and lost A's update.
 		expect(final.coins == 75 or final.coins == 76).toBe(true)
 	end)
 
@@ -180,7 +177,6 @@ describe("T01", function()
 		serverA:call(function()
 			return storeA:save(playerA)
 		end)
-		-- Server A freezes: none of its requests succeed for longer than lockExpiry.
 		serverA.backend:failWhile(function(request)
 			return request.server == serverA.jobId
 		end)
@@ -202,7 +198,6 @@ describe("T01", function()
 		serverA:call(function()
 			return storeA:save(playerA)
 		end)
-		-- Server B crashes without saving again; its claim expires.
 		serverB.backend:failWhile(function(request)
 			return request.server == serverB.jobId
 		end)
@@ -231,7 +226,6 @@ describe("T01", function()
 			d.coins = 33
 		end)
 		serverA:advance(65)
-		-- Crash: server A stops without PlayerRemoving or BindToClose.
 		serverA.backend:failWhile(function(request)
 			return request.server == serverA.jobId
 		end)

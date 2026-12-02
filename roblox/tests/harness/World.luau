@@ -1,14 +1,6 @@
 --!nocheck
--- One simulated Roblox server (or client) DataModel for Lune tests.
---
---   local world = World.new({ project = "roblox" })
---   local Service = world:require("ServerScriptService.Server.PlayerDataStore")
---   local result = world:call(function() return Service.new({}):loadAsync(player) end)
---
--- Several worlds can share a scheduler and DataStore backend to model
--- multiple servers of the same experience.
 
-local fs = require("@lune/fs")
+local mount = require("./MountProject")
 local luau = require("@lune/luau")
 local serde = require("@lune/serde")
 local roblox = require("@lune/roblox")
@@ -29,20 +21,6 @@ World.Scheduler = Scheduler
 local EPOCH = 1760000000
 local jobCounter = 0
 
-local function joinPath(...)
-	return (table.concat({ ... }, "/"):gsub("//+", "/"))
-end
-
-local function stripSuffix(name: string)
-	for _, suffix in { ".server.luau", ".client.luau", ".server.lua", ".client.lua", ".luau", ".lua" } do
-		if name:sub(-#suffix) == suffix then
-			return name:sub(1, -#suffix - 1), suffix
-		end
-	end
-	return nil, nil
-end
-
--- Minimal Random datatype (deterministic LCG; distribution is adequate for tests).
 local function makeRandom()
 	local RandomClass = {}
 	RandomClass.__index = RandomClass
@@ -289,7 +267,6 @@ function World:_installServices()
 			GetGlobalDataStore = function(_service)
 				return world.backend:dataStore(world, "__global")
 			end,
-			-- Fixed standard-store test budget. Live remaining capacity depends on request type and usage.
 			GetRequestBudgetForRequestType = function(_service, _requestType)
 				return 60 + 40 * #world.game:GetService("Players"):GetPlayers()
 			end,
@@ -513,7 +490,6 @@ function World:_installServices()
 			GetButton = function()
 				return nil
 			end,
-			-- Test helper: deliver an input to every action bound to it.
 			_input = function(service, input, inputState)
 				local inputObject = {
 					KeyCode = if typeof(input) == "EnumItem" and input.EnumType == Enum.KeyCode
@@ -857,125 +833,19 @@ function World:_buildEnvironment()
 	return env
 end
 
--- Map a Rojo project file into this DataModel. ModuleScripts keep the path of
--- their source file so `require` can load them.
-function World:mountProject(projectRoot: string, projectFile: string?)
-	local file = joinPath(projectRoot, projectFile or "default.project.json")
-	local project = serde.decode("json", fs.readFile(file))
+function World:mountProject(projectRoot: string)
 	self.projectRoot = projectRoot
-	self:_mountNode(project.tree, self.game, projectRoot, true)
+	mount(self.game, projectRoot, self.instances.new, function(instance, source, path)
+		self:setSource(instance, source, path)
+	end)
 end
 
-function World:_mountNode(node, instance, root: string, isRoot: boolean?)
-	for name, child in node do
-		if name:sub(1, 1) ~= "$" then
-			local target
-			if isRoot then
-				target = self.game:GetService(name)
-			else
-				target = instance:FindFirstChild(name)
-				if target == nil then
-					local className = child["$className"] or "Folder"
-					if child["$path"] then
-						target = self:_mountPath(joinPath(root, child["$path"]), instance, name)
-					else
-						target = self.instances.new(className)
-						target.Name = name
-						target.Parent = instance
-					end
-				end
-			end
-			if isRoot and child["$path"] then
-				self:_mountDirectoryInto(joinPath(root, child["$path"]), target)
-			end
-			if target then
-				self:_mountNode(child, target, root, false)
-			end
-		end
-	end
-end
-
-function World:_mountPath(path: string, parent, name: string)
-	if fs.isDir(path) then
-		local initFile
-		for _, candidate in { "init.luau", "init.lua", "init.server.luau", "init.client.luau" } do
-			if fs.isFile(joinPath(path, candidate)) then
-				initFile = candidate
-				break
-			end
-		end
-		local folder
-		if initFile then
-			local _, suffix = stripSuffix(initFile)
-			folder = self:_scriptInstance(suffix)
-			self:_attachSource(folder, joinPath(path, initFile))
-		else
-			folder = self.instances.new("Folder")
-		end
-		folder.Name = name
-		folder.Parent = parent
-		self:_mountDirectoryInto(path, folder, initFile)
-		return folder
-	elseif fs.isFile(path) then
-		local _, suffix = stripSuffix(path)
-		if suffix == nil then
-			return nil
-		end
-		local scriptInstance = self:_scriptInstance(suffix)
-		scriptInstance.Name = name
-		self:_attachSource(scriptInstance, path)
-		scriptInstance.Parent = parent
-		return scriptInstance
-	end
-	return nil
-end
-
--- Lune's fs functions yield to Lune's own scheduler, so source text is read
--- at mount time on the main thread, never inside simulated server threads.
-function World:_attachSource(scriptInstance, path: string)
-	local state = self.instances.stateOf(scriptInstance)
-	state.sourcePath = path
-	state.sourceText = fs.readFile(path)
-end
-
--- Attach source text to a script created by a test (no file needed).
 function World:setSource(scriptInstance, source: string, debugName: string?)
 	local state = self.instances.stateOf(scriptInstance)
 	state.sourceText = source
 	state.sourcePath = debugName or scriptInstance:GetFullName()
 end
 
-function World:_scriptInstance(suffix: string)
-	if suffix == ".server.luau" or suffix == ".server.lua" then
-		return self.instances.new("Script")
-	elseif suffix == ".client.luau" or suffix == ".client.lua" then
-		return self.instances.new("LocalScript")
-	end
-	return self.instances.new("ModuleScript")
-end
-
-function World:_mountDirectoryInto(path: string, parent, skip: string?)
-	if not fs.isDir(path) then
-		error("Project path does not exist: " .. path)
-	end
-	local entries = fs.readDir(path)
-	table.sort(entries)
-	for _, entry in entries do
-		if entry ~= skip and not entry:match("%.meta%.json$") and entry:sub(1, 1) ~= "." then
-			local full = joinPath(path, entry)
-			if fs.isDir(full) then
-				self:_mountPath(full, parent, entry)
-			else
-				local base = stripSuffix(entry)
-				if base then
-					self:_mountPath(full, parent, base)
-				end
-			end
-		end
-	end
-end
-
--- Resolve "ServerScriptService.Server.Module" to an Instance.
 function World:find(path: string)
 	local current = self.game
 	for segment in path:gmatch("[^%.]+") do
@@ -1081,7 +951,6 @@ function World:_load(source: string, scriptInstance, debugPath: string?)
 	)
 end
 
--- require() a ModuleScript by dotted DataModel path, as server code would.
 function World:require(path: string)
 	local target = self:find(path)
 	local result
@@ -1091,7 +960,6 @@ function World:require(path: string)
 	return result
 end
 
--- Start a Script or LocalScript (by path or instance) in its own thread.
 function World:runScript(target)
 	if type(target) == "string" then
 		target = self:find(target)
@@ -1103,7 +971,6 @@ function World:runScript(target)
 	return self.scheduler:spawn(chunk)
 end
 
--- Run `fn` as a server thread until it returns; errors propagate to the test.
 function World:call(fn, ...)
 	local results
 	local failure
@@ -1130,7 +997,6 @@ function World:call(fn, ...)
 	return table.unpack(results, 2, results.n)
 end
 
--- Start `fn` without waiting; returns a handle with :done() and :result().
 function World:start(fn, ...)
 	local handle = { finished = false }
 	local thread = coroutine.create(function(...)
@@ -1156,14 +1022,12 @@ function World:advance(seconds: number)
 	self.scheduler:advance(seconds)
 end
 
--- Run until all scheduled work is done or `maxSeconds` of virtual time pass.
 function World:settle(maxSeconds: number?)
 	self.scheduler:run(function()
 		return self.scheduler:pending() == 0
 	end, maxSeconds or 120)
 end
 
--- Fire RunService.Heartbeat `frames` times, advancing time between frames.
 function World:step(frames: number?, dt: number?)
 	local runService = self.game:GetService("RunService")
 	local heartbeat = self.instances.eventOf(runService, "Heartbeat")
@@ -1176,8 +1040,6 @@ function World:step(frames: number?, dt: number?)
 	end
 end
 
--- Simulate server shutdown: run BindToClose callbacks in parallel and wait
--- up to 30 s of virtual time. Returns true if every callback finished.
 function World:shutdown(reason: any?): (boolean, number)
 	local remaining = #self.closeCallbacks
 	local started = self.scheduler.now
@@ -1196,8 +1058,6 @@ function World:shutdown(reason: any?): (boolean, number)
 	return finished, self.scheduler.now - started
 end
 
--- Deliver a developer product receipt as Roblox would and return the decision
--- (nil if the callback never returned within `maxSeconds`).
 function World:deliverReceipt(receipt, maxSeconds: number?)
 	local service = self.game:GetService("MarketplaceService")
 	local callback = service.ProcessReceipt
@@ -1225,7 +1085,6 @@ function World:receiptAssignments(): number
 	return self.instances.stateOf(self.game:GetService("MarketplaceService")).receiptAssignments
 end
 
--- Total live connections on signals of Instances and services in this world.
 function World:liveConnections(filter: ((any) -> boolean)?): number
 	local total = 0
 	for _, signal in self.signals do
@@ -1254,7 +1113,6 @@ function World:warningsMatching(pattern: string): number
 	return count
 end
 
--- Create a remote under ReplicatedStorage (or `parent`) for tests.
 function World:makeRemote(className: string, name: string, parent: any?)
 	local remote = self.instances.new(className)
 	remote.Name = name

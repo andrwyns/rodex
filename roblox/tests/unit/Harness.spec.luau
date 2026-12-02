@@ -1,5 +1,4 @@
 --!nocheck
--- Self-tests for the simulated DataModel. If these fail, every other result is suspect.
 local Test = require("@harness/Test")
 local World = require("@harness/World")
 local roblox = require("@lune/roblox")
@@ -101,7 +100,7 @@ describe("Harness", function()
 		expect(received.fn).toBeNil()
 	end)
 
-	it("mounts the Rojo project and loads modules by DataModel path", function()
+	it("mounts the Studio folders and loads modules by DataModel path", function()
 		local world = World.new({ project = "roblox" })
 		local Validate = world:require("ReplicatedStorage.Shared.Validate")
 		expect(type(Validate.string)).toBe("function")

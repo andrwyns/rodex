@@ -1,6 +1,6 @@
 ---
 name: rodex-qa
-description: Use when reviewing Roblox code changes or verifying a game through bug and desync diagnosis, security audits, measured performance profiling, automated checks (Lune specs, Rojo builds, lint, Open Cloud tests), playtests and release-readiness checks.
+description: Use when reviewing Roblox code changes or verifying a game through bug and desync diagnosis, security audits, measured performance profiling, automated checks (Lune specs, place exports, lint, Open Cloud tests), playtests and release-readiness checks.
 ---
 
 # Rodex QA
@@ -16,7 +16,7 @@ observed gameplay, visual review, profiling and release readiness are separate r
 | Code review, saved-data compatibility and severity-ordered findings | [Audit](references/audit/guide.md) |
 | Measured frame time, memory, load or server cost | [Performance](references/performance/guide.md) |
 | Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
-| Lint, types, Lune specs, Rojo build, mutation and Open Cloud checks | [Executable QA](references/automation/executable-qa.md) |
+| Lint, types, Lune specs, place export, mutation and Open Cloud checks | [Executable QA](references/automation/executable-qa.md) |
 | Can a player complete the intended route? Does loading release the controls? | [Playtesting](references/playtesting/guide.md) |
 | Launch/update blockers, rollout and rollback readiness | [Release](references/release/guide.md) |
 | Fixture evidence, integration acceptance, production handoff | [Validation and handoff](references/production/validation-and-handoff.md) |

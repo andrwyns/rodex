@@ -1,27 +1,4 @@
 --!strict
---[[
-	RemoteGuard: one entry point for every client request.
-
-	For each remote it enforces, in order:
-	  1. a per-player token-bucket rate limit (cheapest check first),
-	  2. argument shape and count via Validate validators,
-	  3. an optional contextual `allow` check (ownership, range, cooldown,
-	     permissions) against server-owned state,
-	and only then calls the handler. RemoteFunction handlers run inside pcall,
-	so a server error never leaks a stack trace to the client; the client
-	receives `false, "rejected"` or `false, "error"` instead.
-
-		local guard = RemoteGuard.new()
-		guard:onEvent(remotes.EquipItem, {
-			args = { Validate.string({ maxLength = 32, pattern = "^[%w_]+$" }) },
-			rate = { capacity = 5, refillPerSecond = 2 },
-			allow = function(player, itemId) return ownsItem(player, itemId) end,
-		}, equipItem)
-
-	Violations are reported through `onViolation` (default: a throttled warn).
-	The guard never kicks on its own: lag and legitimate double-clicks also
-	trip limits, so escalation belongs to game-specific policy.
-]]
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -85,7 +62,6 @@ function RemoteGuard.new(options: Options?): RemoteGuard
 	return self
 end
 
--- Returns true when the request may proceed.
 function RemoteGuard._admit(
 	self: RemoteGuard,
 	remoteName: string,

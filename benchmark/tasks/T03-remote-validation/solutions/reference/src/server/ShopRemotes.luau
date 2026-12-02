@@ -1,6 +1,5 @@
 --!strict
--- Shop network layer: every client value is validated before use; prices,
--- stock limits and balances come from server data only.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

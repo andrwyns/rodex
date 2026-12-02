@@ -1,4 +1,3 @@
--- A typical first attempt: loops capture the humanoid and run to completion.
 local Players = game:GetService("Players")
 
 local Effects = {}

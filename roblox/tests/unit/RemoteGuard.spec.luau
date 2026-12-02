@@ -77,7 +77,7 @@ describe("Validate", function()
 		expect(list({ 1, 2, 3 })).toBe(true)
 		expect((list({ 1, 2, 3, 4 }))).toBe(false)
 		expect((list({ [1] = 1, [3] = 3 }))).toBe(false)
-		-- selene: allow(mixed_table) -- deliberately malformed client input
+		-- selene: allow(mixed_table)
 		expect((list({ 1, x = 2 }))).toBe(false)
 	end)
 

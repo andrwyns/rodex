@@ -13,7 +13,7 @@ does not prove. Run every command from the repository root.
 | Is the Luau clean? | `python3 scripts/qa.py fmt`, then repeat with `lint` and `types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
 | Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | Behavior specs (including StyleKit) in a simulated DataModel | Engine timing, physics, replication |
 | Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | Every listed defect is detected | Defects outside that list |
-| Is placement correct? | `python3 scripts/qa.py build` | – | Rojo builds; scripts sit in valid containers | Gameplay |
+| Is placement correct? | `python3 scripts/qa.py build` | – | Lune exports a place with scripts in valid containers | Gameplay |
 | Does the engine agree with the simulation? | `python3 scripts/qa.py cloud` | `roblox/tests/engine/` | Engine specs pass in a real Roblox server | Clients, devices. **Not run yet: needs credentials** |
 | Do the benchmark checks discriminate? | `python3 benchmark/harness/run_benchmark.py validate` | `benchmark/results/validation/` | Reference solutions score 1.0; flawed and unchanged code score lower | Anything about agents |
 | Does the comparison pipeline detect effects? | fixture runs (below) | `benchmark/results/harness-validation/` | A known difference is detected; no difference gives p = 1 | Anything about agents |

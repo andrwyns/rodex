@@ -1,7 +1,4 @@
 --!nocheck
--- Dependency-free test API with Jest-style names (describe/it/expect, with
--- `.never` for negation as in Jest-Lua). Pure Luau: it runs under Lune and
--- inside a Roblox server, so engine specs can use the same assertions.
 
 local Test = {}
 
@@ -150,8 +147,6 @@ Test.beforeEach = beforeEach
 Test.afterEach = afterEach
 Test.expect = expect
 
--- Run every registered test. `filter(fullName)` may skip tests.
--- `classify(message)` lets the caller map errors to statuses.
 function Test.run(options: any?): { any }
 	options = options or {}
 	local results = {}

@@ -48,7 +48,7 @@
 				},
 				{
 					"file": "roblox/src/server/PlayerDataStore.luau",
-					"anchor": "Loading atomically writes this server's session lock"
+					"anchor": "stored.session = session"
 				}
 			],
 			"sources": [
@@ -121,11 +121,11 @@
 			"locations": [
 				{
 					"file": "roblox/src/server/PlayerDataStore.luau",
-					"anchor": "Roblox allows 30 seconds for all BindToClose callbacks combined."
+					"anchor": "self._options.shutdownBudget or 25"
 				},
 				{
 					"file": "roblox/tests/harness/World.luau",
-					"anchor": "run BindToClose callbacks in parallel and wait"
+					"anchor": "end, 30)"
 				}
 			],
 			"sources": [
@@ -147,10 +147,6 @@
 				{
 					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "The checked API reference lists `BindReceiptHandler`"
-				},
-				{
-					"file": "roblox/src/server/PurchaseService.luau",
-					"anchor": "Roblox also documents MarketplaceService:BindReceiptHandler as a newer"
 				}
 			],
 			"sources": [
@@ -176,7 +172,7 @@
 			"locations": [
 				{
 					"file": "roblox/src/server/PurchaseService.luau",
-					"anchor": "There is no time-based retry after NotProcessedYet."
+					"anchor": "return NotProcessedYet"
 				}
 			],
 			"sources": [
@@ -207,7 +203,7 @@
 			"locations": [
 				{
 					"file": "roblox/src/server/PurchaseService.luau",
-					"anchor": "Roblox supports exactly one callback"
+					"anchor": "MarketplaceService.ProcessReceipt = function(receipt)"
 				}
 			],
 			"sources": [
@@ -228,7 +224,7 @@
 			"locations": [
 				{
 					"file": "roblox/src/server/PurchaseService.luau",
-					"anchor": "PurchaseId already recorded and saved -> PurchaseGranted"
+					"anchor": "if profile:isSaved(version) or profile:saveAsync() and profile:isSaved(version) then"
 				},
 				{
 					"file": "skills/rodex-research/references/current-platform.md",
@@ -295,7 +291,7 @@
 			"locations": [
 				{
 					"file": "roblox/tests/harness/Classes.luau",
-					"anchor": "functions become nil and non-string keys of dictionaries become strings"
+					"anchor": "function Classes.sanitizeForNetwork"
 				}
 			],
 			"sources": [
@@ -363,7 +359,7 @@
 			"locations": [
 				{
 					"file": "roblox/src/shared/RateLimiter.luau",
-					"anchor": "Uses os.clock(), which is monotonic"
+					"anchor": "_clock = options.clock or os.clock"
 				}
 			],
 			"sources": [

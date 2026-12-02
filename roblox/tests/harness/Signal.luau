@@ -1,7 +1,4 @@
 --!strict
--- Fake RBXScriptSignal. Handlers run immediately in their own thread, which
--- matches Immediate signal behavior; tests that depend on ordering should not
--- assume Deferred semantics.
 
 local Signal = {}
 Signal.__index = Signal

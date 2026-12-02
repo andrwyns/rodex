@@ -1,15 +1,4 @@
 --!strict
---[[
-	RateLimiter: per-key token buckets.
-
-	Each key (usually a player) starts with `capacity` tokens and regains
-	`refillPerSecond` tokens per second. `consume` spends tokens and returns
-	false when the bucket is empty. Call `remove(key)` when a player leaves,
-	or the table grows for the lifetime of the server.
-
-	Uses os.clock(), which is monotonic: system clock adjustments do not
-	refill or drain buckets.
-]]
 
 export type Options = {
 	capacity: number,

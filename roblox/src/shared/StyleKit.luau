@@ -1,58 +1,4 @@
 --!strict
---[[
-	StyleKit: builds Roblox 2D UI from a declarative spec, and serializes UI
-	back to Rodex's capture format so it can be previewed and compared
-	with a reference image offline.
-
-		local StyleKit = require(ReplicatedStorage.Shared.StyleKit)
-		local kit = StyleKit.new({
-			tokens = { color = { gold = "#ffc800", ink = "#1d1d1d" } },
-			styles = { chip = { corner = 0.25, stroke = { color = "$color.ink", thickness = 0.06, sizing = "scaled" } } },
-		})
-		local gui, warnings = kit:build({
-			class = "ScreenGui", name = "Shop",
-			children = {
-				{ class = "Frame", name = "Header", style = "chip",
-				  Size = { 0.5, 0, 0.1, 0 }, BackgroundColor3 = "$color.gold" },
-			},
-		}, playerGui)
-
-	A node is a table with `class`, optional `name`, Roblox properties under
-	capitalised keys (or a `props` table), and StyleKit fields in lowercase:
-
-	  style       style name or list; styles are node fragments merged in order
-	  corner      UICorner: scale number, {scale, offset}, or {topLeft=..., ...}
-	  stroke(s)   UIStroke: {color, thickness, sizing="scaled"|"fixed",
-	              position="outer"|"inner"|"center", mode="border"|"contextual",
-	              transparency, join, zIndex, offset={s,o}, gradient}
-	  gradient    UIGradient: {color, transparency, rotation, offset={x,y}}
-	  padding     UIPadding: offset number, or {top, right, bottom, left}
-	  aspect      UIAspectRatioConstraint: ratio, or {ratio, type, axis}
-	  sizeLimit   UISizeConstraint {min={x,y}, max={x,y}}
-	  textLimit   UITextSizeConstraint {min, max}
-	  uiScale     UIScale number
-	  list, grid  UIListLayout / UIGridLayout settings
-	  flex        UIFlexItem {mode, grow, shrink}
-	  shadow      UIShadow {color, transparency, offset, blur, spread, zIndex}
-	  attributes  table passed to SetAttribute
-	  recipe      name in StyleKit.recipes; expands to one or more nodes
-	  children    list of nodes
-
-	Values: colours as "#rrggbb" or {r, g, b} 0-255; UDim2 as {xs, xo, ys, yo};
-	UDim as {scale, offset}; Vector2 as {x, y}; Rect as {x0, y0, x1, y1};
-	ColorSequence as a colour or {{time, colour}, ...}; NumberSequence as a
-	number or {{time, value}, ...}; Font as "FredokaOne", "FredokaOne:Bold" or
-	{family, weight, style}; enums by item name; images as an asset id number
-	or "rbxassetid://..." string. "$group.name" strings refer to theme tokens
-	("$15000" is plain text; "$$" escapes a leading "$").
-	Roblox datatypes are also accepted as-is when the spec is written in Luau.
-
-	Property names and types come from StyleKitTypes (generated from Roblox's
-	reflection data), so a misspelt property fails the build. Newer properties
-	that a client or Studio version may not support (UIStroke sizing/position,
-	UIGradient type/scale/tile, per-corner radii, UIShadow) are applied in
-	pcall; failures are returned as warnings instead of aborting the build.
-]]
 
 local Types = require(script.Parent.StyleKitTypes)
 
@@ -75,8 +21,6 @@ export type Kit = typeof(setmetatable(
 	StyleKit
 ))
 
--- Properties added to Roblox recently enough that some Studio or client
--- versions reject them; set in pcall and reported as warnings.
 local NEWER = {
 	UIStroke = { StrokeSizingMode = true, BorderOffset = true, BorderStrokePosition = true, ZIndex = true },
 	UIGradient = { Type = true, Scale = true, TileMode = true },
@@ -129,8 +73,6 @@ local ALIASES = {
 	layoutOrder = "LayoutOrder",
 	name = "Name",
 }
-
--- ------------------------------------------------------------------ values
 
 local function propertyType(className: string, property: string): string?
 	local current: string? = className
@@ -278,7 +220,6 @@ local function parseEnum(enumName: string, value: any): EnumItem
 	return item
 end
 
--- Converts a spec value to the Roblox value for a property type.
 function StyleKit.decode(typeName: string, value: any): any
 	if isDatatype(value) and typeName:sub(1, 5) ~= "Enum." then
 		return value
@@ -321,8 +262,6 @@ function StyleKit.decode(typeName: string, value: any): any
 	error("StyleKit cannot decode " .. typeName .. " values from a spec; pass a Roblox value")
 end
 
--- ------------------------------------------------------------------ theme
-
 function StyleKit.new(theme: Theme?): Kit
 	local source: Theme = theme or {}
 	return setmetatable({
@@ -334,9 +273,6 @@ end
 
 local TOKEN = "^%$[%a_][%w_]*%.[%a_][%w_%.]*$"
 
--- Resolves "$group.name" token references, recursively, in plain tables.
--- Only "$" followed by a dotted identifier path is a reference, so text such
--- as "$15000" stays literal; write "$$" for a literal leading "$" otherwise.
 function StyleKit.resolve(self: Kit, value: any, depth: number?): any
 	local level = depth or 0
 	assert(level < 32, "token reference cycle")
@@ -406,8 +342,6 @@ function StyleKit._applyStyles(self: Kit, node: Node, seen: { [string]: boolean 
 	return merge(result, own)
 end
 
--- ------------------------------------------------------------------ build
-
 function StyleKit._set(self: Kit, instance: Instance, property: string, value: any, where: string)
 	local className = instance.ClassName
 	local typeName = propertyType(className, property)
@@ -420,7 +354,6 @@ function StyleKit._set(self: Kit, instance: Instance, property: string, value: a
 		end
 		decoded = result
 	elseif isDatatype(resolved) then
-		-- A Roblox value for a property newer than StyleKitTypes: try it.
 		decoded = resolved
 	else
 		error(
@@ -490,7 +423,6 @@ local function udimOf(value: any, scaleByDefault: boolean): any
 	return value
 end
 
--- Turns lowercase modifier fields into child nodes.
 local function modifierNodes(node: Node): { Node }
 	local out: { any } = {}
 	local corner = node.corner
@@ -703,8 +635,6 @@ function StyleKit._buildOne(self: Kit, node: Node, parent: Instance?, where: str
 	return instance
 end
 
--- Builds `spec` (a node, or a recipe that expands to exactly one node) under
--- `parent`. Returns the root instance and any warnings.
 function StyleKit.build(self: Kit, spec: Node, parent: Instance?): (Instance, { string })
 	table.clear(self.warnings)
 	local nodes = self:_expand(spec)
@@ -712,8 +642,6 @@ function StyleKit.build(self: Kit, spec: Node, parent: Instance?): (Instance, { 
 	local root = self:_buildOne(nodes[1], parent, "spec")
 	return root, table.clone(self.warnings)
 end
-
--- ------------------------------------------------------------------ recipes
 
 local function band(center: number, width: number, opacity: number): { { number } }
 	local low = math.clamp(center - width / 2, 0, 1)
@@ -723,9 +651,6 @@ end
 
 StyleKit.recipes = {} :: { [string]: (params: Node, kit: Kit) -> any }
 
--- A diagonal highlight strip: a white Frame whose UIGradient transparency is
--- opaque only inside hard-edged bands. Matches the captured simulator shine
--- (bands 0.4034-0.5966, rotation -63..-73, BackgroundTransparency 0.7).
 StyleKit.recipes.shine = function(params: Node)
 	local bands = params.bands or { { params.center or 0.5, params.width or 0.193, 1 } }
 	local points: { { number } } = { { 0, 1 } }
@@ -752,7 +677,6 @@ StyleKit.recipes.shine = function(params: Node)
 	}
 end
 
--- A repeating texture (studs, stripes, dots) over the parent.
 StyleKit.recipes.pattern = function(params: Node)
 	return {
 		class = "ImageLabel",
@@ -774,10 +698,6 @@ StyleKit.recipes.pattern = function(params: Node)
 	}
 end
 
--- Cartoon text: a front TextLabel with a contextual outline, plus copies
--- behind it for extra outline rings and an optional offset drop. Each ring
--- is {color, thickness} with thickness as a fraction of font size; rings
--- accumulate outward. Returns sibling nodes (copies first, front last).
 StyleKit.recipes.outlinedText = function(params: Node)
 	local name = params.name or "Text"
 	local rings: { any } = params.rings or { { "#1d1d1d", 0.07 } :: { any } }
@@ -857,8 +777,6 @@ StyleKit.recipes.outlinedText = function(params: Node)
 	return nodes
 end
 
--- A shadow made from a darker copy of the shape behind it, for places where
--- UIShadow is unavailable. Returns {shadow, shape}.
 StyleKit.recipes.dropShadow = function(params: Node)
 	local shape = table.clone(params.shape)
 	local position =
@@ -889,8 +807,6 @@ StyleKit.recipes.dropShadow = function(params: Node)
 		shape,
 	}
 end
-
--- --------------------------------------------------------------- serialize
 
 local function hex(color: Color3): string
 	return string.format(
@@ -953,10 +869,6 @@ local function propertyNames(className: string): { string }
 	return names
 end
 
--- Serializes `root` and its descendants in the capture format read by
--- `skills/rodex-ui/scripts/uitool.py`. `rects` supplies absolute
--- rectangles when the engine has not laid the UI out (tests); in Studio the
--- instances' own AbsolutePosition/AbsoluteSize/AbsoluteRotation are used.
 function StyleKit.serialize(root: Instance, rects: ((Instance) -> AbsoluteRect?)?): { [string]: any }
 	local nodes = {}
 	local function visit(instance: Instance, id: string, parentId: string?, path: string)

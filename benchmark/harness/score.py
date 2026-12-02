@@ -127,13 +127,13 @@ def tool_check(kind: str, files: List[Path], workspace: Path) -> tuple:
         summary = (result.stdout.strip().splitlines() or ["?"])[-1]
         return ("pass", "") if result.returncode == 0 else ("fail", summary)
     if kind == "build":
-        if shutil.which("rojo") is None or shutil.which("lune") is None:
-            return "not_run", "rojo or lune not installed"
+        if shutil.which("lune") is None:
+            return "not_run", "lune not installed"
         with tempfile.TemporaryDirectory() as temporary:
             place = Path(temporary) / "place.rbxl"
-            build = subprocess.run(["rojo", "build", str(workspace), "-o", str(place)], capture_output=True, text=True)
+            build = subprocess.run(["lune", "run", str(ROOT / "scripts" / "build_place"), str(workspace), str(place)], capture_output=True, text=True)
             if build.returncode != 0:
-                return "fail", "rojo build failed: " + (build.stderr or build.stdout).strip()[:200]
+                return "fail", "place build failed: " + (build.stderr or build.stdout).strip()[:200]
             check = subprocess.run(["lune", "run", str(ROOT / "roblox" / "tests" / "check_place"), str(place)],
                                    cwd=ROOT, capture_output=True, text=True)
             return ("pass", "") if check.returncode == 0 else ("fail", check.stdout.strip()[-300:])

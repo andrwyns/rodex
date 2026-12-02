@@ -1,5 +1,4 @@
 --!strict
--- Run in a LocalScript with ShopCardEffects under ReplicatedStorage.Shared.
 local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local effects = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("ShopCardEffects"))
 

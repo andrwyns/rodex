@@ -48,7 +48,6 @@ local function coins(world, playerData, player)
 	end)
 end
 
--- Coins as stored: load the player on a fresh server after this one releases them.
 local function storedCoins(world, userId, player)
 	if player then
 		world.players.remove(player)
@@ -58,7 +57,6 @@ local function storedCoins(world, userId, player)
 	local check = verify.players.add({ UserId = userId })
 	verify:settle(200)
 	local value = coins(verify, verifyData, check)
-	-- Release the verification session so later servers can load the player.
 	verify.players.remove(check)
 	verify:settle(60)
 	return value

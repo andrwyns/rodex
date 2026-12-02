@@ -1,6 +1,5 @@
 --!strict
--- Server-authoritative coin pickup. `credit` persists the reward and returns
--- false when it could not (for example, data not loaded): the coin stays.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

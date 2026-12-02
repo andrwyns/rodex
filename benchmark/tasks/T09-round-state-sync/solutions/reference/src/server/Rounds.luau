@@ -1,7 +1,5 @@
 --!strict
--- Round state machine. Phase end times are scheduled from the previous
--- phase's end (not from "now"), so the loop does not drift; replicated
--- attributes change only on phase transitions.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -32,8 +30,6 @@ function Rounds._enter(self: any, phase: string, startsAt: number, duration: num
 	state:SetAttribute("Phase", phase)
 end
 
--- Waits until the phase ends or `interrupted()` is true. Returns the time
--- the next phase should start.
 function Rounds._hold(self: any, interrupted: () -> boolean): number
 	while true do
 		local now = workspace:GetServerTimeNow()

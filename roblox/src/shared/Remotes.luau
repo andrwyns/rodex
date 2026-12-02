@@ -1,12 +1,4 @@
 --!strict
---[[
-	Remotes: the single list of client-server endpoints.
-
-	The server creates every remote at startup (`Remotes.create()`); clients
-	wait for them (`Remotes.get(name)`). Keeping names in one module avoids
-	string typos on either side. Nothing here is secret: clients can read
-	every ModuleScript in ReplicatedStorage.
-]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")

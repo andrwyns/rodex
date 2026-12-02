@@ -1,4 +1,3 @@
--- A typical first attempt: grants on every callback and acknowledges immediately.
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 

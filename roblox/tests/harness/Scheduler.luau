@@ -1,7 +1,4 @@
 --!strict
--- Deterministic virtual-time scheduler that stands in for Roblox's task library.
--- Time only advances when every runnable thread is waiting, so tests of
--- retries, lock expiry and rate limits run instantly and repeatably.
 
 export type Scheduler = {
 	now: number,
@@ -23,7 +20,7 @@ function Scheduler.new()
 	self.now = 0
 	self.errors = {}
 	self._seq = 0
-	self._timed = {} -- { time, seq, thread, args }
+	self._timed = {}
 	self._deferred = {}
 	self._cancelled = setmetatable({}, { __mode = "k" })
 	self._waitStart = setmetatable({}, { __mode = "k" })
@@ -125,8 +122,6 @@ function Scheduler:_runDeferred(): boolean
 	return true
 end
 
--- Run until `until_` returns true, nothing remains, or `maxSeconds` of virtual
--- time elapse. Returns true when `until_` was satisfied (or there was nothing to run).
 function Scheduler:run(until_: (() -> boolean)?, maxSeconds: number?): boolean
 	local deadline = self.now + (maxSeconds or 3600)
 	while true do
@@ -153,7 +148,6 @@ function Scheduler:run(until_: (() -> boolean)?, maxSeconds: number?): boolean
 	end
 end
 
--- Run everything due within the next `seconds` of virtual time.
 function Scheduler:advance(seconds: number)
 	local target = self.now + seconds
 	while true do
