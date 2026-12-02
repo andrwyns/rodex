@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: "17 6 * * 1" # weekly claims freshness check
@@ -11,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  structure:
-    name: Structure, Python tests, claims, routing proxy
+  release-checks:
+    name: Plugin, Luau, UI and benchmark checks
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -22,40 +23,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install verified Linux toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools_dir="$RUNNER_TEMP/rodexbot-tools"
+          mkdir -p "$tools_dir"
+          while read -r digest binary url; do
+            archive="$RUNNER_TEMP/$binary.zip"
+            curl --fail --location --silent --show-error --retry 3 "$url" -o "$archive"
+            echo "$digest  $archive" | sha256sum --check
+            unzip -p "$archive" "$binary" > "$tools_dir/$binary"
+            chmod +x "$tools_dir/$binary"
+          done < scripts/linux-toolchain.txt
+          echo "$tools_dir" >> "$GITHUB_PATH"
       - run: python3 -m pip install "pillow>=10.1" "numpy>=1.26"
       - run: python3 scripts/validate_plugin.py
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check_claims.py check
       - run: python3 scripts/check_claims.py scan --max 51
       - run: python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
-
-  luau:
-    name: Luau lint, types, specs, build, mutations, benchmark checks
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Restore pinned Luau toolchain
-        id: tools
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/bin
-          key: luau-tools-${{ runner.os }}-${{ hashFiles('scripts/install_luau_tools.sh') }}
-      - name: Build pinned Luau toolchain
-        if: steps.tools.outputs.cache-hit != 'true'
-        run: scripts/install_luau_tools.sh "$HOME/.local/bin"
-      - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: python3 scripts/qa.py doctor
       - run: python3 scripts/qa.py all --strict
       - run: lune run scripts/gen_stylekit_types --check
-      - run: python3 -m pip install "pillow>=10.1" "numpy>=1.26"
-      - name: UI replication toolkit (capture rebuilds need Lune)
-        run: |
-          python3 -m unittest tests.test_uikit -v
-          python3 skills/rodexbot-ui/scripts/validate_toolkit.py --out ui-replication-results
+      - run: python3 skills/rodexbot-ui/scripts/validate_toolkit.py --out ui-replication-results
       - run: python3 benchmark/harness/run_benchmark.py validate --out validation-results
       - uses: actions/upload-artifact@v4
         if: always()

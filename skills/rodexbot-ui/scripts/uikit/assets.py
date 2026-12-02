@@ -33,7 +33,9 @@ Transport = Callable[[str, str, dict, Optional[bytes]], tuple[int, dict, bytes]]
 
 
 def urllib_transport(method: str, url: str, headers: dict, body: Optional[bytes]) -> tuple[int, dict, bytes]:
-    request = urllib.request.Request(url, data=body, method=method, headers=headers)
+    request = urllib.request.Request(url, data=body, method=method)
+    for name, value in headers.items():
+        request.add_unredirected_header(name, value)
     try:
         with urllib.request.urlopen(request, timeout=120) as response:  # noqa: S310 (fixed https host)
             return response.status, dict(response.headers), response.read()
@@ -94,8 +96,7 @@ class AssetUploader:
                 self.sleep(min(float(retry), 60.0) if retry else 2 ** attempt)
                 continue
             if status >= 400:
-                text = payload.decode("utf-8", "replace")[:500]
-                raise UploadError(f"{method} {url} -> HTTP {status}: {text}")
+                raise UploadError(f"{method} {url} -> HTTP {status}")
             return json.loads(payload or b"{}")
         raise UploadError(f"{method} {url} kept failing with HTTP {status}")
 

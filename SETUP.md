@@ -7,94 +7,46 @@ input bridge, or game scripts. For optional live work, follow the current
 Use tools actually exposed by the harness; the new workflows also work as
 planning and code guidance when Studio tools are unavailable.
 
-This plugin uses a repo-local Codex marketplace layout.
-It is not the home-directory personal marketplace at `~/.agents/plugins/marketplace.json`.
+## Install in Codex on Mac or Windows
 
-## Layout
+Use a Codex CLI with the `codex plugin` command. To install the tagged release
+from GitHub, run these commands in a terminal.
 
-- Marketplace root: `/path/to/codex-marketplace`
-- Marketplace file: `/path/to/codex-marketplace/.agents/plugins/marketplace.json`
-- Plugin folder: `/path/to/codex-marketplace/plugins/rodexbot`
-
-Replace `/path/to/codex-marketplace` with your marketplace's actual path.
-
-## Install On Mac
-
-```bash
-codex plugin marketplace add /path/to/codex-marketplace
-codex plugin add rodexbot@personal
+```sh
+codex plugin marketplace add andrwyns/rodexbot --ref v2.4.0
+codex plugin add rodexbot@rodexbot
+codex plugin list --marketplace rodexbot --json
 ```
 
-## Install On Windows
+If you already have a checkout, you can install that copy instead. Open a
+terminal in the directory containing this guide and run the following. Keep
+the checkout at that path so Codex can use it for future installs.
 
-Use the same folder layout on Windows. Codex only finds this marketplace if the exact root folder exists on that machine.
-
-Create this folder structure:
-
-```text
-C:\Users\YOURNAME\Documents\codex-marketplace\
-  .agents\plugins\marketplace.json
-  plugins\rodexbot
+```sh
+codex plugin marketplace add .
+codex plugin add rodexbot@rodexbot
+codex plugin list --marketplace rodexbot --json
 ```
 
-Then:
+In the output, look for `rodexbot@rodexbot`, version `2.4.0`, with both
+`installed` and `enabled` set to `true`. Open a new Codex session in your
+Roblox project to use the skills.
 
-1. Put this file at `C:\Users\YOURNAME\Documents\codex-marketplace\.agents\plugins\marketplace.json`:
+On macOS, this command lists the Rodexbot roles visible to a new CLI session.
+Expect eight names, including `rodexbot:rodexbot` and `rodexbot:rodexbot-qa`.
 
-```json
-{
-  "name": "personal",
-  "interface": {
-    "displayName": "Personal"
-  },
-  "plugins": [
-    {
-      "name": "rodexbot",
-      "source": {
-        "source": "local",
-        "path": "./plugins/rodexbot"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    }
-  ]
-}
+```sh
+codex debug prompt-input | grep -oE 'rodexbot:rodexbot(-[a-z]+)?' | sort -u
 ```
 
-2. Clone `https://github.com/andrwyns/rodexbot.git` into `C:\Users\YOURNAME\Documents\codex-marketplace\plugins\rodexbot`.
+## Upgrading from Roblox Dev Toolkit or a personal marketplace
 
-3. Run:
-
-```bash
-codex plugin marketplace add C:\Users\YOURNAME\Documents\codex-marketplace
-codex plugin add rodexbot@personal
-```
-
-## Why This Works
-
-- The repo-local marketplace file tells Codex where the plugin lives.
-- The plugin path in `marketplace.json` is relative to the marketplace root.
-- That means Codex can find the plugin after you clone the repo on each machine.
-
-## Upgrading from Roblox Dev Toolkit
-
-The plugin name changes to `rodexbot` in version 2.0.0. New clones use the
-`plugins/rodexbot` folder and `./plugins/rodexbot` marketplace source path.
-An existing clone can keep its older folder name if its marketplace source path
-matches. If you rename an existing folder, update that source path too; for a Git
-submodule, use `git mv` and keep `.gitmodules` aligned with the new path.
-
-Update your marketplace entry, then install `rodexbot@personal`. An installed
-copy of `roblox-dev-toolkit` does not become Rodexbot automatically. Once you
-switch, disable or remove the older copy in your plugin settings to avoid
-loading both sets of skills. Do not edit the installed cache by hand.
-
-If project instructions name old skills, use the
-[migration table](docs/skill-migration.md) to update them. Start with `rodexbot`
-for mixed requests, or choose one of its seven specialist roles.
+Disable the older plugin in Codex after switching so each skill loads once.
+If you manage Rodexbot through an existing personal marketplace, you can
+keep that marketplace and install with its own name (for example,
+`rodexbot@personal`). Its local source path must point to the Rodexbot
+checkout. For projects that name the original skills, the
+[migration table](docs/skill-migration.md) maps them to the current roles.
 
 ## What this plugin does
 
@@ -120,21 +72,9 @@ so the same skills are not loaded twice.
 
 ## Validate local changes
 
-From plugin root, run:
-
-```bash
-python3 -m unittest discover -s tests
-python3 scripts/validate_plugin.py
-python3 scripts/check_claims.py check
-git diff --check
-```
-
-These checks validate plugin structure, documentation links, the repository's
-tools and the freshness of recorded platform facts. To lint, type-check and
-test the Luau reference modules, install the pinned toolchain and run
-`python3 scripts/qa.py all`. See [docs/VALIDATION.md](docs/VALIDATION.md). None
-of these checks run Roblox Studio. Use Studio `Server & Clients`, Device
-Emulator, profilers and representative devices for runtime verification.
+Follow the [CI commands and prerequisites](docs/VALIDATION.md#reproduce-ci-locally)
+for repository checks. Use Studio Server & Clients, Device Emulator, profilers
+and representative devices for runtime verification.
 
 ## What to edit first
 
@@ -143,6 +83,3 @@ Emulator, profilers and representative devices for runtime verification.
 - Its `references/` folder for detailed guidance.
 - `docs/research/` for source coverage and freshness records.
 - `scripts/validate_plugin.py` for structural validation.
-
-CLI examples were checked against the installed Codex CLI help on 2026-09-29.
-Your app version and plugin availability may differ.

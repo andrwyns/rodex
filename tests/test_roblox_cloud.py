@@ -55,7 +55,7 @@ class CloudClientTests(unittest.TestCase):
         self.assertTrue(transport.requests[-1]["url"].endswith(path))
 
     def test_http_errors_do_not_expose_the_api_key(self):
-        client, _ = self.client([(401, b"unauthorized")])
+        client, _ = self.client([(401, b"invalid credential: secret-key")])
         with self.assertRaises(CloudError) as raised:
             client.create_task(1, "return 1")
         self.assertNotIn("secret-key", str(raised.exception))

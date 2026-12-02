@@ -1,4 +1,7 @@
-# Handoff: Rodexbot quality pass and UI replication
+# Historical handoff, October 2026
+
+This records the development branch before the public 2.4.0 release. See
+the [changelog](../CHANGELOG.md) and [validation guide](VALIDATION.md) for current results.
 
 You are continuing work on **andrwyns/rodexbot**, a Codex + Claude Code plugin
 of Roblox development skills. Work on branch `claude/upbeat-knuth-fqxzd1`.

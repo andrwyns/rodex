@@ -1,12 +1,12 @@
 # Rodexbot
 
-A Codex plugin that helps you plan, build, and improve Roblox games.
+A plugin for Codex and Claude Code that helps you plan, build, and improve Roblox games.
 
 Rodexbot gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.3.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
+**Version 2.4.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
@@ -25,7 +25,8 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** In Codex, follow the [setup guide](SETUP.md) to add it through a Codex marketplace.
+1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodexbot --ref v2.4.0`,
+   then `codex plugin add rodexbot@rodexbot`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
    In Claude Code, run `/plugin install rodexbot --marketplace andrwyns/rodexbot`
    (or `/plugin marketplace add andrwyns/rodexbot`, then `/plugin install rodexbot@rodexbot`).
 2. **Open your Roblox project in Codex.** Give the agent access to the relevant project files or describe how your game is organized.
@@ -92,8 +93,10 @@ covers it:
   your confirmation.
 
 Checked against the three captured simulator UIs, every element's position and
-size rebuilds within 1 pixel. Fonts in offline previews are stand-ins, so final
-text should be checked in Studio. Details are in
+size rebuilds within 1 pixel. On a separate interface, all 13 rectangles also
+matched Studio within 1 pixel at desktop and emulated phone sizes. The
+[held-out comparison](benchmark/results/ui-holdout/README.md) includes both captures
+and shows where the preview fonts differ. Details are in
 [validation](skills/rodexbot-ui/references/replication/validation.md).
 
 ## Does Rodexbot make agents better?
@@ -205,17 +208,9 @@ For version-sensitive Roblox APIs, limits, and policies, use `rodexbot-research`
 verify the current official Creator Documentation. The [claims registry](docs/claims/claims.json)
 records which facts were checked, against which source, and when.
 
-Run the quick checks from the plugin directory:
-
-```sh
-python3 -m unittest discover -s tests
-python3 scripts/validate_plugin.py
-python3 scripts/check_claims.py check
-python3 scripts/qa.py all        # needs the Luau toolchain; see docs/VALIDATION.md
-```
-
-[VALIDATION.md](docs/VALIDATION.md) explains what each check proves, how to
-install the pinned tools, and how to run the benchmark and routing evaluations.
+To reproduce CI locally, install its Python dependencies and pinned Luau tools,
+then run the [validation commands](docs/VALIDATION.md#reproduce-ci-locally).
+The guide also covers benchmark and routing evaluations.
 Older manual reviews are kept in the [historical records](docs/history/verification-records.md).
 
 </details>

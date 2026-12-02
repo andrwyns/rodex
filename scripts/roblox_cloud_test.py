@@ -46,7 +46,9 @@ Transport = Callable[[str, str, Dict[str, str], Optional[bytes]], Tuple[int, byt
 
 
 def urllib_transport(method: str, url: str, headers: Dict[str, str], body: Optional[bytes]) -> Tuple[int, bytes]:
-    request = urllib.request.Request(url, data=body, method=method, headers=headers)
+    request = urllib.request.Request(url, data=body, method=method)
+    for name, value in headers.items():
+        request.add_unredirected_header(name, value)
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             return response.status, response.read()
@@ -73,8 +75,7 @@ class LuauExecutionClient:
             headers["Content-Type"] = content_type
         status, payload = self._transport(method, url, headers, body)
         if status >= 400:
-            # Never include request headers in errors: they contain the key.
-            raise CloudError(f"{method} {url} -> HTTP {status}: {payload[:500].decode('utf-8', 'replace')}")
+            raise CloudError(f"{method} {url} -> HTTP {status}")
         return json.loads(payload.decode("utf-8")) if payload else {}
 
     def publish_saved_version(self, place_file: Path) -> int:

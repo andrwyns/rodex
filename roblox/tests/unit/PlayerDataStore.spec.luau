@@ -54,6 +54,44 @@ describe("PlayerDataStore", function()
 		expect(type(profile.Data.inventory)).toBe("table")
 	end)
 
+	it("leaves a newer schema untouched when an older server opens it", function()
+		local world, store = server()
+		world.backend:put(STORE, "player_20", { data = { coins = 14 }, schema = 2 })
+		local _, profile, reason = join(world, store, 20)
+		expect(profile).toBeNil()
+		expect(reason).toBe("newer schema")
+		local record = world.backend:peek(STORE, "player_20")
+		expect(record.session).toBeNil()
+		expect(record.schema).toBe(2)
+	end)
+
+	it("resolves failed migrations without holding a session lock or losing data", function()
+		local migrateFails = true
+		local world, store = server(nil, {
+			schemaVersion = 2,
+			migrate = function(data)
+				data.coins += 1
+				if migrateFails then
+					error("migration failed")
+				end
+				return data
+			end,
+		})
+		world.backend:put(STORE, "player_21", { data = { coins = 14 }, schema = 1 })
+		local player, profile, reason = join(world, store, 21)
+		expect(profile).toBeNil()
+		expect(reason).toMatch("migration")
+		local record = world.backend:peek(STORE, "player_21")
+		expect(record.session).toBeNil()
+		expect(record.schema).toBe(1)
+		expect(record.data.coins).toBe(14)
+		migrateFails = false
+		local retry = world:call(function()
+			return store:loadAsync(player)
+		end)
+		expect(retry.Data.coins).toBe(15)
+	end)
+
 	it("never creates a profile from a failed load and bounds its retries", function()
 		local world, store = server(nil, { maxRequestAttempts = 3 })
 		world.backend:put(STORE, "player_3", { data = { coins = 999 }, schema = 1 })

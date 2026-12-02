@@ -21,6 +21,8 @@
 	them): cross-key transactions, global/offline updates, versioned
 	rollback, Messaging-based lock stealing, data size budgeting.
 
+	Schema migrations run inside UpdateAsync and must be pure and non-yielding.
+
 	Profile mutations go through `profile:update(fn)`, which applies `fn` to a
 	copy and commits only if it returns without error. `fn` must not yield.
 ]]
@@ -206,7 +208,7 @@ function PlayerDataStore._key(self: PlayerDataStore, player: Player): string
 end
 
 -- Loads the player's data and takes the session lock. Returns the profile, or
--- nil and a reason ("locked", "corrupt", "error: ...", "left", "closing").
+-- nil and a reason when the session or data cannot be opened.
 function PlayerDataStore.loadAsync(self: PlayerDataStore, player: Player): (Profile?, string?)
 	local existing = self._profiles[player]
 	if existing then
@@ -269,6 +271,25 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 						outcome = "locked"
 						return nil, nil, nil
 					end
+					local fromVersion = if stored.schema == nil then 1 else stored.schema
+					if type(fromVersion) ~= "number" then
+						outcome = "corrupt"
+						return nil, nil, nil
+					end
+					if fromVersion > schema then
+						outcome = "newer schema"
+						return nil, nil, nil
+					end
+					if fromVersion < schema and options.migrate then
+						-- A failed migration must leave both the data and its lock untouched.
+						local migrated, data = pcall(options.migrate, stored.data, fromVersion)
+						if not migrated or type(data) ~= "table" then
+							outcome = "migration failed"
+							return nil, nil, nil
+						end
+						stored.data = data
+						stored.schema = schema
+					end
 					outcome = if type(held) == "table" and held.id ~= sessionId then "takeover" else "loaded"
 					stored.session = session
 					return stored, { player.UserId }, keyInfo and keyInfo:GetMetadata()
@@ -279,10 +300,6 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 		if ok and (outcome == "new" or outcome == "loaded" or outcome == "takeover") then
 			local record = result :: any
 			local data = record.data
-			local fromVersion = if type(record.schema) == "number" then record.schema else 1
-			if options.migrate and fromVersion < schema then
-				data = options.migrate(data, fromVersion)
-			end
 			for field, default in options.template do
 				if data[field] == nil then
 					data[field] = deepCopy(default)
@@ -316,9 +333,8 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 				return nil, "left"
 			end
 			return profile, nil
-		elseif ok and outcome == "corrupt" then
-			-- Never overwrite a record this code cannot read.
-			return nil, "corrupt"
+		elseif ok and (outcome == "corrupt" or outcome == "newer schema" or outcome == "migration failed") then
+			return nil, outcome
 		elseif ok and outcome == "locked" then
 			lockWaits += 1
 			if lockWaits >= maxLockWaits then

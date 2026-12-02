@@ -1,0 +1,19 @@
+{
+  "studio_version": "0.749.0.7491426",
+  "viewports": {"desktop": [1054,747], "phone": [375,667]},
+  "nodes": [
+    {"path": "TideStation.Sea", "class": "Frame", "desktop": [0,0,1054,747], "phone": [0,0,375,667]},
+    {"path": "TideStation.Sea.Readout", "class": "Frame", "desktop": [275,251.5,504,244], "phone": [26.25,211.5,322.5,244]},
+    {"path": "TideStation.Sea.Readout.Station", "class": "TextLabel", "desktop": [297,267.5,460,32], "phone": [48.25,227.5,278.5,32]},
+    {"path": "TideStation.Sea.Readout.Observed", "class": "TextLabel", "desktop": [297,298.5,460,22], "phone": [48.25,258.5,278.5,22]},
+    {"path": "TideStation.Sea.Readout.Gauge", "class": "Frame", "desktop": [297,343.5,460,52], "phone": [48.25,303.5,278.5,52]},
+    {"path": "TideStation.Sea.Readout.Gauge.Level", "class": "Frame", "desktop": [297,343.5,312.80002,52], "phone": [48.25,303.5,189.38,52]},
+    {"path": "TideStation.Sea.Readout.Gauge.Marker", "class": "Frame", "desktop": [608.30005,338.5,3,62], "phone": [236.13,298.5,3,62]},
+    {"path": "TideStation.Sea.Readout.Height", "class": "TextLabel", "desktop": [297,405.5,230,30], "phone": [48.25,365.5,139.25,30]},
+    {"path": "TideStation.Sea.Readout.Direction", "class": "TextLabel", "desktop": [527,405.5,230,30], "phone": [187.5,365.5,139.25,30]},
+    {"path": "TideStation.Sea.Readout.Ticks", "class": "Frame", "desktop": [297,469.5,460,5], "phone": [48.25,429.5,278.5,5]},
+    {"path": "TideStation.Sea.Readout.Ticks.First", "class": "Frame", "desktop": [297,469.5,55.2,5], "phone": [48.25,429.5,33.42,5]},
+    {"path": "TideStation.Sea.Readout.Ticks.Second", "class": "Frame", "desktop": [358.20001,469.5,55.2,5], "phone": [87.67,429.5,33.42,5]},
+    {"path": "TideStation.Sea.Readout.Ticks.Third", "class": "Frame", "desktop": [419.39999,469.5,55.2,5], "phone": [127.08999,429.5,33.42,5]}
+  ]
+}
