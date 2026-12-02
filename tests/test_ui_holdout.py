@@ -26,6 +26,7 @@ else:
 class StudioHoldoutTests(unittest.TestCase):
     def test_desktop_and_phone(self):
         measured = json.loads((EVIDENCE / "studio-rects.json").read_text())
+        self.assertEqual(set(measured["viewports"]), {"desktop", "phone"})
         expected = {node["path"]: node for node in measured["nodes"]}
         with tempfile.TemporaryDirectory() as temp:
             for device, viewport in measured["viewports"].items():
