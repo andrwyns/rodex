@@ -19,7 +19,7 @@ brief; authored blocks can be finished art or a traversal blockout.
 ## Workflow
 
 1. Inspect the requested area, avatar scale, map conventions, player cameras,
-   streaming and script consumers. Planning/review-only work produces a
+   streaming and script consumers. Place new models in the matching [Workspace collection](../rodex-engineering/references/architecture/guide.md). Planning/review-only work produces a
    blueprint or findings without edits or changed test state.
 2. Define area purpose/identity, route, bounds, focal and quiet regions,
    interaction IDs/classes/tags/typed attributes, collision rules and budget

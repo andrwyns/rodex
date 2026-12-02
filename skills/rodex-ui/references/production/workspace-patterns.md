@@ -1,7 +1,7 @@
 # Editable previews and generated UI
 
 Read this when a Studio-editable preview, runtime builder and portable UI
-package coexist. Identify the source of lasting edits before changing the
+package already coexist or the user requests a generator. For new screens, follow [Studio authoring](../ui/guide.md#author-a-screen-in-studio). Identify the source of lasting edits before changing the
 visible tree.
 
 ## Content ownership

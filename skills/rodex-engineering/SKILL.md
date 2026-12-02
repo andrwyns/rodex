@@ -1,6 +1,6 @@
 ---
 name: rodex-engineering
-description: Use when writing or restructuring Roblox Luau for Rojo or Studio setup, server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, NPC pathfinding, camera or input control scripts.
+description: Use when organizing a Roblox Studio Explorer hierarchy, placing Workspace folders, shared ModuleScripts or server assets, setting up Rojo, or writing Luau for server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, NPC pathfinding, camera or input control scripts.
 ---
 
 # Rodex Engineering
@@ -15,7 +15,7 @@ Read only the topics the task needs, in dependency order.
 | Task | Topic |
 | --- | --- |
 | Studio, Rojo/Wally, setup | [Workflow](references/workflow/guide.md) |
-| Modules, containers, dependency direction | [Architecture](references/architecture/guide.md) |
+| Organize Explorer, place modules and assets, or reorganize an existing game | [Architecture](references/architecture/guide.md) |
 | Integration ownership, rig/data migration, rollback | [Systems and ownership](references/production/systems-and-ownership.md) |
 | Cross-cutting implementation | [Engineering](references/engineer/guide.md) and its selective reference index |
 | Types, modules, controllers, refactoring | [Luau](references/luau-assistant/guide.md) |
@@ -34,7 +34,8 @@ For changing API/status questions, load only the matching section of the
 ## Workflow
 
 1. Inspect scripts, containers, bootstrap, framework and existing tests. State
-   inspected paths separately from assumed conventional placement.
+   inspected paths separately from proposed placement. For project setup and new features,
+   follow the [Explorer layout and move checks](references/architecture/guide.md).
 2. Define state owner, inputs, outputs, dependencies and cleanup owner. For
    world integration, specify IDs/classes/tags/typed attributes on both ends.
    For timed actions, define gameplay/presentation clocks and pause/resume policy.

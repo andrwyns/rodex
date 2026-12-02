@@ -22,8 +22,7 @@ each step measurable:
 
 ## 0. Set up and state the evidence
 
-1. Put the reference images where you can read them. In a repository, use
-   `skills/rodex-ui/references/<ui-name>/` or the game's own docs folder.
+1. Read the supplied images in place or use the game's existing reference folder. Keep temporary crops, previews and comparison output outside the Rodex package.
    If they are on the user's machine and you cannot read them, say so and stop
    the measuring steps. Never describe an image you have not seen.
 2. Record each image's pixel size. Then find out the logical size: the
@@ -86,15 +85,14 @@ python3 $T udim 398,219,651,642 --parent 0,0,1448,1080 --anchor 0.5,0.5 --px-per
 
 Collapse the measurements into a small set of tokens: palette roles (ink,
 panel, accent per tab, text), 3 to 5 stroke tiers, 2 or 3 corner radii, bevel
-and shine gradients, fonts, and asset ids. Reuse them through StyleKit styles.
+and shine gradients, fonts, and asset ids. Apply them in Studio Properties. For a requested scripted build, reuse them through StyleKit styles.
 A consistent set of tokens is what makes a rebuild look designed instead of
 traced. If the user has an existing capture, `uitool.py tokens capture.json`
 lists the tokens it actually uses.
 
-## 4. Build the spec
+## 4. Lay out the screen
 
-Write a StyleKit spec ([stylekit.md](stylekit.md)), starting from
-[examples/item-shop.spec.json](examples/item-shop.spec.json):
+[Build the editable tree in Studio](../ui/guide.md#author-a-screen-in-studio) using the measured values. For an optional offline comparison, record the same values in a [StyleKit spec](stylekit.md). The [item shop spec](examples/item-shop.spec.json) shows the format.
 
 - Use one centred root container per screen: AnchorPoint 0.5,0.5, Scale
   position and size, and a UIAspectRatioConstraint matching the reference
@@ -109,7 +107,7 @@ Write a StyleKit spec ([stylekit.md](stylekit.md)), starting from
   technique in the supplied simulator UI.
 - Use a built-in font. Fonts cannot be uploaded, so pick the closest family.
 
-## 5. Preview and compare offline (no Studio needed)
+## 5. Compare an optional offline preview
 
 ```bash
 python3 $T preview my.spec.json --reference ref.png --out sheet.png --json metrics.json \
@@ -122,20 +120,11 @@ and a delta E heat map. Fix the regions in `worst_regions` first. A
 closely. Fonts are substitutes and images need local copies (`--assets`), so
 judge text weight and textures in Studio.
 
-## 6. Build in Studio and compare the real render
+## 6. Compare the Studio render
 
-1. Put `StyleKit` and `StyleKitTypes` in ReplicatedStorage, either with Rojo
-   or by pasting them as ModuleScripts.
-2. Build with `execute_luau` (Edit datamodel), as shown in
-   [stylekit.md](stylekit.md#building-in-studio). Report every warning it
-   returns.
-3. Run `screen_capture`, crop the capture to the UI, and compare it:
-   `python3 $T diff studio.png ref.png --rect-a ... --rect-b ... --out diff.png`.
-4. Optionally serialize the built UI with `StyleKit.serialize` and render or
-   compare it with `uitool.py compare`. This uses the engine's own layout.
-
-Without Studio access, give the user the spec and the build snippet. Say that
-no engine render was checked.
+1. Inspect the hand-authored ScreenGui and set its controls and visual properties in Studio Edit. When the user explicitly requests a scripted build, follow the [StyleKit builder](stylekit.md#building-in-studio) and inspect its warnings.
+2. Capture the actual viewport and compare the screen with the reference using `uitool.py diff`. Check the live copy in Play and the editable hierarchy again after Stop.
+3. Without visual editing access, provide the Explorer tree, property values and any measured preview. Label the Studio render as unverified.
 
 ## 7. Image pieces (only where needed)
 

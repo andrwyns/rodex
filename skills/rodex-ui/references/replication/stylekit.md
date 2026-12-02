@@ -112,6 +112,8 @@ or text measurement.
 
 ## Building in Studio
 
+Use this builder for an explicitly requested scripted GUI. The default [Studio authoring workflow](../ui/guide.md#author-a-screen-in-studio) applies the same values directly to editable controls.
+
 Put both modules in `ReplicatedStorage.Shared`. Then run this through the
 Studio MCP `execute_luau` tool with `datamodel_type` Edit, pasting the spec
 JSON as a long string:

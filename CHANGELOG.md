@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.3.0 — 2026-12-02
+
+- The engineering skill now guides Explorer organization with a shop example covering shared functions, server modules, private templates, client controllers and the live world.
+- The UI skill defaults to hand-authoring editable screens in Studio. It covers templates for dynamic lists, behavior scripts and verifying the source hierarchy after Play. Scripted GUI construction is opt-in.
+
 ## 3.2.0 — 2026-12-01
 
 - Refreshed the [Roblox platform map](skills/rodex-research/references/current-platform.md) against Creator Docs and engine release 749. Updated the test harness API index from Studio 749.

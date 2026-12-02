@@ -31,7 +31,7 @@ Preserve the project's established framework and naming. Container choice follow
 | Server-only templates and backups | ServerStorage; confirm which objects are scripts versus requireable modules |
 | Shared safe definitions, utilities, asset templates, remotes | ReplicatedStorage |
 | Client input, screen controllers, presentation playback | StarterPlayer/StarterPlayerScripts and client modules |
-| Player-facing GUI instances | PlayerGui, often generated or cloned from existing UI systems |
+| Player-facing GUI instances | Author ScreenGuis in StarterGui in Studio Edit. Bind controllers to the live copy in PlayerGui. |
 | Placed world objects, collision, active entities | Workspace |
 
 Expose small interfaces with an explicit caller and owner. Shared modules can contain simulation helpers and tuning, but access from both sides does not make a client calculation authoritative. Never place secrets or trusted economic logic in replicated modules.
