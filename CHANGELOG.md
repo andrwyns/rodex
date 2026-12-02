@@ -2,6 +2,13 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.0.0 — 2026-12-01
+
+- Renamed the plugin, marketplace and eight skills from Rodexbot to Rodex. See the [upgrade instructions](SETUP.md#upgrading-from-rodexbot) for existing installations and saved prompts.
+- Added six [first-playable routes](skills/rodex-design/references/game-design/first-playables.md), a [tested equipment example](skills/rodex-engineering/references/equipment.md), and focused code review and purchase-flow audits.
+- Integrated field checks for collision gaps, automatic-door routes, HUD and projected-marker alignment, loading readiness, current Play logs and cloned Tool templates.
+- Preserved comparisons with historical plugin versions and added a validation check for malformed skill descriptions.
+
 ## 2.4.1 — 2026-12-01
 
 - Added repository contributor instructions in [AGENTS.md](AGENTS.md) and a one-line [CLAUDE.md](CLAUDE.md) that directs readers to them.

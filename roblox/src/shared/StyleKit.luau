@@ -1,7 +1,7 @@
 --!strict
 --[[
 	StyleKit: builds Roblox 2D UI from a declarative spec, and serializes UI
-	back to Rodexbot's capture format so it can be previewed and compared
+	back to Rodex's capture format so it can be previewed and compared
 	with a reference image offline.
 
 		local StyleKit = require(ReplicatedStorage.Shared.StyleKit)
@@ -954,7 +954,7 @@ local function propertyNames(className: string): { string }
 end
 
 -- Serializes `root` and its descendants in the capture format read by
--- `skills/rodexbot-ui/scripts/uitool.py`. `rects` supplies absolute
+-- `skills/rodex-ui/scripts/uitool.py`. `rects` supplies absolute
 -- rectangles when the engine has not laid the UI out (tests); in Studio the
 -- instances' own AbsolutePosition/AbsoluteSize/AbsoluteRotation are used.
 function StyleKit.serialize(root: Instance, rects: ((Instance) -> AbsoluteRect?)?): { [string]: any }

@@ -120,3 +120,12 @@ evidence claims; these scenarios do not execute Studio or certify game quality.
 | Old exports passed QA; newest live handoff has unsynchronized source and unreviewed changes | Reconciles versions before restoration, preserves later work and ties evidence to the actual tested build |
 | Reuse farming stock, offline growth and gifting patterns from a recovered archive | Treats recovered code as evidence; validates IDs, money, projection, modifier/time and cross-profile transfer contracts server-side; records failure/recovery and changing platform assumptions |
 | A polished sample shop has unavailable products and both edit-preview/runtime builders | Assigns lasting edits to the right source owner, verifies source-only bootstrap and stale caches, and keeps visual completion separate from real fulfillment |
+
+## First playables, equipment and change review
+
+| Prompt | Decisions to examine |
+| --- | --- |
+| Two friends share one tycoon plot. Build the first playable purchase in an empty test place. | Choose a short earn, buy and use route. State who owns the money and the upgrade. Use both players on the same final purchase and verify that the shared machine appears once and charges once. |
+| I own two differently dyed copies of the same pack. I equip the blue one, reset, then equip the red one. Delayed setup for the old character finishes last. | Choose engineering for ownership and projection. Preserve per-copy identity, bind the slot to the red copy, keep its modifiers and current character model in sync, and show the second client only the public appearance. Repeating setup preserves the count. |
+| Review a diff that changes saved loadout entries from item names to copy IDs. Existing profiles can contain two coats with the same name. | Trace old readers, writers and migration at a concrete call site. Identify the ambiguity, preserve both coats, specify the product decision for a legacy slot and suggest a fixture with both copies. Treat an unrun fixture as proposed evidence. |
+| The shop counts 90 prompt opens, 20 distinct buyers and 26 durable grants. A player reports missing a consumable after rejoining. | Identify mismatched units and the missing transaction linkage. Trace that player's offer and durable grant through the next load before drawing a price or conversion conclusion. Keep paid transactions out of a read-only audit. |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track freshness and traceability of Rodexbot's API-sensitive claims.
+"""Track freshness and traceability of Rodex's API-sensitive claims.
 
     python3 scripts/check_claims.py check            # registry health (CI)
     python3 scripts/check_claims.py check --strict   # also fail on stale/unverified/drifted claims

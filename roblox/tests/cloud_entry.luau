@@ -6,8 +6,8 @@
 local HttpService = game:GetService("HttpService")
 local ServerStorage = game:GetService("ServerStorage")
 
-local folder = ServerStorage:WaitForChild("RodexbotTests", 30)
-assert(folder, "ServerStorage.RodexbotTests is missing; publish the place built from test.project.json")
+local folder = ServerStorage:WaitForChild("RodexTests", 30)
+assert(folder, "ServerStorage.RodexTests is missing; publish the place built from test.project.json")
 local Test = require(folder.Test)
 for _, child in folder:GetChildren() do
 	if child:IsA("ModuleScript") and child.Name:match("%.spec$") then

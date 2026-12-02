@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tools_dir="$RUNNER_TEMP/rodexbot-tools"
+          tools_dir="$RUNNER_TEMP/rodex-tools"
           mkdir -p "$tools_dir"
           while read -r digest binary url; do
             archive="$RUNNER_TEMP/$binary.zip"
@@ -46,7 +46,7 @@ jobs:
       - run: python3 scripts/qa.py doctor
       - run: python3 scripts/qa.py all --strict
       - run: lune run scripts/gen_stylekit_types --check
-      - run: python3 skills/rodexbot-ui/scripts/validate_toolkit.py --out ui-replication-results
+      - run: python3 skills/rodex-ui/scripts/validate_toolkit.py --out ui-replication-results
       - run: python3 benchmark/harness/run_benchmark.py validate --out validation-results
       - uses: actions/upload-artifact@v4
         if: always()

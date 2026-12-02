@@ -182,8 +182,8 @@ Status **T** means full text inspected, including embedded source where present;
 
 ## Resulting production guides
 
-- [Actions and game feel](../../../skills/rodexbot-engineering/references/production/actions-and-game-feel.md): contract inputs, implementation order, individuality, contextual movement, prediction/input, critique and handoff.
-- [Animation, VFX and cinematics](../../../skills/rodexbot-art/references/production/animation-vfx-and-cinematics.md): pose/contact authoring, maintainable playback, layered effect assembly, audio/lifecycle, cinematic return, title fitting and inspection.
+- [Actions and game feel](../../../skills/rodex-engineering/references/production/actions-and-game-feel.md): contract inputs, implementation order, individuality, contextual movement, prediction/input, critique and handoff.
+- [Animation, VFX and cinematics](../../../skills/rodex-art/references/production/animation-vfx-and-cinematics.md): pose/contact authoring, maintainable playback, layered effect assembly, audio/lifecycle, cinematic return, title fitting and inspection.
 
 The transferable production sequence is to establish a measurable action contract, author readable support/contact, assemble distinct silhouettes on its timeline, inspect the real view, refine the observed failure, and hand off exactly what was checked and what remains open. It carries no guarantee of player reception, revenue, retention, balance or private creative intent.
 

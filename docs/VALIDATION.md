@@ -1,6 +1,6 @@
 # Validation guide
 
-How to reproduce every result Rodexbot claims, and what each result does and
+How to reproduce every result Rodex claims, and what each result does and
 does not prove. Run every command from the repository root.
 
 ## Evidence map
@@ -12,14 +12,14 @@ does not prove. Run every command from the repository root.
 | Do the repository tools work? | `python3 -m unittest discover -s tests` | – | Validator, benchmark runner, statistics, blinding, claims checker and Open Cloud client (offline) | Live agent or cloud behavior |
 | Is the Luau clean? | `python3 scripts/qa.py fmt`, then repeat with `lint` and `types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
 | Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | Behavior specs (including StyleKit) in a simulated DataModel | Engine timing, physics, replication |
-| Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | 27 seeded defects are each detected | Defects outside that list |
+| Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | Every listed defect is detected | Defects outside that list |
 | Is placement correct? | `python3 scripts/qa.py build` | – | Rojo builds; scripts sit in valid containers | Gameplay |
 | Does the engine agree with the simulation? | `python3 scripts/qa.py cloud` | `roblox/tests/engine/` | Engine specs pass in a real Roblox server | Clients, devices. **Not run yet: needs credentials** |
 | Do the benchmark checks discriminate? | `python3 benchmark/harness/run_benchmark.py validate` | `benchmark/results/validation/` | Reference solutions score 1.0; flawed and unchanged code score lower | Anything about agents |
 | Does the comparison pipeline detect effects? | fixture runs (below) | `benchmark/results/harness-validation/` | A known difference is detected; no difference gives p = 1 | Anything about agents |
-| Does Rodexbot improve an agent? | `run_benchmark.py run --agent codex\|claude` | your results directory | Paired, randomized comparison with uncertainty | **Not run yet** |
+| Does Rodex improve an agent? | `run_benchmark.py run --agent codex\|claude` | your results directory | Paired, randomized comparison with uncertainty | **Not run yet** |
 | Do requests load the right skills? | `benchmark/harness/routing.py proxy` / `live` | `benchmark/results/routing/` | Proxy: lexical regression signal. Live: model choice from the skill catalog | Proxy is not model routing. **Live not run yet** |
-| Does the UI toolkit reproduce captured UIs? | `python3 skills/rodexbot-ui/scripts/validate_toolkit.py` | `benchmark/results/ui-replication/` | Captured layouts rebuild within 1 px (in-sample); shop screenshots match on scored pixels (median delta E ≤ 2.5) | Studio rendering, real fonts, uploads, new references, agent skill |
+| Does the UI toolkit reproduce captured UIs? | `python3 skills/rodex-ui/scripts/validate_toolkit.py` | `benchmark/results/ui-replication/` | Captured layouts rebuild within 1 px (in-sample); shop screenshots match on scored pixels (median delta E ≤ 2.5) | Studio rendering, real fonts, uploads, new references, agent skill |
 | Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct |
 
 ## Reproduce CI locally
@@ -45,7 +45,7 @@ python3 scripts/check_claims.py scan --max 51
 python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
 python3 scripts/qa.py all --strict
 lune run scripts/gen_stylekit_types --check
-python3 skills/rodexbot-ui/scripts/validate_toolkit.py --out ui-replication-results
+python3 skills/rodex-ui/scripts/validate_toolkit.py --out ui-replication-results
 python3 benchmark/harness/run_benchmark.py validate --out validation-results
 ```
 
@@ -75,7 +75,7 @@ python3 benchmark/harness/run_benchmark.py run --agent fixture-split --trials 2 
 python3 benchmark/harness/run_benchmark.py report --results /tmp/split
 ```
 
-### Compare an agent with and without Rodexbot
+### Compare an agent with and without Rodex
 
 ```sh
 export ANTHROPIC_API_KEY=...        # claude adapter (uses --bare, so only --plugin-dir differs)
@@ -109,7 +109,7 @@ python3 benchmark/harness/run_benchmark.py blind-prepare --results <dir> --out r
 python3 benchmark/harness/run_benchmark.py blind-merge --results <dir> --review review/
 ```
 
-Packets use random IDs and code with "Rodexbot" redacted. The key is written
+Packets use random IDs and code with "Rodex" redacted. The key is written
 to `<dir>/blinding-key.json`; do not share it with reviewers. Human scores are
 reported separately from machine scores, and as a combined score when present.
 
@@ -142,7 +142,7 @@ measurement, but it is not the harness's own loader.
 
 ## UI replication toolkit
 
-`python3 skills/rodexbot-ui/scripts/validate_toolkit.py` rebuilds the three
+`python3 skills/rodex-ui/scripts/validate_toolkit.py` rebuilds the three
 captured simulator UIs through StyleKit in the Lune harness and compares
 every GUI rectangle with Studio's recorded values. It also renders each
 capture against its screenshot and checks the worked example spec. Results go
@@ -150,7 +150,7 @@ to `benchmark/results/ui-replication/`. The layout rules were fitted to these
 captures. A separate [held-out comparison](../benchmark/results/ui-holdout/README.md)
 uses Studio measurements and screenshots from a new interface at two viewport sizes. Engine rendering, real fonts and Open Cloud
 uploads are not covered offline. See
-`skills/rodexbot-ui/references/replication/validation.md`.
+`skills/rodex-ui/references/replication/validation.md`.
 
 ## Platform facts
 

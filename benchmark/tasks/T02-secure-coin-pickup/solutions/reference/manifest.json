@@ -1,1 +1,1 @@
-{"description": "Reference CoinService using the Rodexbot RateLimiter.", "copy": {"src/shared/RateLimiter.luau": "roblox/src/shared/RateLimiter.luau"}}
+{"description": "Reference CoinService using the Rodex RateLimiter.", "copy": {"src/shared/RateLimiter.luau": "roblox/src/shared/RateLimiter.luau"}}

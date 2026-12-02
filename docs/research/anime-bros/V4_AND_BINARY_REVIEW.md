@@ -96,7 +96,7 @@ Binary decoding was informed by the serializer maintainers' [rbx-dom format spec
 
 ## Reusable instructions derived
 
-Use [build, inspect, refine](../../../skills/rodexbot/references/production/build-inspect-refine.md) for observable production and [reference adaptation](../../../skills/rodexbot/references/production/reference-adaptation.md) for selective preservation. The main [Roblox guide](../../../skills/rodexbot/references/production/game-development.md) applies their principles to other genres. Do not carry over this archive's roster names, plane, timings, fixture settings, place IDs or unchecked API assumptions.
+Use [build, inspect, refine](../../../skills/rodex/references/production/build-inspect-refine.md) for observable production and [reference adaptation](../../../skills/rodex/references/production/reference-adaptation.md) for selective preservation. The main [Roblox guide](../../../skills/rodex/references/production/game-development.md) applies their principles to other genres. Do not carry over this archive's roster names, plane, timings, fixture settings, place IDs or unchecked API assumptions.
 
 ## Plugin edition
 

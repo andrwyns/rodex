@@ -7,70 +7,70 @@
   "guides": [
     {
       "source_path": "projects/anime-bros/production-guides/ROBLOX_GAME_DEVELOPMENT.md",
-      "destination_path": "skills/rodexbot/references/production/game-development.md",
+      "destination_path": "skills/rodex/references/production/game-development.md",
       "source_bytes": 11093,
       "source_sha256": "7d62d5d1dee6a7c189ee44e7def982aa68d46b520d99efb70c6685d2e9f61165",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/design/CREATIVE_DIRECTION_AND_PLAYER_EXPERIENCE.md",
-      "destination_path": "skills/rodexbot-design/references/production/creative-direction.md",
+      "destination_path": "skills/rodex-design/references/production/creative-direction.md",
       "source_bytes": 5450,
       "source_sha256": "d40a0ae744675669b88acdee15aec2b053d4b4e212aa9ee02e28aee411c644c0",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/architecture/SYSTEMS_AND_OWNERSHIP.md",
-      "destination_path": "skills/rodexbot-engineering/references/production/systems-and-ownership.md",
+      "destination_path": "skills/rodex-engineering/references/production/systems-and-ownership.md",
       "source_bytes": 15369,
       "source_sha256": "f3a969bf4fb5afcb11a942e06a104539bbc3069826328375382bec331c22d635",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/gameplay/ACTIONS_AND_GAME_FEEL.md",
-      "destination_path": "skills/rodexbot-engineering/references/production/actions-and-game-feel.md",
+      "destination_path": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
       "source_bytes": 12892,
       "source_sha256": "1aa2cccca14f035f9b553f94f7e07404ae891db615bd924b93647dec61f1d0ca",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/art/WORLD_COMPOSITION_AND_ASSETS.md",
-      "destination_path": "skills/rodexbot-world/references/production/world-composition-and-assets.md",
+      "destination_path": "skills/rodex-world/references/production/world-composition-and-assets.md",
       "source_bytes": 10796,
       "source_sha256": "aad2c5a60244b094ae655c98bfc71dc7f66edd9298ec246290ef64f1c1c1194c",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/art/INTERFACE_AND_PRESENTATION.md",
-      "destination_path": "skills/rodexbot-ui/references/production/interface-and-presentation.md",
+      "destination_path": "skills/rodex-ui/references/production/interface-and-presentation.md",
       "source_bytes": 15271,
       "source_sha256": "d8cc730ae1f929b30d4e365e5177cf2e85bc377ccebf27d7e44802d882fe0a4a",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/art/ANIMATION_VFX_AND_CINEMATICS.md",
-      "destination_path": "skills/rodexbot-art/references/production/animation-vfx-and-cinematics.md",
+      "destination_path": "skills/rodex-art/references/production/animation-vfx-and-cinematics.md",
       "source_bytes": 15478,
       "source_sha256": "da60a2d7bd7d45b823901ecbaba82893c85e14f92f81f2a7381f6f8a46d7aefe",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/execution/BUILD_INSPECT_REFINE.md",
-      "destination_path": "skills/rodexbot/references/production/build-inspect-refine.md",
+      "destination_path": "skills/rodex/references/production/build-inspect-refine.md",
       "source_bytes": 7235,
       "source_sha256": "fed7ae424daf10b581222e532d9995d3e8f23a219491ce92bd151aede369c803",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/execution/REFERENCE_ADAPTATION.md",
-      "destination_path": "skills/rodexbot/references/production/reference-adaptation.md",
+      "destination_path": "skills/rodex/references/production/reference-adaptation.md",
       "source_bytes": 6178,
       "source_sha256": "72964ff78304d0874716233bc3e812f44d7e002ea1cf6a8241ed78a2bb0c57f9",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."
     },
     {
       "source_path": "projects/anime-bros/production-guides/quality/VALIDATION_AND_HANDOFF.md",
-      "destination_path": "skills/rodexbot-qa/references/production/validation-and-handoff.md",
+      "destination_path": "skills/rodex-qa/references/production/validation-and-handoff.md",
       "source_bytes": 12934,
       "source_sha256": "a478a929d479ef58f9ddd7208bb4d018acf6cd36b993615dfa7f4eeeb2f19b7f",
       "adaptation": "Plugin-relative links and optional archive context; entry index rewritten for installed roles."

@@ -6,14 +6,14 @@ be staged; an arbitrary loading cap must not omit requested decisions.
 
 | Primary role | Owns | Useful support |
 | --- | --- | --- |
-| `rodexbot` | Coordination and shared contracts | Relevant specialists only |
-| `rodexbot-research` | Current source/API/status evidence | Owner consumes the result |
-| `rodexbot-design` | Player loop, growth, metrics, economy, live operations | Engineering fulfillment, QA readiness |
-| `rodexbot-engineering` | Setup, modules, Luau, remotes, data, NPC behavior | Research, world IDs, UI contract, QA |
-| `rodexbot-world` | Spatial geometry, terrain, interiors, props | Engineering consumers, art, QA traversal |
-| `rodexbot-ui` | Interfaces, state, responsive layout, input | Engineering authority, art assets, QA devices |
-| `rodexbot-art` | Review, showcase, animation/audio/VFX/lighting | World/UI implement scoped findings; QA cost |
-| `rodexbot-qa` | Diagnosis, audit, profiling, tests, release evidence | Engineering fixes, research API/mode evidence |
+| `rodex` | Coordination and shared contracts | Relevant specialists only |
+| `rodex-research` | Current source/API/status evidence | Owner consumes the result |
+| `rodex-design` | Player loop, growth, metrics, economy, live operations | Engineering fulfillment, QA readiness |
+| `rodex-engineering` | Setup, modules, Luau, remotes, data, NPC behavior | Research, world IDs, UI contract, QA |
+| `rodex-world` | Spatial geometry, terrain, interiors, props | Engineering consumers, art, QA traversal |
+| `rodex-ui` | Interfaces, state, responsive layout, input | Engineering authority, art assets, QA devices |
+| `rodex-art` | Review, showcase, animation/audio/VFX/lighting | World/UI implement scoped findings; QA cost |
+| `rodex-qa` | Diagnosis, audit, profiling, tests, release evidence | Engineering fixes, research API/mode evidence |
 
 ## Mode precedence
 
@@ -37,4 +37,4 @@ telemetry and release evidence remain separate. Delegation requires harness
 support and task/project authorization with bounded scopes and inspected results.
 
 See [migration](skill-migration.md) for all 24 previous topics and
-[handoffs](../skills/rodexbot/references/role-handoff.md) for compositions.
+[handoffs](../skills/rodex/references/role-handoff.md) for compositions.

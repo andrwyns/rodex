@@ -36,7 +36,7 @@
 			"home_seed": ["auth.json", "config.toml"],
 			"treatment_setup": [
 				["codex", "plugin", "marketplace", "add", "{marketplace_root}"],
-				["codex", "plugin", "add", "rodexbot@personal"]
+				["codex", "plugin", "add", "{plugin_name}@personal"]
 			],
 			"prompt_via": "stdin",
 			"isolation_note": "Each run gets a fresh CODEX_HOME seeded only with the listed files from --codex-home-source, so earlier sessions and plugins cannot leak between runs."

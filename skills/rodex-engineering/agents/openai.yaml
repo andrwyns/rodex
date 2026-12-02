@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodex Engineering"
+  short_description: "Luau, multiplayer, data and NPC systems"
+  default_prompt: "Use $rodex-engineering for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

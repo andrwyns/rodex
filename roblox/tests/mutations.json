@@ -2,6 +2,13 @@
 	"description": "Deliberate defects that the unit specs must detect. Each mutant replaces one exact snippet; scripts/mutation_check.py fails if any mutant survives.",
 	"mutants": [
 		{
+			"file": "src/server/PackSlot.luau",
+			"filter": "PackSlot",
+			"name": "delayed equip projection accepts a retired character",
+			"find": "if player.Character ~= character then",
+			"replace": "if player.Character == nil then"
+		},
+		{
 			"file": "src/server/PlayerDataStore.luau",
 			"filter": "PlayerDataStore",
 			"name": "ignore another server's live lock",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One entry point for Rodexbot's Roblox QA checks.
+"""One entry point for Rodex's Roblox QA checks.
 
     python3 scripts/qa.py doctor        # tool versions vs. pins
     python3 scripts/qa.py all           # every local check below

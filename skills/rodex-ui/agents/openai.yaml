@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodex UI"
+  short_description: "Responsive Roblox interfaces and input"
+  default_prompt: "Use $rodex-ui for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

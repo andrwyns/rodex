@@ -1,5 +1,5 @@
 {
-	"name": "RodexbotReference",
+	"name": "RodexReference",
 	"tree": {
 		"$className": "DataModel",
 		"ReplicatedStorage": {

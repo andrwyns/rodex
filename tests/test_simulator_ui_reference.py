@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1] / "skills/rodexbot-ui/references/simulator-ui"
+ROOT = Path(__file__).resolve().parents[1] / "skills/rodex-ui/references/simulator-ui"
 
 
 class SimulatorReferenceTests(unittest.TestCase):

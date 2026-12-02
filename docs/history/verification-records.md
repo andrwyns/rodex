@@ -195,8 +195,8 @@ outside this repository's update.
 Scope: Rodexbot 2.1.0, inspected 2026-09-29 Pacific time / 2026-09-30 UTC.
 Only `YourRewardsUI!`, `YourTradeUI!` and `ScreenGui` under StarterGui in the
 connected UI test place were examined. See the
-[reference guide](../../skills/rodexbot-ui/references/simulator-ui/guide.md) and
-[capture metadata](../../skills/rodexbot-ui/references/simulator-ui/capture.json).
+[reference guide](../../skills/rodex-ui/references/simulator-ui/guide.md) and
+[capture metadata](../../skills/rodex-ui/references/simulator-ui/capture.json).
 
 ### Inspection evidence
 

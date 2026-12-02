@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Routing evaluation: do requests load the right Rodexbot skills?
+"""Routing evaluation: do requests load the right Rodex skills?
 
     # Deterministic lexical proxy (no model; runs anywhere). Compares description sets.
     python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
@@ -33,6 +33,9 @@ from pathlib import Path
 from typing import Dict, List
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from repo_metrics import frontmatter  # noqa: E402
+
 CASES = ROOT / "benchmark" / "routing" / "cases.json"
 OUT = ROOT / "benchmark" / "results" / "routing"
 STOP = set("a an and or the of to in for on with when use is it by as from into be are not this that its their your our we my".split())
@@ -46,7 +49,7 @@ def skills_at(ref: str) -> Dict[str, str]:
         for member in tar.getmembers():
             if member.name.endswith("/SKILL.md") and member.name.count("/") == 2:
                 text = tar.extractfile(member).read().decode("utf-8")
-                fields = dict(re.findall(r"^(name|description): (.*)$", text.split("---")[1], re.M))
+                fields = frontmatter(text)
                 catalog[fields["name"]] = fields["description"]
     return catalog
 
@@ -74,7 +77,8 @@ def bm25_rank(query: str, catalog: Dict[str, str], k1: float = 1.2, b: float = 0
 
 
 def judge(case: dict, loaded: List[str]) -> dict:
-    loaded_set = set(loaded)
+    # Compare role identities while keeping the original revision's names in reports.
+    loaded_set = {re.sub(r"^rodexbot(?=-|$)", "rodex", name) for name in loaded}
     if case["kind"] == "negative":
         return {"correct": not loaded_set, "primary_hit": None, "extra": len(loaded_set), "forbidden": bool(loaded_set)}
     hit = bool(loaded_set & set(case["primary"]))

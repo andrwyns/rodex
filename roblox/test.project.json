@@ -1,5 +1,5 @@
 {
-	"name": "RodexbotReferenceTests",
+	"name": "RodexReferenceTests",
 	"tree": {
 		"$className": "DataModel",
 		"ReplicatedStorage": {
@@ -13,7 +13,7 @@
 			}
 		},
 		"ServerStorage": {
-			"RodexbotTests": {
+			"RodexTests": {
 				"$path": "tests/engine",
 				"Test": {
 					"$path": "tests/harness/Test.luau"

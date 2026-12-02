@@ -1,6 +1,6 @@
 --!nocheck
 -- Helpers for hidden benchmark specs. The workspace under test comes from
--- the RODEXBOT_WORKSPACE environment variable (set by score.py).
+-- the RODEX_WORKSPACE environment variable (set by score.py).
 
 local process = require("@lune/process")
 local World = require("@harness/World")
@@ -8,8 +8,8 @@ local World = require("@harness/World")
 local Bench = {}
 
 function Bench.workspace(): string
-	local path = process.env.RODEXBOT_WORKSPACE
-	assert(path and #path > 0, "RODEXBOT_WORKSPACE is not set")
+	local path = process.env.RODEX_WORKSPACE or process.env.RODEXBOT_WORKSPACE
+	assert(path and #path > 0, "RODEX_WORKSPACE is not set")
 	return path
 end
 
