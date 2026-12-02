@@ -20,7 +20,7 @@ does not prove. Run every command from the repository root.
 | Does Rodex improve an agent? | `run_benchmark.py run --agent codex\|claude` | your results directory | Paired, randomized comparison with uncertainty | **Not run yet** |
 | Do requests load the right skills? | `benchmark/harness/routing.py proxy` / `live` | `benchmark/results/routing/` | Proxy: lexical regression signal. Live: model choice from the skill catalog | Proxy is not model routing. **Live not run yet** |
 | Does the UI toolkit reproduce captured UIs? | `python3 skills/rodex-ui/scripts/validate_toolkit.py` | `benchmark/results/ui-replication/` | Captured layouts rebuild within 1 px (in-sample); shop screenshots match on scored pixels (median delta E ≤ 2.5) | Studio rendering, real fonts, uploads, new references, agent skill |
-| Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct |
+| Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct, or that a beta has shipped. Compare dated release announcements manually |
 
 ## Reproduce CI locally
 

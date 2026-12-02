@@ -38,8 +38,7 @@ read before implementation.
 ## Production status reminders
 
 Use current documented InputAction/InputContext/Binding concepts where they fit.
-InputActionLabel had a non-publishable Studio-beta gate in the inspected
-September evidence; provide ordinary label/image fallback and recheck status.
+The Input Action Manager is released. InputActionLabel has a separate, non-publishable Studio beta. Use ordinary labels or images for shipping binding hints and recheck its rollout. [Input Action Manager](https://devforum.roblox.com/t/4965021) · [InputActionLabel](https://devforum.roblox.com/t/4779420)
 StyleQuery has a later full-release update; use supported themes/conditions
 without a rule changing the size that drives its own condition into oscillation.
 See [DevForum UI/status topics](../../../docs/research/devforum-review.md).

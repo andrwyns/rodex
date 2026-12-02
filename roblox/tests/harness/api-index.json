@@ -56,6 +56,7 @@
     "AdjustSpeed": [],
     "AdjustWeight": [],
     "GetDebugData": [],
+    "GetInternalDebugData": [],
     "GetMarkerReachedSignal": [],
     "GetParameter": [],
     "GetParameterDefaults": [],
@@ -636,10 +637,12 @@
    "functions": {
     "AddTag": [],
     "CreateCollection": [],
+    "GetAllCollections": [],
     "GetAllTags": [],
     "GetCollection": [
      "Deprecated"
     ],
+    "GetCollections": [],
     "GetInstanceAddedSignal": [],
     "GetInstanceRemovedSignal": [],
     "GetTagAddedSignal": [],
@@ -670,7 +673,8 @@
     "GetActionButtonEvent": [],
     "InputContextsChanged": [],
     "LocalToolEquipped": [],
-    "LocalToolUnequipped": []
+    "LocalToolUnequipped": [],
+    "OpenInputActionManagerSignal": []
    },
    "functions": {
     "BindAction": [],
@@ -816,6 +820,7 @@
     "PrivateServerId": [],
     "PrivateServerOwnerId": [],
     "RunService": [],
+    "ServerRegion": [],
     "VIPServerId": [
      "Hidden",
      "Deprecated"
@@ -921,6 +926,7 @@
    "events": {},
    "functions": {},
    "properties": {
+    "ExplorerIconContent": [],
     "IconTint": []
    },
    "service": false,
@@ -1221,6 +1227,7 @@
     "GetScreenResolution": [
      "Yields"
     ],
+    "GetUIScaleOptions": [],
     "GetUiMessage": [],
     "InspectPlayerFromHumanoidDescription": [],
     "InspectPlayerFromUserId": [],
@@ -1411,6 +1418,10 @@
      "Deprecated"
     ],
     "ApplyAvatarRules": [
+     "Yields",
+     "Deprecated"
+    ],
+    "ApplyAvatarRulesAsync": [
      "Yields"
     ],
     "ApplyDescription": [
@@ -1437,6 +1448,7 @@
     "GetAccessoryHandleScale": [],
     "GetAppliedDescription": [],
     "GetBodyPartR15": [],
+    "GetCanCollideOnDeath": [],
     "GetLimb": [],
     "GetMoveVelocity": [],
     "GetPlayingAnimationTracks": [
@@ -1459,6 +1471,9 @@
     ],
     "Move": [],
     "MoveTo": [],
+    "PlayAvatarEffectAsync": [
+     "Yields"
+    ],
     "PlayEmote": [
      "Yields",
      "Deprecated"
@@ -1536,6 +1551,9 @@
      "Deprecated"
     ],
     "UseJumpPower": [],
+    "UsesAvatarCollider": [
+     "Hidden"
+    ],
     "WalkSpeed": [],
     "WalkToPart": [],
     "WalkToPoint": [],
@@ -1731,6 +1749,7 @@
    },
    "properties": {
     "Enabled": [],
+    "InputSinkEnabled": [],
     "ResetOnSpawn": [],
     "TabKeyboardNavigation": [
      "Hidden"
@@ -1773,6 +1792,7 @@
     "FogStart": [],
     "GeographicLatitude": [],
     "GlobalShadows": [],
+    "LightAttenuationMode": [],
     "LightingStyle": [],
     "OutdoorAmbient": [],
     "Outlines": [
@@ -1783,7 +1803,9 @@
      "Deprecated"
     ],
     "ShadowSoftness": [],
-    "Technology": [],
+    "Technology": [
+     "Deprecated"
+    ],
     "TimeOfDay": []
    },
    "service": true,
@@ -1872,6 +1894,7 @@
    "events": {
     "ClientLuaDialogRequested": [],
     "ClientPurchaseSuccess": [],
+    "GamePassFreeTrialRedeemed": [],
     "NativePurchaseFinished": [],
     "NativePurchaseFinishedV2": [],
     "NativePurchaseFinishedWithLocalPlayer": [],
@@ -1921,6 +1944,9 @@
      "Yields"
     ],
     "GetDeveloperProductsAsync": [
+     "Yields"
+    ],
+    "GetPassOwnershipAsync": [
      "Yields"
     ],
     "GetProductInfo": [
@@ -2005,6 +2031,7 @@
     "PromptCollectiblesPurchase": [],
     "PromptGamePassPurchase": [],
     "PromptNativePurchase": [],
+    "PromptNativePurchaseWithContext": [],
     "PromptNativePurchaseWithLocalPlayer": [],
     "PromptNativePurchaseWithLocalPlayerWithPaymentSessionId": [],
     "PromptNativePurchaseWithPaymentSessionId": [],
@@ -2027,6 +2054,7 @@
     "RecommendTopProductsAsync": [
      "Yields"
     ],
+    "RedeemGamePassFreeTrial": [],
     "RefreshBulkPurchase": [],
     "ReportAssetSale": [],
     "ReportRobuxUpsellStarted": [],
@@ -2164,6 +2192,7 @@
     ]
    },
    "properties": {
+    "ExplorerIconContent": [],
     "LevelOfDetail": [],
     "ModelStreamingMode": [],
     "PrimaryPart": [],
@@ -2271,8 +2300,19 @@
    },
    "properties": {
     "Acceleration": [],
+    "AlphaErosion": [],
+    "BaseWarpStrength": [],
     "Brightness": [],
     "Color": [],
+    "DetailContent": [],
+    "DetailEnabled": [],
+    "DetailRotSpeed": [],
+    "DetailRotation": [],
+    "DetailScrollSpeedX": [],
+    "DetailScrollSpeedY": [],
+    "DetailSize": [],
+    "DetailSquash": [],
+    "DetailWarpStrength": [],
     "Drag": [],
     "EmissionDirection": [],
     "Enabled": [],
@@ -2311,6 +2351,14 @@
     "VelocitySpread": [
      "Deprecated"
     ],
+    "WarpContent": [],
+    "WarpEnabled": [],
+    "WarpRotSpeed": [],
+    "WarpRotation": [],
+    "WarpScrollSpeedX": [],
+    "WarpScrollSpeedY": [],
+    "WarpSize": [],
+    "WarpSquash": [],
     "WindAffectsDrag": [],
     "ZOffset": []
    },
@@ -2415,6 +2463,7 @@
     "CharacterRemoving": [],
     "Chatted": [],
     "CloudEditSelectionChanged": [],
+    "EmotesLoaded": [],
     "FriendStatusChanged": [],
     "Idled": [],
     "InstancePinned": [],
@@ -2435,7 +2484,6 @@
     "GetCanManageAsync": [
      "Yields"
     ],
-    "GetData": [],
     "GetFriendStatus": [],
     "GetFriendsInServerAsync": [
      "Yields"
@@ -2479,6 +2527,7 @@
     "GetUnder13": [],
     "HasAppearanceLoaded": [],
     "HasBlockedPlayer": [],
+    "HasSpawnEffectPlayed": [],
     "IsBestFriendsWith": [
      "Yields",
      "Deprecated"
@@ -2513,9 +2562,10 @@
      "Yields"
     ],
     "LoadCharacterBlocking": [
-     "Yields"
+     "Yields",
+     "Deprecated"
     ],
-    "LoadCharacterWithAvatarRules": [
+    "LoadCharacterWithAvatarRulesAsync": [
      "Yields"
     ],
     "LoadCharacterWithHumanoidDescription": [
@@ -2664,6 +2714,7 @@
     "DevEnableMouseLock": [],
     "DevTouchCameraMode": [],
     "DevTouchMovementMode": [],
+    "DeviceTrustLevel": [],
     "DisplayName": [],
     "FollowUserId": [],
     "FrustumStreaming": [],
@@ -2700,7 +2751,6 @@
     "SimulationRadius": [
      "Hidden"
     ],
-    "StepIdOffset": [],
     "Team": [],
     "TeamColor": [],
     "Teleported": [
@@ -3002,8 +3052,10 @@
    },
    "functions": {
     "BindToAnimation": [],
+    "BindToAnimationParallel": [],
     "BindToRenderStep": [],
     "BindToSimulation": [],
+    "BindToSimulationParallel": [],
     "GetControlAndVariantRolloutFlags": [],
     "GetCoreScriptVersion": [],
     "GetPhysicsStepId": [],
@@ -3020,6 +3072,7 @@
     "IsRunning": [],
     "IsServer": [],
     "IsStudio": [],
+    "IsTeamCreateViewer": [],
     "IsTeamTest": [],
     "Pause": [],
     "Reset": [
@@ -3204,9 +3257,7 @@
     "AssetRepresentation": [
      "Hidden"
     ],
-    "AudioContent": [
-     "Hidden"
-    ],
+    "AudioContent": [],
     "ChannelCount": [
      "Hidden"
     ],
@@ -3264,6 +3315,7 @@
   "SoundService": {
    "callbacks": {},
    "events": {
+    "AudioDeviceInputAdded": [],
     "AudioInstanceAdded": [],
     "DeviceListChanged": [],
     "OpenAttenuationCurveEditorSignal": [],
@@ -3273,11 +3325,14 @@
    },
    "functions": {
     "BeginRecording": [],
+    "DebugClearDetachedPlaybacks": [],
+    "EnableDetachedPlaybackMetadata": [],
     "EndRecording": [
      "Yields"
     ],
     "GetAudioApiByDefault": [],
     "GetAudioInstances": [],
+    "GetDetachedPlaybackData": [],
     "GetInputDevice": [],
     "GetInputDevices": [],
     "GetListener": [],
@@ -3285,6 +3340,7 @@
     "GetMixerTime": [],
     "GetOutputDevice": [],
     "GetOutputDevices": [],
+    "GetPeakLevel": [],
     "GetRecordingDevices": [
      "Yields"
     ],
@@ -3365,6 +3421,7 @@
    },
    "properties": {
     "ClipsDescendantsSupportsRotation": [],
+    "InteractionMode": [],
     "ProcessUserInput": [
      "Hidden"
     ],
@@ -3389,7 +3446,9 @@
    "callbacks": {},
    "events": {},
    "functions": {
-    "ClearDefaults": []
+    "ClearDefaults": [],
+    "GetLoadCharacterLayeredClothing": [],
+    "SetLoadCharacterLayeredClothing": []
    },
    "properties": {
     "AllowCustomAnimations": [
@@ -3426,12 +3485,11 @@
     "LoadCharacterLayeredClothing ": [],
     "LuaCharacterController": [],
     "NameDisplayDistance": [],
-    "PlaceAvatarRules": [
-     "Hidden"
-    ],
+    "PlaceAvatarRules": [],
     "PlayerModuleStatus": [
      "Hidden"
     ],
+    "UseImprovedCharacterEvents": [],
     "UserEmotesEnabled": []
    },
    "service": true,
@@ -3525,7 +3583,8 @@
      "Deprecated"
     ],
     "ReserveServerAsync": [
-     "Yields"
+     "Yields",
+     "Deprecated"
     ],
     "SetTeleportGui": [],
     "SetTeleportSetting": [],
@@ -3716,6 +3775,7 @@
    "events": {
     "BubbleDisplayed": [],
     "ChatActionReceived": [],
+    "CoreMessageReceived": [],
     "ExpChatFeatureValueChanged": [],
     "MessageReceived": [],
     "OnIncomingMessageEvent": [],
@@ -3740,6 +3800,7 @@
     "CanUsersWhisperAsync": [
      "Yields"
     ],
+    "ChatIsLoaded": [],
     "DisplayBubble": [],
     "GetChatGroupsAsync": [
      "Yields"
@@ -4229,6 +4290,7 @@
    },
    "functions": {
     "CreateVirtualInput": [],
+    "CreateVirtualInputForPluginGuiId": [],
     "GamepadSupports": [],
     "GetConnectedGamepads": [],
     "GetDeviceAcceleration": [],
@@ -4369,8 +4431,8 @@
     "GlobalWind": [],
     "Gravity": [],
     "IKControlConstraintSupport": [],
-    "ImprovedAnimationConstraint": [],
     "ImprovedPhysicsReplication": [],
+    "InputSinkEnabled": [],
     "InsertPoint": [],
     "InterpolationThrottling": [
      "Hidden",
@@ -4382,18 +4444,18 @@
     "MeshPartHeadsAndAccessories": [],
     "MeshStreamingAndImprovedLods": [],
     "ModelStreamingBehavior": [],
+    "NextGenerationPhysicsSolver": [],
     "NextGenerationReplication": [],
     "NextGenerationReplicationAlias": [],
+    "ParticlesUseDynamicWind": [],
     "PathfindingUseImprovedSearch": [],
     "PhysicsSteppingMethod": [],
     "PlayerCharacterDestroyBehavior": [],
     "PlayerScriptsUseInputActionSystem": [],
     "PlayerScriptsUseInputActionSystemAlias": [],
     "PredictiveStreamingMode": [],
-    "PrimalPhysicsSolver": [],
     "RejectCharacterDeletions": [],
     "RenderingCacheOptimizations": [],
-    "ReplicateInstanceDestroySetting": [],
     "ReplicationFrequency": [],
     "ReplicationThroughput": [],
     "Retargeting": [],
@@ -4412,7 +4474,6 @@
     "TouchesUseCollisionGroups": [],
     "UseFixedSimulation": [],
     "UseFixedSimulationAlias": [],
-    "UseInputSink": [],
     "UseNewLuauTypeSolver": [],
     "ValidateEnabledProximityPrompt": []
    },
@@ -4506,7 +4567,7 @@
    "superclass": "Model"
   }
  },
- "engine_version": "0.742.0.7421053",
- "generated": "2026-10-11",
- "source": "https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/roblox/API-Dump.json"
+ "engine_version": "0.749.0.7491426",
+ "generated": "2026-12-01",
+ "source": "Local Roblox Studio API dump"
 }

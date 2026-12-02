@@ -3,6 +3,8 @@
 Read before executing live Studio edits, capture, or playtests. A skill gives
 guidance; it does not install a connection or confer additional permissions.
 
+For a moving effect, use playtest video when still frames cannot show the issue. Discover the capture tool name and arguments on the connected bridge. When available, `save_place` saves the open place to its existing file or to a cloud place version. Publishing and audience access are separate operations. [Studio MCP tools](https://create.roblox.com/docs/studio/mcp)
+
 ## Preflight
 
 1. Discover tools exposed by the current harness. Read their actual schemas

@@ -2,8 +2,8 @@
 """Generate the compact Roblox API member index used by the Lune test harness.
 
 The harness uses it to reject misspelled members and to flag deprecated APIs.
-Source: the community-maintained client tracker's API dump, which mirrors the
-engine's own `--API` output. Regenerate after engine updates:
+Use Studio's -API export with --dump and --version to match a specific build.
+Without a local file, the generator downloads the client tracker's API dump:
 
     python3 scripts/gen_roblox_api_index.py
 """
@@ -40,7 +40,7 @@ MemoryStoreService
 """.split()
 
 
-def build(dump: dict, version: str) -> dict:
+def build(dump: dict, version: str, source: str = DEFAULT_URL) -> dict:
     classes = {entry["Name"]: entry for entry in dump["Classes"]}
     wanted = set()
     for name in CLASSES:
@@ -67,7 +67,7 @@ def build(dump: dict, version: str) -> dict:
             "properties": members["Property"],
         }
     return {
-        "source": DEFAULT_URL,
+        "source": source,
         "engine_version": version,
         "generated": date.today().isoformat(),
         "classes": index,
@@ -85,7 +85,8 @@ def main() -> int:
     else:
         dump = json.loads(urllib.request.urlopen(DEFAULT_URL, timeout=60).read())
         version = urllib.request.urlopen(VERSION_URL, timeout=60).read().decode().strip()
-    OUTPUT.write_text(json.dumps(build(dump, version), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    source = "Local Roblox Studio API dump" if args.dump else DEFAULT_URL
+    OUTPUT.write_text(json.dumps(build(dump, version, source), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT.relative_to(ROOT)}")
     return 0
 

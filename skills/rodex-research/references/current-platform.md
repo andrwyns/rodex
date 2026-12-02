@@ -1,11 +1,19 @@
 # Current Roblox knowledge map
 
-Reviewed 2026-09-29. Use this index to find the right evidence, then refresh
+Platform review, December 1, 2026. The [engine release notes](https://create.roblox.com/docs/release-notes/release-notes-749) cover version 749. The [weekly rollout](https://create.roblox.com/docs/updates/2026-11-30) distinguishes live fixes from pending changes. Use this index to find the right evidence, then refresh
 changing APIs, permissions, limits, policies and release status before applying
 them. The [official review](../../../docs/research/official-docs-review.md) covers
-49 primary documents across 17 areas; its
+the September baseline of 49 primary documents across 17 areas. Its
 [source ledger](../../../docs/research/official-source-index.json) records claims,
 context/limitations and check dates. It is a bounded review, not the entire platform.
+
+## December release checks
+
+- **Engine 749.** The December 1 notes list `ControlState` input replication and the fix for replicated `AnimationTrack.Ended` as pending. Before relying on either, check the current rollout and test the relevant client/server path. [Release 749](https://create.roblox.com/docs/release-notes/release-notes-749)
+- **UI production.** Upgraded gradients, shadows, individual corner radii and stroke scaling are released. For decorative effects, `ParticleEmitter2D` was announced as a Studio-only beta. Keep a publishable effect for live shops. [UI construction guide](../../rodex-ui/references/replication/roblox-ui-facts.md) · [Roblox announcement](https://devforum.roblox.com/t/4996850)
+- **Pass trials.** Roblox announced December 2 player availability for opted-in passes. A trial can satisfy a session access check. Verify purchased ownership on the server before granting a permanent reward. [Trial workflow](../../rodex-design/references/monetization/guide.md#pass-trials) · [Roblox rollout](https://devforum.roblox.com/t/4995943)
+- **Publishing.** A place version can exist before its intended audience can join. Verify access and content ratings for the target audience in Creator Dashboard under **Publish settings → Manage Audience**. [Release games](https://create.roblox.com/docs/production/publishing/publish-games-and-places#release-games)
+- **Studio QA.** Use Team Test collaborator logs for cross-client failures. For an animation or UI flicker, inspect the capture tools exposed by the current Studio bridge for playtest video support. [Testing modes](https://create.roblox.com/docs/studio/testing-modes) · [Studio MCP](https://create.roblox.com/docs/studio/mcp)
 
 ## Execution and lifecycle
 
@@ -43,7 +51,9 @@ retries/shutdown, stagger autosaves and reconcile unknown write outcomes.
 belong inside them. Atomic per-key transforms are not multi-key transactions.
 
 Receipts require durable idempotency and ownership-safe grant/history changes
-before acknowledgment. The checked API reference lists `BindReceiptHandler`,
+before acknowledgment. StandardRead and StandardWrite each default to 60 requests per minute per server plus 40 per player. Other request types have different rates. Read the remaining budget for the specific request type at runtime and account for separate experience-wide limits. [DataStore limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits)
+
+The checked API reference lists `BindReceiptHandler`,
 while the developer-product guide uses `ProcessReceipt`. Verify transaction
 type, available API, callback and decision enum in the target engine; never mix
 the contracts or migrate mechanically. `GetProductInfoAsync` is the current
@@ -122,11 +132,9 @@ requires a verified endpoint and permissions before it is promised.
 Check paid-random-item odds and per-player restrictions, including indirect paid
 currency and odds-changing boosts. Unknown eligibility remains unresolved.
 Experimental script capabilities do not replace application validation or
-harness permission. Roadmap dates are plans. Server Authority's implementation
-guide and older security wording differ; the July release announcement supplies
-newer status evidence, while actual installed-engine support still needs checking.
-InputActionLabel remains gated in the inspected September evidence; StyleQuery
-has a later full-release update. Use the latest dated evidence for each feature.
+harness permission. Roadmap dates are plans. Server Authority is released and opt-in. Verify the required Workspace properties and test shared simulation under latency. [Server Authority release](https://devforum.roblox.com/t/4727993)
+
+Roblox still describes InputActionLabel as a non-publishable Studio beta. Keep a shippable binding-hint fallback. StyleQuery is released. [InputActionLabel announcement](https://devforum.roblox.com/t/4779420) Use the latest dated evidence for each feature.
 [Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items),
 [capabilities](https://create.roblox.com/docs/scripting/capabilities),
 [DevForum status review](../../../docs/research/devforum-review.md).
