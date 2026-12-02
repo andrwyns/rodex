@@ -1,20 +1,20 @@
-# Rodexbot
+# Rodex
 
 A plugin for Codex and Claude Code that helps you plan, build, and improve Roblox games.
 
-Rodexbot gives the agent Roblox guidance, code examples, and practical
+Rodex gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 2.4.1 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
+**Version 3.0.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
 ## What can it help with?
 
-| Your task | How Rodexbot helps |
+| Your task | How Rodex helps |
 | --- | --- |
-| Plan a game | Define the main gameplay loop, first-time player experience, and a manageable first version. |
+| Plan a game | Choose a core loop and a [first playable with a concrete playtest](skills/rodex-design/references/game-design/first-playables.md). |
 | Build the world | Plan maps, rooms, paths, interiors, props, and environmental details. |
 | Create characters | Design enemy or companion behavior, movement, and interactions. |
 | Write gameplay scripts | Organize Luau code, handle multiplayer communication, and save player progress. |
@@ -25,10 +25,10 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodexbot --ref v2.4.1`,
-   then `codex plugin add rodexbot@rodexbot`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
-   In Claude Code, run `/plugin install rodexbot --marketplace andrwyns/rodexbot`
-   (or `/plugin marketplace add andrwyns/rodexbot`, then `/plugin install rodexbot@rodexbot`).
+1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodex --ref v3.0.0`,
+   then `codex plugin add rodex@rodex`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
+   In Claude Code, run `/plugin install rodex --marketplace andrwyns/rodex`
+   (or `/plugin marketplace add andrwyns/rodex`, then `/plugin install rodex@rodex`).
 2. **Open your Roblox project in Codex.** Give the agent access to the relevant project files or describe how your game is organized.
 3. **Describe what you need.** Include the goal, what already exists, and any problem you are seeing.
 
@@ -40,14 +40,14 @@ You can also name a skill directly when you want a specific workflow.
 
 | Role | What it helps with |
 | --- | --- |
-| [Rodexbot](skills/rodexbot/SKILL.md) | Pick the right workflow and coordinate larger tasks. |
-| [Research](skills/rodexbot-research/SKILL.md) | Check current Roblox documentation and developer techniques. |
-| [Design](skills/rodexbot-design/SKILL.md) | Plan gameplay, growth, purchases, metrics, and live updates. |
-| [Engineering](skills/rodexbot-engineering/SKILL.md) | Set up projects and build Luau, multiplayer, saves, and NPC systems. |
-| [World](skills/rodexbot-world/SKILL.md) | Build maps, rooms, terrain, paths, and props. |
-| [UI](skills/rodexbot-ui/SKILL.md) | Create clear menus, HUDs, inventories, and device controls. |
-| [Art](skills/rodexbot-art/SKILL.md) | Review scenes and improve lighting, animation, sound, and effects. |
-| [QA](skills/rodexbot-qa/SKILL.md) | Find bugs, measure performance, playtest, and prepare releases. |
+| [Rodex](skills/rodex/SKILL.md) | Pick the right workflow and coordinate larger tasks. |
+| [Research](skills/rodex-research/SKILL.md) | Check current Roblox documentation and developer techniques. |
+| [Design](skills/rodex-design/SKILL.md) | Plan gameplay, growth, purchases, metrics, and live updates. |
+| [Engineering](skills/rodex-engineering/SKILL.md) | Set up projects and build Luau, multiplayer, saves, and NPC systems. |
+| [World](skills/rodex-world/SKILL.md) | Build maps, rooms, terrain, paths, and props. |
+| [UI](skills/rodex-ui/SKILL.md) | Create clear menus, HUDs, inventories, and device controls. |
+| [Art](skills/rodex-art/SKILL.md) | Review scenes and improve lighting, animation, sound, and effects. |
+| [QA](skills/rodex-qa/SKILL.md) | Find bugs, measure performance, playtest, and prepare releases. |
 
 The previous 24 skills are organized into these roles. Their detailed topics
 remain available as references, loaded only when useful. See the
@@ -57,32 +57,32 @@ authorizes delegation. They also work with one agent.
 
 ## Tested building blocks
 
-Rodexbot ships complete Luau modules for the systems that are easiest to get
+Rodex ships complete Luau modules for the systems that are easiest to get
 wrong, in a [Rojo project](roblox/) you can copy from:
 
 - **Validated remotes** – argument checks, rate limits and safe error handling for every client request.
 - **Player data** – session-locked `UpdateAsync` saves that never overwrite real data after a failed load.
 - **Developer products** – purchases granted exactly once, even when Roblox delivers a receipt again.
+- **Equipment** – [select an owned cosmetic and restore it after respawn](skills/rodex-engineering/references/equipment.md), including when an old character callback arrives late.
 - **NPCs** – spawning, pathfinding, cancellation and cleanup.
 
 Each module has tests that run without Studio (`python3 scripts/qa.py test`),
 including data store outages, two servers editing the same player, server
-shutdown and malicious remote input. A check confirms the tests catch 27
-deliberately inserted bugs. The tests run in a simulation of Roblox, so a
+shutdown and malicious remote input. Mutation checks verify that the tests catch deliberately inserted bugs. The tests run in a simulation of Roblox, so a
 Studio or cloud run is still needed before calling something finished.
 
 ## Rebuilding a UI from screenshots
 
 Give the agent screenshots or mockups of a UI and it can rebuild them in
 Roblox, measured from the image rather than guessed. The
-[replication workflow](skills/rodexbot-ui/references/replication/workflow.md)
+[replication workflow](skills/rodex-ui/references/replication/workflow.md)
 covers it:
 
 - **Measure the reference.** Coordinate grids, pixel zooms, stroke
   thicknesses, gradient keypoints, palettes, and pixel-to-Scale conversion.
 - **Write a style guide.** Colours, outline sizes, corners, fonts and
   gradients become reusable tokens.
-- **Build natively.** [StyleKit](skills/rodexbot-ui/references/replication/stylekit.md)
+- **Build natively.** [StyleKit](skills/rodex-ui/references/replication/stylekit.md)
   turns a short spec into Frames, text, outlines, gradients, shine strips and
   layouts, in Studio or at runtime.
 - **Check it without Studio.** A preview is rendered and compared with the
@@ -97,12 +97,12 @@ size rebuilds within 1 pixel. On a separate interface, all 13 rectangles also
 matched Studio within 1 pixel at desktop and emulated phone sizes. The
 [held-out comparison](benchmark/results/ui-holdout/README.md) includes both captures
 and shows where the preview fonts differ. Details are in
-[validation](skills/rodexbot-ui/references/replication/validation.md).
+[validation](skills/rodex-ui/references/replication/validation.md).
 
-## Does Rodexbot make agents better?
+## Does Rodex make agents better?
 
 That is measured, not assumed. The [benchmark](benchmark/) gives an agent 12
-realistic Roblox tasks with and without Rodexbot. Hidden tests then score
+realistic Roblox tasks with and without Rodex. Hidden tests then score
 functionality, security, reliability, architecture, performance and
 maintainability. The tests have been checked to tell good solutions from flawed
 ones. **No live comparison has been run yet**, so there is no result to report.
@@ -134,7 +134,7 @@ assets, and intended game size.
 
 ## What to expect
 
-Rodexbot guides the agent toward practical answers:
+Rodex guides the agent toward practical answers:
 
 - A clear recommendation and explanation.
 - Code or a plan that fits your existing project.
@@ -153,7 +153,7 @@ edit, or test the requested work.
 
 A Studio connection is configured separately. See Roblox's
 [official Studio MCP guide](https://create.roblox.com/docs/studio/mcp).
-Rodexbot checks which tools are available before relying on them.
+Rodex checks which tools are available before relying on them.
 
 Runtime results require actual Studio testing. The agent should distinguish
 code inspection from tests it ran, and release preparation from publishing.
@@ -176,7 +176,7 @@ describe the manual reviews made for this guidance.
 
 ## Research library
 
-The [simulator UI reference](skills/rodexbot-ui/references/simulator-ui/guide.md)
+The [simulator UI reference](skills/rodex-ui/references/simulator-ui/guide.md)
 documents three supplied Studio interfaces: rewards, trading, and an item shop.
 It includes five screenshots, exact properties for 609 instances, image asset
 mappings, and the trade animation timings. Use it to match the examples or
@@ -199,12 +199,12 @@ Some world-building, NPC, art-review, and playtesting workflows were adapted fro
 <details>
 <summary><strong>For contributors: technical guides and validation</strong></summary>
 
-The [workflow router](skills/rodexbot/SKILL.md) explains skill selection.
+The [workflow router](skills/rodex/SKILL.md) explains skill selection.
 The [compatibility matrix](docs/skill-compatibility.md) describes skill boundaries,
-and the [production workflow](skills/rodexbot/references/production-workflow.md)
+and the [production workflow](skills/rodex/references/production-workflow.md)
 covers handoffs for larger builds.
 
-For version-sensitive Roblox APIs, limits, and policies, use `rodexbot-research` and
+For version-sensitive Roblox APIs, limits, and policies, use `rodex-research` and
 verify the current official Creator Documentation. The [claims registry](docs/claims/claims.json)
 records which facts were checked, against which source, and when.
 

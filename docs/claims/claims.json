@@ -1,5 +1,5 @@
 {
-	"description": "API-, limit- and policy-sensitive statements made by Rodexbot, each tied to an official source. `last_verified` is the date a maintainer last confirmed the claim against its source; it is never set automatically. `scripts/check_claims.py` reports stale, unverified and drifted claims.",
+	"description": "API-, limit- and policy-sensitive statements made by Rodex, each tied to an official source. `last_verified` is the date a maintainer last confirmed the claim against its source; it is never set automatically. `scripts/check_claims.py` reports stale, unverified and drifted claims.",
 	"review_interval_days": 180,
 	"claims": [
 		{
@@ -8,7 +8,7 @@
 			"claim": "UpdateAsync transform callbacks cannot yield, can be called again when another server writes the key between read and write, and returning nil cancels the write.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "`UpdateAsync` callbacks cannot yield and may rerun"
 				},
 				{
@@ -43,7 +43,7 @@
 			"claim": "Roblox's player-data guidance prevents stale overwrites by writing a session lock atomically inside the UpdateAsync call that reads the key.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-engineering/references/datastore/guide.md",
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
 					"anchor": "`UpdateAsync` supports atomic transforms, but does not alone establish"
 				},
 				{
@@ -135,7 +135,7 @@
 			"claim": "MarketplaceService:BindReceiptHandler is a documented newer alternative to ProcessReceipt; a matching bound handler takes precedence and unmatched receipts fall through to ProcessReceipt.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "The checked API reference lists `BindReceiptHandler`"
 				},
 				{
@@ -221,7 +221,7 @@
 					"anchor": "PurchaseId already recorded and saved -> PurchaseGranted"
 				},
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Receipts require durable idempotency"
 				}
 			],
@@ -242,7 +242,7 @@
 			"claim": "PromptProductPurchaseFinished does not prove a purchase and must not be used to grant developer products.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-design/SKILL.md",
+					"file": "skills/rodex-design/SKILL.md",
 					"anchor": "purchase prompts or client completion events alone never establish entitlement"
 				}
 			],
@@ -263,7 +263,7 @@
 			"claim": "MarketplaceService:GetProductInfo is deprecated and superseded by GetProductInfoAsync.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "`GetProductInfoAsync` is the current replacement for deprecated `GetProductInfo`"
 				}
 			],
@@ -310,7 +310,7 @@
 			"claim": "UnreliableRemoteEvents guarantee neither delivery nor order, so they suit only disposable data.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-engineering/references/engineer/references/engineering-reference.md",
+					"file": "skills/rodex-engineering/references/engineer/references/engineering-reference.md",
 					"anchor": "Use UnreliableRemoteEvent only for disposable high-frequency effects"
 				}
 			],
@@ -331,7 +331,7 @@
 			"claim": "RemoteFunction:InvokeClient yields forever if the client never returns, so servers should not depend on it.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "an unresponsive client can stall it indefinitely"
 				}
 			],
@@ -415,7 +415,7 @@
 			"claim": "Ordinary Scripts do not run in ServerStorage; server-only ModuleScripts can live there.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Ordinary Scripts do not execute in ServerStorage"
 				}
 			],
@@ -436,7 +436,7 @@
 			"claim": "Signal behavior (deferred vs immediate) changes handler timing; disconnecting and destroying affect queued handlers differently.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Inspect solver/mode, deferred event timing, yielding and cleanup ownership."
 				}
 			],
@@ -457,7 +457,7 @@
 			"claim": "Client-owned physics and Touched can be manipulated by that client; server ownership changes cost and control.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "client-owned physics are client influence surfaces too"
 				}
 			],
@@ -478,7 +478,7 @@
 			"claim": "Pathfinding needs handling of ComputeAsync errors, unsuccessful status and blocked waypoints ahead of the agent.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Path computation needs current target/generation, bounded failure/repath"
 				}
 			],
@@ -499,7 +499,7 @@
 			"claim": "Streaming changes client instance availability; Atomic and Persistent have different contracts.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Atomic/Persistent modes have different guarantees"
 				}
 			],
@@ -520,7 +520,7 @@
 			"claim": "Actors and serial/parallel phases constrain access; member thread-safety metadata matters.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Use Actors/parallel phases only after profiling"
 				}
 			],
@@ -541,7 +541,7 @@
 			"claim": "PreferredInput represents the active input preference; TouchEnabled alone does not decide UI mode.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Use `PreferredInput` and action contexts for dynamic hardware, not TouchEnabled"
 				}
 			],
@@ -562,7 +562,7 @@
 			"claim": "ScreenGui.ScreenInsets controls safe areas; CoreUISafeInsets reserves device and core UI areas.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Use core/device safe insets for foreground controls"
 				}
 			],
@@ -583,7 +583,7 @@
 			"claim": "TextChatService filters its own chat pipeline; other player-authored text needs its own filtering path.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "arbitrary player-authored UI text"
 				}
 			],
@@ -604,7 +604,7 @@
 			"claim": "CreateVirtualInput can return nil and cannot control reserved core UI.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "CreateVirtualInput may return nil and cannot cover"
 				}
 			],
@@ -625,7 +625,7 @@
 			"claim": "Paid random items require odds disclosure, including indirect paid currency and luck modifiers; PolicyService restrictions differ by player.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Check paid-random-item odds and per-player restrictions"
 				}
 			],
@@ -646,7 +646,7 @@
 			"claim": "Server Authority documentation and older security wording differ; the newest dated evidence decides status.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Server Authority's implementation guide and older security wording differ"
 				}
 			],
@@ -667,7 +667,7 @@
 			"claim": "Script capability sandboxing is experimental/beta and does not replace server validation.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Experimental script capabilities do not replace application validation"
 				}
 			],
@@ -688,7 +688,7 @@
 			"claim": "Open Cloud API keys act within owner permissions and configured scopes; credentials need protected storage.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-research/references/current-platform.md",
+					"file": "skills/rodex-research/references/current-platform.md",
 					"anchor": "Open Cloud endpoints have specific auth, scopes and targets."
 				}
 			],
@@ -709,7 +709,7 @@
 			"claim": "UIStroke ScaledSize thickness is a fraction of the parent's smaller side, or of font size on text.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "Thickness is relative to minimum parent width or height. If stroke is on text, thickness is relative to font size."
 				}
 			],
@@ -730,11 +730,11 @@
 			"claim": "Sibling UIStrokes render by ZIndex, lower behind; equal ZIndex order is undefined; some UIStroke properties may need the Improved UIStrokes beta.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "Sibling strokes layer by ZIndex, lower behind"
 				},
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "says \"Some properties may require enabling the Improved UIStrokes beta\""
 				}
 			],
@@ -760,7 +760,7 @@
 			"claim": "ColorSequence allows at most 20 keypoints; UIGradient guidance is at most 6 colour stops.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "The docs advise no more than 6 colour stops"
 				}
 			],
@@ -786,7 +786,7 @@
 			"claim": "UIGradient Type, Scale and TileMode require the Upgraded UIGradients beta.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "need the \"Upgraded UIGradients\" Studio beta"
 				}
 			],
@@ -807,7 +807,7 @@
 			"claim": "CanvasGroup flattens descendants only when the LayerCollector uses ZIndexBehavior.Sibling.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "CanvasGroup only flattens under `ZIndexBehavior.Sibling`"
 				}
 			],
@@ -828,7 +828,7 @@
 			"claim": "ClipsDescendants does not clip to rotated containers or UICorner rounding; CanvasGroup is the workaround.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "Clipping by a rotated container or by UICorner is not supported"
 				}
 			],
@@ -849,11 +849,11 @@
 			"claim": "Transparent pixels are set to black on upload, so UI images need alpha bleeding or blending.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "transparent pixels are set to black when uploading"
 				},
 				{
-					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"file": "skills/rodex-ui/references/replication/image-pieces.md",
 					"anchor": "Roblox documents that transparent pixels become black on upload"
 				}
 			],
@@ -874,7 +874,7 @@
 			"claim": "UI images usually need at most 512x512; minor images under 256x256.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "UI images rarely need more than 512×512"
 				}
 			],
@@ -895,19 +895,19 @@
 			"claim": "Open Cloud creates image assets with POST /assets/v1/assets (multipart request + fileContent), returning an operation whose response carries assetId; images must be under 8000x8000 and 20 MB per call.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"file": "skills/rodex-ui/references/replication/image-pieces.md",
 					"anchor": "Calls `POST https://apis.roblox.com/assets/v1/assets` (beta)"
 				},
 				{
-					"file": "skills/rodexbot-ui/scripts/uikit/assets.py",
+					"file": "skills/rodex-ui/scripts/uikit/assets.py",
 					"anchor": "multipart: request (JSON) + fileContent"
 				},
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "Open Cloud image uploads must be under 8000×8000 and 20 MB per call"
 				},
 				{
-					"file": "skills/rodexbot-ui/references/replication/image-pieces.md",
+					"file": "skills/rodex-ui/references/replication/image-pieces.md",
 					"anchor": "Open Cloud returns an `assetId` for a Decal upload"
 				}
 			],
@@ -938,7 +938,7 @@
 			"claim": "Asset moderation generally completes within a few hours; queued assets are not visible.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "Moderation \"generally happens within a few hours\""
 				}
 			],
@@ -959,7 +959,7 @@
 			"claim": "Gotham font enums were removed and map to Montserrat.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "now map to Montserrat"
 				}
 			],
@@ -980,7 +980,7 @@
 			"claim": "TextScaled scales up to font size 100 without constraints.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "TextScaled scales text up to size 100"
 				}
 			],
@@ -1001,11 +1001,11 @@
 			"claim": "The built-in Studio MCP server provides screen_capture of the viewport and upload_image from HTTP URLs, alongside execute_luau.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "`screen_capture` (the Studio viewport"
 				},
 				{
-					"file": "skills/rodexbot-ui/references/replication/workflow.md",
+					"file": "skills/rodex-ui/references/replication/workflow.md",
 					"anchor": "`screen_capture`, `inspect_instance` and `upload_image`"
 				}
 			],
@@ -1031,7 +1031,7 @@
 			"claim": "ScreenGui.ScreenInsets defaults to CoreUISafeInsets, the mode recommended for interactive or important UI.",
 			"locations": [
 				{
-					"file": "skills/rodexbot-ui/references/replication/roblox-ui-facts.md",
+					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "`ScreenInsets.CoreUISafeInsets` is the default and is recommended for"
 				}
 			],

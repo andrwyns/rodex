@@ -1,11 +1,11 @@
-# Working on Rodexbot
+# Working on Rodex
 
-Rodexbot is a Roblox development plugin for Codex and Claude Code. Both load the same skills from `skills/`. Edit the repository checkout so changes reach both installations.
+Rodex is a Roblox development plugin for Codex and Claude Code. Both load the same skills from `skills/`. Edit the repository checkout so changes reach both installations.
 
 ## Where to make changes
 
-- For skill guidance, use the [role routing table](skills/rodexbot/SKILL.md) to find the role that owns the topic. Keep the workflow in its `SKILL.md` and put detailed examples in its `references/` directory. Update the routing table when a role's scope changes.
-- For Luau reference modules, edit `roblox/src/` and place behavior tests in `roblox/tests/unit/`. The UI toolkit lives in `skills/rodexbot-ui/scripts/`, with Python tests in `tests/`.
+- For skill guidance, use the [role routing table](skills/rodex/SKILL.md) to find the role that owns the topic. Keep the workflow in its `SKILL.md` and put detailed examples in its `references/` directory. Update the routing table when a role's scope changes.
+- For Luau reference modules, edit `roblox/src/` and place behavior tests in `roblox/tests/unit/`. The UI toolkit lives in `skills/rodex-ui/scripts/`, with Python tests in `tests/`.
 - For package metadata, keep the shared name and version aligned in `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json`. Keep installation instructions in [SETUP.md](SETUP.md).
 - For a changing Roblox API, limit or policy, check the official Creator Documentation before updating guidance. Record the source and verification date for tracked claims in `docs/claims/claims.json`.
 

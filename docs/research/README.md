@@ -16,13 +16,13 @@ The [roblox-game-skill review snapshot](https://github.com/brockmartin/roblox-ga
 
 ## Quick navigation
 
-- [Current platform map](../../skills/rodexbot-research/references/current-platform.md):
+- [Current platform map](../../skills/rodex-research/references/current-platform.md):
   execution, trust, data/receipts, NPCs/streaming, UI/input/chat, animation/audio,
   assets/lighting, tests/cloud/publishing, telemetry and feature status.
-- [Community technique decisions](../../skills/rodexbot-engineering/references/community-techniques.md):
+- [Community technique decisions](../../skills/rodex-engineering/references/community-techniques.md):
   ECS, session wrappers, remote dispatch, unreliable snapshots, server authority,
   streaming, native code and parallel execution.
-- [UI implementation recipes](../../skills/rodexbot-ui/references/interface-patterns.md):
+- [UI implementation recipes](../../skills/rodex-ui/references/interface-patterns.md):
   HUD hierarchy, inventory model/virtualization, modal focus/Back, server action
   state, localization and accessibility.
 

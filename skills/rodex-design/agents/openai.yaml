@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodex Design"
+  short_description: "Gameplay, growth, economy and live operations"
+  default_prompt: "Use $rodex-design for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

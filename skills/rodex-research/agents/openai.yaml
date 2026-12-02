@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodex Research"
+  short_description: "Current Roblox evidence and API research"
+  default_prompt: "Use $rodex-research for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

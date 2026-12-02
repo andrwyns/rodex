@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rodex World"
+  short_description: "Maps, rooms, terrain and traversal"
+  default_prompt: "Use $rodex-world for my Roblox task. Inspect the project and load only relevant topic references; state what was actually verified."

@@ -183,7 +183,7 @@ Preserve these gates in future handoffs:
 
 ## Portable outputs
 
-Use [world composition and assets](../../../skills/rodexbot-world/references/production/world-composition-and-assets.md) for scene decisions, source isolation, adaptation, critique, and art handoffs. Use [validation and handoff](../../../skills/rodexbot-qa/references/production/validation-and-handoff.md) for contracts, evidence selection, meaningful checks, fixture lifecycle, completion, and release status.
+Use [world composition and assets](../../../skills/rodex-world/references/production/world-composition-and-assets.md) for scene decisions, source isolation, adaptation, critique, and art handoffs. Use [validation and handoff](../../../skills/rodex-qa/references/production/validation-and-handoff.md) for contracts, evidence selection, meaningful checks, fixture lifecycle, completion, and release status.
 
 These guides generalize the observable execution methods. Fighter counts, stock rules, shrine motifs, roster names, camera distances, action timings, and numerical budgets remain labeled source examples rather than requirements for other Roblox genres.
 

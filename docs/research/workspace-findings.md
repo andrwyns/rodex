@@ -6,10 +6,10 @@ live-game, DataStore, marketplace, exploit or performance test. It supplements
 Rodexbot's existing platform, growth and UI references; it does not copy recovered
 game code or promote historic outcomes to current proof.
 
-Use the [engineering patterns](../../skills/rodexbot-engineering/references/workspace-patterns.md)
+Use the [engineering patterns](../../skills/rodex-engineering/references/workspace-patterns.md)
 only when persistent entities, timed production, modifiers, stock or transfers
-fit the requested project. Use existing [interface recipes](../../skills/rodexbot-ui/references/interface-patterns.md)
-for input/state/lifecycle and the [simulator capture](../../skills/rodexbot-ui/references/simulator-ui/guide.md)
+fit the requested project. Use existing [interface recipes](../../skills/rodex-ui/references/interface-patterns.md)
+for input/state/lifecycle and the [simulator capture](../../skills/rodex-ui/references/simulator-ui/guide.md)
 for the specific supplied rewards, trade and shop examples. Load only relevant
 sections rather than the entire workspace library.
 
@@ -171,7 +171,7 @@ guides: choose fitting identity, deliver authored detail, inspect the actual
 experience, and refine concrete mismatches. They transfer a method rather than a
 fixed style, private reasoning, asset license or quality guarantee.
 
-See [preview/bootstrap guidance](../../skills/rodexbot-ui/references/production/workspace-patterns.md)
+See [preview/bootstrap guidance](../../skills/rodex-ui/references/production/workspace-patterns.md)
 and the [production guide index](../production-guide.md) for the packaged instructions.
 
 ## Candidate independent forward tests

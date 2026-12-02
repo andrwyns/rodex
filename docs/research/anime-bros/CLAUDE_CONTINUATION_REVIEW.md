@@ -293,7 +293,7 @@ The eleven updated-script members map directly to: AnimPlayer, UI, UI.HUD, UI.Ki
 
 ## Guide extraction and completion boundary
 
-The resulting [systems guide](../../../skills/rodexbot-engineering/references/production/systems-and-ownership.md) turns observed boundaries, contracts, sequence/generation handling, and preservation steps into an operational workflow. The [interface/presentation guide](../../../skills/rodexbot-ui/references/production/interface-and-presentation.md) carries observed shared primitives, snapshots, preview states, input reservation, animation coverage, effect ownership, and critique into genre-adaptable production instructions.
+The resulting [systems guide](../../../skills/rodex-engineering/references/production/systems-and-ownership.md) turns observed boundaries, contracts, sequence/generation handling, and preservation steps into an operational workflow. The [interface/presentation guide](../../../skills/rodex-ui/references/production/interface-and-presentation.md) carries observed shared primitives, snapshots, preview states, input reservation, animation coverage, effect ownership, and critique into genre-adaptable production instructions.
 
 These recommendations deliberately do not prescribe Anime Bros constants, copyrighted character identities, exact asset IDs, a specific framework, or the custom playback system for every game. Existing root AGENTS.md, CODEX_CREATIVE_DIRECTION.md, CODEX_ART_DIRECTION.md, ANIME_BROS_LESSONS.md, and Rodexbot engineering/UI/art guidance informed the extraction. No market/discovery/economy transcript advice was needed for this assigned systems/presentation audit.
 

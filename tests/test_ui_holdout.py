@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "benchmark" / "results" / "ui-holdout"
 FIXTURE = ROOT / "benchmark" / "fixtures" / "ui-holdout" / "tide-station.spec.json"
-sys.path.insert(0, str(ROOT / "skills" / "rodexbot-ui" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "rodex-ui" / "scripts"))
 
 try:
     from PIL import Image

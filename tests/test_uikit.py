@@ -1,4 +1,4 @@
-"""Tests for the UI replication toolkit in skills/rodexbot-ui/scripts.
+"""Tests for the UI replication toolkit in skills/rodex-ui/scripts.
 
 Synthetic cases pin down rendering and measurement rules; the captured
 simulator UIs (with their screenshots) guard against regressions on real data.
@@ -11,19 +11,20 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "rodexbot-ui" / "scripts"
-REFERENCES = ROOT / "skills" / "rodexbot-ui" / "references" / "simulator-ui"
+SCRIPTS = ROOT / "skills" / "rodex-ui" / "scripts"
+REFERENCES = ROOT / "skills" / "rodex-ui" / "references" / "simulator-ui"
 sys.path.insert(0, str(SCRIPTS))
 
 try:
     import numpy as np
     from PIL import Image, ImageDraw
 
-    from uikit import analyze, assets, atlas, compare, paint, pieces, render, spec, tree
+    from uikit import analyze, assets, atlas, compare, fonts, paint, pieces, render, spec, tree
     import uitool
 
     MISSING = None
@@ -208,19 +209,30 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(layout["within_tolerance"], 1)
         self.assertAlmostEqual(layout["fraction"], 1 / 3, places=3)
 
+    def test_font_cache_upgrade_preserves_existing_settings(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, clear=True):
+            home = Path(directory)
+            with patch.object(Path, "home", return_value=home):
+                current = home / ".cache" / "rodex" / "fonts"
+                legacy = home / ".cache" / "rodexbot" / "fonts"
+                self.assertEqual(fonts.cache_dir(), current)
+                legacy.mkdir(parents=True)
+                self.assertEqual(fonts.cache_dir(), legacy)
+                os.environ["RODEXBOT_FONT_DIR"] = str(home / "custom")
+                self.assertEqual(fonts.cache_dir(), home / "custom")
+                os.environ["RODEX_FONT_DIR"] = str(home / "new")
+                self.assertEqual(fonts.cache_dir(), home / "new")
+
     def test_render_matches_shop_screenshot_where_scorable(self):
         capture = tree.load(REFERENCES / "shop.json")
         reference = Image.open(REFERENCES / "shop-other.jpg")
-        with tempfile.TemporaryDirectory() as empty:
-            os.environ["RODEXBOT_FONT_DIR"] = empty  # fallback fonts, as in CI
-            from uikit import fonts
+        with tempfile.TemporaryDirectory() as empty, patch.dict(os.environ, {"RODEX_FONT_DIR": empty}):
             fonts.resolve.cache_clear()
             fonts.load.cache_clear()
             canvas, unknown, _report = render.render_tree(capture, 1448 / 1058, size=reference.size)
             result = compare.compare(canvas, unknown, reference, render.visible_gui_nodes(capture), 1448 / 1058)
             fonts.resolve.cache_clear()
             fonts.load.cache_clear()
-        del os.environ["RODEXBOT_FONT_DIR"]
         self.assertGreater(result["scored"]["pixels"], 20000)
         self.assertLess(result["scored"]["delta_e_median"], 4.0)
 

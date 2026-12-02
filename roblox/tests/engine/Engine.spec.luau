@@ -45,7 +45,7 @@ describe("Engine: RateLimiter with os.clock", function()
 end)
 
 describe("Engine: DataStore assumptions used by the harness", function()
-	local store = DataStoreService:GetDataStore("RodexbotEngineTest")
+	local store = DataStoreService:GetDataStore("RodexEngineTest")
 	local key = "k_" .. HttpService:GenerateGUID(false)
 
 	it("cancels the write when the transform returns nil", function()

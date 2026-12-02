@@ -92,10 +92,10 @@ class ValidatePluginTests(unittest.TestCase):
     def test_router_follows_renamed_manifest(self):
         root = self.make_valid_root()
         old_router = root / "skills" / "roblox-dev-toolkit"
-        old_router.rename(root / "skills" / "rodexbot")
-        router = root / "skills" / "rodexbot" / "SKILL.md"
-        router.write_text(ROUTER.replace("roblox-dev-toolkit", "rodexbot"), encoding="utf-8")
-        manifest = dict(VALID_MANIFEST, name="rodexbot")
+        old_router.rename(root / "skills" / "rodex")
+        router = root / "skills" / "rodex" / "SKILL.md"
+        router.write_text(ROUTER.replace("roblox-dev-toolkit", "rodex"), encoding="utf-8")
+        manifest = dict(VALID_MANIFEST, name="rodex")
         (root / ".codex-plugin" / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
 
         self.assertEqual(validate_plugin(root), [])

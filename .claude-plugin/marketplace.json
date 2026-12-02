@@ -1,12 +1,12 @@
 {
-	"name": "rodexbot",
-	"description": "Rodexbot: Roblox development skills for Claude Code",
+	"name": "rodex",
+	"description": "Rodex: Roblox development skills for Claude Code",
 	"owner": {
 		"name": "andrewnguyen"
 	},
 	"plugins": [
 		{
-			"name": "rodexbot",
+			"name": "rodex",
 			"source": "./",
 			"description": "Roblox game development roles with tested Luau reference modules, executable QA checks and sourced platform guidance"
 		}

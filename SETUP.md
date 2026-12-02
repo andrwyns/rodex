@@ -1,9 +1,9 @@
-# Rodexbot Setup
+# Rodex Setup
 
-Rodexbot packages guidance skills. It does not install a Studio connection,
+Rodex packages guidance skills. It does not install a Studio connection,
 input bridge, or game scripts. For optional live work, follow the current
 [official Studio MCP guide](https://create.roblox.com/docs/studio/mcp) and the
-[capability contract](skills/rodexbot/references/studio-capabilities.md).
+[capability contract](skills/rodex/references/studio-capabilities.md).
 Use tools actually exposed by the harness; the new workflows also work as
 planning and code guidance when Studio tools are unavailable.
 
@@ -13,9 +13,9 @@ Use a Codex CLI with the `codex plugin` command. To install the tagged release
 from GitHub, run these commands in a terminal.
 
 ```sh
-codex plugin marketplace add andrwyns/rodexbot --ref v2.4.1
-codex plugin add rodexbot@rodexbot
-codex plugin list --marketplace rodexbot --json
+codex plugin marketplace add andrwyns/rodex --ref v3.0.0
+codex plugin add rodex@rodex
+codex plugin list --marketplace rodex --json
 ```
 
 If you already have a checkout, you can install that copy instead. Open a
@@ -24,29 +24,35 @@ the checkout at that path so Codex can use it for future installs.
 
 ```sh
 codex plugin marketplace add .
-codex plugin add rodexbot@rodexbot
-codex plugin list --marketplace rodexbot --json
+codex plugin add rodex@rodex
+codex plugin list --marketplace rodex --json
 ```
 
-In the output, look for `rodexbot@rodexbot`, version `2.4.1`, with both
+In the output, look for `rodex@rodex`, version `3.0.0`, with both
 `installed` and `enabled` set to `true`. Open a new Codex session in your
 Roblox project to use the skills.
 
-On macOS, this command lists the Rodexbot roles visible to a new CLI session.
-Expect eight names, including `rodexbot:rodexbot` and `rodexbot:rodexbot-qa`.
+On macOS, this command lists the Rodex roles visible to a new CLI session.
+Expect eight names, including `rodex:rodex` and `rodex:rodex-qa`.
 
 ```sh
-codex debug prompt-input | grep -oE 'rodexbot:rodexbot(-[a-z]+)?' | sort -u
+codex debug prompt-input | grep -oE 'rodex:rodex(-[a-z]+)?' | sort -u
 ```
 
-## Upgrading from Roblox Dev Toolkit or a personal marketplace
+## Upgrading from Rodexbot
 
-Disable the older plugin in Codex after switching so each skill loads once.
-If you manage Rodexbot through an existing personal marketplace, you can
-keep that marketplace and install with its own name (for example,
-`rodexbot@personal`). Its local source path must point to the Rodexbot
-checkout. For projects that name the original skills, the
-[migration table](docs/skill-migration.md) maps them to the current roles.
+Install `rodex@rodex` with the commands above. In a new session, verify that
+the eight Rodex roles appear, then disable the old `rodexbot` plugin in your
+harness. For a CLI installation from the former public marketplace, run
+`codex plugin remove rodexbot@rodexbot` after verifying Rodex. Update
+explicit skill references in project instructions and saved
+prompts: `rodexbot` becomes `rodex`, and each specialist keeps its suffix
+(for example, `rodexbot-ui` becomes `rodex-ui`).
+
+For a personal marketplace, set the entry name to `rodex` and point its local
+source path at the renamed package. Existing checkout directories may keep
+their names. The [migration table](docs/skill-migration.md) also covers the
+earlier Roblox Dev Toolkit skills.
 
 ## What this plugin does
 
@@ -62,12 +68,12 @@ The repository is also a Claude Code plugin and a single-plugin marketplace
 (`.claude-plugin/`). Both reuse the same `skills/` folder.
 
 ```text
-/plugin install rodexbot --marketplace andrwyns/rodexbot
+/plugin install rodex --marketplace andrwyns/rodex
 ```
 
-Or, in two steps: `/plugin marketplace add andrwyns/rodexbot`, then
-`/plugin install rodexbot@rodexbot`. To try a local checkout without
-installing, run `claude --plugin-dir /path/to/rodexbot`. Disable older copies
+Or, in two steps: `/plugin marketplace add andrwyns/rodex`, then
+`/plugin install rodex@rodex`. To try a local checkout without
+installing, run `claude --plugin-dir /path/to/rodex`. Disable older copies
 so the same skills are not loaded twice.
 
 ## Validate local changes
@@ -78,7 +84,7 @@ and representative devices for runtime verification.
 
 ## What to edit first
 
-- `skills/rodexbot/SKILL.md` for coordination and role routing.
+- `skills/rodex/SKILL.md` for coordination and role routing.
 - The relevant role's `SKILL.md` for topic selection and workflow.
 - Its `references/` folder for detailed guidance.
 - `docs/research/` for source coverage and freshness records.
