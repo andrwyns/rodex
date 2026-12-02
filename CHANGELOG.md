@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.1.1 — 2026-12-01
+
+- Added [touch and controller test steps and results](skills/rodex-ui/references/shop-card-effects.md#touch-and-controller-results) for the specimen card. Studio reported one activation per tap or Xbox A press, with the item halo and reveal verified in both directions.
+
 ## 3.1.0 — 2026-12-01
 
 - Added [Studio layout recipes](skills/rodex-ui/references/studio-layout-recipes.md) for edge HUDs, scrolling shops, rewards and trades, with measurements and a workflow for checking the rendered result.

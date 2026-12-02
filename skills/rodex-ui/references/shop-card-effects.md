@@ -39,9 +39,21 @@ Nine overlapping round Frames build up opacity toward the center. The faint oute
 
 1. In a local test place, put the ModuleScript at the path above. Put the [demo source](shop-card-demo.luau) in a LocalScript inside StarterPlayerScripts and press Play.
 2. Hover, hold, release outside the button, then click it. The specimen switches between Tide quartz and Ember quartz on activation. Press repeatedly to restart the reveal and check that the latest specimen stays visible.
-3. Navigate to the card with a controller, watch the focus ring and activate it. With touch, hold and release on the card, then drag off before releasing. Check the activation separately from the press feedback.
-4. Enable Reduce Motion in Roblox settings and repeat. The item and focus ring should update immediately while the visual stays at its original size. Destroy the demo ScreenGui during a reveal to check teardown.
+3. Select iPhone 17 Pro in Device Simulator. Tap the card, then hold and release on the card. On a separate attempt, drag off before releasing to check cancellation.
+4. Select Xbox One in Device Simulator and open Controller Emulator. On the Xbox diagram, press View to select the card. Check the focus ring before pressing A. Press A twice with a pause between presses so you can see both item colors.
+5. Enable Reduce Motion in Roblox settings and repeat. The item and focus ring should update immediately while the visual stays at its original size. Destroy the demo ScreenGui during a reveal to check teardown.
 
 The demo uses native UI shapes and local preview data. Run the [behavior tests](../../../roblox/tests/unit/ShopCardEffects.spec.luau) with `lune run roblox/tests/run -- --filter ShopCardEffects`. They exercise state transitions and tween endpoints in the simulated DataModel. Use Studio to judge the artwork, movement and actual input route.
 
-In a single-client Studio Play check on December 1, 2026, mouse hover reached 1.035 scale with 0.16 rim transparency. Holding the button reached 0.96 scale with an opaque rim. Release changed Tide quartz to Ember quartz and retinted the halo. Leaving restored scale 1 and a transparent rim. The hit target measured 224 × 206 throughout. On the return click, the gradient crossed from −1.2 to +1.2. The demo ScreenGui persists across respawns because its owner runs once in StarterPlayerScripts. Physical touch and controller input remain unverified.
+In a single-client Studio Play check on December 1, 2026, mouse hover reached 1.035 scale with 0.16 rim transparency. Holding the button reached 0.96 scale with an opaque rim. Release changed Tide quartz to Ember quartz and retinted the halo. Leaving restored scale 1 and a transparent rim. The hit target measured 224 × 206 throughout. On the return click, the gradient crossed from −1.2 to +1.2. The demo ScreenGui persists across respawns because its owner runs once in StarterPlayerScripts.
+
+### Touch and controller results
+
+| Studio input | Before activation | On release |
+| --- | --- | --- |
+| iPhone 17 Pro, landscape | Holding kept the current specimen and brought the card to 0.96 scale with an opaque rim. | Each of two releases fired one `Activated` event with `UserInputType.Touch`. The card returned to scale 1 and the rim faded out. |
+| Xbox One, Xbox Controller Emulator | View focused the card and lit the rim at 0.16 transparency and 1.035 scale. The specimen stayed Tide quartz. | Each of two A presses fired one `Activated` event with `Gamepad1` and `ButtonA`. Focus and its rim stayed on the card. |
+
+On both runs, the first activation changed all nine halo layers from mint (`#9DFCD7`) to amber (`#FFCF97`). The second restored mint. The reveal gradient traveled from −1.2 to +1.2 each time. These were single-client Studio runs. Physical hardware was outside the test.
+
+To check an integration, temporarily log `input.UserInputType.Name` and `input.KeyCode.Name` from the first argument of `button.Activated`. Count one event per completed tap or A press. A keyboard event carrying the `ButtonA` key code does not verify the gamepad route. [Roblox Controller Emulator](https://create.roblox.com/docs/studio/controller-emulator)
