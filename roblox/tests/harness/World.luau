@@ -289,6 +289,7 @@ function World:_installServices()
 			GetGlobalDataStore = function(_service)
 				return world.backend:dataStore(world, "__global")
 			end,
+			-- Fixed standard-store test budget. Live remaining capacity depends on request type and usage.
 			GetRequestBudgetForRequestType = function(_service, _requestType)
 				return 60 + 40 * #world.game:GetService("Players"):GetPlayers()
 			end,

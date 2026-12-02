@@ -29,7 +29,7 @@ knowledge library. Report what the source establishes and what remains unknown.
 3. If the checkout is absent, continue with current official Creator Hub,
    Roblox Creator Documentation source or Luau documentation online. A missing
    local root is a fallback condition, not a reason to stop useful research.
-4. Check API security, thread-safety, deprecation and availability. Record the
+4. For rollout questions, read the [engine release notes](https://create.roblox.com/docs/release-notes) and follow the dated staff announcement, including updates at the top of its first post. A member in the API dump can still be pending or Studio-only. Check API security, thread-safety, deprecation and availability. Record the
    URL and check date. Recheck changing limits, policies and beta claims live.
 5. Use DevForum discussions to discover techniques and tradeoffs. Confirm
    engine behavior with official sources; label community advice and inference.

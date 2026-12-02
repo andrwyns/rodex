@@ -3,7 +3,7 @@
 Each fact is labelled with its source:
 
 - **[docs]**: official Roblox documentation, read from the `Roblox/creator-docs`
-  source at commit `70a0110` (2026-10-17). The corresponding pages are under
+  source. The original October study used `70a0110`; the December 1 API and release-status review used `8d27040` and the linked Roblox staff releases. The corresponding API pages are under
   `create.roblox.com/docs`.
 - **[capture]**: derived from the Studio captures in `../simulator-ui`
   (Studio 0.741).
@@ -17,9 +17,7 @@ those before you depend on them.
 
 - [docs] Properties: ApplyStrokeMode, BorderOffset, BorderStrokePosition
   (Outer/Center/Inner), Color, Enabled, LineJoinMode (Round/Bevel/Miter),
-  StrokeSizingMode, Thickness, Transparency, ZIndex. The class description
-  says "Some properties may require enabling the Improved UIStrokes beta",
-  without saying which.
+  StrokeSizingMode, Thickness, Transparency, ZIndex. Scaling, border offsets and multiple strokes are released on all clients. [Roblox UIStroke release](https://devforum.roblox.com/t/3958036)
 - [docs] `StrokeSizingMode.ScaledSize`: "Thickness is relative to minimum
   parent width or height. If stroke is on text, thickness is relative to font
   size." FixedSize means pixels and is the default.
@@ -44,25 +42,21 @@ those before you depend on them.
   Offset or Rotation rather than Color or Transparency.
 - [docs] A UIGradient does not apply to descendants. It is not supported on
   ScrollingFrame or TextBox.
-- [docs] `Type` (Radial/Conical/Elliptical), `Scale` and `TileMode` need the
-  "Upgraded UIGradients" Studio beta. [community] They cannot be published
-  during the beta. Use Linear for anything that ships.
+- [docs] Radial, Conical and Elliptical gradients, Scale and TileMode are publishable. Use Radial for a circular halo and Elliptical for a glow that follows a rectangular card. Check the final effect in Studio when the offline renderer reports a fallback. [Roblox gradient release](https://devforum.roblox.com/t/4846594)
 - [capture] Multiplying the base colour by the gradient colour reproduces the
   screenshots. The docs only say "blend".
 
 ## Corners, shadows and clipping
 
 - [docs] UICorner Scale is relative to the shorter side; 0.5 or more makes a
-  pill. Per-corner radii need the "New UI Capabilities" beta. UICorner cannot
+  pill. Individual corner radii are released. [Roblox corner release](https://devforum.roblox.com/t/4636263)
+  UICorner cannot
   be applied to a ScrollingFrame.
 - [docs] Clipping by a rotated container or by UICorner is not supported. Use
   CanvasGroup for rounded or rotated clipping. CanvasGroup only flattens under
   `ZIndexBehavior.Sibling`, costs texture memory, and renders blank above the
   device's memory cap.
-- [docs] UIShadow: BlurRadius, Color, Offset, Spread, Transparency, a negative
-  ZIndex. It follows UICorner and Rotation, and cannot be textured. Parts of
-  it are behind the "Upgraded UIShadows" beta. [community] Shape shadows have
-  been publishable since mid-2026; text and inset shadows are still in beta.
+- [docs] UIShadow supports shape and text modes, inset and knockout shape shadows, and a child UIGradient. Shape shadows follow UICorner and rotation. Inset and Spread apply to shape mode. [UIShadow API](https://create.roblox.com/docs/reference/engine/classes/UIShadow) · [Roblox shadow release](https://devforum.roblox.com/t/4934553)
 
 ## Images
 
@@ -138,7 +132,7 @@ those before you depend on them.
   camera), `inspect_instance`, `search_game_tree`, `insert_asset`,
   `upload_image` (from HTTP URLs, returning a map from path to asset id),
   `store_image`, `start_stop_play`, `user_mouse_input` and
-  `user_keyboard_input`. Every call takes a `studio_id`.
+  `user_keyboard_input`. Discover sessions with `list_roblox_studios`, then pass the selected `studio_id` to tools that target a place.
 
 ## UI Styling (an alternative to StyleKit)
 

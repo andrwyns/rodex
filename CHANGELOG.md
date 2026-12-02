@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.2.0 — 2026-12-01
+
+- Refreshed the [Roblox platform map](skills/rodex-research/references/current-platform.md) against Creator Docs and engine release 749. Updated the test harness API index from Studio 749.
+- Corrected shipping guidance for gradients, shadows, corners and strokes, distinguished pass trials from permanent ownership, and clarified DataStore budget scopes.
+- Updated the claims registry with source passages for previously manual documentation checks. Release announcements remain separately identified where API descriptions lag the rollout.
+
 ## 3.1.1 — 2026-12-01
 
 - Added [touch and controller test steps and results](skills/rodex-ui/references/shop-card-effects.md#touch-and-controller-results) for the specimen card. Studio reported one activation per tap or Xbox A press, with the item halo and reveal verified in both directions.

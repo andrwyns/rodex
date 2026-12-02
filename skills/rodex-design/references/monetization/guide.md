@@ -16,6 +16,10 @@ Use this topic for revenue design.
 - Purchase flow clarity, item value, and pricing mix.
 - Receipt handling and data safety for purchased content.
 
+## Pass trials
+
+For a pass with free trials enabled, `UserOwnsGamePassAsync` can return true during a trial, and the purchase-finished event can report success when the trial begins. Use the access check for a temporary perk. For permanent inventory or currency, query `MarketplaceService:GetPassOwnershipAsync(player, passId)` on the server and require `Owned == true`. If the request fails, defer the grant. Recheck access when the perk is used because trial expiry has no event. [Roblox pass trials](https://create.roblox.com/docs/production/monetization/passes#free-trials)
+
 ## Workflow
 
 1. Decide whether the item should be repeatable, one-time, or recurring.

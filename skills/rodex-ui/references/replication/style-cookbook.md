@@ -146,8 +146,7 @@ and a white or grey texture.
 The captured shop uses no shadows. To add them:
 
 - `UIShadow` is a native shape shadow that follows UICorner and Rotation.
-  Community reports say its shape mode is publishable since mid-2026; its text
-  and inset modes are still in Studio beta.
+  Use text mode for a label, or enable Inset on a shape shadow for a recessed panel. A child UIGradient can tint the shadow. [Roblox release](https://devforum.roblox.com/t/4934553)
 - The fallback is StyleKit's `dropShadow` recipe: a darker copy behind the
   shape, offset by a few pixels.
 - Gloss comes from a white Inner stroke at about 0.5 transparency, plus the
