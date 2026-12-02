@@ -1,13 +1,15 @@
 ---
 name: rodex-ui
-description: Use when designing, building or fixing Roblox 2D interfaces, including HUDs, menus, inventories, shop screens, modals, responsive ScreenGui layouts, safe areas, touch, gamepad and keyboard navigation, supplied UI references.
+description: Use when designing, building or fixing Roblox 2D interfaces, including HUDs, menus, inventory and shop screens, modals, GUI layout in Studio, editable StarterGui hierarchies, responsive sizing, safe areas, touch, controller and keyboard navigation, or reproducing UI references.
 ---
 
 # Rodex UI
 
 Design for player decisions, genre identity and supported devices. Choose review,
-implementation or requested reference matching. Match supplied UI faithfully
-when requested; adapt another experience's patterns with original assets.
+implementation or requested reference matching. Build new GUI layouts by hand in Studio Edit
+using Explorer and Properties. Generate a layout with scripts only when the user
+explicitly requests it. Match supplied UI when requested and adapt another
+experience's patterns with original assets.
 
 ## References
 
@@ -17,8 +19,8 @@ when requested; adapt another experience's patterns with original assets.
 
 - [Replicate a reference UI](references/replication/workflow.md): use when the
   user supplies screenshots or mockups to rebuild. Measure them with
-  `scripts/uitool.py`, write a StyleKit spec, preview and compare it offline,
-  then build in Studio. Make image pieces only for textures and icons. Read
+  `scripts/uitool.py`, apply the measurements in Studio, and compare the rendered result.
+  A StyleKit spec can serve as an optional offline preview. Make image pieces only for textures and icons. Read
   [measurement](references/replication/measurement.md),
   [cookbook](references/replication/style-cookbook.md),
   [StyleKit](references/replication/stylekit.md),
@@ -30,7 +32,7 @@ when requested; adapt another experience's patterns with original assets.
 - [Supplied simulator UI: rewards, trade and item shop](references/simulator-ui/guide.md):
   use when asked to match/adapt these references; load the relevant screen's
   property record and catalog, including hidden states. Its style is not a default.
-- [UI foundations and tween example](references/ui/guide.md).
+- [Author a screen in Studio](references/ui/guide.md#author-a-screen-in-studio) covers the editable tree, templates and runtime bindings.
 - [HUD safe areas, projected markers, inventory and modal recipes](references/interface-patterns.md).
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
 - [Broader UI construction families](../../docs/research/workspace-findings.md#broader-ui-construction-findings):
@@ -43,7 +45,7 @@ when requested; adapt another experience's patterns with original assets.
 
 1. Inspect hierarchy, state/content owners, inputs, cameras and target devices.
    Name the player's next action and information priority. Review-only work
-   reports findings without changing UI, scripts or test state.
+   reports findings without changing UI, scripts or test state. Bind behavior to the authored controls in PlayerGui.
 2. Record reference source, observed state/date and confidence. A thumbnail
    or mockup is not live UI evidence; dated popularity does not reveal code.
    Preserve supplied duplicate-name nodes, typed properties and asset mappings.

@@ -37,6 +37,8 @@ Nine overlapping round Frames build up opacity toward the center. The faint oute
 
 ## Try the specimen card in Studio
 
+The scripted specimen is a standalone effects demo. For a shop screen, [author the card in Studio](ui/guide.md#author-a-screen-in-studio) and bind the existing button and visual frame as above.
+
 1. In a local test place, put the ModuleScript at the path above. Put the [demo source](shop-card-demo.luau) in a LocalScript inside StarterPlayerScripts and press Play.
 2. Hover, hold, release outside the button, then click it. The specimen switches between Tide quartz and Ember quartz on activation. Press repeatedly to restart the reveal and check that the latest specimen stays visible.
 3. Select iPhone 17 Pro in Device Simulator. Tap the card, then hold and release on the card. On a separate attempt, drag off before releasing to check cancellation.

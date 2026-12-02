@@ -14,7 +14,7 @@ project and requested outcome before assigning ownership.
 | --- | --- |
 | Current API, limit, policy, beta/deprecation or tool facts | `skills/rodex-research` |
 | Concept, loop, progression, pricing, metrics, live events | `skills/rodex-design` |
-| Setup, architecture, Luau, remotes, saves, inventory ownership, equipment, receipts, NPC and camera/input code | `skills/rodex-engineering` |
+| Explorer and Workspace organization, service placement, shared modules, setup, architecture, Luau, remotes, saves, inventory, equipment, receipts, NPC and camera/input code | `skills/rodex-engineering` |
 | Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodex-world` |
 | HUD, inventory screens, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodex-ui` |
 | Scene review, lighting, VFX, sound, animation, camera shake/framing | `skills/rodex-art` |
@@ -29,6 +29,9 @@ behavior and world for placement.
 
 1. Establish scope, project paths, acceptance and state ownership. Use one
    primary role; add another only for a concrete handoff or evidence need.
+   Follow the [Explorer organization workflow](../rodex-engineering/references/architecture/guide.md)
+   when adding or moving game content. For new GUIs, [author the visual tree by hand in Studio Edit](../rodex-ui/references/ui/guide.md#author-a-screen-in-studio).
+   Use scripted GUI construction only when the user explicitly requests it.
 2. Diagnose observed failures through QA before implementation or a rewrite.
    Read-only scene review belongs to art. Spatial geometry belongs to world;
    module structure and NPC decisions belong to engineering.

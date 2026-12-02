@@ -6,7 +6,7 @@ Rodex gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 3.2.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
+**Version 3.3.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
@@ -17,7 +17,8 @@ bugs, or prepare an update.
 | Plan a game | Choose a core loop and a [first playable with a concrete playtest](skills/rodex-design/references/game-design/first-playables.md). |
 | Build the world | Plan maps, rooms, paths, interiors, props, and environmental details. |
 | Create characters | Design enemy or companion behavior, movement, and interactions. |
-| Write gameplay scripts | Organize Luau code, handle multiplayer communication, and save player progress. |
+| Organize a Roblox project | Place shared modules, private server logic, templates, GUIs and live world objects using the [Explorer layout guide](skills/rodex-engineering/references/architecture/guide.md). |
+| Write gameplay scripts | Handle multiplayer communication and save player progress. |
 | Improve the experience | Develop a fitting visual identity and refine menus, lighting, sound, effects, animations, and camera feedback through actual player-view inspection. |
 | Find and fix problems | Investigate errors, slow performance, multiplayer issues, and broken gameplay. |
 | Test and prepare a release | Check player progression, mobile controls, multiplayer behavior, and launch readiness. |
@@ -25,7 +26,7 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodex --ref v3.2.0`,
+1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodex --ref v3.3.0`,
    then `codex plugin add rodex@rodex`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
    In Claude Code, run `/plugin install rodex --marketplace andrwyns/rodex`
    (or `/plugin marketplace add andrwyns/rodex`, then `/plugin install rodex@rodex`).
@@ -82,9 +83,7 @@ covers it:
   thicknesses, gradient keypoints, palettes, and pixel-to-Scale conversion.
 - **Write a style guide.** Colours, outline sizes, corners, fonts and
   gradients become reusable tokens.
-- **Build natively.** [StyleKit](skills/rodex-ui/references/replication/stylekit.md)
-  turns a short spec into Frames, text, outlines, gradients, shine strips and
-  layouts, in Studio or at runtime.
+- **Build in Studio Edit.** Rodex [authors the visual tree by hand](skills/rodex-ui/references/ui/guide.md#author-a-screen-in-studio) under StarterGui and connects client scripts for behavior. If you explicitly request a scripted GUI, [StyleKit](skills/rodex-ui/references/replication/stylekit.md) can build it from a spec.
 - **Check it without Studio.** A preview is rendered and compared with the
   reference, with a colour-difference heat map.
 - **Make image pieces only where needed.** Studded or striped textures, glows,
