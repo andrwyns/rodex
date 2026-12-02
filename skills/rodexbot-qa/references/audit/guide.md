@@ -35,3 +35,9 @@ Use this topic to review an existing Roblox project.
 - Recommend the smallest safe fix first.
 - Include assumptions only when the codebase does not show the answer directly.
 - When no bugs are found, still note residual risks or test gaps.
+
+## Reviewing a change
+
+Start at the changed contract and follow one existing caller through it. For a renamed loadout field, inspect the profile loader, the equip command, the character setup path and the next save. Run a fixture written in the old format through those actual entry points when available. A default added by the new loader can hide a migration that silently clears the old selection.
+
+For each finding, name the caller and input, show the first incorrect result, and explain the player or data impact. Include a file and line for the owning branch and a check that would distinguish the fix. If two legacy items share a name, preserve both copies and identify which selection behavior needs a product decision.

@@ -14,9 +14,9 @@ project and requested outcome before assigning ownership.
 | --- | --- |
 | Current API, limit, policy, beta/deprecation or tool facts | `skills/rodexbot-research` |
 | Concept, loop, progression, pricing, metrics, live events | `skills/rodexbot-design` |
-| Setup, architecture, Luau, remotes, saves, receipts, NPC and camera/input code | `skills/rodexbot-engineering` |
+| Setup, architecture, Luau, remotes, saves, inventory ownership, equipment, receipts, NPC and camera/input code | `skills/rodexbot-engineering` |
 | Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodexbot-world` |
-| HUD, inventory, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodexbot-ui` |
+| HUD, inventory screens, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodexbot-ui` |
 | Scene review, lighting, VFX, sound, animation, camera shake/framing | `skills/rodexbot-art` |
 | Observed bug, exploit audit, profiling, automated tests, playtests, release | `skills/rodexbot-qa` |
 

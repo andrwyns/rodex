@@ -12,6 +12,8 @@ useful techniques without loading an entire manual for every request.
 | [Workspace findings](workspace-findings.md), integrated 2026-10-03 | Production audits, farming architecture, UI implementations and existing growth coverage | Selective, genre-adaptive patterns with explicit evidence limits |
 | [Anime Bros audit](anime-bros/FILE_INDEX.md), reviewed 2026-10-03 | 280 original files, 15 images, embedded sources and one binary structural/source review | Inspectable basis for [production guidance](../production-guide.md), not a claim of fresh runtime proof |
 
+The [roblox-game-skill review snapshot](https://github.com/brockmartin/roblox-game-skill/tree/3f38c3f6cce34d325b7e504bb7f39f41051d4c47) informed topic selection for genre prototypes, equipment, code review and purchase-flow audits. The examples and implementation here were written for this plugin.
+
 ## Quick navigation
 
 - [Current platform map](../../skills/rodexbot-research/references/current-platform.md):

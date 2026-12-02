@@ -1,6 +1,6 @@
 ---
 name: rodexbot-design
-description: Use when deciding what a Roblox game should be: concept, target audience, core loop, onboarding, progression, monetization and pricing, analytics metrics, launches and live events.
+description: Use when deciding the concept, audience, genre prototype, core loop, onboarding, progression, monetization, pricing, analytics, launch or live events for a Roblox game.
 ---
 
 # Rodexbot Design
@@ -13,6 +13,7 @@ prototype. Combine related product decisions without loading every topic.
 | Decision | Read |
 | --- | --- |
 | Audience, fantasy, core loop, first session | [Game design](references/game-design/guide.md) |
+| First playable for a simulator, tycoon, obby, RPG, horror or battle royale | [Genre routes and acceptance checks](references/game-design/first-playables.md) |
 | Original identity, artistic brief, memorable player moment | [Creative direction](references/production/creative-direction.md) |
 | Demand, packaging, discovery, growth, production | [Growth](references/growth/guide.md) and its selective reference index |
 | KPI, cohort, funnel, experiment | [Analytics](references/analytics/guide.md) |

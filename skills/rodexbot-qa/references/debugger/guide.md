@@ -49,3 +49,9 @@ fresh character and exercise each affected grant and equip path.
 - When useful, include a tiny repro script or one-step diagnostic.
 - State whether the fix belongs on the server, client, or both.
 - Mention the exact Studio tool or test mode the user should use next.
+
+## When equipment changes after respawn
+
+Use the normal route to equip one item, reset, then equip another. Compare the server's owned copy and selected slot with the character and the appearance seen by the owner and an observer. Capture which character each delayed callback received. If the server slot is already wrong, follow the equip or profile writer. If the slot is correct but the replacement character shows the old appearance, compare character setup and renderer completion in time order.
+
+Rerun with the old callback completing last and with an ordinary equip on the same character. Record the earliest observation that diverged and the one that now passes. A silent Output window alone cannot establish either result.

@@ -1,6 +1,6 @@
 ---
 name: rodexbot-engineering
-description: Use when writing or restructuring Roblox Luau: Rojo or Studio setup, server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, NPC pathfinding, camera or input control scripts.
+description: Use when writing or restructuring Roblox Luau for Rojo or Studio setup, server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, NPC pathfinding, camera or input control scripts.
 ---
 
 # Rodexbot Engineering
@@ -22,6 +22,7 @@ Read only the topics the task needs, in dependency order.
 | Remote contracts, authority, prediction | [Networking](references/networking/guide.md) |
 | Timed actions, prediction responses, hit-stop/cinematics | [Actions and game feel](references/production/actions-and-game-feel.md) |
 | Loading, saving, migration, session safety | [Data stores](references/datastore/guide.md) |
+| Item ownership, equip slots, loadouts across respawn | [Inventory and equipment](references/equipment.md) |
 | Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
 | ECS, session wrappers, streaming and native/parallel tradeoffs | [Community techniques](references/community-techniques.md) |
 | Persistent world entities, offline/modifier clocks, stock epochs, recoverable transfers | [Workspace patterns](references/workspace-patterns.md) |

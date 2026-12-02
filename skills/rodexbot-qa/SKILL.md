@@ -1,6 +1,6 @@
 ---
 name: rodexbot-qa
-description: Use when verifying or diagnosing a Roblox game: reproducing bugs and desyncs, exploit audits, measured performance profiling, automated checks (Lune specs, Rojo builds, lint, Open Cloud tests), playtests, regressions, release readiness.
+description: Use when reviewing Roblox code changes or verifying a game through bug and desync diagnosis, security audits, measured performance profiling, automated checks (Lune specs, Rojo builds, lint, Open Cloud tests), playtests and release-readiness checks.
 ---
 
 # Rodexbot QA
@@ -13,7 +13,7 @@ observed gameplay, visual review, profiling and release readiness are separate r
 | Signal | Primary topic |
 | --- | --- |
 | Observed error, desync, stale Play logs or cloned scripts | [Debugger](references/debugger/guide.md) |
-| Existing-code risks and severity-ordered findings | [Audit](references/audit/guide.md) |
+| Code review, saved-data compatibility and severity-ordered findings | [Audit](references/audit/guide.md) |
 | Measured frame time, memory, load or server cost | [Performance](references/performance/guide.md) |
 | Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
 | Lint, types, Lune specs, Rojo build, mutation and Open Cloud checks | [Executable QA](references/automation/executable-qa.md) |

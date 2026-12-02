@@ -33,3 +33,9 @@ Use this topic for revenue design.
 - Call out the metric that should improve.
 - Mention the likely risk if the item feels too pushy or too expensive.
 - Keep the recommendation tied to a concrete purchase pattern.
+
+## Reviewing an existing offer
+
+Walk one offer from its entry screen to the benefit the player can use. Record the advertised benefit and duration, catalog identifier, prompt entry points, grant owner and what the player sees after a cancel or rejoin. Check the free route through the same activity. Use existing records or a test fixture for a read-only audit.
+
+For example, 90 prompt opens, 20 distinct buyers and 26 durable grants count different things. To measure conversion, compare distinct eligible viewers and distinct buyers of the same offer over the same period. To investigate missing items, match individual recorded transactions to durable grants and check the next profile load. Resolve missing fulfillment with engineering before using the discrepancy to justify a price change.
