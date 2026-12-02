@@ -1,6 +1,4 @@
 --!nocheck
--- Inspects a place file built by Rojo and checks script placement rules.
---   rojo build roblox -o build/place.rbxl && lune run roblox/tests/check_place build/place.rbxl [--require-script]
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")

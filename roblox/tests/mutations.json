@@ -75,8 +75,8 @@
 			"file": "src/server/PurchaseService.luau",
 			"filter": "PurchaseService",
 			"name": "recorded-but-unsaved receipt treated as complete",
-			"find": "if pending == nil then\n\t\t\t-- Recorded",
-			"replace": "if true then\n\t\t\t-- Recorded"
+			"find": "if pending == nil then\n\t\t\treturn Enum.ProductPurchaseDecision.PurchaseGranted",
+			"replace": "if true then\n\t\t\treturn Enum.ProductPurchaseDecision.PurchaseGranted"
 		},
 		{
 			"file": "src/server/RemoteGuard.luau",

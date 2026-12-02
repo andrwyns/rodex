@@ -1,6 +1,6 @@
 # Organize a Roblox project in Explorer
 
-Start with the existing Explorer tree and, for a synced game, its Rojo project mapping. Place each new object with the system that uses it. Create a folder when the feature has content for it. A small place may only need a map, one server Script and one screen.
+Start with the existing Explorer tree. Place each new object with the system that uses it. Create a folder when the feature has content for it. A small place may only need a map, one server Script and one screen.
 
 ## Example layout
 
@@ -44,7 +44,7 @@ Workspace
 
 ## Reorganizing an existing place
 
-1. Trace the feature from its entry point to the modules, templates and world objects it uses. Identify who owns each proposed path in Studio or Rojo. The [Rodex Rojo example](../../../../roblox/default.project.json) maps `src/shared`, `src/server` and `src/client` to the same service boundaries shown above.
+1. Trace the feature from its entry point to the modules, templates and world objects it uses. Identify who owns each proposed path in Studio. To use the reference scripts, create Shared and Server folders in the services above and Client under StarterPlayerScripts. Copy each source into a ModuleScript, using a Script for Main.server.luau and a LocalScript for Main.client.luau. Name both entry scripts Main and omit filename extensions from all instance names.
 2. Move one related group at a time and update its consumers together. Check `require`, indexed paths, `WaitForChild`, relative `script.Parent` paths, name-based lookups and sync mappings. For a script that consumes a world object, preserve its expected class, ID or path, tags, typed attributes, initial state and pivots. Verify both the object and its handler. Leave unrelated work in place.
 3. Inspect Explorer in Edit, then exercise the feature in Play from both server and client. For the shop example, confirm the server starts the service, the cloned shopkeeper appears at the counter and the client opens the authored shop exactly once. Stop Play and check the authored tree again. Report the paths changed and which checks ran.
 

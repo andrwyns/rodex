@@ -1,4 +1,3 @@
--- A typical first attempt: GetAsync/SetAsync, defaults on failure, no session lock.
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 

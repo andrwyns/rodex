@@ -6,8 +6,6 @@ local describe, it, expect = Test.describe, Test.it, Test.expect
 local STORE = "PlayerData_v1/global"
 local TEMPLATE = { coins = 0, inventory = {} }
 
--- One simulated server. Pass `shared` (another world) to model a second
--- server of the same experience: same clock, same data stores.
 local function server(shared, options)
 	local world = World.new({
 		project = "roblox",
@@ -148,7 +146,6 @@ describe("PlayerDataStore", function()
 		local serverA, storeA = server()
 		local serverB, storeB = server(serverA)
 		local playerA, profileA = join(serverA, storeA, 7)
-		-- Server A stops refreshing its lock (for example it froze or lost DataStore access).
 		serverA.backend:failWhile(function(request)
 			return request.server == serverA.jobId
 		end)

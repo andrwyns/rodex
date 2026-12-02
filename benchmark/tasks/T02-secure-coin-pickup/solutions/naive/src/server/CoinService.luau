@@ -1,4 +1,3 @@
--- A typical first attempt: trusts the client and destroys collected coins.
 local CoinService = {}
 CoinService.__index = CoinService
 

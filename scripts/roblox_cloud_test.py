@@ -3,7 +3,7 @@
 
 Steps (all documented Open Cloud endpoints, checked 2026-10-11 against the
 Roblox/creator-docs OpenAPI sources):
-  1. rojo build roblox/test.project.json -> place file
+  1. Build the engine test place with Lune
   2. POST /universes/v1/{universe}/places/{place}/versions?versionType=Saved
      (Place Publishing API, scope universe-places:write) -> versionNumber.
      "Saved" stores the version without publishing it to players.
@@ -132,7 +132,7 @@ def summarize(task: Dict[str, Any]) -> Tuple[int, str]:
 
 
 def build_place(output: Path) -> None:
-    subprocess.run(["rojo", "build", str(ROOT / "roblox" / "test.project.json"), "-o", str(output)], check=True)
+    subprocess.run(["lune", "run", str(ROOT / "scripts" / "build_place"), str(ROOT / "roblox"), str(output), "--tests"], check=True)
 
 
 def main(argv: Optional[list] = None) -> int:
@@ -149,7 +149,7 @@ def main(argv: Optional[list] = None) -> int:
             try:
                 build_place(place)
             except (OSError, subprocess.CalledProcessError) as error:
-                print(f"rojo build failed: {error}", file=sys.stderr)
+                print(f"test place build failed: {error}", file=sys.stderr)
                 return 2
         if args.dry_run:
             print(f"place file: {place.stat().st_size} bytes")

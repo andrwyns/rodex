@@ -1,10 +1,4 @@
 --!nocheck
---[[
-	Engine specs: run inside a real Roblox server (Open Cloud Luau execution
-	or a Studio server) to check behavior the Lune harness only simulates.
-	They write to a throwaway data store; run them only against a test
-	experience, never a live game.
-]]
 
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")

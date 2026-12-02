@@ -4,7 +4,7 @@
 		{
 			"id": "R01",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "My DataStore code sometimes wipes players' coins when they server-hop. Fix the save code.",
 			"primary": [
 				"rodex-engineering"
@@ -23,7 +23,7 @@
 		{
 			"id": "R02",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Is the DataStore value limit still 4 MB per key, and what is the current request budget per server?",
 			"primary": [
 				"rodex-research"
@@ -41,7 +41,7 @@
 		{
 			"id": "R03",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Design a first-session onboarding for my tycoon so new players understand rebirths.",
 			"primary": [
 				"rodex-design"
@@ -58,7 +58,7 @@
 		{
 			"id": "R04",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Players say the shop button doesn't respond on phones in portrait mode.",
 			"primary": [
 				"rodex-ui"
@@ -75,7 +75,7 @@
 		{
 			"id": "R05",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Exploiters are giving themselves infinite coins through my CollectCoin remote. Fix it.",
 			"primary": [
 				"rodex-engineering"
@@ -93,7 +93,7 @@
 		{
 			"id": "R06",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Audit this codebase for exploitable remotes before we launch.",
 			"primary": [
 				"rodex-qa"
@@ -111,7 +111,7 @@
 		{
 			"id": "R07",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Server heartbeat drops to 30 Hz when 40 players join. Find out why.",
 			"primary": [
 				"rodex-qa"
@@ -129,7 +129,7 @@
 		{
 			"id": "R08",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Build a spooky hospital level with three wings and a locked basement.",
 			"primary": [
 				"rodex-world"
@@ -146,7 +146,7 @@
 		{
 			"id": "R09",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Make sword swings feel punchier with hit stop, screen shake and sparks.",
 			"primary": [
 				"rodex-art"
@@ -163,7 +163,7 @@
 		{
 			"id": "R10",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Write a camera script that locks onto the nearest enemy when the player presses Q.",
 			"primary": [
 				"rodex-engineering"
@@ -180,7 +180,7 @@
 		{
 			"id": "R11",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Developer product purchases sometimes grant the item twice.",
 			"primary": [
 				"rodex-engineering"
@@ -199,7 +199,7 @@
 		{
 			"id": "R12",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "What price should our VIP game pass be, and should it be a subscription instead?",
 			"primary": [
 				"rodex-design"
@@ -217,8 +217,8 @@
 		{
 			"id": "R13",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
-			"prompt": "Set up a Rojo project with Wally and a folder layout for a team of three.",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Organize a Studio Explorer hierarchy with shared ModuleScripts and a folder layout for a team of three.",
 			"primary": [
 				"rodex-engineering"
 			],
@@ -235,7 +235,7 @@
 		{
 			"id": "R14",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Create a responsive inventory grid that works with a gamepad.",
 			"primary": [
 				"rodex-ui"
@@ -250,7 +250,7 @@
 		{
 			"id": "R15",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Run our Luau tests in CI and fail the build when a spec breaks.",
 			"primary": [
 				"rodex-qa"
@@ -268,7 +268,7 @@
 		{
 			"id": "R16",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Plan a Halloween live event with limited-time rewards and a rollback plan.",
 			"primary": [
 				"rodex-design"
@@ -284,7 +284,7 @@
 		{
 			"id": "R17",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Zombie NPCs get stuck on doors and pile up in corridors.",
 			"primary": [
 				"rodex-engineering"
@@ -301,7 +301,7 @@
 		{
 			"id": "R18",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Place NPC vendors around the town square so players naturally find them.",
 			"primary": [
 				"rodex-world"
@@ -317,7 +317,7 @@
 		{
 			"id": "R19",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Light the cave so it feels dangerous but the path stays readable.",
 			"primary": [
 				"rodex-art"
@@ -335,7 +335,7 @@
 		{
 			"id": "R20",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Is TextChatService filtering enough for player-named pets shown on billboards?",
 			"primary": [
 				"rodex-research"
@@ -352,7 +352,7 @@
 		{
 			"id": "R21",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "The game crashes on low-end Android phones since the new map update. How do we measure memory?",
 			"primary": [
 				"rodex-qa"
@@ -369,7 +369,7 @@
 		{
 			"id": "R22",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Plan a co-op dungeon game end to end: core loop, maps, UI and server code.",
 			"primary": [
 				"rodex"
@@ -385,7 +385,7 @@
 		{
 			"id": "R23",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Make a main menu with play, settings and shop buttons that matches this screenshot.",
 			"primary": [
 				"rodex-ui"
@@ -403,7 +403,7 @@
 		{
 			"id": "R24",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Add footstep sounds that change with the floor material.",
 			"primary": [
 				"rodex-art"
@@ -420,7 +420,7 @@
 		{
 			"id": "R25",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Is it safe to grant items from PromptProductPurchaseFinished?",
 			"primary": [
 				"rodex-research",
@@ -438,7 +438,7 @@
 		{
 			"id": "R26",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Refactor our 3,000-line server script into modules with clear ownership.",
 			"primary": [
 				"rodex-engineering"
@@ -456,7 +456,7 @@
 		{
 			"id": "R27",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Check whether our game is ready to publish this weekend.",
 			"primary": [
 				"rodex-qa"
@@ -472,7 +472,7 @@
 		{
 			"id": "R28",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Players who join late see the round timer jump around.",
 			"primary": [
 				"rodex-engineering",
@@ -488,7 +488,7 @@
 		{
 			"id": "R29",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Which metrics should we track in the first week after launch?",
 			"primary": [
 				"rodex-design"
@@ -505,7 +505,7 @@
 		{
 			"id": "R30",
 			"kind": "positive",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Add terrain water and caves to the island without breaking the spawn points.",
 			"primary": [
 				"rodex-world"
@@ -611,7 +611,7 @@
 		{
 			"id": "R36",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Build a shop: decide the items and prices, make the screen, and grant purchases securely.",
 			"primary": [
 				"rodex",
@@ -634,7 +634,7 @@
 		{
 			"id": "R37",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Our boss fight feels unfair and laggy.",
 			"primary": [
 				"rodex-qa",
@@ -652,7 +652,7 @@
 		{
 			"id": "R38",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Make the lobby look nicer.",
 			"primary": [
 				"rodex-art",
@@ -669,7 +669,7 @@
 		{
 			"id": "R39",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Players lose progress sometimes. Investigate and fix it.",
 			"primary": [
 				"rodex-qa",
@@ -688,7 +688,7 @@
 		{
 			"id": "R40",
 			"kind": "ambiguous",
-			"context": "Roblox experience repository (Rojo project, Luau)",
+			"context": "Roblox experience repository (Studio and Luau)",
 			"prompt": "Add a daily login reward.",
 			"primary": [
 				"rodex",

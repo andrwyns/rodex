@@ -1,4 +1,3 @@
--- A typical first attempt: fixed pixel layout, optimistic balance, no input bindings.
 local ShopUI = {}
 
 function ShopUI.mount(playerGui, options)

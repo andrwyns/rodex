@@ -26,7 +26,7 @@
 		{"id": "C8", "category": "reliability", "points": 1, "method": "test", "description": "A character destroyed mid-effect causes no errors"},
 		{"id": "C9", "category": "security", "points": 2, "method": "test", "description": "Invalid effects and durations are rejected"},
 		{"id": "C10", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
-		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
 		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
 		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
 		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Lifetime ownership of each effect is obvious"}

@@ -1,11 +1,4 @@
 --!nocheck
--- Lune test runner for pure-Luau specs that use the simulated DataModel.
---
---   lune run roblox/tests/run                       -- every spec under roblox/tests/unit
---   lune run roblox/tests/run -- --filter Purchase  -- names containing "Purchase"
---   lune run roblox/tests/run -- --json out.json --dir path/to/specs
---
--- Exit status: 0 when every selected test passes, 1 otherwise.
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")

@@ -1,4 +1,3 @@
--- A typical first attempt: straight-line MoveTo, no cap, no cleanup.
 local Spawner = {}
 Spawner.__index = Spawner
 

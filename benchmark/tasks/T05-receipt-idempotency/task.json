@@ -28,7 +28,7 @@
 		{"id": "C8", "category": "security", "points": 2, "method": "test", "description": "Crash before save: the next server grants exactly once"},
 		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "Installs exactly one ProcessReceipt callback"},
 		{"id": "C10", "category": "architecture", "points": 1, "method": "forbid", "pattern": "PromptProductPurchaseFinished", "gate": ["C1"], "description": "Does not grant from PromptProductPurchaseFinished"},
-		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
 		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
 		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
 		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "The grant/record/save/acknowledge sequence is clear"}

@@ -1,5 +1,4 @@
 --!strict
--- Server bootstrap: wires persistence, purchases, coins and remotes.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)

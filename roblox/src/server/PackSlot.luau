@@ -1,5 +1,4 @@
 --!strict
--- A single cosmetic slot in a loaded player profile. Copy IDs stay on the server.
 export type Profile = {
 	packs: { [string]: string },
 	equippedPack: string?,

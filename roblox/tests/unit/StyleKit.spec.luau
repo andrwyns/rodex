@@ -1,5 +1,4 @@
 --!nocheck
--- StyleKit: spec decoding, tokens, styles, modifiers, recipes and serialization.
 local Test = require("@harness/Test")
 local World = require("@harness/World")
 local Layout = require("@harness/Layout")
@@ -44,7 +43,6 @@ describe("StyleKit", function()
 		expect(frame.TextXAlignment).toBe(roblox.Enum.TextXAlignment.Left)
 		expect(frame.FontFace.Family).toBe("rbxasset://fonts/families/FredokaOne.json")
 		expect(frame.FontFace.Weight).toBe(roblox.Enum.FontWeight.Bold)
-		-- "$15000" is text, not a token reference.
 		expect(frame.Text).toBe("$15000")
 	end)
 
@@ -291,10 +289,8 @@ describe("Layout (list wrapping and scrolling canvases)", function()
 			items[index] = item
 		end
 		local rects = Layout.compute(gui, roblox.Vector2.new(400, 400))
-		-- Two fit on the first line (40 + 10 + 40 = 90), centred in 100.
 		expect(rects[items[1]].x).toBeCloseTo(5, 3)
 		expect(rects[items[2]].x).toBeCloseTo(55, 3)
-		-- Same name and LayoutOrder: child order decides; line gap is 10% of height.
 		expect(rects[items[3]].y).toBeCloseTo(30, 3)
 		expect(rects[items[3]].x).toBeCloseTo(30, 3)
 	end)

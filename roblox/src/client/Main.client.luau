@@ -1,6 +1,4 @@
 --!strict
--- Client bootstrap. The client only requests actions and renders replies;
--- every outcome (ownership, coins, equipment) is decided on the server.
 
 local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

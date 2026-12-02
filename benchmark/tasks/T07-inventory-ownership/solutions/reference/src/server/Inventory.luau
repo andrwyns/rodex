@@ -1,6 +1,5 @@
 --!strict
--- Server-owned inventory. A gift is reserved (removed from the sender)
--- synchronously when accepted, so no later request can spend the same items.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -77,7 +76,6 @@ function Inventory._gift(self: any, sender: Player, ...: any): (boolean, string?
 	if self:count(target, itemId) + (incoming[itemId] or 0) + count > item.maxStack then
 		return false, "receiver is full"
 	end
-	-- Reserve now: the items leave the sender before anything can yield.
 	self:_set(sender, itemId, self:count(sender, itemId) - count)
 	incoming[itemId] = (incoming[itemId] or 0) + count
 	self._incoming[target] = incoming

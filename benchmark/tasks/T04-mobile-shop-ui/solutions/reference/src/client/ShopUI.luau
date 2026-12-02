@@ -1,7 +1,5 @@
 --!strict
--- Responsive shop window: scale-based layout clamped by size constraints,
--- a scrolling grid of item cards, explicit pending state per purchase and
--- one place that releases every connection and bound action.
+
 local ContextActionService = game:GetService("ContextActionService")
 
 type Item = { id: string, name: string, price: number }

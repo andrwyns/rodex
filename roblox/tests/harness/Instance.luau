@@ -1,11 +1,4 @@
 --!nocheck
--- Fake Roblox Instances for Lune tests.
---
--- Property names are checked against Lune's reflection database and member
--- names against `api-index.json`, so misspelled or invented API fails as it
--- would in the engine. Members that exist in Roblox but are not simulated
--- here raise an error containing HARNESS_UNSUPPORTED, which test reports
--- classify separately from defects in the code under test.
 
 local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
@@ -110,7 +103,6 @@ local ATTRIBUTE_TYPES = {
 	EnumItem = true,
 }
 
--- Builds an Instance constructor bound to one simulated DataModel ("world").
 function Instance.factory(world)
 	local scheduler = world.scheduler
 	local states = setmetatable({}, { __mode = "k" })
@@ -470,7 +462,6 @@ function Instance.factory(world)
 				setParent(childCopy, copy)
 			end
 		end
-		-- Remap references (for example Model.PrimaryPart) to the cloned descendants.
 		for key, value in copyState.props do
 			if isInstance(value) and refs[value] then
 				copyState.props[key] = refs[value]

@@ -1,7 +1,5 @@
 --!strict
--- Status effects scoped to one character. Each character gets a session
--- that owns its effects' threads, connections and instances; ending the
--- session (death, removal, respawn, leave) releases all of them.
+
 local Players = game:GetService("Players")
 
 type Effect = { expires: number, thread: thread?, cleanup: () -> () }
@@ -99,7 +97,6 @@ function Effects.apply(self: any, player: Player, name: string, seconds: number)
 		return true
 	end
 	local effect: Effect = { expires = os.clock() + seconds, thread = nil, cleanup = function() end }
-	-- Register before starting the thread: task.spawn runs it immediately.
 	session.effects[name] = effect
 	if name == "Burning" then
 		local fire = Instance.new("Fire")
@@ -108,8 +105,6 @@ function Effects.apply(self: any, player: Player, name: string, seconds: number)
 			fire:Destroy()
 		end
 		effect.thread = task.spawn(function()
-			-- Damage lands on each whole second after application while the
-			-- effect is still active; a refresh moves `expires`, not the ticks.
 			local nextTick = os.clock() + 1
 			while not session.ended and session.effects[name] == effect do
 				local now = os.clock()

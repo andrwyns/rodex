@@ -6,7 +6,7 @@ Rodex gives the agent Roblox guidance, code examples, and practical
 checks to follow. Use it to develop a game idea, build a map, write scripts, fix
 bugs, or prepare an update.
 
-**Version 3.3.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
+**Version 3.4.0 · 8 skills · Tested Luau building blocks · Codex and Claude Code**
 
 [Setup guide](SETUP.md) · [Browse the skills](skills/) · [Validation guide](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
@@ -26,7 +26,7 @@ bugs, or prepare an update.
 
 ## Getting started
 
-1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodex --ref v3.3.0`,
+1. **Install the plugin.** In a terminal, run `codex plugin marketplace add andrwyns/rodex --ref v3.4.0`,
    then `codex plugin add rodex@rodex`. The [setup guide](SETUP.md) covers local checkouts and shows how to verify all eight roles.
    In Claude Code, run `/plugin install rodex --marketplace andrwyns/rodex`
    (or `/plugin marketplace add andrwyns/rodex`, then `/plugin install rodex@rodex`).
@@ -58,8 +58,7 @@ authorizes delegation. They also work with one agent.
 
 ## Tested building blocks
 
-Rodex ships complete Luau modules for the systems that are easiest to get
-wrong, in a [Rojo project](roblox/) you can copy from:
+To use the [reference scripts](roblox/src/), create the folders and script instances directly in Studio Explorer, then paste in their source. The [placement guide](skills/rodex-engineering/references/architecture/guide.md) shows which service and script class to use. The tools listed in the validation guide are for running the repository checks.
 
 - **Validated remotes** – argument checks, rate limits and safe error handling for every client request.
 - **Player data** – session-locked `UpdateAsync` saves that never overwrite real data after a failed load.

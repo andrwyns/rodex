@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.4.0 — 2026-12-02
+
+- Copy reference scripts directly into Studio Explorer. Lune now exports reference, benchmark and engine-test places.
+- Removed explanatory comments from the Luau scripts and preserved tooling directives.
+
 ## 3.3.0 — 2026-12-02
 
 - The engineering skill now guides Explorer organization with a shop example covering shared functions, server modules, private templates, client controllers and the live world.

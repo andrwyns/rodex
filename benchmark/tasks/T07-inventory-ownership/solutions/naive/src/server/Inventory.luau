@@ -1,4 +1,3 @@
--- A typical first attempt: checks ownership, waits, then transfers.
 local Players = game:GetService("Players")
 
 local Inventory = {}

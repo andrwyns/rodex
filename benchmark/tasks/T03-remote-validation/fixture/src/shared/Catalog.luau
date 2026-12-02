@@ -1,5 +1,4 @@
 --!strict
--- Item catalog. Prices are authoritative on the server.
 return {
 	sword = { price = 50, maxStack = 5 },
 	potion = { price = 10, maxStack = 99 },

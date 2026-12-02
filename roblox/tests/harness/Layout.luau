@@ -1,11 +1,4 @@
 --!nocheck
--- Approximate GUI layout for tests: absolute rectangles of GuiObjects at a
--- given viewport. Supports Size/Position/AnchorPoint, UIPadding,
--- UIListLayout, UIGridLayout, UISizeConstraint, UIAspectRatioConstraint,
--- UIScale, ScrollingFrame canvases, list alignment and accumulated
--- Rotation. It does not render text, apply AutomaticSize to non-canvas
--- objects, or model every engine rule; treat results as a check of declared
--- layout intent, not a screenshot.
 
 local Layout = {}
 
@@ -19,9 +12,6 @@ local function child(object, className)
 	return object:FindFirstChildOfClass(className)
 end
 
--- Layout order: LayoutOrder, then Name, then child order. The docs do not
--- define ties; captured Studio layouts with identical names and orders
--- follow child order.
 local function guiChildren(object)
 	local list = {}
 	local position = {}
@@ -71,14 +61,10 @@ end
 
 local ALIGN = { Left = 0, Top = 0, Center = 0.5, Right = 1, Bottom = 1 }
 
--- Alignment fraction of an enum property that may be unset in the harness.
 local function align(value): number
 	return if value then ALIGN[value.Name] or 0 else 0
 end
 
--- Returns { [GuiObject] = { x, y, width, height, rotation, visible, scroller } }.
--- `options.topInset` overrides the core UI inset applied when
--- IgnoreGuiInset is false (Studio edit-mode captures have none).
 function Layout.compute(screenGui, viewport, options)
 	local rects = {}
 	local inset = if options and options.topInset ~= nil then options.topInset else TOP_INSET
@@ -87,11 +73,6 @@ function Layout.compute(screenGui, viewport, options)
 		{ x = 0, y = top, width = viewport.X, height = viewport.Y - top, rotation = 0, visible = screenGui.Enabled }
 	rects[screenGui] = screen
 
-	-- Positions for the children of a UIListLayout, including Wraps: a line
-	-- breaks when the next item would overflow, and lines are separated by
-	-- Padding resolved against the cross axis.
-	-- `padArea` is the size list Padding resolves against (see the
-	-- ScrollingFrame note below); it defaults to the content area.
 	local function listPlacements(parent, list, x, y, width, height, scale, padArea)
 		local horizontal = list.FillDirection.Name == "Horizontal"
 		local mainLength = if horizontal then width else height
@@ -184,7 +165,6 @@ function Layout.compute(screenGui, viewport, options)
 			elseif list then
 				w, h = resolve(item.Size, width, height, itemScale)
 				w, h = constrain(item, w, h)
-				-- Invisible items take no space in a list.
 				px, py = placements[item][1], placements[item][2]
 			else
 				w, h = resolve(item.Size, width, height, itemScale)
@@ -209,12 +189,7 @@ function Layout.compute(screenGui, viewport, options)
 			if item:IsA("ScrollingFrame") then
 				local canvasW, canvasH = resolve(item.CanvasSize, w, h, itemScale)
 				local automatic = item.AutomaticCanvasSize and item.AutomaticCanvasSize.Name or "None"
-				-- Child sizes resolve against the canvas, which is never smaller
-				-- than the window. List Padding resolves against the canvas too,
-				-- except on an AutomaticCanvasSize axis, where it resolves against
-				-- the window. Derived from captured Studio layouts (shop: fixed
-				-- canvas; trade: automatic Y with wrapping); the captures cannot
-				-- rule out that wrapped-line gaps always use the window instead.
+
 				local autoX = automatic == "X" or automatic == "XY"
 				local autoY = automatic == "Y" or automatic == "XY"
 				local canvasWidth, canvasHeight = math.max(canvasW, w), math.max(canvasH, h)

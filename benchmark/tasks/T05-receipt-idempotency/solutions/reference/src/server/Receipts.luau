@@ -1,6 +1,5 @@
 --!strict
--- Idempotent receipts: grant and record the PurchaseId in one atomic data
--- update, then acknowledge only after a successful save.
+
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 

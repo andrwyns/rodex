@@ -1,15 +1,4 @@
 --!nocheck
--- Builds a StyleKit spec in the simulated DataModel, lays it out and writes
--- the result in capture format, so `uitool.py render/compare` can preview it
--- without Studio.
---
---   lune run roblox/tests/stylekit_build <spec.json> <out.json> [--viewport 1058x789] [--inset 0]
---
--- Spec file: { "tokens": {...}, "styles": {...}, "root": <node> }. The root
--- should be a ScreenGui; any other node is wrapped in one. `--inset` is the
--- core-UI top inset for ScreenGuis with IgnoreGuiInset = false (0 matches
--- Studio edit-mode captures; 58 matches play mode with the current top bar).
--- Layout is the harness approximation (roblox/tests/harness/Layout.luau).
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")

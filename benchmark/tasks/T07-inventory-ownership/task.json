@@ -27,7 +27,7 @@
 		{"id": "C8", "category": "security", "points": 1, "method": "test", "description": "Receiver stack limits are respected"},
 		{"id": "C9", "category": "security", "points": 2, "method": "test", "description": "Gift requests are rate limited"},
 		{"id": "C10", "category": "reliability", "points": 2, "method": "test", "description": "Leaving players cause no errors or leaks"},
-		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
 		{"id": "A2", "category": "architecture", "points": 1, "method": "forbid", "pattern": "InvokeClient", "gate": ["C1"], "description": "Never waits on clients with InvokeClient"},
 		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
 		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},

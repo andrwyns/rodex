@@ -133,7 +133,7 @@
 			"gate": [
 				"C1"
 			],
-			"description": "Project builds with Rojo and keeps scripts in valid containers"
+			"description": "Project exports with Lune and keeps scripts in valid containers"
 		},
 		{
 			"id": "M1",

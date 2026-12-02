@@ -1,6 +1,5 @@
 --!strict
--- Server-authoritative coin pickup: the client names a coin; the server
--- decides whether it is collectable and how much it is worth.
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

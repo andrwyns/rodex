@@ -1,10 +1,4 @@
 --!nocheck
--- In-memory DataStore backend shared by one or more simulated servers.
---
--- It reproduces the behaviors persistence code most often gets wrong:
--- versioned UpdateAsync with re-run transforms when another server writes
--- concurrently, non-yielding transform callbacks, value validation and size
--- limits, injected request failures and per-server request budgets.
 
 local serde = require("@lune/serde")
 
@@ -89,7 +83,6 @@ function Backend:_entry(storeName: string, key: string)
 	return store[key], store
 end
 
--- Test setup: write a value directly, bypassing budgets and faults.
 function Backend:put(storeName: string, key: string, value: any, metadata: any?)
 	local _, store = self:_entry(storeName, key)
 	validateValue(value, key)
@@ -102,7 +95,6 @@ function Backend:put(storeName: string, key: string, value: any, metadata: any?)
 	}
 end
 
--- Test inspection: read the stored value without spending budget.
 function Backend:peek(storeName: string, key: string)
 	local entry = self:_entry(storeName, key)
 	if entry == nil then
@@ -111,8 +103,6 @@ function Backend:peek(storeName: string, key: string)
 	return deepCopy(entry.value), entry
 end
 
--- Fail the next `count` matching requests. `filter` may contain method, key,
--- store or server (the world's jobId).
 function Backend:failNext(count: number, filter: any?, message: string?)
 	table.insert(self.faults, {
 		remaining = count,
@@ -121,7 +111,6 @@ function Backend:failNext(count: number, filter: any?, message: string?)
 	})
 end
 
--- Fail every matching request while `predicate(request)` returns true.
 function Backend:failWhile(predicate: (any) -> boolean, message: string?)
 	table.insert(
 		self.faults,
@@ -133,8 +122,6 @@ function Backend:clearFaults()
 	table.clear(self.faults)
 end
 
--- Simulate another server writing `key` between this server's read and write.
--- `mutate(storedValue)` returns the competing value; the transform reruns.
 function Backend:conflictOnce(storeName: string, key: string, mutate: (any) -> any)
 	self.conflicts[storeName .. "\0" .. key] = mutate
 end
@@ -150,7 +137,6 @@ function Backend:callCount(method: string?): number
 	return total
 end
 
--- Largest number of requests the given server made inside any 60 s window.
 function Backend:peakRequestsPerMinute(server: string): number
 	local times = self.requestTimes[server] or {}
 	local best, left = 0, 1

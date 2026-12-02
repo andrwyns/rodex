@@ -7,7 +7,7 @@
     python3 scripts/qa.py lint          # selene (Roblox std)
     python3 scripts/qa.py types         # luau-analyze, strict, both solvers
     python3 scripts/qa.py test          # Lune unit + integration specs
-    python3 scripts/qa.py build         # rojo build + placement checks
+    python3 scripts/qa.py build         # place export + placement checks
     python3 scripts/qa.py mutation      # specs must catch seeded defects
     python3 scripts/qa.py cloud         # engine specs via Open Cloud (credentials)
 
@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "roblox"
-PINS = {"rojo": "7.7.0", "stylua": "2.5.2", "selene": "0.31.0", "lune": "0.10.5"}
+PINS = {"stylua": "2.5.2", "selene": "0.31.0", "lune": "0.10.5"}
 INSTALL_HINT = "install with `rokit install` in roblox/ or scripts/install_luau_tools.sh"
 LUAU_DIRS = ["roblox/src", "roblox/tests", "benchmark/tasks", "benchmark/harness"]
 
@@ -95,13 +95,12 @@ def check_test(_args) -> int:
 
 
 def check_build(_args) -> int:
-    need("rojo")
     need("lune")
     status = 0
     with tempfile.TemporaryDirectory() as temporary:
-        for project in ("default.project.json", "test.project.json"):
-            place = Path(temporary) / (project.split(".")[0] + ".rbxl")
-            status |= run(["rojo", "build", f"roblox/{project}", "-o", str(place)])
+        for name, options in (("default", []), ("test", ["--tests"])):
+            place = Path(temporary) / (name + ".rbxl")
+            status |= run(["lune", "run", "scripts/build_place", "roblox", str(place), *options])
             if status == 0:
                 status |= run(["lune", "run", "roblox/tests/check_place", str(place), "--require-script"])
     return status
@@ -113,7 +112,7 @@ def check_mutation(_args) -> int:
 
 
 def check_cloud(_args) -> int:
-    need("rojo")
+    need("lune")
     return run([sys.executable, "scripts/roblox_cloud_test.py"])
 
 

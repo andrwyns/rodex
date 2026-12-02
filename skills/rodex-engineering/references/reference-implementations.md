@@ -15,12 +15,12 @@ runs are still required before you claim runtime behavior.
 | Developer products | [PurchaseService](../../../roblox/src/server/PurchaseService.luau) | Grant and PurchaseId record are applied in one update. `PurchaseGranted` is returned only after a durable save. Repeated, overlapping and post-crash deliveries grant once. Unknown products and failing grants stay unresolved. | `BindReceiptHandler` variant. Game passes. |
 | Cosmetic equipment | [PackSlot](../../../roblox/src/server/PackSlot.luau) | Exact owned copy selection, stale-character guard and public appearance reconciliation after respawn or removal | See [equipment integration](equipment.md) for profile loading, save, request and renderer responsibilities. |
 | NPCs | [NpcService](../../../roblox/src/server/NpcService.luau) | Spawn cap, server network ownership, generation-guarded walks, bounded path failures, blocked-route recompute, cleanup on death or removal | Combat AI, crowd avoidance, streaming-aware spawning |
-| Placement | [Rojo project](../../../roblox/default.project.json), [bootstrap](../../../roblox/src/server/Main.server.luau) | Server code in ServerScriptService, shared modules in ReplicatedStorage, client code in StarterPlayerScripts. `check_place.luau` enforces this. | Your game's folder conventions |
+| Placement | [Studio layout](architecture/guide.md), [bootstrap](../../../roblox/src/server/Main.server.luau) | Server code in ServerScriptService, shared modules in ReplicatedStorage, client code in StarterPlayerScripts. `check_place.luau` enforces this. | Your game's folder conventions |
 
 ## Adapting a module
 
 1. Copy the module and its dependencies. Keep the spec file and point it at your paths.
-2. Change options before you change logic. Each option is documented at the top of the module.
+2. Change options before you change logic. Check the option types and the values used in the bootstrap script.
 3. Run `python3 scripts/qa.py test`. Add a spec for every new rule before you rely on it.
 4. Verify any limit or API the module relies on against [docs/claims/claims.json](../../../docs/claims/claims.json).
    If a claim is stale, re-check it through `rodex-research`.

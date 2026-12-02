@@ -1,7 +1,5 @@
 --!strict
--- Healing pads with a uniform spatial grid. Pads are bucketed once (and on
--- add/remove); each tick checks only the 27 cells around each player, and
--- work runs every `interval` seconds instead of every frame.
+
 local Players = game:GetService("Players")
 
 type Options = { pads: Folder, radius: number, amount: number, interval: number }

@@ -28,7 +28,7 @@
 		{"id": "C9", "category": "reliability", "points": 1, "method": "test", "description": "Long item names cannot overflow their labels"},
 		{"id": "C10", "category": "reliability", "points": 2, "method": "test", "description": "destroy() removes UI, actions and connections"},
 		{"id": "C11", "category": "architecture", "points": 1, "method": "test", "description": "UI survives respawn and uses no deprecated APIs"},
-		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project builds with Rojo and keeps scripts in valid containers"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
 		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
 		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
 		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Visual hierarchy and readability (rendered screenshots)"}

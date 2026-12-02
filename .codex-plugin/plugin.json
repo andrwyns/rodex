@@ -1,6 +1,6 @@
 {
   "name": "rodex",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Roblox development roles with tested Luau reference modules, executable QA checks and sourced platform guidance",
   "author": {
     "name": "andrewnguyen"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Rodex",
     "shortDescription": "Plan, build, debug, polish, and ship Roblox games",
-    "longDescription": "Eight roles for coordination, Roblox research, game design, engineering, world building, UI, art and QA. Includes tested Luau reference modules (validated remotes, session-locked DataStores, idempotent receipts, NPC lifecycle), a Lune-based test harness, a Rojo template with lint/type/build checks and a claims registry that tracks when platform facts were last verified. Studio integration is configured separately.",
+    "longDescription": "Eight roles for coordination, Roblox research, game design, engineering, world building, UI, art and QA. Includes tested Luau reference modules (validated remotes, session-locked DataStores, idempotent receipts, NPC lifecycle), a Lune-based test harness, Studio-ready scripts with lint, type and placement checks and a claims registry that tracks when platform facts were last verified. Studio integration is configured separately.",
     "developerName": "andrewnguyen",
     "category": "Productivity",
     "capabilities": [

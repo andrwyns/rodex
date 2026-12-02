@@ -1,6 +1,6 @@
 ---
 name: rodex-engineering
-description: Use when organizing a Roblox Studio Explorer hierarchy, placing Workspace folders, shared ModuleScripts or server assets, setting up Rojo, or writing Luau for server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, NPC pathfinding, camera or input control scripts.
+description: Use when organizing a Roblox Studio Explorer hierarchy, placing Workspace folders, shared ModuleScripts or server assets, or writing Luau for server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, NPC pathfinding, camera or input control scripts.
 ---
 
 # Rodex Engineering
@@ -14,7 +14,7 @@ Read only the topics the task needs, in dependency order.
 
 | Task | Topic |
 | --- | --- |
-| Studio, Rojo/Wally, setup | [Workflow](references/workflow/guide.md) |
+| Studio setup | [Workflow](references/workflow/guide.md) |
 | Organize Explorer, place modules and assets, or reorganize an existing game | [Architecture](references/architecture/guide.md) |
 | Integration ownership, rig/data migration, rollback | [Systems and ownership](references/production/systems-and-ownership.md) |
 | Cross-cutting implementation | [Engineering](references/engineer/guide.md) and its selective reference index |
@@ -30,6 +30,8 @@ Read only the topics the task needs, in dependency order.
 
 For changing API/status questions, load only the matching section of the
 [current platform map](../rodex-research/references/current-platform.md).
+
+Write new Luau scripts without explanatory comments. Keep type-checking and lint directives where needed.
 
 ## Workflow
 

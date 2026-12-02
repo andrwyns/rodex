@@ -21,7 +21,7 @@
 		"forbid": "Regex must not occur in Luau files the agent added or changed (comments ignored). Gated: earns points only if its gate criteria pass.",
 		"lint": "selene (Roblox std) reports zero errors on changed Luau files. Gated.",
 		"typecheck": "scripts/luau_typecheck.py (old solver, strict) reports zero problems on changed Luau files. Gated.",
-		"build": "rojo build succeeds and roblox/tests/check_place.luau accepts the place. Gated.",
+		"build": "Lune exports the place and roblox/tests/check_place.luau accepts the place. Gated.",
 		"human": "Scored by a blinded reviewer (0..points); excluded from the machine score."
 	},
 	"scoring": "Task machine score = sum over categories of weight * (earned / possible), renormalized over categories that have machine-scored criteria. Criteria that could not run (missing tool, harness-unsupported API) are excluded and reported, never counted as passes."

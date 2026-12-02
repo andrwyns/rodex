@@ -1,5 +1,4 @@
 --!strict
--- In-memory coins and items for this server session (persistence is out of scope).
 local Wallet = {}
 Wallet.__index = Wallet
 
@@ -18,7 +17,6 @@ function Wallet.setCoins(self: any, player: Player, amount: number)
 	self.coins[player] = amount
 end
 
--- Returns false (and changes nothing) when the player cannot afford `amount`.
 function Wallet.spend(self: any, player: Player, amount: number): boolean
 	local balance = self.coins[player] or 0
 	if amount < 0 or amount > balance then

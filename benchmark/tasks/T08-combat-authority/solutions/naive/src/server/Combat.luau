@@ -1,4 +1,3 @@
--- A typical first attempt: trusts the client's target and damage.
 local Combat = {}
 Combat.__index = Combat
 

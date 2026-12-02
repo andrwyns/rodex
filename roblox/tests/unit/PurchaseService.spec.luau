@@ -183,7 +183,6 @@ describe("PurchaseService", function()
 			return request.server == serverA.jobId
 		end)
 		expect(serverA:deliverReceipt(receipt(9, "p-9"))).toBe(NotProcessedYet)
-		-- Server A crashes: no release, its lock expires.
 		serverA.backend:clearFaults()
 		serverA.backend:failWhile(function(request)
 			return request.server == serverA.jobId
