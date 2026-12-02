@@ -191,6 +191,16 @@ class ValidatePluginTests(unittest.TestCase):
 
         self.assertTrue(any("must start with 'Use when'" in error for error in errors))
 
+    def test_colon_before_space_in_description_needs_yaml_quotes(self):
+        root = self.make_valid_root()
+        skill = root / "skills" / "roblox-polish" / "SKILL.md"
+        original = "Use when Roblox work needs VFX, audio, camera, or feedback polish."
+        description = "Use when reviewing polish: sound and lighting."
+        skill.write_text(POLISH.replace(original, description), encoding="utf-8")
+        self.assertTrue(any("quote the value" in error for error in validate_plugin(root)))
+        skill.write_text(POLISH.replace(original, f'"{description}"'), encoding="utf-8")
+        self.assertEqual(validate_plugin(root), [])
+
     def test_frontmatter_rejects_indented_top_level_fields(self):
         root = self.make_valid_root()
         skill = root / "skills" / "roblox-polish" / "SKILL.md"

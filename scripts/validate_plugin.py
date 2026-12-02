@@ -55,7 +55,11 @@ def _parse_frontmatter(path: Path, root: Path) -> Tuple[Dict[str, str], List[str
             continue
         key, value = line.split(":", 1)
         key = key.strip()
-        value = value.strip().strip('"').strip("'")
+        value = value.strip()
+        if value.startswith(('"', "'")) and value.endswith(value[0]):
+            value = value[1:-1]
+        elif re.search(r":(?:\s|$)", value):
+            errors.append(f"{display_path}: quote the value of {key} when it contains a YAML mapping separator")
         if not key or not value:
             errors.append(f"{display_path}: frontmatter field must have a value: {line}")
             continue
