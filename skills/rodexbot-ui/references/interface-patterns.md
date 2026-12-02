@@ -17,6 +17,18 @@ own their child positions, so animate a wrapper or `UIScale` rather than fightin
 `UIGridLayout`/`UIListLayout`. See [position and size](https://create.roblox.com/docs/ui/position-and-size)
 and [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui).
 
+When widening a screen root while preserving a core-safe HUD, compare all four
+edges of the root and content rectangles. Apply the differences once at the
+content container. Size HUD slots against the resulting content area and
+convert projected world markers to that container's coordinates. After a
+resize or inset change, check a HUD control's absolute bounds, the marker's
+alignment with its world target, and the coverage of the full-screen fade.
+
+For a camera-dependent overlay, hold the avatar and objective step fixed and
+turn the camera toward and away from the object that triggers the overlay.
+Check the objective card, navigation cue and modal separately. A projected cue
+can leave the viewport while the objective and its route should remain active.
+
 ## Large inventory: stable model, bounded view
 
 Keep authoritative item IDs/data separate from displayed cells. Store selected

@@ -27,7 +27,7 @@ when requested; adapt another experience's patterns with original assets.
   use when asked to match/adapt these references; load the relevant screen's
   property record and catalog, including hidden states. Its style is not a default.
 - [UI foundations and tween example](references/ui/guide.md).
-- [Inventory, modal and responsive recipes](references/interface-patterns.md).
+- [HUD safe areas, projected markers, inventory and modal recipes](references/interface-patterns.md).
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
 - [Broader UI construction families](../../docs/research/workspace-findings.md#broader-ui-construction-findings):
   choose angular, native glossy or irregular art shells when those properties fit the brief.

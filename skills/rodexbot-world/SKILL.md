@@ -12,7 +12,7 @@ brief; authored blocks can be finished art or a traversal blockout.
 ## References
 
 - [World-building workflow](references/world-building/guide.md): spatial planning, traversal and scoped batches.
-- [Room blueprint and manifest](references/world-building/references/room-blueprint.md): object, collision and script contracts.
+- [Room blueprint and manifest](references/world-building/references/room-blueprint.md): collision proxies, slope traversal, moving-door routes and script contracts.
 - [World composition and assets](references/production/world-composition-and-assets.md): focal hierarchy, sourced-asset quarantine/adaptation, player-camera critique and handoff.
 - [Current streaming, ownership and asset facts](../rodexbot-research/references/current-platform.md), relevant sections only.
 

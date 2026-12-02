@@ -29,6 +29,19 @@ Use this topic to find the cause of Roblox bugs.
 7. Inspect remote payloads, object lifetime, and `WaitForChild` timing before rewriting logic.
 8. Fix the root cause on the correct side, not the symptom.
 
+### Errors that return after a fix
+
+Start a fresh Play run and mark its start in each log stream you inspect.
+Use a cursor, a timestamp or a run marker, then reproduce the action. Record
+the new stack, execution side and full instance path. Earlier entries in
+retained Output can look identical to a fresh error.
+
+For a cloned Tool, identify the copy in the character or Backpack and trace
+it to the template or grant code that created it. Check each source the game
+uses, including StarterPack and stored grant templates where applicable. A matching
+name can hide different script versions. Fix the owning source, start a
+fresh character and exercise each affected grant and equip path.
+
 ## Output
 
 - Start with the most likely cause.

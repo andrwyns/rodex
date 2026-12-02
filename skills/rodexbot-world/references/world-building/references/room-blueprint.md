@@ -48,6 +48,32 @@ parts non-colliding or anchor an animated/physical assembly indiscriminately.
 Use the existing model pivot convention for placement and inspect nested
 models rather than assuming every object is a `BasePart`.
 
+### Collision proxies and sloping lots
+
+Where a mesh uses simpler collision, probe both the solid and the intended
+empty space. Sample roof slopes and ridges, just outside the eaves and under
+the deck. For open rails or frames, cast through a gap and through an adjacent
+solid bar. Compare hit positions and misses in Studio against the authored
+shape, then land or walk an avatar on the relevant surfaces.
+
+When reusing a building on uneven ground, measure the ground under the
+footprint, porch and individual treads. Fit the stairs and foundation to each
+approach. Walk from the road to the deck and back on opposite grades using
+the intended movement controls. Check which surface supports the avatar at
+each destination. Distance to a point alone can pass on the wrong floor.
+
+### Routes through moving doors
+
+If the interaction is behind an automatic door, route first to a reachable
+point that activates the door, then through the opening to the visitor side
+of the prompt. For an off-route player, recover toward that entrance. A path
+that ends close to the target on the other side of a wall leaves them stuck.
+
+Start with the door closed, approach from each supported side, walk through
+as the panels open and activate the real prompt. Check floor and avatar
+clearance on fallback segments. Change objectives while a path calculation
+is pending and verify the old result cannot redraw the previous route.
+
 ## Batch Verification
 
 After each area, inspect changes and traverse its connections. Re-running a

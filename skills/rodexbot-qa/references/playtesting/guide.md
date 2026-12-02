@@ -16,7 +16,7 @@ authorize game changes/publication. A checklist request produces a test plan.
 
 1. Identify place/build, player goal, initial/reset state, devices, client
    count, dependencies, and required acceptance states. Read the
-   [test and report contract](references/test-contract.md) and
+   [test and report contract, including startup and Skip checks](references/test-contract.md) and
    [Studio capability contract](../../../rodexbot/references/studio-capabilities.md).
 2. Check structure against the actual project contract: class, path, typed
    attributes/values, tags/handlers, initial state, geometry, and required

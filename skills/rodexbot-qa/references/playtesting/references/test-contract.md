@@ -55,6 +55,21 @@ and relevant object/collision evidence. Distinguish control/observation failure,
 expected gameplay failure, and reproduced game defect. Report a blocker or
 incomplete route when bounded recovery is exhausted.
 
+### Loading into the first usable screen
+
+If Skip promises a usable first screen, identify the controls and assets that
+first action requires and the content allowed to finish later. Exercise each
+condition independently in a fixture.
+
+| Held or failed condition | Observation |
+| --- | --- |
+| UI exists but its controller is still initializing | Skip stays locked until the controller can serve the first action. |
+| Required art is delayed or fails | Skip stays locked. Exercise the recovery path, then check that the action works. |
+| Only optional content is delayed | Activate Skip with a supported input and use the first gameplay control. Release the background work and verify its callbacks leave the dismissed loader closed and control with the player. |
+
+Record the fixture result separately from ordinary startup. For a claim about
+first-join time, record the cache state, device and build of the timed run.
+
 ## Results
 
 Use `PASS`, `FAIL`, `NOT RUN`, or `INCOMPLETE` separately for structural,
