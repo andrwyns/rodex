@@ -52,6 +52,7 @@ export type Options = {
 	playerData: any,
 	products: { [number]: (data: { [string]: any }, receipt: Receipt) -> () },
 	profileTimeout: number?,
+	-- Optional capacity. New receipts stay unresolved when full so existing IDs remain durable.
 	historyLimit: number?,
 }
 
@@ -70,6 +71,9 @@ export type PurchaseService = typeof(setmetatable(
 function PurchaseService.new(options: Options): PurchaseService
 	assert(options.playerData ~= nil, "playerData is required")
 	assert(type(options.products) == "table", "products is required")
+	if options.historyLimit ~= nil then
+		assert(options.historyLimit >= 1 and options.historyLimit % 1 == 0, "historyLimit must be a positive integer")
+	end
 	return setmetatable({
 		_options = options,
 		_pending = {},
@@ -131,7 +135,11 @@ function PurchaseService._process(self: PurchaseService, receipt: Receipt): Enum
 			return Enum.ProductPurchaseDecision.PurchaseGranted
 		end
 	else
-		local limit = self._options.historyLimit or 200
+		local limit = self._options.historyLimit
+		if limit and type(profile.Data.purchaseHistory) == "table" and #profile.Data.purchaseHistory >= limit then
+			warn("[PurchaseService] receipt history full for player " .. tostring(player.UserId))
+			return NotProcessedYet
+		end
 		local version = profile:update(function(data)
 			grant(data, receipt)
 			local history = data.purchaseHistory
@@ -140,9 +148,6 @@ function PurchaseService._process(self: PurchaseService, receipt: Receipt): Enum
 				data.purchaseHistory = history
 			end
 			table.insert(history, purchaseId)
-			while #history > limit do
-				table.remove(history, 1)
-			end
 		end)
 		if version == nil then
 			return NotProcessedYet

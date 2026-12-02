@@ -8,9 +8,10 @@ does not prove. Run every command from the repository root.
 | Question | Command | Evidence location | Proves | Does not prove |
 | --- | --- | --- | --- | --- |
 | Is the plugin well-formed for Codex and Claude Code? | `python3 scripts/validate_plugin.py`; `claude plugin validate .` | – | Manifests, skill frontmatter, routing table and local links | That a harness loads or uses the skills well |
+| Does Codex load all eight roles? | Install and inspect the fresh CLI session as shown in [Setup](../SETUP.md#install-in-codex-on-mac-or-windows) | Codex CLI plugin list and model-visible skill catalog | The installed package is enabled and exposes the expected roles | Role selection or quality on a particular request |
 | Do the repository tools work? | `python3 -m unittest discover -s tests` | – | Validator, benchmark runner, statistics, blinding, claims checker and Open Cloud client (offline) | Live agent or cloud behavior |
-| Is the Luau clean? | `python3 scripts/qa.py fmt lint types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
-| Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | 67 behavior specs (including StyleKit) in a simulated DataModel | Engine timing, physics, replication |
+| Is the Luau clean? | `python3 scripts/qa.py fmt`, then repeat with `lint` and `types` | – | Formatting, selene with the Roblox std, strict `luau-analyze` (old and new solvers) | Roblox member signatures (engine types are `any`) |
+| Do the reference modules behave? | `python3 scripts/qa.py test` | `roblox/tests/unit/` | Behavior specs (including StyleKit) in a simulated DataModel | Engine timing, physics, replication |
 | Would the specs catch real bugs? | `python3 scripts/qa.py mutation` | `roblox/tests/mutations.json` | 27 seeded defects are each detected | Defects outside that list |
 | Is placement correct? | `python3 scripts/qa.py build` | – | Rojo builds; scripts sit in valid containers | Gameplay |
 | Does the engine agree with the simulation? | `python3 scripts/qa.py cloud` | `roblox/tests/engine/` | Engine specs pass in a real Roblox server | Clients, devices. **Not run yet: needs credentials** |
@@ -21,16 +22,35 @@ does not prove. Run every command from the repository root.
 | Does the UI toolkit reproduce captured UIs? | `python3 skills/rodexbot-ui/scripts/validate_toolkit.py` | `benchmark/results/ui-replication/` | Captured layouts rebuild within 1 px (in-sample); shop screenshots match on scored pixels (median delta E ≤ 2.5) | Studio rendering, real fonts, uploads, new references, agent skill |
 | Are platform facts current? | `python3 scripts/check_claims.py check` / `sources` | `docs/claims/claims.json` | Each claim is dated, sourced and still anchored; recorded quotes still appear in the official docs | That an undated or paraphrased claim is correct |
 
-## Installing the pinned toolchain
+## Reproduce CI locally
 
-Versions are pinned in `roblox/rokit.toml`: Rojo 7.7.0, StyLua 2.5.2,
-selene 0.31.0, Lune 0.10.5, plus `luau-analyze` from Luau 0.736.
+Use Python 3.12, Pillow, NumPy and the five pinned Luau tools. CI downloads
+Linux x86-64 releases and verifies their SHA-256 digests against
+`scripts/linux-toolchain.txt`. For a local source build, run
+`scripts/install_luau_tools.sh "$HOME/.local/bin"` with Git, Cargo, CMake
+and a C++ compiler available, then add that directory to your PATH.
+
+Run these commands from a checkout with Git history back to `0004d70`.
+Install the Luau tools before running unittest so it exercises the UI rebuilds.
 
 ```sh
-cd roblox && rokit install && cd ..          # rojo, stylua, selene, lune
-scripts/install_luau_tools.sh ~/.local/bin   # or build everything from source (cargo + cmake)
-python3 scripts/qa.py doctor                 # compares installed versions with the pins
+python3.12 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install 'pillow>=10.1' 'numpy>=1.26'
+python3 scripts/qa.py doctor
+python3 scripts/validate_plugin.py
+python3 -m unittest discover -s tests -v
+python3 scripts/check_claims.py check
+python3 scripts/check_claims.py scan --max 51
+python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
+python3 scripts/qa.py all --strict
+lune run scripts/gen_stylekit_types --check
+python3 skills/rodexbot-ui/scripts/validate_toolkit.py --out ui-replication-results
+python3 benchmark/harness/run_benchmark.py validate --out validation-results
 ```
+
+The routing comparison writes its report to `benchmark/results/routing/proxy.json`.
+The final two commands write their reports to the specified output directories.
 
 selene downloads the Roblox API dump the first time it lints with
 `std = "roblox"` and caches it under your user cache directory.
@@ -127,8 +147,8 @@ captured simulator UIs through StyleKit in the Lune harness and compares
 every GUI rectangle with Studio's recorded values. It also renders each
 capture against its screenshot and checks the worked example spec. Results go
 to `benchmark/results/ui-replication/`. The layout rules were fitted to these
-captures, so a new Studio capture is the real test: export one with
-`StyleKit.serialize` and add it. Engine rendering, real fonts and Open Cloud
+captures. A separate [held-out comparison](../benchmark/results/ui-holdout/README.md)
+uses Studio measurements and screenshots from a new interface at two viewport sizes. Engine rendering, real fonts and Open Cloud
 uploads are not covered offline. See
 `skills/rodexbot-ui/references/replication/validation.md`.
 
@@ -145,8 +165,8 @@ skill lines that are not yet registered, as a backlog.
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs structure, Python tests, claims checks and the
-routing proxy on every push. In a separate job it installs the pinned Luau
-toolchain and runs `qa.py all --strict`, the StyleKit type-table check, the UI
+routing proxy on pull requests and pushes to `main`. The same job installs the pinned Luau
+toolchain before test discovery and runs `qa.py all --strict`, the StyleKit type-table check, the UI
 toolkit tests and validation, and `run_benchmark.py validate`.
 Live agent, routing and Open Cloud evaluations are manual because they need
 credentials and cost money.

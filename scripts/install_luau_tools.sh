@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the pinned Luau toolchain from source with cargo and cmake.
-# Use this where Rokit/GitHub release downloads are unavailable (it is what
-# CI uses). Versions must match roblox/rokit.toml.
+# Use this where Rokit/GitHub release downloads are unavailable.
+# Versions must match roblox/rokit.toml and scripts/linux-toolchain.txt.
 #
 #   scripts/install_luau_tools.sh [install-dir]   # default: ~/.local/bin
 set -euo pipefail

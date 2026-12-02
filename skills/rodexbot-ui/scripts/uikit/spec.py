@@ -194,8 +194,8 @@ def compare_layout(expected: Tree, actual: Tree, tolerance: float = 1.0) -> dict
     """Matches nodes by child-index position and compares absolute rectangles."""
     def by_position(tree: Tree) -> dict[str, Node]:
         result = {}
-        for root in tree.roots:
-            stack = [(root, "")]
+        for index, root in enumerate(tree.roots):
+            stack = [(root, str(index))]
             while stack:
                 node, key = stack.pop()
                 result[key] = node
@@ -214,13 +214,14 @@ def compare_layout(expected: Tree, actual: Tree, tolerance: float = 1.0) -> dict
         rows.append({"path": node.path, "class": node.cls, "error": round(error, 2), "expected": [round(v, 1) for v in a],
                      "actual": [round(v, 1) for v in b]})
     missing = [k for k, n in left.items() if k not in right]
+    expected_gui = sum(node.is_gui for node in left.values())
     within = sum(r["error"] <= tolerance for r in rows)
     rows.sort(key=lambda r: -r["error"])
     return {
-        "gui_objects": len(rows),
+        "gui_objects": expected_gui,
         "within_tolerance": within,
         "tolerance_px": tolerance,
-        "fraction": round(within / max(len(rows), 1), 3),
+        "fraction": round(within / max(expected_gui, 1), 3),
         "missing_nodes": len(missing),
         "worst": rows[:15],
     }

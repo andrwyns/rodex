@@ -198,6 +198,16 @@ class AnalyzeTests(unittest.TestCase):
 
 @unittest.skipIf(MISSING, MISSING or "")
 class CaptureTests(unittest.TestCase):
+    def test_layout_counts_missing_and_replaced_gui_objects(self):
+        rect = (0, 0, 30, 20)
+        first = gui("1/1", "1", "Frame", rect)
+        expected = screen(first, gui("1/2", "1", "TextLabel", rect), gui("1/3", "1", "Frame", rect))
+        actual = screen(first, gui("1/2", "1", "Frame", rect))
+        layout = spec.compare_layout(expected, actual)
+        self.assertEqual(layout["gui_objects"], 3)
+        self.assertEqual(layout["within_tolerance"], 1)
+        self.assertAlmostEqual(layout["fraction"], 1 / 3, places=3)
+
     def test_render_matches_shop_screenshot_where_scorable(self):
         capture = tree.load(REFERENCES / "shop.json")
         reference = Image.open(REFERENCES / "shop-other.jpg")
@@ -330,7 +340,7 @@ class UploadTests(unittest.TestCase):
 
     def test_errors_and_dry_run_never_expose_the_key(self):
         def failing(method, url, headers, body):
-            return 403, {}, b'{"message": "forbidden"}'
+            return 403, {}, b'{"message": "invalid credential: secret-key"}'
 
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "x.png"

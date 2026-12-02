@@ -167,8 +167,10 @@ def main() -> int:
               "", "Fonts used for previews: " + "; ".join(f"{k}: {v}" for k, v in data["fonts"].items()) + "."]
     (out / "validation.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    failed = [n for n, r in data["layout"].items() if r.get("fraction", 1.0) < 1.0 or "error" in r]
-    return 1 if failed or "error" in example else 0
+    failed = any(row.get("within_tolerance", -1) != row.get("gui_objects") or row.get("missing_nodes")
+                 for row in data["layout"].values())
+    example_complete = example.get("matched_elements", 0) >= 41 and example["within_1px"] == example["matched_elements"]
+    return int(failed or not example_complete)
 
 
 if __name__ == "__main__":

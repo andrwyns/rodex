@@ -9,7 +9,7 @@ local NotProcessedYet = roblox.Enum.ProductPurchaseDecision.NotProcessedYet
 local STORE = "PlayerData_v1/global"
 local COINS = 1001
 
-local function server(shared)
+local function server(shared, historyLimit)
 	local world =
 		World.new({ project = "roblox", scheduler = shared and shared.scheduler, backend = shared and shared.backend })
 	local PlayerDataStore = world:require("ServerScriptService.Server.PlayerDataStore")
@@ -34,6 +34,7 @@ local function server(shared)
 				end,
 			},
 			profileTimeout = 20,
+			historyLimit = historyLimit,
 		})
 		service:start()
 		return data, service
@@ -81,6 +82,35 @@ describe("PurchaseService", function()
 		expect(world:deliverReceipt(receipt(2, "p-2"))).toBe(Granted)
 		expect(playerData:getProfile(player).Data.coins).toBe(100)
 		expect(coinsInStore(world, 2)).toBe(100)
+	end)
+
+	it("recognizes an old purchase after more than 200 purchases and a server change", function()
+		local world = server()
+		local ids = {}
+		for i = 1, 200 do
+			table.insert(ids, "p-" .. i)
+		end
+		world.backend:put(STORE, "player_12", { schema = 1, data = { coins = 20000, purchaseHistory = ids } })
+		local player = world.players.add({ UserId = 12 })
+		world:settle(5)
+		expect(world:deliverReceipt(receipt(12, "p-201"))).toBe(Granted)
+		world.players.remove(player)
+		world:settle(5)
+		local nextWorld = server(world)
+		nextWorld.players.add({ UserId = 12 })
+		nextWorld:settle(5)
+		expect(nextWorld:deliverReceipt(receipt(12, "p-1"))).toBe(Granted)
+		expect(coinsInStore(nextWorld, 12)).toBe(20100)
+	end)
+
+	it("keeps known receipts and defers new grants when a configured history capacity is full", function()
+		local world = server(nil, 1)
+		world.players.add({ UserId = 13 })
+		world:settle(5)
+		expect(world:deliverReceipt(receipt(13, "first"))).toBe(Granted)
+		expect(world:deliverReceipt(receipt(13, "second"))).toBe(NotProcessedYet)
+		expect(world:deliverReceipt(receipt(13, "first"))).toBe(Granted)
+		expect(coinsInStore(world, 13)).toBe(100)
 	end)
 
 	it("handles two overlapping deliveries of one receipt with a single grant", function()

@@ -158,6 +158,9 @@ function Npc.stop(self: Npc)
 	local wake = self._wake
 	self._wake = nil
 	if wake then
+		if not self.dead and not self._destroyed then
+			self.Humanoid:MoveTo(self.Root.Position)
+		end
 		wake(false)
 	end
 end
@@ -195,6 +198,7 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 	end
 	self:stop()
 	local generation = self._generation
+	self.pathFailures = 0
 	local options = self._service._options
 	local maxFailures = options.maxPathFailures or 3
 	local path = self._path
@@ -228,7 +232,6 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 			task.wait(1)
 			continue
 		end
-		self.pathFailures = 0
 		blockedAt = nil
 		local waypoints = path:GetWaypoints()
 		local completed = true
@@ -255,6 +258,7 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 			end
 		end
 		if completed and current() then
+			self.pathFailures = 0
 			result = true
 			break
 		end

@@ -1,0 +1,32 @@
+{
+  "format": "rodexbot.ui-spec/1",
+  "about": "Original tide-station readout. The panel changes width with the viewport until it reaches its desktop cap.",
+  "styles": {
+    "label": {"BackgroundTransparency": 1, "FontFace": {"family": "SourceSansPro", "weight": "SemiBold"}, "TextColor3": "#f4f4e8", "TextXAlignment": "Left", "TextSize": 18},
+    "bar": {"BorderSizePixel": 0, "BackgroundColor3": "#9cddcc", "Size": [0.12, 0, 1, 0]}
+  },
+  "root": {
+    "class": "ScreenGui", "name": "TideStation", "ScreenInsets": "None", "IgnoreGuiInset": true, "ZIndexBehavior": "Sibling",
+    "children": [
+      {"class": "Frame", "name": "Sea", "Size": [1, 0, 1, 0], "BackgroundColor3": "#193442", "BorderSizePixel": 0, "children": [
+        {"class": "Frame", "name": "Readout", "Position": [0.5, 0, 0.5, 0], "AnchorPoint": [0.5, 0.5], "Size": [0.86, 0, 0, 244], "BackgroundColor3": "#123038", "BorderSizePixel": 0, "corner": [0, 14], "stroke": {"color": "#68a69f", "thickness": 2}, "children": [
+          {"class": "UISizeConstraint", "MaxSize": [504, 244]},
+          {"class": "TextLabel", "name": "Station", "style": "label", "Position": [0, 22, 0, 16], "Size": [1, -44, 0, 32], "Text": "North inlet", "TextSize": 26},
+          {"class": "TextLabel", "name": "Observed", "style": "label", "Position": [0, 22, 0, 47], "Size": [1, -44, 0, 22], "Text": "Tide height at 06:40", "TextColor3": "#a6c5c3"},
+          {"class": "Frame", "name": "Gauge", "Position": [0, 22, 0, 92], "Size": [1, -44, 0, 52], "BackgroundColor3": "#20464d", "BorderSizePixel": 0, "children": [
+            {"class": "Frame", "name": "Level", "Size": [0.68, 0, 1, 0], "BackgroundColor3": "#ffffff", "BorderSizePixel": 0, "gradient": {"rotation": 0, "color": [[0, "#3e8581"], [1, "#a6e3b0"]]}},
+            {"class": "Frame", "name": "Marker", "Position": [0.68, 0, 0.5, 0], "AnchorPoint": [0.5, 0.5], "Size": [0, 3, 1, 10], "BackgroundColor3": "#ffe1a3", "BorderSizePixel": 0}
+          ]},
+          {"class": "TextLabel", "name": "Height", "style": "label", "Position": [0, 22, 0, 154], "Size": [0.5, -22, 0, 30], "Text": "1.7 m", "TextSize": 23},
+          {"class": "TextLabel", "name": "Direction", "style": "label", "Position": [0.5, 0, 0, 154], "Size": [0.5, -22, 0, 30], "Text": "Rising", "TextXAlignment": "Right", "TextColor3": "#a6e3b0"},
+          {"class": "Frame", "name": "Ticks", "Position": [0, 22, 1, -26], "Size": [1, -44, 0, 5], "BackgroundTransparency": 1, "children": [
+            {"class": "UIListLayout", "FillDirection": "Horizontal", "Padding": [0, 6], "SortOrder": "LayoutOrder"},
+            {"class": "Frame", "name": "First", "style": "bar", "LayoutOrder": 1},
+            {"class": "Frame", "name": "Second", "style": "bar", "LayoutOrder": 2},
+            {"class": "Frame", "name": "Third", "style": "bar", "LayoutOrder": 3}
+          ]}
+        ]}
+      ]}
+    ]
+  }
+}

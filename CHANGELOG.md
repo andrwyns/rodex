@@ -2,7 +2,14 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## 2.4.0 — 2026-10-18
+## 2.4.0 — public release, 2026-12-01
+
+- Merged the 2.3.0 and 2.4.0 development work into `main`. The Mac install now uses the repository marketplace and tagged release. A clean Codex installation exposed all eight skills.
+- Added an original [desktop and phone Studio fixture](benchmark/results/ui-holdout/README.md) to compare predicted layout and color with observed output. The layout check now counts missing or replaced GUI objects against the expected total.
+- Fixed duplicate purchase grants after long receipt histories, refused newer save schemas, made failed migrations leave the original record unlocked when it was unlocked before the attempt, and bounded NPC movement retries. Receipt IDs are retained by default. Games that set a history cap defer new receipts when capacity is reached.
+- Runs the full Python and Luau checks on pull requests and on `main`, with the Linux release tools verified by SHA-256. Open Cloud clients send credentials only on their original request.
+
+### October 18 development changes
 
 - Added a reference-UI replication workflow (`skills/rodexbot-ui/references/replication/`): intake and measurement sheet, style cookbook with the exact values of the captured shop, StyleKit spec reference, image-piece rules, and Roblox UI facts labelled by source (official docs, captures, community).
 - Added `StyleKit` (`roblox/src/shared/StyleKit.luau`): builds UI from JSON or Luau specs with tokens, styles, modifier shorthands (corners, stacked strokes, gradients, layouts, shadows) and recipes (shine strip, tiled pattern, layered outlined text, drop shadow). It also serializes UI to the capture format. Property types are generated from Roblox reflection data (`scripts/gen_stylekit_types.luau`). Covered by 13 Lune specs, including layout, and 6 new mutants.
