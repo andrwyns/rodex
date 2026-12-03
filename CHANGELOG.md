@@ -4,7 +4,7 @@ All notable changes to this plugin are recorded here. Skill names and routing be
 
 ## 3.7.0 — 2026-12-02
 
-- Added [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py), a Blender script that bakes a smooth R6 animation from a few key poses using two-segment limbs, a monotone cubic with ease-out strikes and `through` breakdown keys, planted feet, quaternion continuity and a per-bone pop report. Its interpolation is unit-tested without Blender.
+- Added [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py), a Blender script that bakes a smooth R6 animation from a few key poses using two-segment limbs, a monotone cubic with ease-out strikes and `through` breakdown keys, planted feet, quaternion continuity and a per-bone pop report. Keys are authored at 30 fps and baked at 60 fps by default for smoother playback. Its interpolation is unit-tested without Blender.
 - Added two tested specs: the 53-frame [heavy punch](skills/rodex-art/scripts/examples/heavy_punch.py) and a 40-frame rear-leg [front kick](skills/rodex-art/scripts/examples/front_kick.py) (weight shift, knee chamber, waist-height extension, exaggerated impact, re-chamber, landing).
 - [R6 animation](skills/rodex-art/references/production/r6-animation.md) points to the script and adds lessons from the kick: breakdown keys on arcs, stable elbow and knee hints, and pacing for large swings.
 

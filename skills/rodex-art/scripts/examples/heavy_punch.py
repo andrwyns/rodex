@@ -1,4 +1,4 @@
-"""Heavy punch spec for r6_bake.py (53 frames at 30 fps, right hand, orthodox stance).
+"""Heavy punch spec for r6_bake.py (53 frames authored at 30 fps, baked at 60 fps; right hand, orthodox stance).
 
 Phases follow references/production/r6-animation.md: guard, two-stage load with
 the fist at chest height, held tremble, a 4-frame ease-out release into a straight

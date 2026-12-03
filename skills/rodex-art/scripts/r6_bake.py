@@ -12,7 +12,7 @@ turning points), every frame is solved and keyed, and planted feet stay fixed.
 Run inside Blender (bpy and mathutils available):
 
     exec(open("/path/to/r6_bake.py").read())
-    result = bake(SPEC)        # SPEC format: see SPEC_HELP below
+    result = bake(SPEC)        # SPEC format: see SPEC_HELP below; bakes at 60 fps by default
 
 The interpolation helpers are pure Python and are unit-tested without Blender.
 """
@@ -28,6 +28,7 @@ SPEC = {
       "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb}},
   "ease_out": [frame, ...],                     # segments starting here leave fast and decelerate (strikes)
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
+  "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
 }
 limb = ("local", (x, y, z), hint, twist)       # target in torso space (arms: rides the body)
      | ("world", (x, y, z), hint, twist)       # target in world space (legs: z=0 keeps the foot planted)
@@ -153,9 +154,13 @@ def bake(spec, rig=RIG):
     ease = set(spec.get("ease_out", ()))
     through = set(spec.get("through", ()))
 
+    # Keys are authored in key_fps frames; sampling at bake_fps gives the engine more points along each arc.
+    scale = spec.get("bake_fps", 60) / spec.get("key_fps", 30)
+    sc.render.fps, sc.render.fps_base = int(spec.get("bake_fps", 60)), 1.0
+    first, last = round(frames[0] * scale), round(frames[-1] * scale)
     lastq = {}
-    for f in range(frames[0], frames[-1] + 1):
-        v = [interpolate(frames, [c[ch] for c in C], f, ease, through) for ch in range(len(C[0]))]
+    for f in range(first, last + 1):
+        v = [interpolate(frames, [c[ch] for c in C], f / scale, ease, through) for ch in range(len(C[0]))]
         sc.frame_set(f)
         T = torso_matrix(v[0:3], *v[3:6])
         setm(rig["root"], rest(rig["root"]))
@@ -183,13 +188,13 @@ def bake(spec, rig=RIG):
             lastq[pb.name] = pb.rotation_quaternion.copy()
             pb.keyframe_insert("location", frame=f)
             pb.keyframe_insert("rotation_quaternion", frame=f)
-    sc.frame_start, sc.frame_end = frames[0], frames[-1]
-    sc.frame_set(frames[0])
-    return {"frames": [frames[0], frames[-1]], "pops": pop_report(ao, frames[0], frames[-1])}
+    sc.frame_start, sc.frame_end = first, last
+    sc.frame_set(first)
+    return {"frames": [first, last], "fps": sc.render.fps, "pops": pop_report(ao, first, last)}
 
 
 def pop_report(ao, start, end):
-    """Largest per-frame rotation of each bone (degrees) and the frame it ends on."""
+    """Largest rotation of each bone between consecutive baked frames (degrees) and the frame it ends on."""
     import bpy
     sc = bpy.context.scene
     prev, out = {}, {}

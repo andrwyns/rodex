@@ -1,4 +1,4 @@
-"""Rear-leg front kick spec for r6_bake.py (40 frames at 30 fps, orthodox stance).
+"""Rear-leg front kick spec for r6_bake.py (40 frames authored at 30 fps, baked at 60 fps; orthodox stance).
 
 Phases follow the kick lessons in references/production/r6-reference-library.md:
 weight shift onto the lead foot, knee chamber with the shin tucked under it,
