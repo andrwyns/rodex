@@ -9,6 +9,7 @@ Use this topic to review an existing Roblox project.
 ## Focus
 
 - Server authority for rewards, purchases, damage, inventory, and saved data.
+- Third-party models, including animation packs: look for scripts nested inside unusual parents such as `Pose` or configuration objects, a known backdoor pattern, and remove them before use.
 - Remote input validation, request frequency, and trust boundaries.
 - Module boundaries, project structure, and dependency direction.
 - Cleanup, lifecycle, and connection leaks.

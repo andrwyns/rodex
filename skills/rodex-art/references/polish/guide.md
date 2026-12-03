@@ -41,6 +41,8 @@ to `rodex-world`; read-only composition findings belong to
 - Do not let a marker or client animation decide damage, rewards, inventory, or hit confirmation. The server validates and applies gameplay; the client uses confirmed results for VFX and sound.
 - For player characters, the `Animator` must be created on the server and replicated before client playback can replicate correctly. For non-player models, load and start tracks from the server when other clients must see the animation.
 - Avoid deprecated `AnimationController:LoadAnimation()` and `Humanoid:LoadAnimation()` paths; use an `Animator` directly. `AnimationController` can still host an `Animator` for non-Humanoid models.
+- For a short procedural pose with no uploaded clip, write `Motor6D.Transform` in `RunService.PreSimulation`. The Animator writes `Transform` before `PreSimulation`, so the script's value wins for that frame. Replicate the trigger, such as an attribute holding the clip name and server start time, and let each client pose locally.
+- Before blaming timing, confirm the clip's rig: `KeyframeSequenceProvider:GetKeyframeSequenceAsync` returns pose names, where `Torso` means R6 and `UpperTorso` means R15. Imported rigs may also weld visible parts to the root and keep their joints on a hidden skeleton; a part welded to both a limb and the root freezes that joint.
 
 ```lua
 local function playAttack(animator, animation)
@@ -64,6 +66,8 @@ attackTrack.Stopped:Once(function()
 	impactConnection:Disconnect()
 end)
 ```
+
+Run one tween per property at a time. When two tweens animate the same property, Roblox cancels the earlier one; a tween with a `DelayTime` cancelled an earlier fade as soon as it was played, during its delay. Start the second tween later with `task.delay` instead.
 
 For R6 walk and run cycles, including how to imply elbows and knees on rigid limbs, follow [R6 animation](../production/r6-animation.md).
 

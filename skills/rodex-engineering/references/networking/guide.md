@@ -14,6 +14,8 @@ Use this topic for remote and replication design.
 - Choose `RemoteFunction` only when the client truly needs a return value.
 - Keep payloads small and explicit.
 - Replication controls delivery and visibility; it does not authorize a client request. Treat every client-triggered action as a trust boundary, including prompts, click detectors, touches and client-owned physics.
+- Keep authoritative lists, such as a chest's contents, on the server. Check that a submitted tool is in the player's own Backpack or character, and commit without yielding between check and write so same-frame repeats cannot duplicate items. Grant a consumable's reward before destroying the item, and destroy it only if the grant succeeded.
+- The client simulates its own character, so the server sees a client-owned dash late and replicated velocity can read zero while position still changes. Time server hit windows from the position the server observes, with a cap, rather than from the push duration. Retest the cap under simulated latency.
 
 ## Workflow
 
