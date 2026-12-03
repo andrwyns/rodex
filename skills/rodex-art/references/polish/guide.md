@@ -25,6 +25,9 @@ Use this topic to make gameplay feel responsive and alive without hiding the rea
 5. Test readability on desktop, touch, controller, narrow portrait, landscape, and low-end representative devices.
 6. Measure client frame time, memory, effect count, sound count, and remote rate before and after high-frequency polish.
 
+For emitter settings, effect recipes and showing client-built effects to other
+players, read the [VFX recipes](../production/vfx-recipes.md).
+
 For room-wide lighting, ambient audio, or environmental effects, read the
 [environment pass](references/environment-pass.md). Geometry/interiors belong
 to `rodex-world`; read-only composition findings belong to

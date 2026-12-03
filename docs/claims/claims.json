@@ -1263,6 +1263,62 @@
 			"last_verified": "2026-12-01",
 			"verified_by": "Compared with Roblox Creator Docs 8d270407 (2026-12-01) and the linked release status where applicable",
 			"status": "verified"
+		},
+		{
+			"id": "particleemitter-shape-emission",
+			"area": "VFX",
+			"claim": "A ParticleEmitter parented to a BasePart spawns particles within the part's bounds or shape and one parented to an Attachment spawns from the attachment's position. ShapePartial 0 turns a cylinder into a cone, and ShapePartial 1 on a disc emits only from the rim.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Parented to a `BasePart`, particles spawn within the part's bounds or shape"
+				},
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Cylinder: top radius proportion, 0 makes a cone. Disc: inner radius proportion, 1 emits only on the rim."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "particles spawn randomly within the part's bounding box or"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#ShapePartial",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "means the top of the cylinder has zero radius, making it a cone"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#ShapePartial",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "means emission only occurs on the outermost rim of the disc"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
+		},
+		{
+			"id": "remoteevent-vfx-relay",
+			"area": "Networking",
+			"claim": "A RemoteEvent carries one-way messages from a client to the server, from the server to one client, or from the server to all clients, so a client-built effect reaches other players through a server relay.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "The client fires a `RemoteEvent` with the minimum needed, such as the aim position."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteEvent.yaml",
+					"quote": "This communication can be directed from one client to the server, from the server to a specific client, or from the server to all clients."
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
 		}
 	]
 }
