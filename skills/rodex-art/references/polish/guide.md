@@ -65,6 +65,8 @@ attackTrack.Stopped:Once(function()
 end)
 ```
 
+For R6 walk and run cycles, including how to imply elbows and knees on rigid limbs, follow [R6 animation](../production/r6-animation.md).
+
 If the same joint bends incorrectly in every clip, inspect the rig before retuning animation timing: verify rig type, bone or `Motor6D` hierarchy, joint orientation, rest pose, attachment alignment, skinning weights, and scale. If only one clip fails, inspect its imported keyframes and source rig. Test a known-good animation in Animation Editor and Avatar Setup before changing scripts. Use Adaptive Animation when custom body proportions need retargeting.
 
 ## Safe Defaults

@@ -18,6 +18,7 @@ should make gameplay readable and satisfy the device budget.
 | VFX, audio, animation, rig, camera and lighting implementation | [Polish](references/polish/guide.md) |
 | Authored action identity, pose/contact, layered VFX and cinematic handoff | [Animation, VFX and cinematics](references/production/animation-vfx-and-cinematics.md) |
 | Particle emitters, effect recipes and replicating VFX to other players | [VFX recipes and replication](references/production/vfx-recipes.md) |
+| R6 walk and run cycles, implied elbows and knees, Studio or Blender keyframing | [R6 animation](references/production/r6-animation.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
 
 For current animation, lighting, audio or permission facts, read the relevant
