@@ -1,4 +1,4 @@
-"""Target reactions for m1_combo.py (same 62 frames at 30 fps), baked on a second rig.
+"""Target reactions for m1_combo.py (posed on the same 62 frames, retimed with its M1_TIMING), baked on a second rig.
 
 Place the target first so the jab and cross land at full extension, then bake both:
     exec(open("r6_bake.py").read()); exec(open("examples/m1_combo.py").read()); bake(SPEC)
@@ -10,7 +10,7 @@ reaction starts on the attacker's contact frame and snaps out with ease-out: the
 the head back, the cross twists the torso the other way and pushes it back, then the
 target stumbles forward doubled over, which brings its chin onto the uppercut's path. The
 uppercut launches it up and back through a backward rotation; it lands on its back with
-a small bounce. Contact frames (30 fps): jab 6.5, cross 14.5, uppercut 25.75.
+a small bounce. Contact frames on the posing timeline (30 fps): jab 6.5, cross 15, uppercut 25.75.
 """
 
 # A limp body reads as broken when straight limbs leave the full implied upper-arm and thigh gap,
@@ -56,14 +56,14 @@ KEYS = {
     # jab lands on the right side: head snaps back, right shoulder pushed back, arms flinch
     8: pose(((0, 0.22, 2.55), -12, -12, -4), (-8, -20), *arms(1.33, -0.1, -0.95)),
     11: pose(((0, 0.1, 2.58), -4, -4, -1), (-2, -6)),
-    14.5: pose(((0, 0.03, 2.6), 0, 1, 0), (0, -2)),
+    15: pose(((0, -0.12, 2.6), 0, 2, 0), (0, -2)),   # steps back in after the jab, into the cross
     # cross: a bigger snap that twists the other way and pushes the body back
-    16: pose(((0, 0.4, 2.5), 14, -20, 6), (10, -28), *arms(1.6, 0.45, -0.55)),
+    16.5: pose(((0, 0.4, 2.5), 14, -20, 6), (10, -28), *arms(1.6, 0.45, -0.55)),
     19: pose(((0, 0.3, 2.45), 6, -5, 2), (4, -8)),
     # stun: stumbles forward doubled over, which puts the chin on the uppercut's path
-    22: pose(((0, -0.45, 2.35), 0, 35, 0), (0, -15), FWD_R, FWD_L),
-    24: pose(((0, -0.48, 2.33), 2, 37, 1), (-2, -15), FWD_R, FWD_L),
-    25.75: pose(((0, -0.5, 2.33), 0, 36, 0), (0, -14), FWD_R, FWD_L),
+    22: pose(((0, -0.75, 2.35), 0, 35, 0), (0, -15), FWD_R, FWD_L),
+    24: pose(((0, -0.78, 2.33), 2, 37, 1), (-2, -15), FWD_R, FWD_L),
+    25.75: pose(((0, -0.8, 2.33), 0, 36, 0), (0, -14), FWD_R, FWD_L),
     # uppercut: launched up and back, rotating backwards, limbs trailing the motion
     27.5: pose(((0, -0.2, 2.9), 0, -30, 0), (0, -35), *fling(1, 0.5, -0.7)),
     31: pose(((0, 0.7, 4.4), 0, -50, 0), (0, -25), *fling(1, 0.6, 0.6), *dangle(0.15, -0.5, -1)),
@@ -76,5 +76,7 @@ KEYS = {
     62: pose(((0, 3.7, 0.36), 0, -90, 0), (0, 8), *FLAT_A, *FLAT_L),
 }
 # bake with: bake(SPEC, TARGET_RIG)
-SPEC = {"armature": "Target_Armature", "action": "M1ComboTarget", "keys": KEYS,
-        "ease_out": [6.5, 14.5, 25.75], "through": [31, 38, 45]}
+# Same timing map as the attacker (M1_TIMING from m1_combo.py). The fall into the landing uses
+# ease_in so the body hits the floor at speed; a cubic would slow it to a stop and look like a hang.
+SPEC = retime({"armature": "Target_Armature", "action": "M1ComboTarget", "keys": KEYS,
+               "ease_out": [6.5, 15, 25.75], "through": [31, 38], "ease_in": [45]}, M1_TIMING)

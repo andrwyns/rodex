@@ -28,6 +28,7 @@ SPEC = {
       "h": (yaw, pitch),                        # head, degrees, relative to the torso
       "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb}},
   "ease_out": [frame, ...],                     # segments starting here leave fast and decelerate (strikes)
+  "ease_in": [frame, ...],                      # segments starting here accelerate into the next key (falls, landings)
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
   "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
 }
@@ -172,6 +173,27 @@ def copy_rig(prefix, location, yaw, armature="R6_Armature"):
     return ao.name
 
 
+def retime(spec, pairs):
+    """Copy of spec with every key frame (and the ease_out, ease_in and through lists) moved through a
+    piecewise-linear map given as (old frame, new frame) pairs. Pose slowly, then retime to game speed;
+    retime an attacker and its target with the same pairs and their contacts stay in sync."""
+    pairs = sorted(pairs)
+
+    def m(f):
+        if f <= pairs[0][0]:
+            return pairs[0][1] + f - pairs[0][0]
+        for (a, b), (c, d) in zip(pairs, pairs[1:]):
+            if f <= c:
+                return b + (d - b) * (f - a) / (c - a)
+        return pairs[-1][1] + f - pairs[-1][0]
+
+    out = dict(spec, keys={round(m(f), 3): k for f, k in spec["keys"].items()})
+    for name in ("ease_out", "ease_in", "through"):
+        if name in spec:
+            out[name] = [round(m(f), 3) for f in spec[name]]
+    return out
+
+
 def monotone_slopes(xs, ys, through=()):
     """Fritsch-Carlson style slopes: zero at turning points, harmonic mean elsewhere, zero at the ends.
 
@@ -189,8 +211,12 @@ def monotone_slopes(xs, ys, through=()):
     return m
 
 
-def interpolate(xs, ys, x, ease_out=(), through=()):
-    """Value at x of the monotone cubic through (xs, ys); segments starting at an ease_out key use 1-(1-t)^2."""
+def interpolate(xs, ys, x, ease_out=(), through=(), ease_in=()):
+    """Value at x of the monotone cubic through (xs, ys).
+
+    Segments starting at an ease_out key use 1-(1-t)^2; those starting at an ease_in key use t^2,
+    which arrives at full speed (a body hitting the floor), where the cubic would settle softly.
+    """
     if x <= xs[0]:
         return ys[0]
     if x >= xs[-1]:
@@ -198,6 +224,8 @@ def interpolate(xs, ys, x, ease_out=(), through=()):
     i = max(j for j in range(len(xs) - 1) if xs[j] <= x)
     x0, x1, y0, y1 = xs[i], xs[i + 1], ys[i], ys[i + 1]
     t = (x - x0) / (x1 - x0)
+    if x0 in ease_in:
+        return y0 + (y1 - y0) * t * t
     if x0 in ease_out:
         return y0 + (y1 - y0) * (1 - (1 - t) ** 2)
     m = monotone_slopes(xs, ys, through)
@@ -275,6 +303,7 @@ def bake(spec, rig=RIG):
     C = [controls(spec["keys"][f]) for f in frames]
     ease = set(spec.get("ease_out", ()))
     through = set(spec.get("through", ()))
+    ease_in = set(spec.get("ease_in", ()))
 
     # Keys are authored in key_fps frames; sampling at bake_fps gives the engine more points along each arc.
     scale = spec.get("bake_fps", 60) / spec.get("key_fps", 30)
@@ -282,7 +311,7 @@ def bake(spec, rig=RIG):
     first, last = round(frames[0] * scale), round(frames[-1] * scale)
     lastq = {}
     for f in range(first, last + 1):
-        v = [interpolate(frames, [c[ch] for c in C], f / scale, ease, through) for ch in range(len(C[0]))]
+        v = [interpolate(frames, [c[ch] for c in C], f / scale, ease, through, ease_in) for ch in range(len(C[0]))]
         sc.frame_set(f)
         T = torso_matrix(v[0:3], *v[3:6])
         setm(rig["root"], rest(rig["root"]))

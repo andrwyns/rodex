@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import classify_island, interpolate  # noqa: E402
+from r6_bake import classify_island, interpolate, retime  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -62,3 +62,21 @@ class ClassifyIslandTest(unittest.TestCase):
         ]
         for (mn, mx), part in cases:
             self.assertEqual(classify_island(mn, mx), part, (mn, mx))
+
+
+class EaseInAndRetimeTest(unittest.TestCase):
+    def test_ease_in_accelerates_into_the_key(self):
+        xs, ys = [0, 4], [6.0, 0.0]
+        steps = [interpolate(xs, ys, x, ease_in={0}) for x in (0, 1, 2, 3, 4)]
+        drops = [a - b for a, b in zip(steps, steps[1:])]
+        self.assertAlmostEqual(steps[-1], 0.0)
+        self.assertTrue(drops == sorted(drops) and drops[0] < drops[-1])
+
+    def test_retime_maps_keys_and_lists_together(self):
+        spec = {"keys": {0: "a", 10: "b", 20: "c", 30: "d"}, "ease_out": [10], "through": [20]}
+        out = retime(spec, [(0, 0), (10, 5), (30, 15)])
+        self.assertEqual(sorted(out["keys"]), [0, 5, 10, 15])
+        self.assertEqual(out["keys"][10], "c")
+        self.assertEqual(out["ease_out"], [5])
+        self.assertEqual(out["through"], [10])
+        self.assertEqual(spec["ease_out"], [10])

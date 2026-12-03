@@ -1,4 +1,4 @@
-"""Three-hit M1 chain spec for r6_bake.py (62 frames authored at 30 fps, baked at 60 fps; orthodox stance).
+"""Three-hit M1 chain spec for r6_bake.py (posed on 62 frames, retimed to 40 at 30 fps, baked at 60 fps; orthodox stance).
 
 Battlegrounds-style chain from references/production/r6-reference-library.md: a lead
 jab and a rear cross that alternate arms and torso twist, short loads and 3-frame
@@ -7,7 +7,7 @@ The strikes lean 28-33 degrees into the target with the head counter-pitched; th
 sinks deep, rises above standing height and arches back with the off arm flung behind.
 Before the uppercut the stance shuffles one stud forward (lead foot, then rear) so the
 finisher reaches a target that the jab and cross reached at full extension; it steps back after.
-Run after r6_bake.py in the same Blender namespace: bake(SPEC).
+Run after r6_bake.py in the same Blender namespace (it uses retime): bake(SPEC).
 """
 
 ARM_REACH = 0.9 + 2.0
@@ -80,5 +80,11 @@ KEYS = {
              ("local", (-0.7, -1.5, 1.0), (-0.4, 0.3, -1), 15), DOWN_L, REAR_BACK, lead=LEAD_BACK),
     62: READY,
 }
-SPEC = {"armature": "R6_Armature", "action": "M1Combo", "keys": KEYS,
-        "ease_out": [4, 12, 26], "through": [26]}
+# The keys above are posed on a slow 62-frame timeline. M1_TIMING retimes them to fight speed
+# (40 frames, 1.33 s): jab and cross strike in 2 frames, the bigger uppercut swing in 2.5, loads and recoils shrink, and the uppercut's held
+# follow-through becomes a 4.5-frame accent that flows into the recovery. Each pair is
+# (posing frame, game frame); m1_combo_target.py uses the same map so the contacts stay in sync.
+M1_TIMING = [(0, 0), (4, 3), (7, 5), (9, 6.5), (12, 8.5), (15, 10.5), (17, 12), (20, 14), (22, 15.5),
+             (24, 17), (26, 18.5), (29, 21), (32, 23), (46, 27), (54, 33), (62, 40)]
+SPEC = retime({"armature": "R6_Armature", "action": "M1Combo", "keys": KEYS,
+               "ease_out": [4, 12, 26], "through": [26]}, M1_TIMING)
