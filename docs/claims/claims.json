@@ -1319,6 +1319,48 @@
 			"last_verified": "2026-12-02",
 			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
 			"status": "verified"
+		},
+		{
+			"id": "motor6d-transform-presimulation",
+			"area": "Animation",
+			"claim": "An Animator overwrites Motor6D.Transform after PreAnimation and before PreSimulation, so a script that sets Transform in PreSimulation overrides the animation for that frame.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/polish/guide.md",
+					"anchor": "The Animator writes `Transform` before `PreSimulation`, so the script's value wins for that frame."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Motor6D#Transform",
+					"docs_source": "content/en-us/reference/engine/classes/Motor6D.yaml",
+					"quote": "overwritten every frame by the `Class.Animator` after"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
+		},
+		{
+			"id": "tween-same-property-cancel",
+			"area": "Animation",
+			"claim": "When two tweens modify the same property, the earlier tween is cancelled and overwritten by the most recent one.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/polish/guide.md",
+					"anchor": "When two tweens animate the same property, Roblox cancels the earlier one"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TweenService",
+					"docs_source": "content/en-us/reference/engine/classes/TweenService.yaml",
+					"quote": "the initial tween will be cancelled and"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
 		}
 	]
 }

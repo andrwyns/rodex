@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- Added field lessons from a Roblox stand-combat game: server-side item lists and grant-before-destroy, hit windows for client-owned dashes, procedural `Motor6D.Transform` poses and rig checks, one tween per property, and a Toolbox backdoor pattern for audits.
+
 ## 3.5.1 — 2026-12-02
 
 - Added a step-by-step beam slash workflow to [VFX recipes](skills/rodex-art/references/production/vfx-recipes.md): layered slash particles, a curved beam ring with a sweep script, ground wind, a highlight flash, debris and weapon wind.
