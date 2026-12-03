@@ -1,7 +1,7 @@
 {
 	"name": "rodex",
 	"displayName": "Rodex",
-	"version": "3.6.0",
+	"version": "3.6.1",
 	"description": "Roblox game development roles with tested Luau reference modules, executable QA checks and sourced platform guidance",
 	"author": {
 		"name": "andrewnguyen"

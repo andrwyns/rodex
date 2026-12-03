@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.6.1 — 2026-12-02
+
+- [R6 animation](skills/rodex-art/references/production/r6-animation.md) adds a Blender step that bakes every frame from smoothly interpolated pose controls (monotone cubic, ease-out strike, per-frame two-segment solve), plus a "no pops" review check.
+- The heavy punch phase table is retimed to 53 frames and corrects the arm placement from the reference: the cocked fist stays at chest height with the elbow behind the body, the hit arm is straight at shoulder height, the torso squares up instead of tipping hard, and the guard elbow drops to the ribs.
+
 ## 3.6.0 — 2026-12-02
 
 - [R6 animation](skills/rodex-art/references/production/r6-animation.md) now teaches the two-segment model. Each limb block is the forearm or shin, its top sits at the implied elbow or knee, and the invisible upper arm or thigh spans the gap to the socket. Includes a two-bone solver, a heavy punch phase table, the stance and guard pose, and Blender lessons on joined-mesh rigs, world-space arm targets, quaternion sign continuity, Blender 5 layered actions and keeping tilted feet on the floor.
