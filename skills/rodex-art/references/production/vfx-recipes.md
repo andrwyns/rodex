@@ -147,13 +147,55 @@ Seen in *Hit Effects* and *Molten Slashes*. A short radial burst of thin, bright
 
 ### Slashes and crescents
 
-Seen in *Molten Slashes*, *Frigid Rush*, *Claw Slash*, *Hinokami V2*.
+Seen in *Molten Slashes*, *Frigid Rush*, *Claw Slash*, *Hinokami V2* and *How to Make Slash VFX*.
 
 - A crescent mesh with a gradient or scrolling texture, rotated to the swing plane, tweened from small to large while it fades. Check the shape from the game camera; a crescent seen edge-on disappears.
 - A `Trail` on the weapon for the swing path.
 - Embers or frost particles shed along the arc.
 - For claw attacks, three thin `Beam` or mesh scratch lines in a fan, appearing together.
 - *Hinokami V2* fills the screen with a white, outlined still on the final hit, a manga-style impact frame. Gate it behind the reduced-flash setting.
+
+#### Beam slash, step by step
+
+From *How to Make Slash VFX* (Twist VFX), a wind slash built from layered particles and curved beams, timed to a sword swing.
+
+1. **Particle body.** In one attachment, stack three to six `ParticleEmitter`s with `Orientation` set to `VelocityPerpendicular`. Use `Lifetime` about 0.3, `Speed` 0.01 (at 0 the perpendicular particles disappear) and `LightInfluence` 0. Give each layer a different slash texture: a dark base, a brighter mid layer and a few small, nearly opaque highlights. Separate layers with tiny `ZOffset` steps such as 0.01; large offsets are only needed to draw over a character or the ground. With a short lifetime, `RotSpeed` must be well above 360 for the texture to turn visibly. Set `EmitDirection` so the texture sweeps the right way, and add a `Transparency` key that holds at 0 before fading, so the layer does not start fading at once. Store each emitter's count in an `EmitCount` attribute.
+2. **Beam ring.** Put two attachments on opposite sides of the swing, then add a `Beam` between them. For a half circle, set `CurveSize0` and `CurveSize1` to about two-thirds of the distance between the attachments, with opposite signs when both attachments face the same way, then turn the attachments 90° so the curve stands out. Turn on `FaceCamera` so the ring reads from above. Raise `Segments` only on curved beams. Add several beams around the arc: thinner ones further from the main slash, a dark copy behind the bright one, and jagged textures with their ends cut off by `Transparency` keys. Store each beam's starting `Width0` and `Width1` as attributes. Keep all beam attachments on one invisible, anchored pivot part so the script can rotate the whole ring.
+3. **Specks.** Add three to five small invisible parts along the arc. Emit star or dot particles from their back face, with `LockedToPart` on and a little `Acceleration` to curve them. Two quick brightness bumps in the `Transparency` sequence make them sparkle.
+4. **Ground.** On the floor below, emit wind streaks with `LightEmission` 1, a `SpreadAngle` of about 25 and opposite rotations, plus one flat shockwave that grows on a linear size curve. Add faint smoke from a `Disc` shape. Neon wind meshes that grow and fade add a stylized ring; neon needs a high end transparency to vanish.
+5. **Flash.** Tween a `Highlight` on the attacker from invisible to about 0.6 fill transparency and back, using a `Circular` easing style with `reverses` set to true. Add a very short impact particle (lifetime about 0.05) that grows while fading, and a second one that shrinks. If you can make out the flash's shape, it lasts too long.
+6. **Debris.** Emit tiny rocks or single leaves from a cylinder's side (a ring), with speed about 100, `Drag` about 7 and slight negative `Acceleration` so they burst out and settle. Use fewer pieces than you expect.
+7. **Weapon wind.** During the wind-up, grow beams along the blade from width 0 to their stored size in a quarter of a second, then turn them off when the slash covers the blade.
+
+Trigger the play on the first frame or two of the swing, from an animation marker. Then sweep the ring:
+
+```luau
+--!strict
+local TweenService = game:GetService("TweenService")
+
+local WIDTH_SCALE = 1.25
+local SWEEP_DEGREES = 175
+
+local function playBeamSlash(pivot: BasePart, duration: number)
+	local sweep = TweenInfo.new(duration, Enum.EasingStyle.Linear)
+	for _, beam in pivot:GetDescendants() do
+		if beam:IsA("Beam") then
+			beam.Width0 = (beam:GetAttribute("Width0") :: number) * WIDTH_SCALE
+			beam.Width1 = (beam:GetAttribute("Width1") :: number) * WIDTH_SCALE
+			TweenService:Create(beam, sweep, { Width0 = 0, Width1 = 0 }):Play()
+		end
+	end
+	TweenService:Create(pivot, sweep, {
+		CFrame = pivot.CFrame * CFrame.Angles(0, math.rad(SWEEP_DEGREES), 0),
+	}):Play()
+end
+```
+
+The beams start wider than their stored size because they shrink from the first frame. A `CFrame` tween takes the shortest rotation, so a 180° target can turn the wrong way; stop just short, and chain a second tween for a longer sweep. The rotation must finish before the widths reach 0, or the end of the sweep is invisible. Call this on a fresh clone of the template each time, emit the particles with the shared emit-all helper, and remove the clone after the longest lifetime.
+
+**Studio cautions from the tutorial.** Rotating a group of perpendicular-facing emitters by 180° can leave some of them flipped the wrong way; check each layer after a flip. Beams render badly where a curve overlaps itself, which is acceptable only because a slash plays in a fraction of a second. Scale the finished model as a whole, then shrink the ground layer back if it grows too large. Each extra beam costs frame time, so cut layers that are not visible at full speed.
+
+The creator's own workflow relies on the ZonitoVisuals texture library and the VFX Suite emit and retime panels. Retiming an effect to half speed while tuning it, then restoring it, makes short layers readable. Rodex can build the same instance tree with code through Studio's MCP connection, but use textures the project owns or has permission to use.
 
 ### Explosions
 
@@ -262,5 +304,6 @@ Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide conten
 | ['ICE ERUPTION'](https://www.youtube.com/watch?v=nOloysSOoGY) | DonutLee1 | Telegraph pillar, crystal clusters |
 | [dimension door vfx](https://www.youtube.com/watch?v=2e6DKFFZbVg) | coffee | Crystal spawn, spiral portal disc |
 | [Claw Slash VFX](https://www.youtube.com/watch?v=IuAK5xNAGjY) | MilkCup-VFX | Scratch lines, red sparks |
+| [How to Make Slash VFX](https://www.youtube.com/watch?v=zlKdwujvP2A) | Twist VFX | Layered slash particles, beam ring, ground wind, highlight flash, debris |
 
 These are links for study. Do not copy another creator's textures, meshes or scripts into a game without permission; the tutorial's scripts are offered for adaptation, and its description asks readers to adapt them to their own setup.
