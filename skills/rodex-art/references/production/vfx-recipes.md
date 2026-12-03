@@ -1,0 +1,266 @@
+# VFX recipes and replication
+
+Use this guide to build combat, ability and ambient effects in Roblox Studio and to make every player see them. It covers the instances that make up an effect, the emitter settings that shape it, a replication contract that keeps the server authoritative, and recipes for common effect families.
+
+The recipes come from a study of 21 videos made on 2026-12-02: the tutorial *The RIGHT Way to Use VFX in Roblox* (Develuper), the *UNCUT ROBLOX VFX GUIDE: Emitter Shapes* (Narasuna), and frame samples from 19 showcases in the community [Roblox Studio VFX playlist](https://www.youtube.com/playlist?list=PLJVXSayzPbcCMHaklhj6EHypPuf3thM1v). The [source index](#source-index) lists each video. Showcases were sampled as 12 evenly spaced frames, so a recipe describes visible layers and timing, not the creator's exact property values. Property behavior was checked against the [ParticleEmitter reference](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) on the same date.
+
+## Choose the building blocks
+
+An effect is a stack of layers. Pick the instance that matches each layer's job.
+
+| Layer job | Instance | Typical use in the studied effects |
+| --- | --- | --- |
+| Soft volume: fire, smoke, mist, glow cores | `ParticleEmitter` | Aura flames, explosion smoke, frost mist |
+| Directional streaks: sparks, speed lines, shards | `ParticleEmitter` with `Orientation = VelocityParallel` and a stretched `Squash` | Hit sparks, nebula streaks, blackhole inflow |
+| Ribbons that follow motion | `Trail` between two attachments on a weapon or limb | Flame sword arcs, dash streaks |
+| Straight or curved connections | `Beam` between two attachments | Lasers, lightning bolts, claw scratch lines, sky pillars |
+| Solid shapes with a silhouette | `MeshPart` or `SpecialMesh` shells with `Neon` or a transparent texture, tweened in size and transparency | Crescent slashes, shockwave rings, explosion domes, ice crystals, sphere shells |
+| Flat ground marks | `Decal` or a thin part with a texture, faded out | Scorch marks, magic circles, portal discs |
+| Scene light | `PointLight` or `SpotLight` in the effect, tweened in `Brightness` | Impact flashes, aura underglow |
+| Screen grade | `ColorCorrectionEffect`, `BloomEffect`, temporary `Lighting` changes | Whiteout flashes, transformation darkening |
+| Character tint | `Highlight` | Silhouette flash on transformation or hit |
+
+Build the effect from layers you can name. The strongest showcases had a core, a directional element, an impact accent, a ground contact and an aftermath, each visible for its own time window. See the [layering rules](animation-vfx-and-cinematics.md#step-3-assemble-effects-as-purposeful-layers) for the general method.
+
+## Shape the emitter
+
+Where the emitter lives decides where particles spawn. Parented to a `BasePart`, particles spawn within the part's bounds or shape. Parented to an `Attachment`, they spawn from the attachment's position. Use a part when the emission shape matters, and an attachment when the effect should start from one point such as a palm, a foot or a sword tip.
+
+| Property | Effect | Studio use |
+| --- | --- | --- |
+| `Shape` | `Box`, `Sphere`, `Cylinder` or `Disc` | Pick the silhouette the particles should fill. The shape scales with the parent part, so a flattened part gives flat emission. |
+| `ShapeStyle` | `Volume` fills the shape; `Surface` emits only from its surface | Use `Surface` for shells and rings, `Volume` for clouds. |
+| `ShapeInOut` | Emit outward, inward or both | Inward emission pulls particles to the centre for charge-ups and blackholes. |
+| `ShapePartial` | Cylinder: top radius proportion, 0 makes a cone. Disc: inner radius proportion, 1 emits only on the rim. Sphere: emission angle, 0.5 gives a half dome. | Cones for funnels and tornadoes, disc rims for rings, half spheres for ground domes. |
+| `LockedToPart` | Active particles move with the emitter's parent | Enable on auras and anything carried by a moving character. |
+| `VelocityInheritance` | Particles inherit some of the parent's velocity | Use 1 as a softer alternative to `LockedToPart` for trails behind a dash. |
+| `Orientation` | `FacingCamera`, `FacingCameraWorldUp`, `VelocityParallel`, `VelocityPerpendicular` | Use `VelocityParallel` for streaks; `VelocityPerpendicular` for flat ground ripples. |
+| `Squash` | Non-uniform scale over lifetime; positive values stretch vertically | Stretch sparks into needles. |
+| `LightEmission` | 0 is normal blending, 1 is additive | Use 1 for energy, fire and lightning. Keep smoke near 0 so it can darken. |
+| `LightInfluence` | 0 ignores scene light; 1 is fully lit | Set 0 for glowing effects so they still read at night. |
+| `Brightness` | Scales emitted light when `LightInfluence` is 0 | Raise it for cores; check bloom before going higher. |
+| `ZOffset` | Moves particles toward or away from the camera without resizing | Keep a core in front of its smoke. |
+| `TimeScale` | 0 to 1 playback speed | Freeze or slow an effect for a hit stop. |
+| `Emit(count)` | Emits a burst immediately | Use for impacts instead of toggling `Enabled`. |
+
+The emitter-shape guide reports that the disc shape makes rings more simply than a hollow cylinder. Its description of disc `ShapePartial` is reversed: the documentation says 1 emits on the rim and 0 fills the disc.
+
+For bursts, the tutorial lowers particle size and removes the slow fade-in, so the explosion appears at full strength on its first frame. Start the `Transparency` sequence opaque, fade it out, and keep the `Lifetime` short.
+
+## Organize effects in Studio
+
+1. Build each effect in a test place in Edit mode. Prepare one rig per effect state, such as normal and transformed, so the layers can be judged side by side.
+2. Group emitters into attachments by origin point. In the tutorial's transformation, a fire column comes from an attachment at the feet, small glows sit on the head, and the body fire is parented directly to every body part to cover the whole silhouette.
+3. Tag each emitter with an attribute that says how it plays. The tutorial uses a `VFXType` attribute: `Loop` stays enabled while the state lasts, and `Explosion` is enabled for a short time and then disabled.
+4. Move finished effects into `ReplicatedStorage` as templates. For a character effect, mirror the rig's hierarchy, for example `Template/LeftHand/PalmAttachment/Core`, so a script can copy each child to the matching body part.
+5. Keep a separate invisible, anchored, non-colliding part template for effects that happen in the world, such as an impact point.
+6. Add sounds next to the emitters they belong to, so the same helper can play both.
+
+Follow the engineering skill's [Explorer organization guide](../../../rodex-engineering/references/architecture/guide.md) for where templates and scripts live.
+
+## Replicate without trusting the client
+
+The tutorial's rule: the server decides whether something happens (validation, cooldowns, damage) and each client decides how it looks. An effect created by one client's `LocalScript` is visible only to that client, so the server must relay the event to the others.
+
+1. The acting client plays the effect on its own character at once, from the animation event, so it feels responsive.
+2. The client fires a `RemoteEvent` with the minimum needed, such as the aim position.
+3. The server validates the request, then fires the event to every other player within a radius, passing the source player and the validated data.
+4. Each receiving client builds its own copy of the effect from the templates.
+
+The tutorial's server script checks only that the position is a `Vector3` and leaves cooldowns as a placeholder. Before shipping, add the checks a gameplay remote needs:
+
+- Rate-limit each player. The reference [RateLimiter](../../../../roblox/src/shared/RateLimiter.luau) and [RemoteGuard](../../../../roblox/src/server/RemoteGuard.luau) modules show the pattern.
+- Confirm the character exists and is alive, and that the player is allowed to use the ability in the current state.
+- Reject non-finite positions and clamp the aim point to the ability's real range from the character.
+- Keep damage and hit detection on the server. The relayed event is presentation only.
+- Skip the source player when relaying, since that client already played the effect.
+
+```lua
+--!strict
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local RateLimiter = require(ReplicatedStorage.Shared.RateLimiter)
+local Validate = require(ReplicatedStorage.Shared.Validate)
+
+local blastEvent = ReplicatedStorage.Remotes.Blast
+local limiter = RateLimiter.new({ capacity = 1, refillPerSecond = 0.5 })
+local RELAY_RADIUS = 100
+local MAX_RANGE = 150
+local isPosition = Validate.vector3()
+
+blastEvent.OnServerEvent:Connect(function(player: Player, target: unknown)
+	if not isPosition(target) then
+		return
+	end
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	if not limiter:consume(player) then
+		return
+	end
+	local origin = (root :: BasePart).Position
+	local offset = (target :: Vector3) - origin
+	local aim = if offset.Magnitude > MAX_RANGE then origin + offset.Unit * MAX_RANGE else target :: Vector3
+	for _, other in Players:GetPlayers() do
+		local otherRoot = other ~= player and other.Character and other.Character:FindFirstChild("HumanoidRootPart")
+		if otherRoot and ((otherRoot :: BasePart).Position - origin).Magnitude <= RELAY_RADIUS then
+			blastEvent:FireClient(other, player, aim)
+		end
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	limiter:remove(player)
+end)
+```
+
+The example assumes the reference `RateLimiter` and `Validate` modules are in `ReplicatedStorage.Shared`. The radius and range are example values; derive them from the ability and camera distance.
+
+For persistent states such as a transformation, the server stores the current state and notifies other players only when it changes. Players who join or stream in later need the current state too, so send it when a character appears rather than relying on the original event.
+
+## Play and clean up on the client
+
+Write three small helpers and reuse them for every effect:
+
+- **Emit all.** Loop over a container's descendants. Call `Emit` on emitters with an `EmitCount` attribute and play their sounds.
+- **Place and clean up.** Clone the world template, set its `CFrame` before parenting it, emit, then remove it with `Debris:AddItem` after the longest particle lifetime.
+- **Set state.** For `Loop` emitters, set `Enabled` to match the state. For `Explosion` emitters, enable them, then disable them after a fixed time with `task.delay`.
+
+Copy character effects from the template once per character and skip parts that already have them. Disconnect per-frame connections, such as turning the character toward the aim point, when the animation ends, and set the stored connection back to `nil`.
+
+Trigger effects from animation events (markers) so the visual lands on the right frame. If the timing looks wrong, move the event a few frames in the animation editor and overwrite the saved animation, so the asset ID stays the same.
+
+## Recipes by effect family
+
+Each recipe lists the layers seen in the sampled frames and how to build them. Colors are examples; take the palette from the game's art direction.
+
+### Impact sparks
+
+Seen in *Hit Effects* and *Molten Slashes*. A short radial burst of thin, bright shards, about half a second long, in two color variants for two damage types.
+
+- `Emit` 10 to 20 particles from an attachment at the contact point, `Orientation = VelocityParallel`, positive `Squash`, high speed, high `Drag`, lifetime around 0.2 to 0.4 s.
+- Add a small additive flash with one large particle lasting a few frames, and a `PointLight` flash.
+- Play it only on confirmed contact, not on swing.
+
+### Slashes and crescents
+
+Seen in *Molten Slashes*, *Frigid Rush*, *Claw Slash*, *Hinokami V2*.
+
+- A crescent mesh with a gradient or scrolling texture, rotated to the swing plane, tweened from small to large while it fades. Check the shape from the game camera; a crescent seen edge-on disappears.
+- A `Trail` on the weapon for the swing path.
+- Embers or frost particles shed along the arc.
+- For claw attacks, three thin `Beam` or mesh scratch lines in a fan, appearing together.
+- *Hinokami V2* fills the screen with a white, outlined still on the final hit, a manga-style impact frame. Gate it behind the reduced-flash setting.
+
+### Explosions
+
+Seen in *Megumin Explosion*, *Mesh Explosion*, *Molten Slashes*.
+
+- Anticipation: a small charge of sparks or an expanding ring, so players see it coming.
+- Flash: a short whiteout with `ColorCorrectionEffect` brightness or a full-screen frame, then a quick recovery.
+- Body: a half-sphere dome mesh with a glowing texture that grows and fades, plus starburst particles.
+- Aftermath: a smoke column or ring, ground scorch decal and drifting embers.
+- *Megumin Explosion* adds stacked flat magic-circle rings above the target and a beam from the sky before the blast.
+
+### Lightning and electric
+
+Seen in *Thunder Dragon*, *Lightning Strike* (ZeroFX), *Thunderclap and Flash*.
+
+- Jagged bolts made from short `Beam` segments with random offsets, replaced every few frames, or from flipbook bolt textures on particles.
+- A vertical pillar from the sky with a bright sphere and electric decal at the base.
+- Ground shockwave rings and cracked-rock debris parts.
+- A dust trail along a dash path, made with low `LightEmission` smoke spawned along the route.
+- Electric effects read best on dark or stormy scenes. *Thunder Dragon* uses a near-black environment so the purple bolts dominate.
+
+### Beams and energy orbs
+
+Seen in *Hollow Purple*, *Nebula Beam*, the tutorial's laser blast.
+
+- A core orb: a bright additive particle or neon sphere with a transparent outer shell sphere for distortion.
+- Crackling arcs around the orb.
+- The beam itself: a `Beam` between the hand attachment and the impact part, or a moving projectile with a long smoke trail.
+- *Hollow Purple* merges a red and a blue orb into a purple one, telling the ability's story through color.
+- Impact: sparks, a flash, and debris chunks thrown outward.
+
+### Auras and transformations
+
+Seen in *Body Auras*, *Transformation Aura*, the tutorial's transformation.
+
+- Flame particles parented directly to each body part with `LockedToPart` enabled, so the fire hugs the silhouette as the character moves.
+- A changed color reads as a new power level; *Body Auras* swaps orange for violet on the same structure.
+- Transformation moment: darken the scene with `Lighting` or `ColorCorrectionEffect`, flash the character to a solid color with a `Highlight`, fire a pillar to the sky, then leave ground debris and dust.
+- Small accents on specific parts, such as eye glows, sell the change at close range.
+- Split emitters into `Explosion` layers for the transformation moment and `Loop` layers for the lasting aura.
+
+### Ice and crystal eruptions
+
+Seen in *Ice Eruption*, *Frigid Rush*, *Dimension Door*.
+
+- A thin light pillar on the target first, as a telegraph.
+- Clusters of crystal meshes that scale up out of the ground with a quick overshoot, then shatter or fade.
+- Cold mist and frost particles with low `LightEmission`, and a frost decal on the ground.
+
+### Portals, vortices and blackholes
+
+Seen in *Blackhole*, *Dimension Door*.
+
+- Stacked flat discs or rings with spiral textures, each rotating at a different speed.
+- Streak particles flowing inward, using `ShapeInOut = Inward` on a sphere or a negative speed.
+- Debris pulled toward the centre.
+- The *Blackhole* creator notes the effect hurt their frame rate. Measure particle counts and frame time on a low-end device before keeping one this dense.
+
+### Holographic interfaces
+
+Seen in *Futuristic Interface*.
+
+- 3D panels built from `SurfaceGui` on thin parts or textured planes, glowing cyan, assembled around the character.
+- Rotating ring circles and a glowing ground plate.
+- Panels appear and close with quick scale tweens. This is a world effect; screen HUD layout belongs to the UI skill.
+
+## Composition and readability
+
+- Pick a dominant hue for each ability and support it with white cores. Several showcases switch to a dark environment to make glowing effects pop; in a real game, test against the actual map and time of day.
+- Keep the character readable. Effects that swallow the actor fail the [review checks](animation-vfx-and-cinematics.md#inspection-completion-and-handoff).
+- Give each beat its own moment: anticipation, release, impact and aftermath. The best samples show a short calm frame before the payoff.
+- Use camera shake, screen flashes and whiteouts sparingly. Several samples go fully white for a frame or more, so provide a reduced-flash and reduced-motion setting.
+
+## Performance budget
+
+- Set a budget for active emitters, particles, beams, lights and sounds per effect and per scene.
+- Prefer `Emit` bursts with short lifetimes over emitters left enabled.
+- Remove or pool clones and clear trails before reuse.
+- Lower density on low quality levels while keeping the silhouette and contact cues.
+- Measure on a representative low-end device. A dense effect that runs well in Studio on a desktop is not evidence of shipping performance.
+
+## Source index
+
+Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide content comes from their captions plus frames of the code and Studio panels. 3 of the playlist's 79 videos were hidden as unavailable; 57 visible showcases were not sampled.
+
+| Video | Creator | What it shows |
+| --- | --- | --- |
+| [The RIGHT Way to Use VFX in Roblox](https://www.youtube.com/watch?v=rn7CLHjaaKM) | Develuper | Replication contract, laser blast, attribute-driven transformation |
+| [UNCUT ROBLOX VFX GUIDE: Emitter Shapes](https://www.youtube.com/watch?v=uGA102EUxn4) | Narasuna | Box, cylinder, disc and sphere emission; cones and rings |
+| [VFX SHOWCASE: Thunder Dragon](https://www.youtube.com/watch?v=pXqH8vOZ8X8) | Bread | Dark-scene lightning, flash frame, cracked ground |
+| [Megumin Explosion - VFX Showcase](https://www.youtube.com/watch?v=c_6YHwMt2cU) | Mr. Cool | Magic circles, sky beam, bloom flash |
+| [Molten Slashes](https://www.youtube.com/watch?v=dUfAel5oOpA) | Hazaze | Crescent slash, starburst, impact flash |
+| [Hinokami V2](https://www.youtube.com/watch?v=DMfHaLUduTI) | Tze | Flame trails, embers, impact frame |
+| [Frigid Rush](https://www.youtube.com/watch?v=2fwT64lFtao) | Hazaze | Ice crescents, ground shockwave rings |
+| [Lightning Strike](https://www.youtube.com/watch?v=XQuQ5MKeEp4) | ZeroFX | Sky pillar, base sphere, ground decal |
+| [Roblox Thunderclap And Flash Showcase](https://www.youtube.com/watch?v=FwtFz8izFOI) | Ampro | Dash dust trail, lightning streaks |
+| [VFX SHOWCASE: Hollow Purple](https://www.youtube.com/watch?v=w7pKlhHHiFU) | Bread | Orb merge, shell sphere, debris |
+| [Nebula Beam](https://www.youtube.com/watch?v=OSYo546NdFo) | X Shiro | Streak particles, charge ring |
+| [Body Auras](https://www.youtube.com/watch?v=AX0jPNl6f98) | Yuruzuu | Silhouette-hugging flames, color swap |
+| [Roblox Transformation Aura VFX](https://www.youtube.com/watch?v=mRFfqlSZCog) | Kaisel | Scene darkening, highlight flash, pillar |
+| [Hit Effects](https://www.youtube.com/watch?v=Cg3nb6KGyZw) | Yuruzuu | Radial shard bursts |
+| [Mesh Explosion VFX Showcase](https://www.youtube.com/watch?v=Mz7po1XWDSU) | Vxse | Charge, whiteout, dome mesh |
+| [Blackhole](https://www.youtube.com/watch?v=24AjlPQBaIE) | coffee | Ring stack, inward streaks, frame-rate cost |
+| [Futuristic Interface VFX](https://www.youtube.com/watch?v=iWFhI9WQjr0) | coffee | Holographic panels and rings |
+| [2023 VFX Anime Skills](https://www.youtube.com/watch?v=so4kW6K0ae4) | ShafiDev | Shield sphere, fire and slash bursts |
+| ['ICE ERUPTION'](https://www.youtube.com/watch?v=nOloysSOoGY) | DonutLee1 | Telegraph pillar, crystal clusters |
+| [dimension door vfx](https://www.youtube.com/watch?v=2e6DKFFZbVg) | coffee | Crystal spawn, spiral portal disc |
+| [Claw Slash VFX](https://www.youtube.com/watch?v=IuAK5xNAGjY) | MilkCup-VFX | Scratch lines, red sparks |
+
+These are links for study. Do not copy another creator's textures, meshes or scripts into a game without permission; the tutorial's scripts are offered for adaptation, and its description asks readers to adapt them to their own setup.

@@ -17,6 +17,7 @@ should make gameplay readable and satisfy the device budget.
 | Read-only scene review and showcase capture | [Review/capture contract](references/art-direction/references/review-and-capture.md) |
 | VFX, audio, animation, rig, camera and lighting implementation | [Polish](references/polish/guide.md) |
 | Authored action identity, pose/contact, layered VFX and cinematic handoff | [Animation, VFX and cinematics](references/production/animation-vfx-and-cinematics.md) |
+| Particle emitters, effect recipes and replicating VFX to other players | [VFX recipes and replication](references/production/vfx-recipes.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
 
 For current animation, lighting, audio or permission facts, read the relevant
