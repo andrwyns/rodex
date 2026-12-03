@@ -1,6 +1,6 @@
 # R6 reference library
 
-Video references for R6 combat and movement animation. Read the entries for the move you are about to author, study the listed timestamps, and pose against them. The observations are the transferable part; exact timings belong to each creator's clip.
+Video references for R6 animation: punches, kicks, weapon swings, idles, walks, runs, jumps and hit reactions. Read the entries for the move you are about to author, study the listed timestamps, and pose against them. The observations are the transferable part; exact timings belong to each creator's clip.
 
 Timestamps come from sampled frames and are accurate to about 0.1 s. These are third-party videos. Link to them and describe what they show; do not redistribute frames or re-upload the clips.
 
@@ -17,7 +17,7 @@ Add one section per video, newest last, with: link, creator handle, tool shown, 
 
 ## Lessons across the library
 
-These recur across the references below. Apply them to every strike before tuning details.
+These recur across the strike references below. Apply them to every strike before tuning details. Each other animation type has its own lessons in its section.
 
 1. **Four core poses.** Idle, wind-up, hit and recoil (doc7090). Make each a strong, distinct silhouette before adding in-betweens. For game use, end each hit back in idle so clips chain into combos.
 2. **Load slower than you strike.** The load builds in stages, often with a final extra pull. Then comes a brief pause, fully loaded, before the strike. The strike itself is a few frames (MonkeyDev, `@_unfold`).
@@ -127,9 +127,133 @@ The tutorial's on-screen steps, in order:
 - Select the rig's CFrame and use it as a second torso to move the whole pose. Animate the camera with "Look at part". "Stretch" spaces keyframes closer together or further apart.
 - Informs: Moon Animator workflow.
 
+## Kicks
+
+**Lessons:** a kick uses the same core poses as a punch: wind-up, impact, an exaggerated impact frame, follow-through. The kicking leg chambers first: the knee lifts with the shin block tucked under it, then extends. The torso leans away from the kick to counterbalance, and the arms swing out for balance. The wind-up leg may run on linear interpolation so it snaps into the chamber.
+
+### Animating R6 [Kick] — Moon Animator (Shmolp)
+
+<https://www.youtube.com/watch?v=Tp3APhAJ_es> · 20:06 · found by search, 2026-12-02 · no captions; storyboards studied
+
+- Storyboards show a chambered knee with the shin block folded under it, a torso tipped well back against a horizontal kicking leg, and arms thrown out for balance. The guidance is visual only; the voice-over has no captions.
+- Informs: front and side kicks.
+
+### How 2 Kick for Dumbos — Moon Animator (Charlotte)
+
+<https://www.youtube.com/watch?v=P8C_OOvxiiE> · 1:50 · found by search, 2026-12-02 · the audio is a song; storyboards studied
+
+- On-screen labels in order: wind-up ("ignore the leg here, this is meant to be linear"), middle (impact), exaggerating the impact, follow-through, end.
+- Informs: kick phase order, linear interpolation for a snapping wind-up.
+
+## Weapon swings
+
+**Lessons:** animate one body part at a time, torso first, on a regular key spacing such as every 5 frames, with a ghost of the previous frame visible (Thundey). The wind-up pulls back in two steps. At the swing, switch which shoulder is lower, so the weight visibly shifts. The torso snaps to the opposite side within about 5 frames, overshoots and bounces. The head keeps its eyes on the target and flips tilt when the torso flips. The sword arm peaks at the top before the slash and lands on the target. On a one-handed swing the free arm guards the face, then flies back with the swing. The feet stay planted except for one transition step. Slight sliding is acceptable in a combat clip played in place. Give attack clips Action priority (MonkeyDev).
+
+### How to Animate a Sword Slash — Moon Animator (Thundey)
+
+<https://www.youtube.com/watch?v=KneO6y3FebM> · 24:36 · found by search, 2026-12-02 · auto captions
+
+- 0:14–2:44: rig the weapon. Add a transparent Handle part at the grip, weld it to the sword with Animatable on, then Motor6D the Handle to the arm (arm first, then handle).
+- 3:16–6:25: torso pass every 5 frames. Pull back at 5 and 10, cross the middle at 15 with the lower shoulder switched, reach the opposite side at 20, push further at 25, and bounce at 30–35.
+- 9:42–11:15: the head keeps its eyes on the target and switches tilt when the torso switches.
+- 11:35–15:56: sword arm. Highest at 15, on the target at the slash, and only slight drift in the follow-through. The free arm guards the face, then flies back.
+- 16:21–20:10: legs. Feet stay on the ground except for one in-place transition step. Do not let a leg detach too far.
+- 21:42–23:52: two-handed version. The off arm reaches the handle on the chest line without covering the face.
+- Informs: sword, axe and other one- and two-handed swings.
+
+### How to make WEAPON animations — Moon Animator (MonkeyDev)
+
+<https://www.youtube.com/watch?v=UURYhAVph5g> · 11:29 · found by search, 2026-12-02 · auto captions
+
+- 1:07–1:38: set the clip priority to Action for weapon attacks. Movement is for walks and jumps, and Idle is for idles.
+- 2:10–3:52: a quick load, then a swing all the way down, with Quint easing on the keys.
+- 3:52–4:45: save and export the rig's animation, publish it, and copy the asset ID.
+- Informs: priority choice and a simple weapon swing.
+
+## Idle
+
+**Lessons:** start from a relaxed base pose: arms lowered and rotated until they look natural, and the legs slanted slightly into a stance (svetsducky). The breath pose pulls the arms and head slightly inward toward the chest. Copy the base keys to the loop end (frames 60–80) so the loop closes. Keep the feet planted and the torso moving smoothly. Put the arm and head keys a few frames ahead of the torso and legs so they overlap instead of moving in lockstep.
+
+### How to Make the SMOOTHEST Idle Animation in 7 Minutes — Moon Animator 2 (svetsducky)
+
+<https://www.youtube.com/watch?v=KYQyvdIvA_8> · 6:50 · found by search, 2026-12-02 · no captions; on-screen text read from storyboards
+
+- Early on: the legs slant slightly, "like a cool stance". The arms are lowered and rotated until they look right.
+- Middle: copy the keyframes and paste them at 60 or 80. In the middle pose, move the arms inward toward the chest, and the head too.
+- Later: keep the feet in the same place and the torso moving smoothly. Move the arm and head keyframes ahead of the torso and legs. The creator uses the Phobos Rotation Plus plugin for rotation and motion paths.
+- Informs: breathing idles and fighting-stance idles.
+
+### How to Make a SMOOTH Idle Animation — Moon Animator (Gostem)
+
+<https://www.youtube.com/watch?v=-CFN37xY_ow> · 1:56 · found by search, 2026-12-02 · no captions; the storyboards are blurred
+
+- Listed for completeness. The storyboard resolution was too low to extract technique.
+
+## Walk and run
+
+**Lessons:** a walk needs only two key poses plus mirrors (doc7090):
+- Step pose: lead leg forward, back leg behind, arms opposite to the legs, torso rotated to match the lead arm, head tilted up to face forward.
+- Passing pose: the lead leg drives back and extends while the back leg comes up bent, the arms are at the sides, the torso is neutral and lifted, and the head stays straight.
+
+Mirror-paste these at the half cycle. Then ease the torso's up-and-down like a ball bounce: slow out of contact, slow in at the top. Let the head and chest drag behind the hips (overlapping action). Lean into the weighted foot.
+
+Smooth only long transitions, and keep strong key poses on short intervals. In editors that parent the legs to the torso, unparent the legs first so the feet stay put (Ravikz). For runs, raise the knees so the shin blocks offset clearly from the hips, and do not place both arms identically (svetsducky).
+
+### Roblox Animation for Beginners — part 5 "Walk Cycles" (doc7090)
+
+<https://www.youtube.com/watch?v=8onUX-PYjnc> · 4:07 · found by search, 2026-12-02 · auto captions
+
+- 0:01–0:44: the two-pose walk, mirrored and looped.
+- 0:44–1:37: easing explained with a bouncing ball (slow in, slow out).
+- 1:37–2:51: give the torso bob ball-bounce easing, drag the head and chest behind the hips, and lean into the weighted foot.
+- 3:22: smooth big intervals between steps and keep small intervals on the step pose itself.
+- Informs: walk cycles, easing, overlapping action.
+
+### How to ACTUALLY animate an R6 walk cycle — Eclipse Animator (Ravikz)
+
+<https://www.youtube.com/watch?v=t4_1yLF0uSE> · 5:27 · found by search, 2026-12-02 · no captions; on-screen text read from storyboards
+
+- Unparent both legs from the torso first. Mirror the arms and legs to each other. Mirror-paste the first half at the half-cycle time ("go to 30 seconds and Shift+Ctrl+V"). Animate the arms after the legs. Bent knees are shown by offsetting the shin blocks.
+- Informs: walk cycles in Eclipse Animator, leg independence.
+
+### How to Make the SMOOTHEST Run Cycle in 3 Minutes — Moon Animator 2 (svetsducky)
+
+<https://www.youtube.com/watch?v=pem4rYDOs6Q> · 2:42 · found by search, 2026-12-02 · no captions; on-screen text read from storyboards
+
+- Pose one contact. Select all, press Ctrl+R to mirror, move to frame 20, then paste and mirror again. Then "adding realism": high knees with shin offsets, and the torso leaning into the run. "Try placing the arms not really in the same position" on both sides.
+- Informs: run cycles in Moon Animator.
+
+## Jumps
+
+**Lessons:** a jump has a start (crouch) pose, an airborne pose and a heavy landing pose with deep bent knees and the arms dropping. Gameplay jumps should skip or heavily shorten the anticipation crouch, because the player expects the jump to start on the press (Chesburbger).
+
+### How to animate jumps — Moon Animator (Chesburbger)
+
+<https://www.youtube.com/watch?v=F_W_gx9Pax8> · 2:54 · found by search, 2026-12-02 · no captions; on-screen text read from storyboards
+
+- Key poses labeled "Start" and "Landing". The landing is worked over several frames with a deep crouch.
+- On-screen note: in games, the anticipation part should be skipped or sped up.
+- Informs: jump, fall and landing clips.
+
+## Hit reactions and ragdolls
+
+**Lessons:** for a knock-back, animate the travel separately from the tumble (Danker Doinker). Weld a second, smaller torso inside the rig. The rig's CFrame sets the direction of travel, the first torso sets the height or bounce, and the second torso drives a steady rotation. Then pose the loose limbs into ragdoll shapes that change at each rotation.
+
+### How to animate "ragdolls" — Moon Animator (Danker Doinker)
+
+<https://www.youtube.com/watch?v=50je7tTLuS0> · 1:32 · found by search, 2026-12-02 · auto captions
+
+- 0:00–0:37: import a second R6 dummy and strip it to Torso, Humanoid and HumanoidRootPart. Scale it down inside the main rig, then Easy Weld its torso to the rig's torso with Animatable on, and delete the main rig's HumanoidRootPart.
+- 0:37–1:02: the rig CFrame gives direction, the first torso gives height and bounce, and the last torso gives rotation in a consistent pattern.
+- 1:02: re-pose the limbs at each rotation and hide the helper parts. The creator says it also works for R15.
+- Informs: knock-backs, launches, death falls.
+
 ### Other candidates (not yet studied)
 
 - [How to animate R6 smoothly](https://www.youtube.com/watch?v=0vjAiAR-YFk) (Charlotte, 12:41, no captions; needs frame study).
 - ["One Inch Killer Punch" remake](https://www.youtube.com/watch?v=W5Lsdf_ofGk) (Mr. Squiggly, 0:48).
 - [How to animate combos in 3 minutes](https://www.youtube.com/watch?v=7cMjUAtkB8k) (distovi, 3:21).
+- [Chesburbger idle tutorial](https://www.youtube.com/watch?v=7l1tT4GHN0w) (8:17) and [v-film-studio walking](https://www.youtube.com/watch?v=TMeQQYcB2Cg) (14:34): long tutorials to study next.
+- Block and parry: search results were mostly paid packs, including a 50-animation pack that is almost all R15 ([BITS^2](https://www.youtube.com/watch?v=TyUVrPhJfIs)). No R6 block or parry tutorial with usable guidance was found yet.
+- Emotes: no usable R6 emote tutorial was found. One search result is an exploit script; do not use it.
 - Already archived in the workspace wiki: Janxt and LeftRight fighting animations.

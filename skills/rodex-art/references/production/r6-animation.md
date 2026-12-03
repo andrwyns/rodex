@@ -86,6 +86,18 @@ Strikes use the same two-segment model with a fighting stance. These phases come
 
 The block top of the punching arm reaching past the shoulder at impact reads as reach. Keep the arm direction in **world space** while the torso turns, or the turn throws the fist across the body. Re-solve the legs after every torso change so the feet stay planted.
 
+## Other action types
+
+Each type has lessons and video references in the [R6 reference library](r6-reference-library.md). The two-segment model applies throughout.
+
+| Type | Core poses | Key rules |
+| --- | --- | --- |
+| Kick | Wind-up (knee chamber) → impact → exaggerated impact → follow-through | The shin block tucks under the lifted knee, then extends. The torso leans away to counterbalance and the arms swing out. |
+| Weapon swing | Pull back (two steps) → apex → slash on target → overshoot and bounce | Pose the torso first. Switch the lower shoulder at the swing and keep the eyes on the target. On a one-handed swing the free arm guards, then flies back. Action priority. |
+| Idle | Base → breath (arms and head in toward the chest) → base, over 60–80 frames | Slant the legs slightly, keep the feet planted, and lead the arm and head keys by a few frames. Idle priority. |
+| Jump | Start (crouch) → air → heavy landing | Skip or shorten the anticipation in gameplay clips so the jump starts on the press. Movement priority. |
+| Knock-back | Launch → tumble → land | Animate travel, height and rotation on separate controls, then re-pose the limbs each rotation. |
+
 ## Walk versus run
 
 At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 36 frames (about 0.60 s). Key the first contact at frame 0, the opposite contact at half the stride, and repeat the first contact at the end. Loop playback stops one frame before the closing key so that pose does not play twice.
@@ -96,7 +108,7 @@ At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 3
 | Passing | Trailing foot passes the supporting ankle. Elbows open enough for the hands to clear the hips. Smaller elbow fold. | Knee comes through quickly. The hand trails the elbow slightly so it clears the rising knee. |
 | Push and recovery | At least one foot stays near the floor. | Rear leg extends, brief flight. Pelvis stays level while the limbs fold under it. |
 
-Mirror the two contacts with sides exchanged, then adjust hand paths and reversal timing on each side separately. For more energy, increase the contrast between a held reach and a quick passing pose before adding bounce or bigger socket gaps. A sped-up walk is not a run; the run needs its own flight and recovery shapes.
+Mirror the two contacts with sides exchanged, then adjust hand paths and reversal timing on each side separately. Give the torso's rise and fall ball-bounce easing (slow out of contact, slow in at the top), and let the head and chest drag a frame or two behind the hips. For more energy, increase the contrast between a held reach and a quick passing pose before adding bounce or bigger socket gaps. A sped-up walk is not a run; the run needs its own flight and recovery shapes.
 
 ## Workflow in Roblox Studio
 
