@@ -5,7 +5,8 @@ jab and a rear cross that alternate arms and torso twist, short loads and 3-fram
 strikes, then an uppercut finisher with the largest pose and a held follow-through.
 The strikes lean 28-33 degrees into the target with the head counter-pitched; the uppercut
 sinks deep, rises above standing height and arches back with the off arm flung behind.
-The rear foot steps in (lifted mid-move) for the uppercut and steps back after it.
+Before the uppercut the stance shuffles one stud forward (lead foot, then rear) so the
+finisher reaches a target that the jab and cross reached at full extension; it steps back after.
 Run after r6_bake.py in the same Blender namespace: bake(SPEC).
 """
 
@@ -17,6 +18,11 @@ REAR = ("world", (-1.0, 2.0, 0), (-0.2, -1, 0), 35)
 REAR_UP = ("world", (-0.75, 0.8, 0.2), (-0.2, -1, 0.2), 30)    # heel off, drawn in under the rising body
 REAR_STEP = ("world", (-0.85, 1.4, 0.5), (-0.2, -1, 0.3), 32)  # foot lifted mid-step so it does not slide along the floor
 REAR_BACK = ("world", (-0.95, 1.5, 0.4), (-0.2, -1, 0.3), 34)  # lifted on the way back to the stance
+LEAD_LIFT = ("world", (0.9, -1.65, 0.4), (0.35, -1, 0.2), -10)   # shuffle forward: lead foot lifts first
+LEAD_IN = ("world", (0.9, -2.15, 0), (0.35, -1, 0), -10)          # lead foot planted one stud further on
+REAR_LIFT = ("world", (-0.95, 1.5, 0.4), (-0.2, -1, 0.3), 34)     # then the rear foot follows
+REAR_IN = ("world", (-1.0, 1.0, 0), (-0.2, -1, 0), 35)
+LEAD_BACK = ("world", (0.9, -1.7, 0.4), (0.35, -1, 0.2), -10)    # stepping back to the original stance
 GUARD_R = ("local", (-0.55, -1.55, 1.15), (-0.4, 0.3, -1), 10)
 GUARD_L = ("local", (0.45, -1.85, 1.35), (0.45, 0.2, -1), -20)
 TIGHT_R = ("local", (-0.5, -1.15, 1.42), (-0.3, 0.3, -1), 10)
@@ -30,8 +36,14 @@ COUNTER_L = ("local", (1.55, 1.6, 0.1), (0.3, 0.8, -0.5), -10)       # off arm f
 DOWN_L = ("local", (1.3, -0.55, -0.65), (0.3, 0.8, -0.5), -10)       # breakdown: off hand swings down past the hip
 
 
-def pose(t, h, right, left, rear=REAR):
-    return {"t": t, "h": h, "Right Arm": right, "Left Arm": left, "Left Leg": LEAD, "Right Leg": rear}
+def pose(t, h, right, left, rear=REAR, lead=LEAD):
+    return {"t": t, "h": h, "Right Arm": right, "Left Arm": left, "Left Leg": lead, "Right Leg": rear}
+
+
+def shift(limb, dy=-1.0):
+    """The same world-space foot key, moved dy studs along the facing axis (the shuffle forward)."""
+    form, (x, y, z), hint, tw = limb
+    return (form, (x, y + dy, z), hint, tw)
 
 
 READY = pose(((0, 0, 2.5), -12, 6, 0), (8, -4), GUARD_R, GUARD_L)
@@ -50,20 +62,22 @@ KEYS = {
              ("reach", FWD_R, ARM_REACH - 0.002, (-0.4, 0, -1), -90), TIGHT_L),
     17: pose(((0, -0.5, 2.23), 32, 29, 11), (-22, -18),
              ("reach", FWD_R, ARM_REACH - 0.45, (-0.4, 0, -1), -80), TIGHT_L),
-    # hit 3, uppercut finisher: sink and coil, a short held load, then drive up through the legs
-    21: pose(((0, -0.3, 2.02), -36, 28, -8), (32, -10), LOW_R, TIGHT_L),
-    24: pose(((0, -0.31, 1.98), -40, 30, -9), (34, -11), LOW_R, TIGHT_L),
-    26: pose(((0, -0.4, 2.45), -8, 8, 2), (10, 6), MID_R, DOWN_L, REAR_STEP),
-    29: pose(((0, -0.5, 2.95), 24, -22, 10), (-10, 18), UPPER_R, COUNTER_L, REAR_UP),
-    32: pose(((0, -0.55, 3.0), 28, -27, 11), (-10, 22),
-             ("local", (-0.3, -0.95, 2.2), (-0.3, -0.6, -1), -15), COUNTER_L, REAR_UP),
-    # held follow-through (0.5 s) while the target is in the air, then a dip back to guard;
+    # hit 3, uppercut finisher: shuffle a stud forward to close the distance (lead foot, then rear),
+    # sink and coil, a short held load, then drive up through the legs into the target's chin
+    20: pose(((0, -0.75, 2.12), -30, 24, -6), (30, -8), LOW_R, TIGHT_L, REAR, lead=LEAD_LIFT),
+    22: pose(((0, -1.2, 2.02), -36, 28, -8), (32, -10), LOW_R, TIGHT_L, REAR_LIFT, lead=LEAD_IN),
+    24: pose(((0, -1.31, 1.98), -40, 30, -9), (34, -11), LOW_R, TIGHT_L, REAR_IN, lead=LEAD_IN),
+    26: pose(((0, -1.4, 2.45), -8, 8, 2), (10, 6), MID_R, DOWN_L, shift(REAR_STEP), lead=LEAD_IN),
+    29: pose(((0, -1.5, 2.95), 24, -22, 10), (-10, 18), UPPER_R, COUNTER_L, shift(REAR_UP), lead=LEAD_IN),
+    32: pose(((0, -1.55, 3.0), 28, -27, 11), (-10, 22),
+             ("local", (-0.3, -0.95, 2.2), (-0.3, -0.6, -1), -15), COUNTER_L, shift(REAR_UP), lead=LEAD_IN),
+    # held follow-through (0.5 s) while the target is in the air, then step back and dip to guard;
     # the off hand returns low past the hip, since a straight path from behind the shoulder flips the elbow
-    46: pose(((0, -0.52, 2.93), 26, -23, 10), (-10, 20),
+    46: pose(((0, -1.52, 2.93), 26, -23, 10), (-10, 20),
              ("local", (-0.32, -1.0, 2.1), (-0.3, -0.6, -1), -18),
-             ("local", (1.5, 1.45, 0.0), (0.3, 0.8, -0.5), -10), REAR_UP),
-    54: pose(((0, -0.2, 2.38), 0, 9, 2), (4, -4),
-             ("local", (-0.7, -1.5, 1.0), (-0.4, 0.3, -1), 15), DOWN_L, REAR_BACK),
+             ("local", (1.5, 1.45, 0.0), (0.3, 0.8, -0.5), -10), shift(REAR_UP), lead=LEAD_IN),
+    54: pose(((0, -0.7, 2.38), 0, 9, 2), (4, -4),
+             ("local", (-0.7, -1.5, 1.0), (-0.4, 0.3, -1), 15), DOWN_L, REAR_BACK, lead=LEAD_BACK),
     62: READY,
 }
 SPEC = {"armature": "R6_Armature", "action": "M1Combo", "keys": KEYS,

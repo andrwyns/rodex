@@ -119,6 +119,20 @@ Strikes are one or two in-betweens: about 2 frames at 30 fps (4 at 60). Spend th
 
 On R6, finish an uppercut with the **elbow bent and the fist at forehead height**. With the two-segment model, a straight arm raised overhead puts the block a full upper-arm length above the shoulder, and from the front it reads as detached. [`m1_combo.py`](../../scripts/examples/m1_combo.py) is a tested three-hit chain: lead jab, rear cross and an uppercut finisher with a held follow-through.
 
+#### Animating the target
+
+Author the target in the same scene as the attacker so contacts are measured, not guessed. [`copy_rig()`](../../scripts/r6_bake.py) adds a second rig that shares the mesh and bones. Write its spec as if it faced −Y at the origin, then place it with `copy_rig("Target", (0, -d, 0), 180)` so it faces the attacker. [`m1_combo_target.py`](../../scripts/examples/m1_combo_target.py) is the tested reaction set for the chain.
+
+1. **Place the target from the reach.** Measure the attacker's fist at each contact frame. Put the target's front where the jab and cross land at full extension: about 4.1 studs from a planted attacker on a standard rig.
+2. **Close the distance for a short-range finisher.** An uppercut passes chin height only about 1.5 studs in front of a planted attacker, far short of a jab. Shuffle the stance forward one stud before the finisher (lead foot, then rear, each lifted mid-step), as battlegrounds chains creep forward. Have the stunned target stumble toward the attacker doubled over (torso pitched 35° forward), which puts its chin on the uppercut's path.
+3. **React on the contact frame.** Key the target's pre-hit pose on the attacker's contact frame and the reaction peak one or two 30 fps frames later, with ease-out so it snaps. Alternate the twist with the hand that hit: the jab pushes one shoulder back, the cross the other. The head snaps back further than the torso.
+4. **Check contact on the mesh.** At each contact frame, measure the gap between the fist block and the target's torso or head. Aim for touching to about 0.1 studs of overlap. If the fist sinks further, key the reaction half a frame earlier.
+5. **Launch and land.** Rotate the target backwards through the flight on `through` keys, with straight limbs trailing. Land it on its back with one small bounce. A lying R6 body needs its torso centre about 0.6 studs up (the head is 1.2 studs deep), with the chin tucked: a head tipped back goes through the floor.
+6. **Shorten the implied segments on a limp body.** Straight, flailing limbs show the whole gap between socket and block, so a ragdolling target looks like it has come apart. Bake the target with upper arms of about 0.5 studs and thighs of about 0.4 (`bake(SPEC, TARGET_RIG)`), instead of a fighter's 0.9 and 0.7.
+7. **Use straight arms in flight.** Moving between bent-arm targets on opposite sides of the shoulder flips the elbow. Moving between straight arms keeps the hands far from the shoulder.
+
+In the game, the target's reactions are separate clips (hit-left, hit-right, stun, launch, land), played by the combat script when a hit registers. Authoring them against the attacker in one scene is how the timing and spacing get checked.
+
 #### Weak points found when testing a chain, and their fixes
 
 A first pass at a chain usually has the right timing but poses that are too safe. These came from reviewing the M1 chain against the references, in profile and from the front, then reworking it. Values are torso pitch, yaw and root height in the `r6_bake.py` spec, with 0.25 studs of crouch already in the guard.
@@ -166,7 +180,7 @@ Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are
 
 - Place the stand 1–1.5 studs behind and to one side of the user at shoulder height, overlapping the user's silhouette. On cinematic cuts the stand mirrors the user's pose.
 - A barrage alternates straight punches with the arm fully horizontal at contact and the torso twisting 30–45° each way. Keep a steady cadence, then roughly double it mid-barrage.
-- Animate the stand as a second rig, and the victim as a third, in one scene so the contacts line up.
+- Animate the stand as a second rig, and the victim as a third, in one scene so the contacts line up (`copy_rig()`; see Animating the target).
 
 ### Readability and cinematics
 

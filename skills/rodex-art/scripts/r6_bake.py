@@ -144,6 +144,34 @@ def rig_from_mesh(mesh_name, face="+Y", armature="R6_Armature"):
     return {n: len(ids) for n, ids in groups.items()}
 
 
+def copy_rig(prefix, location, yaw, armature="R6_Armature"):
+    """Add a second R6 rig (a target, a stand) sharing the mesh and bones, placed and turned in world space.
+
+    bake() poses in armature space, so a spec for the copy is written as if it faced -Y at the origin;
+    yaw=180 at (0, -d, 0) makes it face a rig at the origin. Returns the new armature's name.
+    """
+    import bpy
+
+    src = bpy.data.objects[armature]
+    mesh = next(c for c in src.children if c.type == "MESH")
+    ao = src.copy()
+    ao.animation_data_clear()
+    ao.name = prefix + "_Armature"
+    mo = mesh.copy()
+    mo.name = prefix + "_Rig"
+    for col in src.users_collection:
+        col.objects.link(ao)
+        col.objects.link(mo)
+    ao.location, ao.rotation_euler = location, (0, 0, math.radians(yaw))
+    mo.parent = ao
+    mo.matrix_parent_inverse.identity()
+    mo.location = mo.rotation_euler = (0, 0, 0)
+    for md in mo.modifiers:
+        if md.type == "ARMATURE":
+            md.object = ao
+    return ao.name
+
+
 def monotone_slopes(xs, ys, through=()):
     """Fritsch-Carlson style slopes: zero at turning points, harmonic mean elsewhere, zero at the ends.
 
