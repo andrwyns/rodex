@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.5.0 — 2026-12-02
 
 - Added [VFX recipes and replication](skills/rodex-art/references/production/vfx-recipes.md) to the art skill. It covers emitter shapes and properties checked against the ParticleEmitter reference, Studio template organization, a server relay with validation and rate limiting, and recipes for impacts, slashes, explosions, lightning, beams, auras, ice, portals and holographic effects drawn from a study of 21 community videos.
 - Added [R6 animation](skills/rodex-art/references/production/r6-animation.md) to the art skill. It shows how to imply elbows and knees on rigid R6 limbs by keying position as well as rotation, gives walk and run timing and phase tables, and covers Animation Editor, Luau KeyframeSequence authoring and Blender workflows with a review checklist.
