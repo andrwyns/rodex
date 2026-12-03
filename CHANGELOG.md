@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.7.1 — 2026-12-02
 
 - Added an eight-layer build method (core, body, dark twin, motion, contact, debris, tail, light) and a flipbook section to [VFX recipes](skills/rodex-art/references/production/vfx-recipes.md), and rewrote the explosion recipe as a worked example.
 
