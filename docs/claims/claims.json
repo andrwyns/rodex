@@ -1361,6 +1361,69 @@
 			"last_verified": "2026-12-02",
 			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
 			"status": "verified"
+		},
+		{
+			"id": "particleemitter-flipbook-layout",
+			"area": "VFX",
+			"claim": "ParticleEmitter.FlipbookLayout accepts None, Grid2x2, Grid4x4 (16 frames), Grid8x8 or Custom with FlipbookSizeX and FlipbookSizeY.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Set `FlipbookLayout` to `Grid2x2`, `Grid4x4` or `Grid8x8`, or to `Custom` with `FlipbookSizeX` and `FlipbookSizeY`."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#FlipbookLayout",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "4&times;4 frames for a 16-frame"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
+		},
+		{
+			"id": "particleemitter-flipbook-oneshot-lifetime",
+			"area": "VFX",
+			"claim": "In OneShot flipbook mode FlipbookFramerate does not apply; the frame rate is the particle Lifetime divided evenly by the frame count.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "`OneShot` ignores it and spreads the frames evenly over the particle's `Lifetime`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#FlipbookMode",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "doesn't apply; instead, the framerate is determined by the particle's"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
+		},
+		{
+			"id": "particleemitter-size-full-width",
+			"area": "VFX",
+			"claim": "ParticleEmitter.Size represents the dimensions of each particle's square texture.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Roblox documents `Size` as the full width of the square texture"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#Size",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "square `Class.ParticleEmitter.Texture|Texture` for each particle"
+				}
+			],
+			"last_verified": "2026-12-02",
+			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
+			"status": "verified"
 		}
 	]
 }

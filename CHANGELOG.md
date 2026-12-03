@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- Added an eight-layer build method (core, body, dark twin, motion, contact, debris, tail, light) and a flipbook section to [VFX recipes](skills/rodex-art/references/production/vfx-recipes.md), and rewrote the explosion recipe as a worked example.
+
 ## 3.7.0 — 2026-12-02
 
 - Added [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py), a Blender script that bakes a smooth R6 animation from a few key poses using two-segment limbs, a monotone cubic with ease-out strikes and `through` breakdown keys, planted feet, quaternion continuity and a per-bone pop report. Keys are authored at 30 fps and baked at 60 fps by default for smoother playback. Its interpolation is unit-tested without Blender.
