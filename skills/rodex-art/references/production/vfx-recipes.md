@@ -47,6 +47,18 @@ The emitter-shape guide reports that the disc shape makes rings more simply than
 
 For bursts, the tutorial lowers particle size and removes the slow fade-in, so the explosion appears at full strength on its first frame. Start the `Transparency` sequence opaque, fade it out, and keep the `Lifetime` short.
 
+## Play baked frames with a flipbook
+
+A `ParticleEmitter` can play an animated texture sheet, so effects built in another tool can be filmed frame by frame and played in Roblox.
+
+- Set `FlipbookLayout` to `Grid2x2`, `Grid4x4` or `Grid8x8`, or to `Custom` with `FlipbookSizeX` and `FlipbookSizeY`. A 4×4 sheet holds 16 frames.
+- Set `FlipbookMode`: `Loop` for auras and fire, `OneShot` for explosions and impacts, `PingPong` to play forward then back, `Random` to crossfade between frames in random order, for flicker and twinkle.
+- `FlipbookFramerate` sets playback speed for looping modes. `OneShot` ignores it and spreads the frames evenly over the particle's `Lifetime`, so set `Lifetime` to frames ÷ fps: 16 frames at 30 fps is about 0.53 s. The video baked at 20 to 30 fps (aura 20, fire chunk 24, explosion 30). `FlipbookStartRandom` desynchronizes looping particles; `FlipbookBlendFrames` smooths between frames.
+- A long one-shot can exceed one sheet. The video's 48-frame explosion used three 4×4 sheets played one after another; schedule each sheet's emitter to start as the previous one ends.
+- Make loops seamless by blending the last frames into the first. Start a baked one-shot on its second frame if the first holds warm-up leftovers from the bake.
+- **Clean transparency.** A camera cannot capture see-through pixels directly. Render each frame once on black and once on white; where the two differ shows how transparent each pixel is, which gives an alpha cutout that works on any background.
+- Measure the played size in Studio. The video reports its aura came out twice the expected size with its feet under the floor; Roblox documents `Size` as the full width of the square texture, so verify against a reference part rather than assuming either.
+
 ## Organize effects in Studio
 
 1. Build each effect in a test place in Edit mode. Prepare one rig per effect state, such as normal and transformed, so the layers can be judged side by side.
@@ -133,6 +145,29 @@ Copy character effects from the template once per character and skip parts that 
 
 Trigger effects from animation events (markers) so the visual lands on the right frame. If the timing looks wrong, move the event a few frames in the animation editor and overwrite the saved animation, so the asset ID stays the same.
 
+## Build in layers
+
+An effect made of one emitter reads as a flat picture. Build it from separate layers, each with one job, and give each its own emitter, beam or mesh so it can be timed and tuned alone. *Best AI method for VISUAL EFFECTS* builds its explosion from eight named layers (smoke, outer fire, inner fire, dome, tongues, black ink, specks and flash); the list below generalizes them.
+
+| # | Layer | Job | Roblox build | Missing layer looks like |
+| --- | --- | --- | --- | --- |
+| 1 | **Peak or core** | The hottest, brightest point the eye lands on | Small `ParticleEmitter` or sphere mesh, white or pale yellow, `LightEmission` 1, highest `ZOffset` | A muddy middle with no focal point |
+| 2 | **Form or body** | The main shape and silhouette | Larger emitter, dome or crescent mesh in the ability's hue | Sparks with no readable shape |
+| 3 | **Dark twin or backdrop** | Contrast behind the bright layers | A slightly larger copy of the body in a dark tone, `LightEmission` 0, lower `ZOffset` | Washes out on bright maps and skies |
+| 4 | **Motion or direction** | Shows where the energy goes | Tongues, streaks or `Beam`s with `Orientation` along velocity, `Trail`s | A static blob that could be pointing anywhere |
+| 5 | **Contact with the world** | Ties the effect to the ground or target | Shock ring or scorch decal placed by raycast, dust from a `Disc` emitter at the floor, cracked or frozen surface | Floats above the map |
+| 6 | **Debris and small details** | Scale and texture | Specks, sparks, rocks, leaves; small, fast, with `Drag` | Feels smooth and toy-like |
+| 7 | **Tail that dissipates** | A clean exit | Smoke or embers that cool from the hue toward near black, break up at the edges and fade | Cuts off abruptly, or lingers as clutter |
+| 8 | **Light** | Lights the scene around the effect | `PointLight` or `ColorCorrectionEffect` at full strength on the first frame, then cut, not faded | The effect looks pasted on |
+
+**Timing.** Layers do not start together. Light and core arrive on frame one and leave first. Body and motion carry the middle. Contact lands with the hit. Debris and tail finish last. Let a layer's light cut sharply while its smoke fades slowly; the video's comparison labels a fade-in-and-out light "weak" and a full-then-cut light "hits hard".
+
+**Color.** Use three flat tones per layer, lit from one side: a white or yellow core, the ability's hue in the middle, and a darker edge that cools toward black over the lifetime. Break the outer edge up with lumpy, hole-eaten textures so it dissolves like cloud instead of shrinking as a disc.
+
+**Keep it alive.** A large shape that only scales looks like a sticker. Swap its texture or shape every few frames, or redraw its edge every frame, so it flickers instead of bouncing. Surround a big effect with sub-effects (rings, dust, wind lines, sparks) so it reads as three-dimensional from any angle.
+
+**Check before calling it finished.** Play the effect at full speed against the real map and confirm each of the eight layers is present or left out on purpose. Then pause on the brightest frame and confirm the character or target is still readable.
+
 ## Recipes by effect family
 
 Each recipe lists the layers seen in the sampled frames and how to build them. Colors are examples; take the palette from the game's art direction.
@@ -199,13 +234,20 @@ The creator's own workflow relies on the ZonitoVisuals texture library and the V
 
 ### Explosions
 
-Seen in *Megumin Explosion*, *Mesh Explosion*, *Molten Slashes*.
+Seen in *Megumin Explosion*, *Mesh Explosion*, *Molten Slashes* and *Best AI method for VISUAL EFFECTS*.
 
-- Anticipation: a small charge of sparks or an expanding ring, so players see it coming.
-- Flash: a short whiteout with `ColorCorrectionEffect` brightness or a full-screen frame, then a quick recovery.
-- Body: a half-sphere dome mesh with a glowing texture that grows and fades, plus starburst particles.
-- Aftermath: a smoke column or ring, ground scorch decal and drifting embers.
-- *Megumin Explosion* adds stacked flat magic-circle rings above the target and a beam from the sky before the blast.
+A worked example of the eight layers:
+
+1. **Peak:** a white-hot dome or flash sprite at the center, full brightness on frame one.
+2. **Body:** inner fire in yellow and outer fire in orange-red, expanding fast then slowing.
+3. **Dark twin:** black ink behind the fire, slightly larger, so the blast reads on any sky.
+4. **Motion:** tongues and starburst streaks thrown outward along their velocity.
+5. **Contact:** a shock ring and scorch decal on the ground, with dust from a disc emitter.
+6. **Debris:** specks, embers and small rocks with drag.
+7. **Tail:** smoke that cools from orange to near black and breaks apart.
+8. **Light:** a short whiteout through `ColorCorrectionEffect` brightness or a `PointLight`, cut rather than faded. Gate full-screen flashes behind the reduced-flash setting.
+
+Add anticipation for big attacks: a small charge of sparks or an expanding ring, so players see it coming. *Megumin Explosion* adds stacked flat magic-circle rings above the target and a beam from the sky before the blast.
 
 ### Lightning and electric
 
@@ -305,5 +347,6 @@ Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide conten
 | [dimension door vfx](https://www.youtube.com/watch?v=2e6DKFFZbVg) | coffee | Crystal spawn, spiral portal disc |
 | [Claw Slash VFX](https://www.youtube.com/watch?v=IuAK5xNAGjY) | MilkCup-VFX | Scratch lines, red sparks |
 | [How to Make Slash VFX](https://www.youtube.com/watch?v=zlKdwujvP2A) | Twist VFX | Layered slash particles, beam ring, ground wind, highlight flash, debris |
+| [Best AI method for VISUAL EFFECTS](https://www.youtube.com/watch?v=DKJsMwCeQRM) | YorusDevs | Eight-layer explosion, flat anime shading, flipbook baking, black-and-white alpha, timing |
 
 These are links for study. Do not copy another creator's textures, meshes or scripts into a game without permission; the tutorial's scripts are offered for adaptation, and its description asks readers to adapt them to their own setup.
