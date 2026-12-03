@@ -214,7 +214,7 @@ Smooth only long transitions, and keep strong key poses on short intervals. In e
 
 <https://www.youtube.com/watch?v=t4_1yLF0uSE> · 5:27 · found by search, 2026-12-02 · no captions; on-screen text read from storyboards
 
-- Unparent both legs from the torso first. Mirror the arms and legs to each other. Mirror-paste the first half at the half-cycle time ("go to 30 seconds and Shift+Ctrl+V"). Animate the arms after the legs. Bent knees are shown by offsetting the shin blocks.
+- Unparent both legs from the torso first. Mirror the arms and legs to each other. Mirror-paste the first half at the half-cycle point with Shift+Ctrl+V. Animate the arms after the legs. Bent knees are shown by offsetting the shin blocks.
 - Informs: walk cycles in Eclipse Animator, leg independence.
 
 ### How to Make the SMOOTHEST Run Cycle in 3 Minutes — Moon Animator 2 (svetsducky)
