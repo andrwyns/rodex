@@ -8,6 +8,34 @@ These workflows come from repeated walk and run passes on one R6 rig in Blender 
 
 Pause on any key pose and ask: **can you point to where the elbow and knee are?** A seamless loop, correct rigid weights and clean foot contact can all pass while this test fails. A pass that only rotates limbs from the shoulder and hip reads as stiff and toy-like, no matter how good the timing is.
 
+## The two-segment model
+
+Treat every R6 limb block as the **lower** segment only: an arm block is the forearm and fist, a leg block is the shin and foot. The upper arm and thigh are invisible. Their far end, the elbow or knee, is where the **top of the block** sits.
+
+```text
+shoulder ──(invisible upper arm)──> elbow = top of arm block ──(block)──> fist
+hip      ──(invisible thigh)──────> knee  = top of leg block ──(block)──> foot
+```
+
+So a bent elbow or knee is drawn by **moving the block out of its socket** to the joint and pointing it at the fist or foot. When the limb is straight, the block returns close to the socket. Connect the dots in any pose: shoulder → block top → block bottom should read as a bent arm, and hip → block top → block bottom as a bent leg. If the block top is still in the socket while the limb is meant to bend, the pose reads as a stiff swing from the shoulder or hip.
+
+Solve the joint like a two-bone chain: an invisible upper segment of fixed length from the shoulder or hip, then the 2-stud block to the target. On a standard 2×2×1 torso, an upper arm of about 0.9 studs and a thigh of about 0.7 studs read clearly without the block looking detached. Choose the pole (bend) direction per limb: elbows down and out, knees forward and slightly out.
+
+```python
+def two_segment(root, target, upper, hint, block=2.0):
+    # Returns (joint, direction): the block top and the block's axis toward the target.
+    d = target - root
+    L = max(abs(block - upper) + 1e-3, min(d.length, upper + block - 1e-3))
+    dn = d.normalized()
+    ca = (upper * upper + L * L - block * block) / (2 * upper * L)
+    sa = max(0.0, 1 - ca * ca) ** 0.5
+    h = (hint - hint.project(dn)).normalized()
+    joint = root + dn * upper * ca + h * upper * sa
+    return joint, (root + dn * L - joint).normalized()
+```
+
+A target beyond reach straightens the limb along the line, which is what a locked-out punch wants. A target too close folds it fully.
+
 ## Posing an invisible joint
 
 Work in profile first. For each limb pick three landmarks: shoulder, elbow, hand or hip, knee, foot. The first segment is imagined. The visible block supplies the second segment.
@@ -16,7 +44,7 @@ Work in profile first. For each limb pick three landmarks: shoulder, elbow, hand
 2. **Choose the imagined upper segment first.** Pick the direction from shoulder to elbow or hip to knee. Separately pick the direction from that joint to the hand or foot. The angle between those two directions is the fold the viewer sees.
 3. **Rotate the block** so its long axis runs from the imagined joint toward the hand or foot.
 4. **Translate the block** until its upper end sits close to the imagined joint. Key position as well as rotation. If the two directions agree, the offset vanishes; as they diverge, the block moves out of its rest socket.
-5. **Allow a small, purposeful gap.** The block may leave its socket a little during the pose. Keep the shoulder-to-elbow or hip-to-knee path short enough for the eye to connect. Check neighbouring frames: if the block appears to pop loose for one frame, fix its path and spacing. Do not weld, stretch or split the mesh.
+5. **Let the gap show the upper segment.** The space between the socket and the block top is the invisible upper arm or thigh, so it should be about that segment's length on a bent limb. Keep it short enough for the eye to connect. Check neighbouring frames: if the block appears to pop loose for one frame, fix its path and spacing. Do not weld, stretch or split the mesh.
 
 ### Arms
 
@@ -38,6 +66,38 @@ Work in profile first. For each limb pick three landmarks: shoulder, elbow, hand
 - **Time chest twist to the arms.** Turn the shoulder line as the arms separate and bank toward the loaded side. The head follows a smaller amount, slightly later, so the face stays readable.
 - **Re-pose the legs after changing torso twist.** Recompute leg poses against the new torso transform so the planted feet keep their paths.
 
+## Combat strikes
+
+Strikes use the same two-segment model with a fighting stance. These phases come from the [R6 reference library](r6-reference-library.md); study the listed videos before authoring a new strike, and add new references there.
+
+**Ready stance.** Both forearm blocks are roughly horizontal in front of the chest, with fists at chin to chest height. The elbows sit low beside the ribs, so each block top is well below and in front of its shoulder. Use a split stance with the lead foot forward. The front knee is bent with the shin near vertical. The rear leg extends back diagonally. Both leg blocks sit below the hips with the thigh gap visible.
+
+**Heavy punch phases** (30 fps; the reference heavy punch runs about 64 frames). Every strike is built on four core poses: idle, wind-up, hit and recoil. See the library's [lessons](r6-reference-library.md#lessons-across-the-library).
+
+| Phase | Frames | Pose |
+| --- | --- | --- |
+| Ready | 0 | Guard stance, small torso turn toward the punching side |
+| Pull back | 0–10 | Load in stages, slower than the strike. The torso turns about 40° to load the punching shoulder and the pelvis drops. The elbow drives back and up, and the fist cocks near the head with the palm turned up. The other arm stays up in front of the chest as a guard. The head keeps facing the target. |
+| Hold | 10–18 | The torso trembles on the spot (small yaw, pitch and height jitters of 1–2°). Limbs stay fairly still. This is the shake that sells weight. |
+| Release and hit | 18–22 | Two to four frames. The torso turns about 45° the other way, leans forward about 28° and tips about 24° toward the lead side. The arm locks straight along the target line, detaches from the side of the torso and twists (corkscrew) about 90–100°. The guard arm pulls back tight to the chest and chin. The feet stay planted, with no step. |
+| Recoil | 22–28 | The punching arm bounces back slightly, then re-extends. |
+| Follow-through | 28–40 | Slow and long. The fist stays in place as if against a wall while the torso keeps turning and eases out of the tip. |
+| Retract and recover | 40–64 | The fist un-tilts as it is pulled back. The torso dips below idle height, then rises into the ready stance on the loop key. |
+
+The block top of the punching arm reaching past the shoulder at impact reads as reach. Keep the arm direction in **world space** while the torso turns, or the turn throws the fist across the body. Re-solve the legs after every torso change so the feet stay planted.
+
+## Other action types
+
+Each type has lessons and video references in the [R6 reference library](r6-reference-library.md). The two-segment model applies throughout.
+
+| Type | Core poses | Key rules |
+| --- | --- | --- |
+| Kick | Wind-up (knee chamber) → impact → exaggerated impact → follow-through | The shin block tucks under the lifted knee, then extends. The torso leans away to counterbalance and the arms swing out. |
+| Weapon swing | Pull back (two steps) → apex → slash on target → overshoot and bounce | Pose the torso first. Switch the lower shoulder at the swing and keep the eyes on the target. On a one-handed swing the free arm guards, then flies back. Action priority. |
+| Idle | Base → breath (arms and head in toward the chest) → base, over 60–80 frames | Slant the legs slightly, keep the feet planted, and lead the arm and head keys by a few frames. Idle priority. |
+| Jump | Start (crouch) → air → heavy landing | Skip or shorten the anticipation in gameplay clips so the jump starts on the press. Movement priority. |
+| Knock-back | Launch → tumble → land | Animate travel, height and rotation on separate controls, then re-pose the limbs each rotation. |
+
 ## Walk versus run
 
 At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 36 frames (about 0.60 s). Key the first contact at frame 0, the opposite contact at half the stride, and repeat the first contact at the end. Loop playback stops one frame before the closing key so that pose does not play twice.
@@ -48,7 +108,7 @@ At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 3
 | Passing | Trailing foot passes the supporting ankle. Elbows open enough for the hands to clear the hips. Smaller elbow fold. | Knee comes through quickly. The hand trails the elbow slightly so it clears the rising knee. |
 | Push and recovery | At least one foot stays near the floor. | Rear leg extends, brief flight. Pelvis stays level while the limbs fold under it. |
 
-Mirror the two contacts with sides exchanged, then adjust hand paths and reversal timing on each side separately. For more energy, increase the contrast between a held reach and a quick passing pose before adding bounce or bigger socket gaps. A sped-up walk is not a run; the run needs its own flight and recovery shapes.
+Mirror the two contacts with sides exchanged, then adjust hand paths and reversal timing on each side separately. Give the torso's rise and fall ball-bounce easing (slow out of contact, slow in at the top), and let the head and chest drag a frame or two behind the hips. For more energy, increase the contrast between a held reach and a quick passing pose before adding bounce or bigger socket gaps. A sped-up walk is not a run; the run needs its own flight and recovery shapes.
 
 ## Workflow in Roblox Studio
 
@@ -74,11 +134,15 @@ This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inve
 
 1. **Prepare the rig.** Save an editable copy. In front and side orthographic views check facing, symmetry and floor height. In Pose Mode, move each limb control away from its socket and confirm the block follows rigidly.
 2. **Create one Action per gait** with the stride lengths above.
-3. **Pose in profile** with Move and Rotate, then insert **Location & Rotation** keys on the limb bones. Scrub off the frame and back to confirm both channels were keyed. Convert the intended motion through the animated torso and each bone's rest axes before keying; on rigs where the arm pivot sits inward and below the top of the block, the shoulder also needs an offset.
-4. **Export and check on the destination rig.** If the import keeps only rotations, the implied bend disappears. Play the result in Studio and confirm the limb translations survived.
+3. **If the rig is a single joined mesh,** split it into the six parts by mesh island and assign each island rigidly to one bone. Group islands by bounding box, not centroid alone: end-cap planes sit exactly on part boundaries and are easy to misassign. Put each limb bone's head at the top centre of its block, so the bone head is the elbow or knee in the two-segment model.
+4. **Pose in profile** with Move and Rotate, then insert **Location & Rotation** keys on the limb bones. Scrub off the frame and back to confirm both channels were keyed. Convert the intended motion through the animated torso and each bone's rest axes before keying; on rigs where the arm pivot sits inward and below the top of the block, the shoulder also needs an offset.
+5. **Script poses in world space where it helps.** Compute each block's world matrix (top position, axis, twist) and set the pose bone's armature-space matrix, parents first, updating the view layer between bones. Keep quaternion signs continuous between keys (negate a key whose dot product with the previous key is negative), or the interpolation can spin the long way round. In the UI, Pose → Flip Quats (Alt+F) fixes a single key. In Blender 5 (verified on 5.2.2), F-curves live under `action.layers[].strips[].channelbags[].fcurves`; `action.fcurves` does not exist.
+6. **Keep feet on the floor.** A tilted block drops its lowest corner below the bone tail by half its width times the tilt. Lift the foot target by that amount, and re-solve the legs on every frame from the interpolated torso so planted feet do not slide between keys.
+7. **Export and check on the destination rig.** If the import keeps only rotations, the implied bend disappears. Play the result in Studio and confirm the limb translations survived.
 
 ## Review checklist
 
+- **Connect the dots.** On every key pose, trace shoulder → block top → fist and hip → block top → foot. Each bent limb should show a visible elbow or knee point away from the socket.
 - **Two angles.** Review in true profile and in the gameplay's front three-quarter view. Profile shows the joint angles; three-quarter shows one limb hiding another. A compact pose can hide the knee behind the hand in profile; delaying or slightly lifting the passing hand fixes it without widening the shoulders.
 - **Key poses first.** Approve contact, load and peak knee drive against the reference before polishing interpolation.
 - **Between keys.** Play through the Animator, or evaluate the mesh, at sub-frame steps. Check the lowest foot corner for floor penetration and sudden height jumps at takeoff and landing. Keyed contacts can pass while the interpolation dips below the floor.
@@ -90,5 +154,6 @@ This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inve
 
 ## Sources
 
+- [R6 reference library](r6-reference-library.md): punch and combat videos with timestamped observations.
 - [Moon Animator run-cycle tutorial](https://www.youtube.com/watch?v=uMX291GehSc)
 - [Blender R6 run tutorial](https://www.youtube.com/watch?v=FoKSBfFGDBI)
