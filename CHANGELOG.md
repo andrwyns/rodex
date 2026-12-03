@@ -7,7 +7,8 @@ All notable changes to this plugin are recorded here. Skill names and routing be
 - [R6 animation](skills/rodex-art/references/production/r6-animation.md) gains a Combat systems section drawn from 11 battlegrounds, stand-game and combat-system videos. It covers timing contrast, M1 chain structure and finishers (knockback, launch, downslam), heavy and weapon attacks, block, parry and guard break, dashes, double jump and wall movement, stands and barrages, and readability effects and cinematic beatdown cameras. It adds a Blender walk build order and loop-seam method.
 - The [R6 reference library](skills/rodex-art/references/production/r6-reference-library.md) adds a Combat system showcases section with timestamped observations for those videos, and a Blender walk tutorial.
 - [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py) adds `rig_from_mesh()`, which turns a joined R6 mesh into the armature `bake()` expects: it centres and turns the mesh, builds seven bones and weights each mesh island rigidly. Its part classifier is unit-tested.
-- Added a tested three-hit [M1 chain spec](skills/rodex-art/scripts/examples/m1_combo.py): lead jab, rear cross and an uppercut finisher with a held follow-through.
+- Added a tested three-hit [M1 chain spec](skills/rodex-art/scripts/examples/m1_combo.py): lead jab, rear cross and an uppercut finisher with a held follow-through. Its strikes lean 28–33° into the target, and the uppercut sinks, rises and arches with the off arm flung back as a counterweight.
+- R6 animation adds a table of weak points found when testing the chain, with fixes: upright strikes, a finisher without lift, a hanging off arm, off-arm flips, sliding feet, legs over-reaching after a torso change, and release pops. The review checklist adds a "commit to the pose" check.
 
 ## 3.7.1 — 2026-12-02
 

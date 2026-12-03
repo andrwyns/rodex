@@ -119,6 +119,20 @@ Strikes are one or two in-betweens: about 2 frames at 30 fps (4 at 60). Spend th
 
 On R6, finish an uppercut with the **elbow bent and the fist at forehead height**. With the two-segment model, a straight arm raised overhead puts the block a full upper-arm length above the shoulder, and from the front it reads as detached. [`m1_combo.py`](../../scripts/examples/m1_combo.py) is a tested three-hit chain: lead jab, rear cross and an uppercut finisher with a held follow-through.
 
+#### Weak points found when testing a chain, and their fixes
+
+A first pass at a chain usually has the right timing but poses that are too safe. These came from reviewing the M1 chain against the references, in profile and from the front, then reworking it. Values are torso pitch, yaw and root height in the `r6_bake.py` spec, with 0.25 studs of crouch already in the guard.
+
+| Weak point | Fix |
+| --- | --- |
+| Strikes look upright in profile | Pitch the torso 25–35° toward the target at contact (the guard is about 6°), drop the torso about 0.2–0.3 studs below guard and move it about 0.3–0.55 studs toward the target. Counter-pitch the head by roughly the extra lean so the eyes stay on the target. Judge this in true profile: the front three-quarter view hides lean. |
+| The finisher has no lift | Exaggerate both ends. Sink about 0.5 studs below guard with 30° of forward pitch and the torso coiled 40° away. Then rise above standing height and arch back 20–27°, and keep arching into the follow-through. |
+| The off arm hangs | Fling it back and out, behind the shoulder: in torso space about 1.5 studs back and 1.5 studs out from the centre, at mid-torso height. Hold it there through the follow-through. |
+| The off arm flips going to or from the counterweight | A hand that moves straight from in front of the shoulder to behind it passes closer to the shoulder than the block length minus the upper arm, and the elbow flips. Route it both ways through a low breakdown with the hand down past the hip. |
+| The rear foot slides | If a foot travels more than about half a stud while the body rises or settles, step it. Key it lifted about 0.4–0.5 studs at the middle of the move. Do not drag it along the floor. |
+| A planted leg straightens and its foot lifts | Pitching the torso moves the hips. An arch of 22° carries them about 0.4 studs forward. After every torso change, check that the hip-to-foot distance stays below the thigh plus the shin (2.7 studs). Otherwise draw the foot in. |
+| The big release pops | A swing of over 90° in two 30 fps frames gives steps above 60° per 60 fps frame. Three frames for the uppercut release brought its largest step down from 63° to 44°. |
+
 ### Heavy and weapon attacks
 
 - **Change the root height:** crouch for the load, rise tall at the peak, fold deep at contact. A heavy at constant height looks weightless.
@@ -213,6 +227,7 @@ This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inve
 ## Review checklist
 
 - **Connect the dots.** On every key pose, trace shoulder → block top → fist and hip → block top → foot. Each bent limb should show a visible elbow or knee point away from the socket.
+- **Commit to the pose.** In profile, a strike should lean clearly into the target, a finisher should rise and arch, and the off arm should counterbalance. If a hit pose would look normal standing still, push it further.
 - **Two angles.** Review in true profile and in the gameplay's front three-quarter view. Profile shows the joint angles; three-quarter shows one limb hiding another. A compact pose can hide the knee behind the hand in profile; delaying or slightly lifting the passing hand fixes it without widening the shoulders.
 - **No pops.** List each bone's largest per-frame rotation. Outside the release, steps should stay small and change gradually. A step near 360° is a quaternion sign flip, not a real turn.
 - **Key poses first.** Approve contact, load and peak knee drive against the reference before polishing interpolation.
