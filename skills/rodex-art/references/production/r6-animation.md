@@ -72,16 +72,17 @@ Strikes use the same two-segment model with a fighting stance. These phases come
 
 **Ready stance.** Both forearm blocks are roughly horizontal in front of the chest, with fists at chin to chest height. The elbows sit low beside the ribs, so each block top is well below and in front of its shoulder. Use a split stance with the lead foot forward. The front knee is bent with the shin near vertical. The rear leg extends back diagonally. Both leg blocks sit below the hips with the thigh gap visible.
 
-**Heavy punch phases** (30 fps; the reference heavy punch runs about 56 frames):
+**Heavy punch phases** (30 fps; the reference heavy punch runs about 64 frames). Every strike is built on four core poses: idle, wind-up, hit and recoil. See the library's [lessons](r6-reference-library.md#lessons-across-the-library).
 
 | Phase | Frames | Pose |
 | --- | --- | --- |
 | Ready | 0 | Guard stance, small torso turn toward the punching side |
-| Pull back | 0–10 | The torso turns about 40° to load the punching shoulder and the pelvis drops. The elbow drives back and up, and the fist cocks near the head with the palm turned up. The other arm stays up in front of the chest as a guard. |
+| Pull back | 0–10 | Load in stages, slower than the strike. The torso turns about 40° to load the punching shoulder and the pelvis drops. The elbow drives back and up, and the fist cocks near the head with the palm turned up. The other arm stays up in front of the chest as a guard. The head keeps facing the target. |
 | Hold | 10–18 | The torso trembles on the spot (small yaw, pitch and height jitters of 1–2°). Limbs stay fairly still. This is the shake that sells weight. |
-| Release | 18–22 | Two to four frames. The torso turns about 40° the other way, leans forward and lunges. The arm locks straight along the target line and the forearm twists (corkscrew) about 90–100°. The guard arm pulls back tight to the chest and chin. |
-| Recoil | 22–28 | The punching arm bounces back slightly, then re-extends. The torso settles. |
-| Hold and recover | 28–56 | Hold the extension briefly, then return to the ready stance on the loop key. |
+| Release and hit | 18–22 | Two to four frames. The torso turns about 45° the other way, leans forward about 28° and tips about 24° toward the lead side. The arm locks straight along the target line, detaches from the side of the torso and twists (corkscrew) about 90–100°. The guard arm pulls back tight to the chest and chin. The feet stay planted, with no step. |
+| Recoil | 22–28 | The punching arm bounces back slightly, then re-extends. |
+| Follow-through | 28–40 | Slow and long. The fist stays in place as if against a wall while the torso keeps turning and eases out of the tip. |
+| Retract and recover | 40–64 | The fist un-tilts as it is pulled back. The torso dips below idle height, then rises into the ready stance on the loop key. |
 
 The block top of the punching arm reaching past the shoulder at impact reads as reach. Keep the arm direction in **world space** while the torso turns, or the turn throws the fist across the body. Re-solve the legs after every torso change so the feet stay planted.
 

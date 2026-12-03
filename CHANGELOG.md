@@ -5,7 +5,8 @@ All notable changes to this plugin are recorded here. Skill names and routing be
 ## 3.6.0 — 2026-12-02
 
 - [R6 animation](skills/rodex-art/references/production/r6-animation.md) now teaches the two-segment model. Each limb block is the forearm or shin, its top sits at the implied elbow or knee, and the invisible upper arm or thigh spans the gap to the socket. Includes a two-bone solver, a heavy punch phase table, the stance and guard pose, and Blender lessons on joined-mesh rigs, world-space arm targets, quaternion sign continuity, Blender 5 layered actions and keeping tilted feet on the floor.
-- Added the [R6 reference library](skills/rodex-art/references/production/r6-reference-library.md), a register of punch videos with timestamped observations and a procedure for studying and adding references.
+- Added the [R6 reference library](skills/rodex-art/references/production/r6-reference-library.md). It registers ten punch and technique videos with timestamped observations, a procedure for studying and adding references, and seven lessons drawn across them: four core poses, slow load and fast strike, a hard torso tip on the hit, planted feet in a leg triangle, a long follow-through, a dip before idle and a leading head.
+- The heavy punch phase table now includes the hit tip, a follow-through and the retract-and-dip recovery, over 64 frames.
 
 ## 3.5.1 — 2026-12-02
 
