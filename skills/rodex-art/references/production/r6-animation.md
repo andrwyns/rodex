@@ -98,6 +98,68 @@ Each type has lessons and video references in the [R6 reference library](r6-refe
 | Jump | Start (crouch) → air → heavy landing | Skip or shorten the anticipation in gameplay clips so the jump starts on the press. Movement priority. |
 | Knock-back | Launch → tumble → land | Animate travel, height and rotation on separate controls, then re-pose the limbs each rotation. |
 
+## Combat systems
+
+These patterns come from battlegrounds, stand-game and combat-system showcases in the [R6 reference library](r6-reference-library.md#combat-system-showcases). They describe how top combat games make rigid R6 bodies read as fast and heavy. Timings are measured from sampled video frames: treat them as starting points.
+
+### Timing contrast
+
+Strikes are one or two in-betweens: about 2 frames at 30 fps (4 at 60). Spend the time on the load and on the hold after contact. A heavy attack is not a slower strike. It has a longer load (a twist before the lift, a raised leg) and a longer hold after contact: about 0.8 s of load and 0.4–0.7 s of hold on a two-handed heavy. Big moves run hold, burst, hold. In cinematic beatdowns a pose can hold 1–3 s while only the camera drifts.
+
+### M1 chain
+
+| Part | Rule |
+| --- | --- |
+| Length | 3–5 hits about 0.5 s apart, then a finisher. Export each hit as its own clip that ends near guard, so the chain can stop after any hit. |
+| Alternation | Alternate arms. Each hit twists the torso 30–45° toward its own side (60–80° on a hook), so the twist that ends one hit is the load for the next. Mix in a knee-height front kick for variety. |
+| Per hit | Load about 4 frames at 30 fps, strike 2–3, short recoil. Torso leans 20–30° toward the target at contact, the striking arm straight at shoulder height, the rear leg extended. |
+| Travel | The attacker creeps forward through the chain. Drive that travel from the combat script's velocity, not from root motion in the clip. |
+| Finisher | The largest silhouette in the chain and a hold of at least 0.5 s. Choose one outcome: **knockback** (a lunge with the arm extended across the body), **launch** (sink and coil, then drive up through the legs) or **downslam** (above the target with both arms up in a wide V, a vertical drop, then a landing with the arms in a W). |
+| Victim | Stun lock: the victim barely moves on normal hits, flashes a colour for 0.15–0.2 s and leans 10–30° away. The finisher sends it flying, then it lies for 0.6–1.25 s before a get-up. Use the ragdoll technique under Hit reactions in the library. |
+
+On R6, finish an uppercut with the **elbow bent and the fist at forehead height**. With the two-segment model, a straight arm raised overhead puts the block a full upper-arm length above the shoulder, and from the front it reads as detached. [`m1_combo.py`](../../scripts/examples/m1_combo.py) is a tested three-hit chain: lead jab, rear cross and an uppercut finisher with a held follow-through.
+
+### Heavy and weapon attacks
+
+- **Change the root height:** crouch for the load, rise tall at the peak, fold deep at contact. A heavy at constant height looks weightless.
+- **Two-handed overhead:** both arms straight up (about 170°) at the peak, then the torso folds 45–90° over the contact. The fold stands in for the missing elbows and knees.
+- **Use a large vertical arc.** A heavy blade drags behind, travels about 270° over the head and ends planted in the floor. A flat chest-height sweep reads weak.
+- **Counterweight arm:** at the peak of the load, throw the off arm back or out.
+- **Pose in the view that reads each key:** block 4–5 key poses, each in the orthographic view (side, front or back) where its silhouette is clearest, then retime.
+- **Weapon sprint:** lean the torso about 25° forward and hold the weapon arm back and out with the blade trailing horizontally.
+
+### Defence
+
+| Move | Pose | Rules |
+| --- | --- | --- |
+| Block | Forearms crossed in an X in front of the face or chest, torso upright, legs nearly straight | One held, symmetrical shape that contrasts with the twisting attacks. Each blocked hit gets a small spark and chip damage. |
+| Parry | A fast outward sweep of both arms | On success, a flash then a ring of sparks. The parried attacker flings both arms wide and holds about 0.5 s before it can act. |
+| Guard break | The blocker hunches forward with the arms hanging | Hold 0.25–0.5 s with a dark burst. A critical guard break can freeze about 0.5 s as hit-stop. |
+
+### Movement
+
+| Move | Pose |
+| --- | --- |
+| Dash | 0.3–0.5 s. Lean 15–30° toward travel; a side dash tilts 45–70° with the legs scissored. Acrobatic variants: a cartwheel side dash and a backflip back dash. Afterimages or limb trails can carry a dash whose pose is barely seen. |
+| Double jump | First jump: arms spread almost horizontal, one knee up. Second jump: a tucked front flip. Fall: arms wide again. |
+| Wall climb | Facing the wall, both arms raised high and alternating, then a vault over the top. |
+| Wall run | Body turned sideways along the wall, then a kick-off with the legs trailing and one arm reaching forward. |
+| Run | Torso leans 15–20° forward with pumping arms. Build it from the walk-versus-run rules below. |
+
+Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are worth more than subtle leg work on a movement clip.
+
+### Stands and barrages
+
+- Place the stand 1–1.5 studs behind and to one side of the user at shoulder height, overlapping the user's silhouette. On cinematic cuts the stand mirrors the user's pose.
+- A barrage alternates straight punches with the arm fully horizontal at contact and the torso twisting 30–45° each way. Keep a steady cadence, then roughly double it mid-barrage.
+- Animate the stand as a second rig, and the victim as a third, in one scene so the contacts line up.
+
+### Readability and cinematics
+
+At gameplay distance, R6 limb poses are small. The strongest showcases sell every hit with effects timed to the contact frame. Use a whole-body colour flash on the victim, sparks or a ring at the contact point, a status label, a screen tint when the player is hit, and a crater or long knockback on finishers. Put each contact on an animation marker and play the effect from `GetMarkerReachedSignal` on the client (see the [polish guide](../polish/guide.md) and the emit-all pattern in [VFX recipes](vfx-recipes.md)). In Moon Animator, tick Animation Events on the rig (Edit Item) and add events on its track. Only the event names and parameters export, not the preview code. An invisible part welded to the rig with named attachments (impact, kick hit, ground dash) gives each effect a fixed spawn point.
+
+Cinematic beatdowns are authored camera sequences, not dynamic cameras. Cut every 0.25–0.75 s between close-up, low hero, over-the-shoulder and overhead shots. Roll the camera 10–30°, with a letterbox that rolls with it, and flip the roll between cuts. Use a one-frame silhouette impact frame on the biggest hit, and follow the next one with its inverse. Gate flashes and impact frames behind the game's reduced-flash setting. Key fewer, stronger poses: the cuts supply the speed.
+
 ## Walk versus run
 
 At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 36 frames (about 0.60 s). Key the first contact at frame 0, the opposite contact at half the stride, and repeat the first contact at the end. Loop playback stops one frame before the closing key so that pose does not play twice.
@@ -109,6 +171,8 @@ At 60 fps these were good starting strides: Walk 56 frames (about 0.93 s), Run 3
 | Push and recovery | At least one foot stays near the floor. | Rear leg extends, brief flight. Pelvis stays level while the limbs fold under it. |
 
 Mirror the two contacts with sides exchanged, then adjust hand paths and reversal timing on each side separately. Give the torso's rise and fall ball-bounce easing (slow out of contact, slow in at the top), and let the head and chest drag a frame or two behind the hips. For more energy, increase the contrast between a held reach and a quick passing pose before adding bounce or bigger socket gaps. A sped-up walk is not a run; the run needs its own flight and recovery shapes.
+
+In a hand-keyed Blender walk, a good build order is: torso tilt, contact pose (with IK foot targets if the rig has them), side-to-side shift, down and up poses, passing pose, foot arc, torso rotation and arc, head offset, stance width. On a 60-frame cycle, key the torso every 7.5 frames (contact 0/30/60, down 7/37, passing 15/45, up 23/53) with auto-clamped Bezier handles, so the torso traces a figure-eight from behind. Mirror with Copy Pose and Paste X-Flipped Pose, repeating every change on the other side. Duplicate the keys a full cycle before 0 and after the end, so the curves stay continuous across the loop seam. Too much forward tilt or torso rotation reads as waddling; legs that kick forward too early are fixed by retiming those keys a few frames later, not by re-posing.
 
 ## Workflow in Roblox Studio
 
@@ -134,12 +198,12 @@ This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inve
 
 1. **Prepare the rig.** Save an editable copy. In front and side orthographic views check facing, symmetry and floor height. In Pose Mode, move each limb control away from its socket and confirm the block follows rigidly.
 2. **Create one Action per gait** with the stride lengths above.
-3. **If the rig is a single joined mesh,** split it into the six parts by mesh island and assign each island rigidly to one bone. Group islands by bounding box, not centroid alone: end-cap planes sit exactly on part boundaries and are easy to misassign. Put each limb bone's head at the top centre of its block, so the bone head is the elbow or knee in the two-segment model.
+3. **If the rig is a single joined mesh,** split it into the six parts by mesh island and assign each island rigidly to one bone. Group islands by bounding box, not centroid alone: end-cap planes sit exactly on part boundaries and are easy to misassign. Put each limb bone's head at the top centre of its block, so the bone head is the elbow or knee in the two-segment model. `rig_from_mesh(name, face="+Y")` in [`r6_bake.py`](../../scripts/r6_bake.py) does this in one call: it bakes the object transform into the mesh, centres the feet at z = 0, turns the rig to face −Y (pass the axis the face decal points along), builds the seven bones and weights each island. It assumes 1 unit = 1 stud and standard part sizes. In your own setup scripts, call `view_layer.update()` after changing an object's transform: until then its `matrix_world` is stale.
 4. **Pose in profile** with Move and Rotate, then insert **Location & Rotation** keys on the limb bones. Scrub off the frame and back to confirm both channels were keyed. Convert the intended motion through the animated torso and each bone's rest axes before keying; on rigs where the arm pivot sits inward and below the top of the block, the shoulder also needs an offset.
 5. **Script poses in world space where it helps.** Compute each block's world matrix (top position, axis, twist) and set the pose bone's armature-space matrix, parents first, updating the view layer between bones. Keep quaternion signs continuous between keys (negate a key whose dot product with the previous key is negative), or the interpolation can spin the long way round. In the UI, Pose → Flip Quats (Alt+F) fixes a single key. In Blender 5 (verified on 5.2.2), F-curves live under `action.layers[].strips[].channelbags[].fcurves`; `action.fcurves` does not exist.
 6. **Bake every frame from smooth controls.** Bone-rotation blending between distant keys does not follow the arm path you intended: the fist can swing through the body or the elbow can flip between two good key poses. Instead, describe each key pose as a small set of controls (torso centre, yaw, pitch and roll, head yaw and pitch, and per arm a torso-local fist target, an elbow hint and a twist). Interpolate each control with a monotone cubic (Fritsch–Carlson slopes: zero at turning points, no overshoot), solve the two-segment limbs on every frame and key every frame. Store fist targets torso-local so the guard rides the body as it turns. Give a straight arm as a reach (direction and length from the shoulder) and convert it at the key, so the arm stays straight while the torso moves. For the strike segment, replace the cubic with an ease-out (`1 - (1 - t)^2`) so the punch leaves fast and settles into the hit. Retime by remapping key frames; the poses do not change. Measure the per-frame rotation of each bone after baking: the largest step should fall on the release frame only.
 
-   [`scripts/r6_bake.py`](../../scripts/r6_bake.py) does all of this. In Blender, `exec` the file, then call `bake(SPEC)`; it returns the frame range and each bone's largest per-frame rotation. Keys are authored in 30 fps frame numbers and baked at 60 fps by default (`key_fps`, `bake_fps`), which doubles the samples the engine interpolates between and halves the largest per-frame step; the timing in seconds does not change. Two tested specs show the format: [`heavy_punch.py`](../../scripts/examples/heavy_punch.py) and [`front_kick.py`](../../scripts/examples/front_kick.py). Arms interpolate in torso space and legs in world space, so a foot keyed at the same world point on consecutive keys stays planted. Lessons from building the kick with it:
+   [`scripts/r6_bake.py`](../../scripts/r6_bake.py) does all of this. In Blender, `exec` the file, then call `bake(SPEC)`; it returns the frame range and each bone's largest per-frame rotation. Keys are authored in 30 fps frame numbers and baked at 60 fps by default (`key_fps`, `bake_fps`), which doubles the samples the engine interpolates between and halves the largest per-frame step; the timing in seconds does not change. Three tested specs show the format: [`heavy_punch.py`](../../scripts/examples/heavy_punch.py), [`front_kick.py`](../../scripts/examples/front_kick.py) and the three-hit [`m1_combo.py`](../../scripts/examples/m1_combo.py), which shows short ease-out strikes chained by alternating torso twist. Arms interpolate in torso space and legs in world space, so a foot keyed at the same world point on consecutive keys stays planted. Lessons from building the kick with it:
    - **Breakdown keys on arcs.** A target that moves in a straight line past the shoulder or hip comes closer than the block length minus the upper segment, and the joint flips. Add a breakdown where the block hangs from the joint (the shin straight down under the raised knee, the hand down by the hip) and list it under `through`, so the limb passes it at speed instead of stopping at the low point.
    - **Keep the hint off the limb axis and on one side.** An elbow or knee hint nearly parallel to the shoulder-to-hand line is unstable, and two keys whose hints point to opposite sides make the elbow swap sides mid-swing. Point the hint where the joint should go and keep it on that side for the whole swing.
    - **Pace big swings.** A shin turning through more than 100° needs about four frames at 30 fps; fewer gives steps above 40° per 30 fps frame.

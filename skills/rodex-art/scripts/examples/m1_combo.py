@@ -1,0 +1,65 @@
+"""Three-hit M1 chain spec for r6_bake.py (62 frames authored at 30 fps, baked at 60 fps; orthodox stance).
+
+Battlegrounds-style chain from references/production/r6-reference-library.md: a lead
+jab and a rear cross that alternate arms and torso twist, short loads and 3-frame
+strikes, then an uppercut finisher with the largest pose and a held follow-through.
+Feet stay planted except the rear heel, which lifts and draws in on the uppercut.
+Run after r6_bake.py in the same Blender namespace: bake(SPEC).
+"""
+
+ARM_REACH = 0.9 + 2.0
+FWD_R = (0.12, -1, -0.04)        # rear hand: toward the target, angled to the centre line
+FWD_L = (-0.1, -1, -0.02)        # lead hand
+LEAD = ("world", (0.9, -1.15, 0), (0.35, -1, 0), -10)
+REAR = ("world", (-1.0, 2.0, 0), (-0.2, -1, 0), 35)
+REAR_UP = ("world", (-0.8, 1.25, 0.15), (-0.2, -1, 0.2), 30)   # heel off, drawn in under the rising body
+GUARD_R = ("local", (-0.55, -1.55, 1.15), (-0.4, 0.3, -1), 10)
+GUARD_L = ("local", (0.45, -1.85, 1.35), (0.45, 0.2, -1), -20)
+TIGHT_R = ("local", (-0.5, -1.15, 1.42), (-0.3, 0.3, -1), 10)
+TIGHT_L = ("local", (0.45, -1.1, 1.42), (0.3, 0.3, -1), -10)
+CHAMBER_R = ("local", (-1.3, -0.95, 1.2), (-0.2, 1, -0.25), 95)
+LOW_R = ("local", (-0.95, -0.75, -0.45), (-0.5, 0.4, -0.8), 20)       # uppercut load: fist by the hip
+MID_R = ("local", (-0.55, -1.45, 0.9), (-0.6, 0.3, -0.8), 0)         # breakdown in front of the chin
+# uppercut contact: elbow bent and low in front, fist at forehead height (a straight arm overhead floats off the shoulder)
+UPPER_R = ("local", (-0.35, -1.1, 1.9), (-0.3, -0.6, -1), -20)
+COUNTER_L = ("local", (1.35, 0.8, -0.6), (0.4, 0.6, -0.7), -10)      # off arm thrown back as counterweight
+DOWN_L = ("local", (1.3, -0.55, -0.65), (0.3, 0.8, -0.5), -10)       # breakdown: off hand swings down past the hip
+
+
+def pose(t, h, right, left, rear=REAR):
+    return {"t": t, "h": h, "Right Arm": right, "Left Arm": left, "Left Leg": LEAD, "Right Leg": rear}
+
+
+READY = pose(((0, 0, 2.5), -12, 6, 0), (8, -4), GUARD_R, GUARD_L)
+KEYS = {
+    0: READY,
+    # hit 1, lead jab: a small load away, then the left shoulder drives forward
+    4: pose(((0, 0.05, 2.45), -2, 6, 2), (2, -4), GUARD_R,
+            ("local", (0.55, -1.3, 1.2), (0.45, 0.2, -1), -20)),
+    7: pose(((0, -0.12, 2.42), -30, 12, 4), (20, -6), TIGHT_R,
+            ("reach", FWD_L, ARM_REACH - 0.004, (0.5, 0, -1), 90)),
+    9: pose(((0, -0.1, 2.43), -27, 10, 3), (18, -6), TIGHT_R,
+            ("reach", FWD_L, ARM_REACH - 0.45, (0.5, 0, -1), 80)),
+    # hit 2, rear cross: the jab's twist is already the load for the right side
+    12: pose(((0, -0.05, 2.4), -42, 6, -5), (35, -6), CHAMBER_R, TIGHT_L),
+    15: pose(((0, -0.35, 2.33), 28, 16, 8), (-20, -8),
+             ("reach", FWD_R, ARM_REACH - 0.002, (-0.4, 0, -1), -90), TIGHT_L),
+    17: pose(((0, -0.3, 2.35), 24, 14, 7), (-18, -7),
+             ("reach", FWD_R, ARM_REACH - 0.45, (-0.4, 0, -1), -80), TIGHT_L),
+    # hit 3, uppercut finisher: sink and coil, a short held load, then drive up through the legs
+    21: pose(((0, -0.3, 2.12), -32, 22, -6), (30, -2), LOW_R, TIGHT_L),
+    24: pose(((0, -0.31, 2.1), -35, 24, -7), (32, -2), LOW_R, TIGHT_L),
+    26: pose(((0, -0.4, 2.45), -8, 8, 2), (10, 6), MID_R, DOWN_L, REAR_UP),
+    28: pose(((0, -0.5, 2.8), 22, -14, 8), (-10, 20), UPPER_R, COUNTER_L, REAR_UP),
+    31: pose(((0, -0.55, 2.85), 26, -18, 9), (-10, 25),
+             ("local", (-0.3, -0.95, 2.2), (-0.3, -0.6, -1), -15), COUNTER_L, REAR_UP),
+    # held follow-through (0.5 s) while the target is in the air, then a dip back to guard
+    46: pose(((0, -0.52, 2.8), 24, -15, 8), (-10, 22),
+             ("local", (-0.32, -1.0, 2.1), (-0.3, -0.6, -1), -18),
+             ("local", (1.3, 0.7, -0.5), (0.4, 0.6, -0.7), -10), REAR_UP),
+    54: pose(((0, -0.2, 2.38), 0, 9, 2), (4, -4),
+             ("local", (-0.7, -1.5, 1.0), (-0.4, 0.3, -1), 15), GUARD_L),
+    62: READY,
+}
+SPEC = {"armature": "R6_Armature", "action": "M1Combo", "keys": KEYS,
+        "ease_out": [4, 12, 26], "through": [26]}

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import interpolate  # noqa: E402
+from r6_bake import classify_island, interpolate  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -46,3 +46,19 @@ class InterpolateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClassifyIslandTest(unittest.TestCase):
+    def test_blocks_and_end_caps(self):
+        cases = [
+            (((-2, -0.5, 2), (-1, 0.5, 4)), "Right Arm"),
+            (((1.07, -0.43, 4), (1.93, 0.43, 4)), "Left Arm"),            # arm top cap on the torso's top plane
+            (((-1, -0.5, 0), (0, 0.5, 2)), "Right Leg"),
+            (((0.07, -0.43, 2), (0.93, 0.43, 2)), "Left Leg"),            # leg top cap on the torso's bottom plane
+            (((-0.93, -0.43, 2), (0.93, 0.43, 2)), "Torso"),              # torso bottom cap spans both legs
+            (((-1, -0.5, 2), (1, 0.5, 4)), "Torso"),
+            (((-0.3, -0.3, 3.9), (0.3, 0.3, 3.9)), "Head"),               # head underside cap
+            (((-0.6, -0.6, 3.9), (0.6, 0.6, 5.1)), "Head"),
+        ]
+        for (mn, mx), part in cases:
+            self.assertEqual(classify_island(mn, mx), part, (mn, mx))

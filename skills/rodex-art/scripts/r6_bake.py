@@ -12,6 +12,7 @@ turning points), every frame is solved and keyed, and planted feet stay fixed.
 Run inside Blender (bpy and mathutils available):
 
     exec(open("/path/to/r6_bake.py").read())
+    rig_from_mesh("Roblox_Rig", face="+Y")   # once, for a joined R6 mesh without an armature
     result = bake(SPEC)        # SPEC format: see SPEC_HELP below; bakes at 60 fps by default
 
 The interpolation helpers are pure Python and are unit-tested without Blender.
@@ -48,6 +49,99 @@ RIG = {
 }
 LIMBS = ("Right Arm", "Left Arm", "Right Leg", "Left Leg")
 ARMS = ("Right Arm", "Left Arm")
+
+
+def classify_island(mn, mx):
+    """R6 part for one mesh island from its bounding box (studs, feet at z=0, facing -Y, right is -X).
+
+    Uses the whole box, not the centroid: end-cap planes sit exactly on part boundaries.
+    """
+    cx, width = (mn[0] + mx[0]) / 2, mx[0] - mn[0]
+    if abs(cx) > 1.0:
+        return "Right Arm" if cx < 0 else "Left Arm"
+    if mx[2] <= 2.001 and width < 1.1:
+        return "Right Leg" if cx < 0 else "Left Leg"
+    if mn[2] >= 3.85 and width < 1.3:
+        return "Head"
+    return "Torso"
+
+
+def rig_from_mesh(mesh_name, face="+Y", armature="R6_Armature"):
+    """Build the R6 armature bake() expects around a joined R6 mesh, with rigid per-part weights.
+
+    The mesh is moved so its feet sit at z=0 centred on the origin and turned to face -Y.
+    `face` is the axis the face points along before the turn (check the face decal).
+    Assumes 1 Blender unit = 1 stud and standard R6 part sizes.
+    """
+    import bmesh
+    import bpy
+    from mathutils import Matrix, Vector
+
+    o = bpy.data.objects[mesh_name]
+    me = o.data
+    bpy.context.view_layer.update()   # matrix_world is stale after a transform set in the same script
+    me.transform(o.matrix_world)
+    o.matrix_world = Matrix.Identity(4)
+    turn = {"-Y": 0, "+X": -90, "+Y": 180, "-X": 90}[face]
+    me.transform(Matrix.Rotation(math.radians(turn), 4, "Z"))
+    xs = [v.co for v in me.vertices]
+    lo = Vector([min(p[i] for p in xs) for i in range(3)])
+    hi = Vector([max(p[i] for p in xs) for i in range(3)])
+    me.transform(Matrix.Translation((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z)))
+    me.update()
+
+    arm = bpy.data.armatures.new(armature)
+    ao = bpy.data.objects.new(armature, arm)
+    o.users_collection[0].objects.link(ao)
+    if bpy.context.object and bpy.context.object.mode != "OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
+    for x in bpy.context.selected_objects:
+        x.select_set(False)
+    bpy.context.view_layer.objects.active = ao
+    ao.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    # limb bone heads sit at the block tops: in the two-segment model they are the elbows and knees
+    bones = (("HumanoidRootPart", (0, 0, 3), (0, 0, 3.6), None), ("Torso", (0, 0, 3), (0, 0, 4), "HumanoidRootPart"),
+             ("Head", (0, 0, 4), (0, 0, 5), "Torso"),
+             ("Right Arm", (-1.5, 0, 4), (-1.5, 0, 2), "Torso"), ("Left Arm", (1.5, 0, 4), (1.5, 0, 2), "Torso"),
+             ("Right Leg", (-0.5, 0, 2), (-0.5, 0, 0), "Torso"), ("Left Leg", (0.5, 0, 2), (0.5, 0, 0), "Torso"))
+    for n, h, t, p in bones:
+        b = arm.edit_bones.new(n)
+        b.head, b.tail, b.roll = h, t, 0
+        if p:
+            b.parent = arm.edit_bones[p]
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    seen, groups = set(), {}
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, comp = [v], []
+        seen.add(v.index)
+        while stack:
+            x = stack.pop()
+            comp.append(x.index)
+            for e in x.link_edges:
+                y = e.other_vert(x)
+                if y.index not in seen:
+                    seen.add(y.index)
+                    stack.append(y)
+        pts = [bm.verts[i].co for i in comp]
+        mn = [min(p[i] for p in pts) for i in range(3)]
+        mx = [max(p[i] for p in pts) for i in range(3)]
+        groups.setdefault(classify_island(mn, mx), []).extend(comp)
+    bm.free()
+    o.vertex_groups.clear()
+    for n, ids in groups.items():
+        o.vertex_groups.new(name=n).add(ids, 1.0, "REPLACE")
+    o.parent = ao
+    o.modifiers.new("Armature", "ARMATURE").object = ao
+    for pb in ao.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    return {n: len(ids) for n, ids in groups.items()}
 
 
 def monotone_slopes(xs, ys, through=()):
