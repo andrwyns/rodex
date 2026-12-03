@@ -26,6 +26,7 @@ These recur across the strike references below. Apply them to every strike befor
 5. **Long, slow follow-through.** After the fast impact, slow down. The fist face stays put as if pressed against a wall while the torso keeps drifting and compresses. Then the fist un-tilts as it is pulled back (Shmolp).
 6. **Dip before idle.** Drop the torso slightly below idle height on the way back, so the body rises into the idle pose (Shmolp).
 7. **The head leads.** The head turns to face the target during the load and does not follow the torso rigidly (MonkeyDev, Shmolp).
+8. **The arm lags the torso.** On any attack, delay the striking arm a few frames behind the torso to convey weight. Keep the strike's arc straight for a straight attack. Just before the strike, rotate the held anticipation pose slightly further toward the strike so it eases into it. Push the follow-through pose further in the strike direction (distovi).
 
 ## Punches
 
@@ -248,12 +249,43 @@ Smooth only long transitions, and keep strong key poses on short intervals. In e
 - 1:02: re-pose the limbs at each rotation and hide the helper parts. The creator says it also works for R15.
 - Informs: knock-backs, launches, death falls.
 
+## General technique
+
+### How to make an Attack Animation in 4 Minutes — Blender (distovi)
+
+<https://www.youtube.com/watch?v=bzS9B3-iVH0> · 3:51 · found by search, 2026-12-02 · auto captions
+
+- 0:05–0:50: any attack is five stages: idle, anticipation, strike, follow-through, recovery. Pick each key pose as the most exaggerated frame of its stage.
+- 1:21–1:53: hold the anticipation, then rotate the torso a little further toward the strike just before it. Copy the strike's end pose for the follow-through and rotate further in the swing direction.
+- 1:53: if a limb spins the long way between keys in Blender, use Pose → Flip Quats (Alt+F).
+- 2:27–3:32: for a heavy weapon, lean the body to the side while pulling. Keep the arc of a straight strike straight. Delay the arm slightly behind the torso to show weight.
+- Informs: any attack authored in Blender.
+
+### Roblox ANIMATION Guide #1 — Moon Animator (Nisky, 2026)
+
+<https://www.youtube.com/watch?v=267aFypaeWU> · 12:07 · found by search, 2026-12-02 · auto captions
+
+- 0:50–1:50: R cycles between move and rotate. The timeline defaults to 5 s at 60 fps; 24 fps gives a choppier look. Double-clicking the rig keys every part.
+- 2:04–2:35: mirror-paste a pose with Ctrl+C, Ctrl+R, Ctrl+V.
+- 2:56–3:26: animate the torso first. Onion skin (B) shows the previous pose.
+- 4:05–5:38: move the whole body with the arm and over-exaggerate. Every action has a backward anticipation before it goes forward.
+- 7:43–9:20: M smooths a middle keyframe. Keyframe 7 opens easing styles (linear by default).
+- 9:24–11:37: export the rigs, save to Roblox to get an animation ID, and import keyframes onto another rig.
+- Informs: Moon Animator basics, exporting, retargeting between rigs.
+
+### How To Make Any Animation Smoother — Moon Animator (Mr. Squiggly)
+
+<https://www.youtube.com/watch?v=V_eAgUjjX0A> · 0:18 · found by search, 2026-12-02 · auto captions
+
+- Select the middle keyframe and press M to remove sharp turns.
+- Informs: smoothing; combine with Shmolp's rule to smooth only widely spaced keys.
+
 ### Other candidates (not yet studied)
 
 - [How to animate R6 smoothly](https://www.youtube.com/watch?v=0vjAiAR-YFk) (Charlotte, 12:41, no captions; needs frame study).
 - ["One Inch Killer Punch" remake](https://www.youtube.com/watch?v=W5Lsdf_ofGk) (Mr. Squiggly, 0:48).
 - [How to animate combos in 3 minutes](https://www.youtube.com/watch?v=7cMjUAtkB8k) (distovi, 3:21).
 - [Chesburbger idle tutorial](https://www.youtube.com/watch?v=7l1tT4GHN0w) (8:17) and [v-film-studio walking](https://www.youtube.com/watch?v=TMeQQYcB2Cg) (14:34): long tutorials to study next.
-- Block and parry: search results were mostly paid packs, including a 50-animation pack that is almost all R15 ([BITS^2](https://www.youtube.com/watch?v=TyUVrPhJfIs)). No R6 block or parry tutorial with usable guidance was found yet.
+- Block and parry: search results were mostly paid packs, including a 50-animation pack that is almost all R15 ([BITS^2](https://www.youtube.com/watch?v=TyUVrPhJfIs)). No R6 block, parry or dash tutorial with usable guidance was found in two search passes; derive those from the guard pose and the strike lessons until one is found.
 - Emotes: no usable R6 emote tutorial was found. One search result is an exploit script; do not use it.
 - Already archived in the workspace wiki: Janxt and LeftRight fighting animations.
