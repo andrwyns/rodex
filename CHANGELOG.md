@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.6.0 — 2026-12-02
+
+- [R6 animation](skills/rodex-art/references/production/r6-animation.md) now teaches the two-segment model. Each limb block is the forearm or shin, its top sits at the implied elbow or knee, and the invisible upper arm or thigh spans the gap to the socket. Includes a two-bone solver, a heavy punch phase table, the stance and guard pose, and Blender lessons on joined-mesh rigs, world-space arm targets, quaternion sign continuity, Blender 5 layered actions and keeping tilted feet on the floor.
+- Added the [R6 reference library](skills/rodex-art/references/production/r6-reference-library.md), a register of punch videos with timestamped observations and a procedure for studying and adding references.
+
 ## 3.5.1 — 2026-12-02
 
 - Added a step-by-step beam slash workflow to [VFX recipes](skills/rodex-art/references/production/vfx-recipes.md): layered slash particles, a curved beam ring with a sweep script, ground wind, a highlight flash, debris and weapon wind.
