@@ -210,13 +210,14 @@ def retime(spec, pairs):
     return out
 
 
-def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, overlap=6, rise=0.0):
+def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, overlap=6, rise=0.0, sway=0.0):
     """Idle loop that holds one pose and only breathes: the chest lifts and tilts back slightly, the
     arms float out a little and the head settles a few frames later. Nothing drifts from the pose, so
     the stance reads the same on every frame. Feet keyed at z=0 stay planted. `frames` is at 30 fps.
     The closing key equals the opening key, so the clip loops without a seam. `rise` (studs) bobs the
     torso: use it for floating stands only, since a rigid leg cannot keep a planted foot still while
-    the hip moves up and down."""
+    the hip moves up and down. `sway` (degrees) turns the torso a little on the inhale, so a floating
+    stand drifts in the air instead of only bobbing."""
     def lift(limb, s):
         form, *a = limb
         if form != "local":
@@ -226,7 +227,7 @@ def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, o
 
     def inhale(s, h):
         (c, yaw, pitch, roll) = pose["t"]
-        k = dict(pose, t=((c[0], c[1], c[2] + rise * s), yaw, pitch - chest * s, roll), h=(pose["h"][0], pose["h"][1] + head * h))
+        k = dict(pose, t=((c[0], c[1], c[2] + rise * s), yaw + sway * s, pitch - chest * s, roll), h=(pose["h"][0], pose["h"][1] + head * h))
         for n in ARMS:
             k[n] = lift(pose[n], s)
         return k

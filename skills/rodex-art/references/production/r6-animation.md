@@ -82,7 +82,7 @@ An idle or stance clip should show **one pose** that only breathes. Every frame 
 - **Do not bob a planted character.** Rigid legs cannot absorb a torso moving up and down, so the feet slide or lift. A floating stand can bob 0.05–0.1 studs.
 - **Never move a limb out of the pose.** A clip that reaches the ideal pose and then drifts toward a different joint position reads as two poses fighting. Every key of a held idle uses the same limb targets.
 
-[`breathe(pose, armature, action)`](../../scripts/r6_bake.py) builds this loop from one pose. [`idle_poses.py`](../../scripts/examples/idle_poses.py) has a tested hand-on-hip player stance and a floating stand idle with its legs held 20–32° forward; their largest per-frame rotation is 0.1°.
+[`breathe(pose, armature, action)`](../../scripts/r6_bake.py) builds this loop from one pose. For a floating stand, `rise` bobs the body and `sway` turns it a few degrees on each breath, so it drifts in the air. [`stand_idles.py`](../../scripts/examples/stand_idles.py) has three floating stand idles on three rigs (arms crossed, fists up, arm out), with the legs set as in [the approved recipe](#floating-stand-attacks-the-approved-recipe); they are not yet reviewed by the user. [`idle_poses.py`](../../scripts/examples/idle_poses.py) has a tested hand-on-hip player stance and a floating stand idle with its legs held 20–32° forward; their largest per-frame rotation is 0.1°.
 
 ## Combat strikes
 
