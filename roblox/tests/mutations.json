@@ -196,6 +196,48 @@
 			"name": "wrapped lines ignore cross-axis padding",
 			"find": "\t\t\tcrossCursor += line.cross + lineGap\n",
 			"replace": "\t\t\tcrossCursor += line.cross\n"
+		},
+		{
+			"file": "src/shared/R6Rig.luau",
+			"filter": "R6Rig",
+			"name": "left limbs not mirrored for out",
+			"find": "then (angles.out or 0) * joint.side else",
+			"replace": "then (angles.out or 0) else"
+		},
+		{
+			"file": "src/shared/R6Rig.luau",
+			"filter": "R6Rig",
+			"name": "limb rotated about the torso centre instead of its socket",
+			"find": "local pivot = joint.c0.Position + (offset or Vector3.zero)",
+			"replace": "local pivot = offset or Vector3.zero"
+		},
+		{
+			"file": "src/shared/R6Clip.luau",
+			"filter": "R6Clip",
+			"name": "unposed torso overrides lower-priority tracks",
+			"find": "if torsoPose then 1 else 0\n",
+			"replace": "1\n"
+		},
+		{
+			"file": "src/shared/R6Clip.luau",
+			"filter": "R6Clip",
+			"name": "half-turn between keys accepted",
+			"find": "if turn > MAX_SEGMENT_TURN then",
+			"replace": "if turn > 360 then"
+		},
+		{
+			"file": "src/shared/VFXKit.luau",
+			"filter": "VFXKit",
+			"name": "burst layer keeps streaming",
+			"find": "\t\t\tif layer.mode == \"Burst\" then\n\t\t\t\temitter.Rate = 0\n\t\t\tend\n",
+			"replace": ""
+		},
+		{
+			"file": "src/shared/VFXKit.luau",
+			"filter": "VFXKit",
+			"name": "light left on after its flash",
+			"find": "\t\t\t\tif not cancelled then\n\t\t\t\t\t(instance :: any).Enabled = false",
+			"replace": "\t\t\t\tif false then\n\t\t\t\t\t(instance :: any).Enabled = false"
 		}
 	]
 }

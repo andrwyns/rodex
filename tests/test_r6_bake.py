@@ -6,7 +6,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import breathe, check_leg_forms, classify_island, hang, float_loop, interpolate, limb_angles, retime, stance  # noqa: E402
+from r6_bake import (  # noqa: E402
+    ROBLOX_JOINTS, _compose, _invert, blender_to_roblox, breathe, check_leg_forms, classify_island, float_loop, hang,
+    interpolate, joint_transforms, limb_angles, luau_keyframes, retime, stance,
+)
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -169,6 +172,76 @@ class FloatLoopTest(unittest.TestCase):
         self.assertAlmostEqual(max(zs) - 4.3, 0.2, places=3)
         tilt = [math.degrees(math.atan2(-k["Left Leg"][1][1], -k["Left Leg"][1][2])) for k in keys.values()]
         self.assertAlmostEqual(max(tilt) - min(tilt), 12, delta=0.5)
+
+class RobloxExportTest(unittest.TestCase):
+    IDENTITY = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+
+    def assertFrameClose(self, a, b):
+        for ra, rb in zip(a[0], b[0]):
+            for x, y in zip(ra, rb):
+                self.assertAlmostEqual(x, y, places=6)
+        for x, y in zip(a[1], b[1]):
+            self.assertAlmostEqual(x, y, places=6)
+
+    def test_rest_pose_is_identity_for_every_joint(self):
+        for transform in joint_transforms({}).values():
+            self.assertFrameClose(transform, (self.IDENTITY, (0.0, 0.0, 0.0)))
+
+    def test_joint_table_matches_the_studio_rig(self):
+        # CFrame:GetComponents() of each Motor6D on a default R6 rig, printed in Studio on 2026-12-04.
+        studio = {
+            "Right Arm": ((1, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0), (-0.5, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0)),
+            "Left Arm": ((-1, 0.5, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0), (0.5, 0.5, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0)),
+            "Right Leg": ((1, -1, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0), (0.5, 1, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0)),
+            "Left Leg": ((-1, -1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0), (-0.5, 1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0)),
+            "Head": ((0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0), (0, -0.5, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0)),
+            "Torso": ((0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0), (0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0)),
+        }
+        for part, (c0, c1) in studio.items():
+            _, p0, r0, p1, r1 = ROBLOX_JOINTS[part]
+            self.assertEqual((*p0, *sum(r0, ())), c0, part)
+            self.assertEqual((*p1, *sum(r1, ())), c1, part)
+
+    def roblox_transform_for_blender_turn(self, part, pivot, rot):
+        offset = [pivot[i] - sum(rot[i][k] * pivot[k] for k in range(3)) for i in range(3)]
+        delta = [[*rot[i], offset[i]] for i in range(3)] + [[0, 0, 0, 1]]
+        return joint_transforms({part: blender_to_roblox(delta)})[part]
+
+    def expected(self, part, roblox_rot):
+        _, _, r0, _, _ = ROBLOX_JOINTS[part]
+        c0 = (r0, (0, 0, 0))
+        return _compose(_compose(_invert(c0), (roblox_rot, (0, 0, 0))), c0)[0], (0.0, 0.0, 0.0)
+
+    def test_blender_arm_raised_forward_matches_the_roblox_joint_rotation(self):
+        # Blender: the rig faces -Y and the right arm pivots at (-1, 0, 3.5); -90 degrees about X swings it
+        # forward. In Roblox that is +90 degrees about the torso's X axis, seen through C0.
+        got = self.roblox_transform_for_blender_turn("Right Arm", (-1, 0, 3.5), ((1, 0, 0), (0, 0, 1), (0, -1, 0)))
+        self.assertFrameClose(got, self.expected("Right Arm", ((1, 0, 0), (0, 0, -1), (0, 1, 0))))
+
+    def test_blender_arms_raised_sideways_match_the_roblox_joint_rotation(self):
+        # Blender +90 about Y swings the right arm toward -X (the character's right); Roblox: +90 about Z.
+        got = self.roblox_transform_for_blender_turn("Right Arm", (-1, 0, 3.5), ((0, 0, 1), (0, 1, 0), (-1, 0, 0)))
+        self.assertFrameClose(got, self.expected("Right Arm", ((0, -1, 0), (1, 0, 0), (0, 0, 1))))
+        got = self.roblox_transform_for_blender_turn("Left Arm", (1, 0, 3.5), ((0, 0, -1), (0, 1, 0), (1, 0, 0)))
+        self.assertFrameClose(got, self.expected("Left Arm", ((0, 1, 0), (-1, 0, 0), (0, 0, 1))))
+
+    def test_luau_marks_moved_limbs_and_poses_only_listed_parts(self):
+        rest = joint_transforms({})
+        moved = dict(rest, **{"Right Arm": (self.IDENTITY, (0.0, 0.0, -0.5))})
+        src = luau_keyframes([(0, rest), (0.5, moved)], "Stand Punch", parts=("Right Arm", "Torso"))
+        self.assertIn('local PARTS = { "Torso", "Right Arm" }', src)
+        self.assertIn('SetAttribute("IntendedOffsets", true)', src)
+        self.assertIn("{0.5, {0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1}, {0, 0, -0.5, 1,", src)
+        self.assertNotIn("IntendedOffsets", luau_keyframes([(0, rest), (1, rest)], "Idle", "Idle", True))
+
+    def test_luau_rejects_bad_input(self):
+        rest = joint_transforms({})
+        for kwargs in ({"priority": "High"}, {"name": 'x"; os.exit() --'}, {"frames": [(0.1, rest)]},
+                       {"frames": [(0, rest), (0, rest)]}, {"parts": ("Wing",)}):
+            args = {"frames": [(0, rest), (1, rest)], "name": "Clip", **kwargs}
+            with self.assertRaises(ValueError):
+                luau_keyframes(args.pop("frames"), args.pop("name"), **args)
+
 
 if __name__ == "__main__":
     unittest.main()

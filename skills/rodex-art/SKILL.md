@@ -21,6 +21,7 @@ should make gameplay readable and satisfy the device budget.
 | R6 walk, run, idle, jump, punch, kick, weapon swing and knock-back, rigid limbs posed about their sockets, held and breathing idles, AUT-style stand poses, floating stand attacks (approved stand punch recipe: leg position, pull-back, reach), Studio or Blender keyframing | [R6 animation](references/production/r6-animation.md) |
 | Video references and per-type lessons for R6 animation; study them before authoring a move and add new ones | [R6 reference library](references/production/r6-reference-library.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
+| Typed reference code for agents and scripts: R6 joint data and clip specs, VFX recipes, Blender-to-KeyframeSequence export | [`R6Rig`](../../roblox/src/shared/R6Rig.luau), [`R6Clip`](../../roblox/src/shared/R6Clip.luau) and [`VFXKit`](../../roblox/src/shared/VFXKit.luau) types; usage in [R6 animation](references/production/r6-animation.md#authoring-keyframes-with-luau) and [VFX recipes](references/production/vfx-recipes.md#build-from-a-typed-recipe) |
 
 For current animation, lighting, audio or permission facts, read the relevant
 [platform-map section](../rodex-research/references/current-platform.md).

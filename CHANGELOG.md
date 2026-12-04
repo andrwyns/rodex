@@ -2,6 +2,15 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.10.0 — 2026-12-04
+
+- **Typed reference modules for animation and VFX.** Agents and scripts can now read exact types instead of prose. [`R6Rig`](roblox/src/shared/R6Rig.luau) holds the default R6 Motor6D values (read from Studio) and turns named angles (`forward`, `out`, `twist` on limbs; `forward`, `tilt`, `yaw` on the torso and head) into a Motor6D transform that keeps every limb in its socket. [`R6Clip`](roblox/src/shared/R6Clip.luau) validates a typed clip spec and builds its KeyframeSequence, with markers, easing, priority, an `onMarkers` helper and the socket audit. [`VFXKit`](roblox/src/shared/VFXKit.luau) validates and plays typed effect recipes made of burst, stream, beam and light layers with the eight layer roles, tier length and particle budgets, reduced flash and cleanup.
+- **Blender clips export straight to Roblox.** [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py) adds `export_luau()`, which samples a baked action and writes Luau that builds the KeyframeSequence in Studio, optionally posing only the joints a clip owns. The exported front kick matched the Blender pose to 0.0003 studs when played in Studio.
+- **Measured engine facts in [R6 animation](skills/rodex-art/references/production/r6-animation.md#authoring-keyframes-with-luau):** legacy `Cubic` easing swaps In and Out (`CubicV2` does not), Pose easing describes the segment leaving the key, rotations blend by normalised linear interpolation, `Weight = 0` container Poses leave lower-priority tracks in control while identity Poses override them, and edit-mode preview must wait for a registered track to load.
+- **[VFX recipes](skills/rodex-art/references/production/vfx-recipes.md)** adds the typed recipe workflow, a beat timing table, phase-frozen capture and a LightEmission caveat for pale maps, and replaces the tutorial's enable-then-disable bursts with `Emit`.
+- The Lune harness simulates `ParticleEmitter:Emit`. New specs cover R6Rig signs and sockets, R6Clip validation and building, and VFXKit validation and scheduling, with six new mutants. Python tests pin the exporter's joint table to the Studio values.
+- Findings from a review of the [SyphoDev Roblox skills](https://github.com/SyphoDev-yt/roblox-ai-skills) were re-measured in Studio before use and are credited where they appear.
+
 ## 3.9.1 — 2026-12-04
 
 - **The socket audit keeps intended stand offsets.** The Luau socket audit in [R6 animation](skills/rodex-art/references/production/r6-animation.md#fixing-existing-animations-in-studio) stripped every limb translation, which would remove a stand's `hip_offset` and `extend`. A KeyframeSequence with the attribute `IntendedOffsets = true` is still listed but never stripped. Export step 8 and the stand recipe tell you to set it on stand clips and to compare the listed offsets with the spec.

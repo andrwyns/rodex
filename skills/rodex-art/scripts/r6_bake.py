@@ -554,3 +554,167 @@ def pop_report(ao, start, end):
             prev[pb.name] = q
     sc.frame_set(start)
     return out
+
+
+# Default R6 Motor6D values in Roblox axes (x right, y up, z back), read from a rig made by
+# Players:CreateHumanoidModelFromDescription(..., Enum.HumanoidRigType.R6) in Studio on 2026-12-04.
+# Each entry: parent part, C0 position, C0 rotation rows, C1 position, C1 rotation rows.
+_TURN_RIGHT = ((0, 0, 1), (0, 1, 0), (-1, 0, 0))
+_TURN_LEFT = ((0, 0, -1), (0, 1, 0), (1, 0, 0))
+_UPRIGHT = ((-1, 0, 0), (0, 0, 1), (0, 1, 0))
+ROBLOX_JOINTS = {
+    "Torso": ("HumanoidRootPart", (0, 0, 0), _UPRIGHT, (0, 0, 0), _UPRIGHT),
+    "Head": ("Torso", (0, 1, 0), _UPRIGHT, (0, -0.5, 0), _UPRIGHT),
+    "Right Arm": ("Torso", (1, 0.5, 0), _TURN_RIGHT, (-0.5, 0.5, 0), _TURN_RIGHT),
+    "Left Arm": ("Torso", (-1, 0.5, 0), _TURN_LEFT, (0.5, 0.5, 0), _TURN_LEFT),
+    "Right Leg": ("Torso", (1, -1, 0), _TURN_RIGHT, (0.5, 1, 0), _TURN_RIGHT),
+    "Left Leg": ("Torso", (-1, -1, 0), _TURN_LEFT, (-0.5, 1, 0), _TURN_LEFT),
+}
+# Part centres of a standing R6 rig with its feet at y = 0, in Roblox axes.
+ROBLOX_REST = {"HumanoidRootPart": (0, 3, 0), "Torso": (0, 3, 0), "Head": (0, 4.5, 0),
+               "Right Arm": (1.5, 3, 0), "Left Arm": (-1.5, 3, 0), "Right Leg": (0.5, 1, 0), "Left Leg": (-0.5, 1, 0)}
+ROBLOX_PARTS = ("Torso", "Head", "Right Arm", "Left Arm", "Right Leg", "Left Leg")
+PRIORITIES = ("Core", "Idle", "Movement", "Action", "Action2", "Action3", "Action4")
+
+
+def _affine(position, rows):
+    return (tuple(tuple(float(v) for v in r) for r in rows), tuple(float(v) for v in position))
+
+
+def _compose(a, b):
+    (ra, pa), (rb, pb) = a, b
+    rot = tuple(tuple(sum(ra[i][k] * rb[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+    pos = tuple(sum(ra[i][k] * pb[k] for k in range(3)) + pa[i] for i in range(3))
+    return rot, pos
+
+
+def _invert(a):
+    r, p = a
+    rt = tuple(tuple(r[j][i] for j in range(3)) for i in range(3))
+    return rt, tuple(-sum(rt[i][k] * p[k] for k in range(3)) for i in range(3))
+
+
+def blender_to_roblox(delta):
+    """Convert a 4x4 armature-space transform (rows; Rodex rigs face -Y with right at -X, Z up) to
+    Roblox axes (face -Z, right +X, Y up): Roblox (x, y, z) = Blender (-x, z, y)."""
+    perm = ((-1, 0, 0), (0, 0, 1), (0, 1, 0))
+    p = (tuple(perm), (0.0, 0.0, 0.0))
+    m = _affine([row[3] for row in delta[:3]], [row[:3] for row in delta[:3]])
+    return _compose(_compose(p, m), p)
+
+
+def joint_transforms(deltas, offsets_tolerance=1e-4):
+    """Pose.CFrame (the Motor6D Transform) for every R6 part from rest-to-posed deltas in Roblox axes.
+
+    `deltas` maps a part name to the affine (rotation rows, position) that moves the part from its
+    standing rest pose to its posed frame; a missing part stays at rest. Uses
+    Transform = C0^-1 * Part0^-1 * Part1 * C1, so playback reproduces each part frame exactly.
+    Limb and head positions below the tolerance are zeroed so their keys stay rotation-only.
+    """
+    frames = {}
+    for name, centre in ROBLOX_REST.items():
+        rest = _affine(centre, ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+        frames[name] = _compose(deltas[name], rest) if name in deltas else rest
+    out = {}
+    for name in ROBLOX_PARTS:
+        parent, p0, r0, p1, r1 = ROBLOX_JOINTS[name]
+        rel = _compose(_invert(frames[parent]), frames[name])
+        rot, pos = _compose(_compose(_invert(_affine(p0, r0)), rel), _affine(p1, r1))
+        if name != "Torso" and math.sqrt(sum(v * v for v in pos)) < offsets_tolerance:
+            pos = (0.0, 0.0, 0.0)
+        out[name] = rot, pos
+    return out
+
+
+def luau_keyframes(frames, name, priority="Action", looped=False, parts=ROBLOX_PARTS):
+    """Luau source that builds a KeyframeSequence from per-frame joint transforms.
+
+    `frames` is a list of (seconds, joint_transforms(...)). Only `parts` get Poses: a joint without a
+    Pose leaves lower-priority tracks (the default walk) in control of it, while an identity Pose
+    holds it still. HumanoidRootPart and an unlisted Torso are Weight 0 containers. Any limb or head
+    translation marks the clip with IntendedOffsets so the socket audit lists but keeps it.
+    Run the result in Studio (command bar or execute_luau); it parents the sequence to ServerStorage.
+    """
+    if priority not in PRIORITIES:
+        raise ValueError(f"priority must be one of {PRIORITIES}")
+    if not name or not all(c.isalnum() or c in " _-" for c in name):
+        raise ValueError("name may contain only letters, digits, spaces, _ and -")
+    parts = [p for p in ROBLOX_PARTS if p in parts]
+    if not parts or not frames:
+        raise ValueError("need at least one part and one frame")
+    times = [t for t, _ in frames]
+    if times[0] != 0 or any(b <= a for a, b in zip(times, times[1:])):
+        raise ValueError("frame times must start at 0 and increase strictly")
+    moved = any(name != "Torso" and any(abs(v) > 0 for v in pose[name][1])
+                for _, pose in frames for name in parts)
+
+    def num(v):
+        text = f"{v:.5f}".rstrip("0").rstrip(".")
+        return "0" if text in ("", "-0") else text
+
+    def cframe(t):
+        rot, pos = t
+        return "{" + ", ".join(num(v) for v in (*pos, *(v for row in rot for v in row))) + "}"
+
+    rows = ",\n".join("\t{" + num(t) + ", " + ", ".join(cframe(pose[p]) for p in parts) + "}" for t, pose in frames)
+    names = ", ".join(f'"{p}"' for p in parts)
+    marker = 'sequence:SetAttribute("IntendedOffsets", true)\n' if moved else ""
+    return f'''local PARTS = {{ {names} }}
+local FRAMES = {{
+{rows},
+}}
+local sequence = Instance.new("KeyframeSequence")
+sequence.Name = "{name}"
+sequence.Priority = Enum.AnimationPriority.{priority}
+sequence.Loop = {"true" if looped else "false"}
+{marker}for _, frame in FRAMES do
+	local keyframe = Instance.new("Keyframe")
+	keyframe.Time = frame[1]
+	local root = Instance.new("Pose")
+	root.Name = "HumanoidRootPart"
+	root.Weight = 0
+	root.Parent = keyframe
+	local torso = Instance.new("Pose")
+	torso.Name = "Torso"
+	torso.Weight = 0
+	torso.Parent = root
+	for index, part in PARTS do
+		local pose = if part == "Torso" then torso else Instance.new("Pose")
+		pose.Name = part
+		pose.Weight = 1
+		pose.CFrame = CFrame.new(table.unpack(frame[index + 1]))
+		pose.Parent = if part == "Torso" then root else torso
+	end
+	keyframe.Parent = sequence
+end
+sequence.Parent = game:GetService("ServerStorage")
+return sequence
+'''
+
+
+def export_luau(armature, name, frames=None, priority="Action", looped=False, parts=ROBLOX_PARTS, path=None):
+    """Sample a baked R6 action in Blender and return (and optionally write) its KeyframeSequence Luau.
+
+    `frames` is the (first, last) range bake() returned; defaults to the scene range. Every frame
+    becomes one Keyframe at frame / scene fps seconds, so the eased curve survives as baked.
+    """
+    import bpy
+    ao, sc = bpy.data.objects[armature], bpy.context.scene
+    first, last = frames or (sc.frame_start, sc.frame_end)
+    fps = sc.render.fps / sc.render.fps_base
+    names = {"Torso": RIG["torso"], "Head": RIG["head"]}
+    out = []
+    for f in range(first, last + 1):
+        sc.frame_set(f)
+        deltas = {}
+        for part in ROBLOX_PARTS:
+            pb = ao.pose.bones[names.get(part, part)]
+            m = pb.matrix @ pb.bone.matrix_local.inverted()
+            deltas[part] = blender_to_roblox([list(row) for row in m])
+        out.append(((f - first) / fps, joint_transforms(deltas)))
+    sc.frame_set(first)
+    source = luau_keyframes(out, name, priority, looped, parts)
+    if path:
+        with open(path, "w") as fh:
+            fh.write(source)
+    return source
