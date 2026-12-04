@@ -35,6 +35,8 @@ ENGINE_TYPES = [
     "EnumItem", "RaycastResult", "RaycastParams", "OverlapParams", "TweenInfo", "DateTime", "InputObject",
     "PathWaypoint", "ModuleScript", "Script", "LocalScript", "ColorSequence", "NumberSequence",
     "ColorSequenceKeypoint", "NumberSequenceKeypoint", "Font", "Rect",
+    "NumberRange", "Motor6D", "Pose", "Keyframe", "KeyframeSequence", "KeyframeMarker", "AnimationTrack",
+    "ParticleEmitter", "Beam", "PointLight",
 ]
 PRELUDE = " ".join(f"type {name} = any;" for name in ENGINE_TYPES) + "\n"
 # Diagnostics caused only by the missing Roblox definitions, not by the code.

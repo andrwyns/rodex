@@ -299,6 +299,15 @@ function Classes.install(world, instances)
 		},
 	}
 
+	behaviors.ParticleEmitter = {
+		methods = {
+			Emit = function(self, count)
+				local state = stateOf(self)
+				state.emitted = (state.emitted or 0) + (count or 16)
+			end,
+		},
+	}
+
 	behaviors.BindableFunction = {
 		methods = {
 			Invoke = function(self, ...)

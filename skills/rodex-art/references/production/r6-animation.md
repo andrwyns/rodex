@@ -296,14 +296,64 @@ In a hand-keyed Blender walk, a good build order is: torso tilt, contact pose (w
 
 ### Authoring keyframes with Luau
 
-Build one KeyframeSequence per clip. Each Keyframe holds a Pose tree named after the parts in the Motor6D chain: HumanoidRootPart, then Torso, then Head and the four limbs. A child Pose's CFrame is the joint's animated transform. Given the parent and child part frames you want, both in the same space:
+Build clips from a typed spec with the reference modules in `roblox/src/shared/`: [`R6Rig`](../../../../roblox/src/shared/R6Rig.luau) holds the default joint data and turns named angles into a Motor6D transform, and [`R6Clip`](../../../../roblox/src/shared/R6Clip.luau) validates a clip and builds its KeyframeSequence. Copy both into `ReplicatedStorage.Shared` (or run them from the command bar) and read their exported types before writing a spec: `R6Clip.Spec`, `R6Clip.Key` and `R6Clip.PartPose` list every field an agent may set.
+
+```luau
+local R6Clip = require(ReplicatedStorage.Shared.R6Clip)
+
+local jab: R6Clip.Spec = {
+	name = "Jab",
+	priority = "Action",
+	looped = false,
+	keys = {
+		{ time = 0, poses = {
+			Torso = { yaw = 10, offset = Vector3.new(0, -0.1, 0) },
+			["Right Arm"] = { forward = 60, out = -20, easing = "CubicV2", direction = "Out" },
+		} },
+		{ time = 0.07, markers = { Hit = "jab" }, poses = {
+			Torso = { yaw = -25, forward = 12, offset = Vector3.new(0, -0.13, 0) },
+			["Right Arm"] = { forward = 90, out = -8, twist = 90 },
+		} },
+	},
+}
+local ok, problems = R6Clip.validate(jab)
+local sequence = R6Clip.build(jab)
+```
+
+**Angles, in degrees, as the character sees them.** All six were checked by playing built clips on a default R6 rig in Studio on 2026-12-04.
+
+| Part | Field | Positive means |
+| --- | --- | --- |
+| Arms and legs | `forward` | The free end swings toward the facing direction (a raised arm, a kick) |
+| Arms and legs | `out` | The free end swings away from the body, on either side |
+| Arms and legs | `twist` | The limb's front face turns outward, on either side |
+| Torso and head | `forward` | Lean or nod toward the facing direction |
+| Torso and head | `tilt` | The top tips toward the character's left |
+| Torso and head | `yaw` | Turn toward the character's left, as `CFrame.Angles(0, θ, 0)` does |
+| Torso | `offset` | Studs in the root part's space: +Y up, −Z forward |
+
+Limb fields mirror, so equal numbers on both sides give a symmetric pose. `r6_bake.py` uses world sides instead (`side` and `twist` are toward the character's left on both legs); convert when porting a spec. Order of application: twist, then out, then forward, so `forward = 90, out = 30` is a horizontal arm angled 30° out.
+
+**Validation.** `R6Clip.validate` returns every problem, not the first. It rejects HumanoidRootPart poses (the root carries no joint: pose Torso), tilt or yaw on a limb, limb offsets unless `intendedOffsets` is set (then at most 1 stud), a part that appears after the first key without being keyed there, key times that do not increase, a looped clip whose last pose differs from its first, and any turn above 170° between two keys of one part. That last rule exists because keys interpolate the short way round: add a breakdown key.
+
+**Engine facts the builder relies on** (measured in Studio on 2026-12-04 by stepping `Animator:StepAnimations` on registered clips):
+
+- **A Pose's easing describes the segment that leaves it**, toward the next key. The documentation says the same.
+- **Legacy `Cubic` swaps In and Out.** `Cubic` + `In` leaves fast and settles; `Cubic` + `Out` starts slow. `CubicV2`, `Elastic` and `Bounce` follow the usual naming: `Out` leaves fast and settles into the next key. `R6Clip` rejects `Cubic`. The strike rule "ease out into the contact" is `CubicV2` + `Out` on the key before contact.
+- **`Constant` + `In` jumps** to the next key's value at once; `Constant` + `Out` holds the current value until the next key.
+- **Linear is not exactly linear.** The Animator blends rotations with normalised linear interpolation, so a 90° segment is 21.6° in at a quarter instead of 22.5°. Large single segments speed up through the middle; bake dense keys (or use `r6_bake.py`) when the path matters.
+- **Only keyed joints should have a Pose.** A Pose with `Weight = 0` leaves lower-priority tracks in control, so `R6Clip` writes HumanoidRootPart and an unkeyed Torso that way. An identity Pose with weight 1 holds the joint still and overrides lower tracks. A full-body idle at Idle priority therefore freezes the walking legs of the default Core walk; leave the legs out of an upper-body clip.
+- **Previewing in Edit mode.** `KeyframeSequenceProvider:RegisterKeyframeSequence(sequence)` gives a temporary ID. The loaded track's `Length` is 0 until it finishes loading, so wait for it before `Play`. Then `track:AdjustSpeed(0)`, set `TimePosition` and call `Animator:StepAnimations(0)` to pose the rig. Parts follow the formula below exactly. A dummy made with `Players:CreateHumanoidModelFromDescription(description, Enum.HumanoidRigType.R6)` has its pivot 1.5 studs above HumanoidRootPart.
+- `R6Clip.onMarkers(track, handlers)` connects `GetMarkerReachedSignal` for each marker name; a marker fires with the value given in the spec.
+
+The underlying relation, for clips built by other means: each Keyframe holds a Pose tree named after the parts in the Motor6D chain (HumanoidRootPart, then Torso, then Head and the four limbs), and a child Pose's CFrame is the joint's Transform. Given the parent and child part frames you want, both in the same space:
 
 ```luau
 local relative = parentFrame:ToObjectSpace(childFrame)
 childPose.CFrame = motor.C0:Inverse() * relative * motor.C1
 ```
 
-This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inverse()`. For limbs and the head, keep only the rotation (`(motor.C0:Inverse() * relative * motor.C1).Rotation`), so no part leaves its socket. Use each shoulder's and hip's own C0 and C1, since the left and right axes are mirrored.
+This follows from `Part1 = Part0 * C0 * Transform * C1:Inverse()`. For limbs and the head, keep only the rotation, so no part leaves its socket. Use each shoulder's and hip's own C0 and C1, since the left and right joint frames are turned in opposite directions. `R6Rig.joints` holds the default values; `R6Rig.fromRig(model)` finds the six Motor6Ds on a real rig.
 
 ### Fixing existing animations in Studio
 
@@ -328,7 +378,7 @@ local function auditSockets(sequence: KeyframeSequence, fix: boolean): number
 end
 ```
 
-Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID. In a marked stand clip, compare the listed offsets with the spec instead: hips at `(0, -0.5, 0.4)` in torso space, arms out of the shoulder by no more than the largest `extend` (0.6 studs in the approved punch). Any other offset is a gap to fix by hand.
+`R6Clip.auditSockets(sequence, fix)` is the same audit as a module function. Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID. In a marked stand clip, compare the listed offsets with the spec instead: hips at `(0, -0.5, 0.4)` in torso space, arms out of the shoulder by no more than the largest `extend` (0.6 studs in the approved punch). Any other offset is a gap to fix by hand.
 
 ## Workflow in Blender
 
@@ -344,7 +394,7 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
    - **Pace big swings.** A limb turning through more than 100° needs about four frames at 30 fps; fewer gives steps above 40° per 30 fps frame.
    - **Older specs still run.** A bend hint and a reach length from a 3.7 spec are ignored. Raise the torso heights by about 0.4 studs, since the old specs assumed bent knees.
 7. **Keep feet on the floor.** Re-solve the legs on every frame from the interpolated torso. A tilted foot's back edge dips into the floor by half its depth times the tilt, as it does in game.
-8. **Export and check on the destination rig.** Limb keys carry rotation only, so the pose survives any importer. The exception is a stand clip that uses `hip_offset` or `extend`: its hip and arm keys also carry a translation, so check that the importer keeps it. Set `IntendedOffsets = true` on that clip's KeyframeSequence. Play the result in Studio and run the socket audit above.
+8. **Export and check on the destination rig.** `export_luau(armature, name, frames=result["frames"], priority="Action", path="clip.luau")` in [`r6_bake.py`](../../scripts/r6_bake.py) samples every baked frame and writes self-contained Luau that builds the KeyframeSequence in Studio (command bar or `execute_luau`) and parents it to ServerStorage. Pass `parts=` to pose only the joints the clip owns, for example the arms of an upper-body attack that plays over the walk. Limb and head translations are written only when the spec moved them (`hip_offset`, `extend`), and then the clip is marked `IntendedOffsets`. On 2026-12-04 the tested front kick, exported and played on a default R6 rig in Studio, matched the Blender part positions to 0.0003 studs. The joint values come from `ROBLOX_JOINTS`, which a unit test pins to the values read from Studio. Limb keys carry rotation only, so the pose survives any importer. The exception is a stand clip that uses `hip_offset` or `extend`: its hip and arm keys also carry a translation, so check that the importer keeps it. Set `IntendedOffsets = true` on that clip's KeyframeSequence. Play the result in Studio and run the socket audit above.
 
 ## Review checklist
 
@@ -369,3 +419,5 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
 - [A Universal Time wiki, Stands and Specs](https://a-universal-time-roblox.fandom.com/wiki/Stands_and_Specs): in-game renders of held stand and spec poses.
 - [Moon Animator run-cycle tutorial](https://www.youtube.com/watch?v=uMX291GehSc)
 - [Blender R6 run tutorial](https://www.youtube.com/watch?v=FoKSBfFGDBI)
+- [Pose](https://create.roblox.com/docs/reference/engine/classes/Pose) and [KeyframeSequenceProvider](https://create.roblox.com/docs/reference/engine/classes/KeyframeSequenceProvider) reference, read 2026-12-04; easing, weight and interpolation behavior measured in Studio the same day.
+- [SyphoDev Roblox skills](https://github.com/SyphoDev-yt/roblox-ai-skills), reviewed 2026-12-04. Its traps list pointed to the `Cubic` direction swap, unkeyed-joint Poses and edit-mode stepping, each re-measured here before use.

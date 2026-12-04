@@ -36,7 +36,7 @@ Where the emitter lives decides where particles spawn. Parented to a `BasePart`,
 | `VelocityInheritance` | Particles inherit some of the parent's velocity | Use 1 as a softer alternative to `LockedToPart` for trails behind a dash. |
 | `Orientation` | `FacingCamera`, `FacingCameraWorldUp`, `VelocityParallel`, `VelocityPerpendicular` | Use `VelocityParallel` for streaks; `VelocityPerpendicular` for flat ground ripples. |
 | `Squash` | Non-uniform scale over lifetime; positive values stretch vertically | Stretch sparks into needles. |
-| `LightEmission` | 0 is normal blending, 1 is additive | Use 1 for energy, fire and lightning. Keep smoke near 0 so it can darken. |
+| `LightEmission` | 0 is normal blending, 1 is additive | Use 1 for energy, fire and lightning against dark or mid scenes. On pale maps and bright skies, additive layers stack to white: SyphoDev measured the share of near-white pixels in a capture fall from 44% to 15% when the bodies dropped to 0.35–0.55, while shrinking particles did not help. Keep the white core additive and the coloured body lower. Keep smoke near 0 so it can darken. |
 | `LightInfluence` | 0 ignores scene light; 1 is fully lit | Set 0 for glowing effects so they still read at night. |
 | `Brightness` | Scales emitted light when `LightInfluence` is 0 | Raise it for cores; check bloom before going higher. |
 | `ZOffset` | Moves particles toward or away from the camera without resizing | Keep a core in front of its smoke. |
@@ -139,11 +139,41 @@ Write three small helpers and reuse them for every effect:
 
 - **Emit all.** Loop over a container's descendants. Call `Emit` on emitters with an `EmitCount` attribute and play their sounds.
 - **Place and clean up.** Clone the world template, set its `CFrame` before parenting it, emit, then remove it with `Debris:AddItem` after the longest particle lifetime.
-- **Set state.** For `Loop` emitters, set `Enabled` to match the state. For `Explosion` emitters, enable them, then disable them after a fixed time with `task.delay`.
+- **Set state.** For `Loop` emitters, set `Enabled` to match the state. For one-off effects, call `Emit(count)` on burst layers and leave their `Rate` at 0; enable an emitter only for a layer that must stream for a set time, and disable it with `task.delay`. The tutorial enables and disables its `Explosion` emitters instead, which ties the particle count to frame timing and leaks particles if the delay is cancelled.
 
 Copy character effects from the template once per character and skip parts that already have them. Disconnect per-frame connections, such as turning the character toward the aim point, when the animation ends, and set the stored connection back to `nil`.
 
 Trigger effects from animation events (markers) so the visual lands on the right frame. If the timing looks wrong, move the event a few frames in the animation editor and overwrite the saved animation, so the asset ID stays the same.
+
+## Build from a typed recipe
+
+[`VFXKit`](../../../../roblox/src/shared/VFXKit.luau) is the reference module for one-off effects. A recipe is data: a name, a length tier and a list of layers, each with one of the eight [roles](#build-in-layers), a start time `at` in seconds and the properties of one instance. Its exported types (`VFXKit.Recipe`, `EmitterLayer`, `BeamLayer`, `LightLayer`, `EmitterProps`, `BeamProps`, `LightProps`) list every field an agent may set, with Roblox datatypes as values.
+
+```luau
+local VFXKit = require(ReplicatedStorage.Shared.VFXKit)
+
+local impact: VFXKit.Recipe = {
+	name = "PunchImpact",
+	tier = "Basic",
+	layers = {
+		{ kind = "Light", name = "Flash", role = "Light", at = 0, duration = 0.06,
+			props = { Brightness = 4, Range = 12, Color = Color3.fromRGB(255, 230, 180) } },
+		{ kind = "Emitter", name = "Core", role = "Core", at = 0, mode = "Burst", count = 1,
+			props = { Lifetime = NumberRange.new(0.1), Size = NumberSequence.new(3, 0), LightEmission = 1, ZOffset = 2 } },
+		{ kind = "Emitter", name = "Sparks", role = "Debris", at = 0.02, mode = "Burst", count = 12,
+			props = { Lifetime = NumberRange.new(0.2, 0.35), Speed = NumberRange.new(30, 45), Drag = 6,
+				SpreadAngle = Vector2.new(180, 180), Orientation = Enum.ParticleOrientation.VelocityParallel } },
+		{ kind = "Emitter", name = "Dust", role = "Contact", at = 0.05, mode = "Stream", duration = 0.15,
+			props = { Rate = 60, Lifetime = NumberRange.new(0.3, 0.5), Shape = Enum.ParticleEmitterShape.Disc } },
+	},
+}
+local handle = VFXKit.play(impact, hitCFrame, workspace.Effects, { reducedFlash = prefersReducedFlash })
+```
+
+- **Burst or Stream.** A `Burst` layer plays with `Emit(count)` and its `Rate` is forced to 0. A `Stream` layer needs `Rate` and a `duration`; it is enabled at `at` and disabled after `duration`. `Light` and `Beam` layers turn on at full strength and cut after `duration`, the "full then cut" timing from the layer table.
+- **`VFXKit.validate`** reports every problem: missing or duplicate names, an unknown role or tier, a burst with no count or a non-zero `Rate`, a stream with no rate or duration, a layer that is invisible for its whole life (`Transparency` all 1 or `Size` all 0), `LightEmission` or `LightInfluence` outside 0–1, a missing `Lifetime` (the engine default is 5–10 s), a beam without both ends, a recipe longer than its tier (Basic 0.8 s, Skill 2 s, BigSkill 4 s, Ultimate 15 s, counting particle lifetimes) and more particles than `maxParticles` (400 by default).
+- **`VFXKit.play`** builds the instances on an invisible anchored part, removes it with `Debris` after the last particle dies, skips `Light` layers when `reducedFlash` is set, and returns a handle whose `cancel()` stops pending layers and removes everything. Call it on each client from the relayed event; it creates presentation only.
+- Checked in Studio on 2026-12-04: every typed property applies to a real `ParticleEmitter`, bursts stay at `Rate` 0, lights and streams switch on and off on schedule, and the effect removes itself. A fresh `ParticleEmitter` starts enabled with `Rate` 20, `Lifetime` 5–10 and `LightEmission` 0; `FlipbookBlendFrames` exists.
 
 ## Build in layers
 
@@ -304,6 +334,29 @@ Seen in *Futuristic Interface*.
 - Rotating ring circles and a glowing ground plate.
 - Panels appear and close with quick scale tweens. This is a world effect; screen HUD layout belongs to the UI skill.
 
+## Beat timing
+
+Starting numbers for the beats of a hit or skill, from SyphoDev's measured corpus of anime-style effects (2026-12-04 review). Tune them in the real camera.
+
+| Beat | Starting value |
+| --- | --- |
+| Effect length by tier | Basic hit 0.3–0.8 s, skill 0.8–2 s, big skill 2–4 s, ultimate 4–15 s |
+| Slash | Wind-up 0.12–0.3 s, release 1–2 frames, sustain 0.2–0.3 s, residue 0.3–0.8 s |
+| Anime charge | 0.4–1.0 s, released in 1–3 frames |
+| Flash | `ColorCorrectionEffect` or light at full for 1–2 frames, then cut |
+| Held whiteout | Brightness about 0.9 with a tint, held 0.3–1.6 s, only on ultimates |
+| Dark beat before a payoff | Brightness −0.4 to −0.8 for 2–20 frames |
+| Suck-in before release | Shrink 15–30% over 0.06–0.1 s, accelerating |
+| Shock ring | Born at about 43% of its final radius, full size in 0.2 s, decelerating |
+| Freeze on impact | 0.2–0.5 s on a heavy hit; keep gameplay combos moving |
+| Point light per impact | One pulse of about 0.3 s, Brightness at most about 4 |
+
+Give layers at least three different lifetimes, avoid more than three full-screen flashes per second, and keep a reduced-flash setting.
+
+## Freeze a phase for review
+
+To compare stills of a particle effect, emit, wait the exact age you want to see, then set `TimeScale = 0` on every emitter in it. The particles hold that phase for captures, and setting `TimeScale` back to 1 resumes them. This makes repeated captures of the same moment comparable.
+
 ## Composition and readability
 
 - Pick a dominant hue for each ability and support it with white cores. Several showcases switch to a dark environment to make glowing effects pop; in a real game, test against the actual map and time of day.
@@ -348,5 +401,6 @@ Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide conten
 | [Claw Slash VFX](https://www.youtube.com/watch?v=IuAK5xNAGjY) | MilkCup-VFX | Scratch lines, red sparks |
 | [How to Make Slash VFX](https://www.youtube.com/watch?v=zlKdwujvP2A) | Twist VFX | Layered slash particles, beam ring, ground wind, highlight flash, debris |
 | [Best AI method for VISUAL EFFECTS](https://www.youtube.com/watch?v=DKJsMwCeQRM) | YorusDevs | Eight-layer explosion, flat anime shading, flipbook baking, black-and-white alpha, timing |
+| [SyphoDev Roblox skills](https://github.com/SyphoDev-yt/roblox-ai-skills) (repository, not a video) | SyphoDev | Beat and tier timings, LightEmission washout measurement, burst-versus-stream checks, phase-frozen capture |
 
 These are links for study. Do not copy another creator's textures, meshes or scripts into a game without permission; the tutorial's scripts are offered for adaptation, and its description asks readers to adapt them to their own setup.
