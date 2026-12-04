@@ -140,6 +140,7 @@ class HipOffsetDocTest(unittest.TestCase):
     def test_spec_help_documents_hip_offset(self):
         import r6_bake
         self.assertIn('"hip_offset"', r6_bake.SPEC_HELP)
+        self.assertIn('"extend"', r6_bake.SPEC_HELP)
 
 if __name__ == "__main__":
     unittest.main()

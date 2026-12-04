@@ -28,7 +28,9 @@ SPEC = {
   "keys": {frame: {
       "t": ((x, y, z), yaw, pitch, roll),       # torso centre (world) and degrees; character faces -Y, right is -X
       "h": (yaw, pitch),                        # head, degrees, relative to the torso
-      "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb}},
+      "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb,
+      "extend": {"Right Arm": studs}}},         # optional: slides an arm out of its socket along its own
+                                                # direction, interpolated (stand punches reaching further)
   "ease_out": [frame, ...],                     # segments starting here leave fast and decelerate (strikes)
   "ease_in": [frame, ...],                      # segments starting here accelerate into the next key (falls, landings)
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
@@ -415,7 +417,7 @@ def bake(spec, rig=RIG):
                 p = T.inverted() @ p
                 p = pivot[n] + (p - pivot[n]).normalized() * 2.0
             v += [*p, a[-1], w]
-        return v
+        return v + [k.get("extend", {}).get(n, 0.0) for n in ARMS]
     C = [controls(spec["keys"][f]) for f in frames]
     ease = set(spec.get("ease_out", ()))
     through = set(spec.get("through", ()))
@@ -441,7 +443,10 @@ def bake(spec, rig=RIG):
             p, tw, w = Vector(v[o:o + 3]), R(v[o + 3]), v[o + 4]
             pw = T @ (pivot[n] + offset[n])
             if n in ARMS or w > 1.5:
-                q = Tq @ swing((p - pivot[n] - offset[n]).normalized(), tw)
+                d = (p - pivot[n] - offset[n]).normalized()
+                q = Tq @ swing(d, tw)
+                if n in ARMS:   # "extend": slide the arm out of its socket along its own direction (punch reach)
+                    pw = pw + T.to_3x3() @ d * v[8 + 5 * len(LIMBS) + ARMS.index(n)]
             else:
                 q, low = leg_rotation(n, pw, p, tw, w)
                 if p.z <= 0.01 and w < 0.5:
