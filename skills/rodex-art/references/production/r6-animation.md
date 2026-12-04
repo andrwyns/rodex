@@ -49,7 +49,7 @@ Pause on **any** frame, not only the keys, and check every socket. The top of ea
 - **Why foot positions fail on a low torso.** The hip pivot sits on the leg's outer top edge, and the leg block hangs inward of it. Swinging a leg out to the side first lowers its inner bottom corner (deepest at about 27°). A foot placed far to the side of a lowered torso therefore forces the leg to 60–75° from vertical. A fore-aft swing is symmetric, so a split absorbs a lower torso. Lower the stance by splitting the legs further, not by spreading them sideways.
 - **Raised knee or chamber:** the whole leg forward 50–70°, the torso leaning back 10–20°.
 - **Kick:** the leg horizontal or 10–15° above it, the torso leaning away.
-- **Floating stand (only when asked for):** both legs straight and held forward of the hips, one further than the other: about 30–35° and 20° from the torso's long axis, with the torso upright or leaning back a few degrees, as in a flying pose. A straight R6 leg held forward reads as a bent knee. Legs hanging straight down, or swung back, read as standing on air. Hold them still through attacks (see [Floating stand attacks](#floating-stand-attacks)).
+- **Floating stand (only when asked for):** both legs straight, one further than the other. In an idle, the legs can be held forward of the hips, about 30–35° and 20° from the torso's long axis, as in a sitting flying pose. When the stand attacks someone, the legs trail back, away from the target: about 28° and 16° behind vertical, with the body leaning 4–8° toward the target. Legs hanging straight down read as standing on air. Hold them still through attacks (see [Floating stand attacks](#floating-stand-attacks)).
 
 ### Torso and head
 
@@ -189,7 +189,7 @@ A first pass at a chain usually has the right timing but poses that are too safe
 | The off arm flips going to or from the counterweight | An arm swung straight from in front of the shoulder to behind it passes through vertical, where its twist flips. Route it both ways through a low breakdown with the hand down past the hip. |
 | The rear foot slides | If a foot travels more than about half a stud while the body rises or settles, step it. Key it lifted about 0.4–0.5 studs at the middle of the move. Do not drag it along the floor. |
 | A planted foot lifts off the floor | Rolling or pitching the torso raises a hip: 10° of roll lifts one hip about 0.17 studs, and an arch of 22° at full height leaves both feet in the air. Lower the torso on that key. `bake()` reports each leg's largest contact error. |
-| A floating stand looks as if it stands on air, or its legs thrash | Legs hanging straight down read as standing; legs that swing with every punch look busy. Hold them 32° and 22° forward with `stance(forward, side, yaw / 3)`. See [Floating stand attacks](#floating-stand-attacks). |
+| A floating stand looks as if it stands on air, or its legs thrash | Legs hanging straight down read as standing; legs that swing with every punch look busy. Trail them 28° and 16° back with `stance(-28, side, yaw / 3)`. See [Floating stand attacks](#floating-stand-attacks). |
 | A punch looks like a wide swing | The arm swings down and behind the body on the pull-back. Pull the shoulder back with the torso turn and keep the arm pointing forward. See [Attacks aimed at someone](#attacks-aimed-at-someone). |
 | The big release pops | A swing of over 90° in two 30 fps frames gives steps above 60° per 60 fps frame. Three frames for the uppercut release brought its largest step down from 63° to 44°. |
 
@@ -230,16 +230,16 @@ Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are
 
 #### Floating stand attacks
 
-Use this when the user asks for a floating stand; otherwise a stand's attacks are grounded (see [Attacks aimed at someone](#attacks-aimed-at-someone)). The arm rules there still apply. A floating stand has no floor, so the planted-leg rules do not apply. Its legs carry the bent-knee read instead: straight legs held forward of the hips, and swung further forward as the body pulls into an attack.
+Use this when the user asks for a floating stand; otherwise a stand's attacks are grounded (see [Attacks aimed at someone](#attacks-aimed-at-someone)). The arm rules there still apply. A floating stand has no floor, so the planted-leg rules do not apply. Its legs trail back, away from the target, so the stand reads as flying toward it.
 
-- **Keep the legs still.** The legs hold one knees-up pose while the arms and torso do the work: about 32° and 22° forward of vertical, angled down, splayed 5–7° out. Give them as `stance(forward, side, yaw / 3, twist)`, a world direction that follows only a third of the torso's turn. Moving the legs on every punch looks busy. `hang` legs ride the torso's full twist and swing 60° between two punches, so use `hang` only for big body pitches such as a lunge or dive, and then on every key of that leg.
+- **Keep the legs still and trailing.** The legs hold one pose while the arms and torso do the work: about 28° and 16° behind vertical, away from the target, splayed 5–7° out. Legs held forward, toward the target, were rejected for attacks on 2026-12-03. Give them as `stance(forward, side, yaw / 3, twist)`, a world direction that follows only a third of the torso's turn. Moving the legs on every punch looks busy. `hang` legs ride the torso's full twist and swing 60° between two punches, so use `hang` only for big body pitches such as a lunge or dive, and then on every key of that leg.
 - **Mind the lean (hang legs).** In profile, a leg's angle ahead of vertical is roughly its `hang` angle minus the torso's forward pitch. A strike pitched 30° in with legs at 35° leaves the legs vertical. Keep each foot at least about 15° ahead of the hips on every frame.
-- **Ready:** legs at about 30–35° and 20°, the torso upright or leaning back 4–8°.
-- **Load:** the body draws back and up a little and the legs trail by 10–15°.
+- **Ready:** legs trailing 28° and 16°, the torso leaning 4° toward the target.
+- **Load:** the body draws back and up a little; the legs stay put.
 - **Contact:** the torso pitches about 12° in and lunges about 0.25 studs. The legs stay where they are. A lunge pitched 28–33° needs `hang` legs at 55–75° from the torso axis, as in the [punch tutorial](r6-reference-library.md#punch-animation-tutorial--moon-animator-_unfold).
-- **Recover:** return to the ready angles, not to vertical.
+- **Recover:** return to the ready pose; the legs never pass through vertical.
 
-[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested floating cross and lead punch built this way, with the shoulder pull-back and the bounce. Its legs move at most 6.4° per frame and stay 31–34° and 20–25° forward. An earlier version with `hang` legs swinging 55–75° at every hit was rejected as too busy.
+[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested floating cross and lead punch built this way, with the shoulder pull-back and the bounce. Its legs move at most 9° per frame and trail behind the hips on every frame. Earlier versions were rejected: `hang` legs swinging 55–75° at every hit looked busy, and still legs held forward, toward the target, looked wrong.
 
 ### Readability and cinematics
 
@@ -324,7 +324,7 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
 ## Review checklist
 
 - **Sockets stay closed.** On every frame, the arms stay against the shoulders and the legs against the hips. Limb and head keys carry no translation.
-- **Floating legs forward and still.** On a floating stand, check in profile that both feet stay ahead of the hips on every frame, and that the legs move only a few degrees per frame.
+- **Floating legs trailing and still.** On an attacking floating stand, check in profile that both feet stay behind the hips, away from the target, on every frame, and that the legs move only a few degrees per frame.
 - **Pull-back keeps the fist forward.** Measure each arm's angle from the target line during the load. It stays within about 35° for a normal punch.
 - **Commit to the pose.** In profile, a strike should lean clearly into the target, a finisher should rise and arch, and the off arm should counterbalance. If a hit pose would look normal standing still, push it further.
 - **Stance triangle.** In an orthographic front view the legs form an A on every frame and never cross into an X. In profile they hold the split.
