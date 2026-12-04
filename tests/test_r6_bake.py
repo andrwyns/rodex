@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import interpolate  # noqa: E402
+from r6_bake import breathe, classify_island, interpolate, retime  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -42,6 +42,68 @@ class InterpolateTest(unittest.TestCase):
         passing = interpolate(xs, ys, 2.01, through={2}) - interpolate(xs, ys, 2, through={2})
         self.assertLess(abs(stopped), 1e-3)
         self.assertGreater(abs(passing), 10 * abs(stopped))
+
+
+
+class ClassifyIslandTest(unittest.TestCase):
+    def test_blocks_and_end_caps(self):
+        cases = [
+            (((-2, -0.5, 2), (-1, 0.5, 4)), "Right Arm"),
+            (((1.07, -0.43, 4), (1.93, 0.43, 4)), "Left Arm"),            # arm top cap on the torso's top plane
+            (((-1, -0.5, 0), (0, 0.5, 2)), "Right Leg"),
+            (((0.07, -0.43, 2), (0.93, 0.43, 2)), "Left Leg"),            # leg top cap on the torso's bottom plane
+            (((-0.93, -0.43, 2), (0.93, 0.43, 2)), "Torso"),              # torso bottom cap spans both legs
+            (((-1, -0.5, 2), (1, 0.5, 4)), "Torso"),
+            (((-0.3, -0.3, 3.9), (0.3, 0.3, 3.9)), "Head"),               # head underside cap
+            (((-0.6, -0.6, 3.9), (0.6, 0.6, 5.1)), "Head"),
+        ]
+        for (mn, mx), part in cases:
+            self.assertEqual(classify_island(mn, mx), part, (mn, mx))
+
+
+class EaseInAndRetimeTest(unittest.TestCase):
+    def test_ease_in_accelerates_into_the_key(self):
+        xs, ys = [0, 4], [6.0, 0.0]
+        steps = [interpolate(xs, ys, x, ease_in={0}) for x in (0, 1, 2, 3, 4)]
+        drops = [a - b for a, b in zip(steps, steps[1:])]
+        self.assertAlmostEqual(steps[-1], 0.0)
+        self.assertTrue(drops == sorted(drops) and drops[0] < drops[-1])
+
+    def test_retime_maps_keys_and_lists_together(self):
+        spec = {"keys": {0: "a", 10: "b", 20: "c", 30: "d"}, "ease_out": [10], "through": [20]}
+        out = retime(spec, [(0, 0), (10, 5), (30, 15)])
+        self.assertEqual(sorted(out["keys"]), [0, 5, 10, 15])
+        self.assertEqual(out["keys"][10], "c")
+        self.assertEqual(out["ease_out"], [5])
+        self.assertEqual(out["through"], [10])
+        self.assertEqual(spec["ease_out"], [10])
+
+
+class BreatheTest(unittest.TestCase):
+    POSE = {"t": ((0, 0, 2.97), 10, 2, 0), "h": (-8, -2),
+            "Right Arm": ("local", (-1.3, -0.45, -1.4), 5), "Left Arm": ("reach", (1, 0, -1), 0),
+            "Right Leg": ("world", (-0.9, -0.2, 0), 0), "Left Leg": ("world", (0.9, 0.15, 0), 0)}
+
+    def test_loops_on_the_same_pose_and_keeps_the_legs(self):
+        spec = breathe(self.POSE, "R6_Armature", "Idle", frames=90)
+        keys = spec["keys"]
+        self.assertIs(keys[0], self.POSE)
+        self.assertIs(keys[90], self.POSE)
+        for k in keys.values():
+            self.assertEqual(k["Right Leg"], self.POSE["Right Leg"])
+            self.assertEqual(k["Left Arm"], self.POSE["Left Arm"])      # a reach arm stays on its line
+            self.assertEqual(k["t"][0], self.POSE["t"][0])               # a planted character does not bob
+
+    def test_inhale_is_small_and_only_moves_chest_arms_and_head(self):
+        k = breathe(self.POSE, "R6_Armature", "Idle")["keys"][45]
+        self.assertAlmostEqual(k["t"][2], self.POSE["t"][2] - 1.5)
+        x, y, z = k["Right Arm"][1]
+        self.assertLess(x, -1.3)                                         # floats outward
+        self.assertLess(abs(x + 1.3) + abs(z + 1.4), 0.1)
+
+    def test_rise_bobs_a_floating_stand(self):
+        k = breathe(self.POSE, "R6_Armature", "Stand", rise=0.08)["keys"][45]
+        self.assertAlmostEqual(k["t"][0][2], 2.97 + 0.08)
 
 
 if __name__ == "__main__":
