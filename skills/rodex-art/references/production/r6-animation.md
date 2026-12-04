@@ -240,7 +240,7 @@ Use this when the user asks for a floating stand; otherwise a stand's attacks ar
 - **Contact:** the torso pitches about 12° in and lunges about 0.25 studs. The legs stay where they are. A lunge pitched 28–33° needs `hang` legs at 55–75° from the torso axis, as in the [punch tutorial](r6-reference-library.md#punch-animation-tutorial--moon-animator-_unfold).
 - **Recover:** return to the ready pose; the legs never pass through vertical.
 
-[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested floating cross and lead punch built this way, with the shoulder pull-back and the bounce. Its punches load with a 44–54° torso turn and lunge about 0.6 studs, landing about 3.4 studs ahead. Its legs follow a fifth of the torso turn so the bigger turns do not swing them, trail behind vertical on every frame and use the hip offset above. Earlier versions were rejected: `hang` legs swinging 55–75° at every hit looked busy, and still legs held forward, toward the target, looked wrong.
+[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested floating cross and lead punch built this way, with the shoulder pull-back and the bounce. Its punches load with a 44–54° torso turn, the fist low beside the hip, then twist about 50° through and lunge about 0.85 studs, landing about 3.7 studs ahead. The user asked twice for more pull-back and reach, so stand punches should exaggerate both. Its legs follow a fifth of the torso turn so the bigger turns do not swing them, trail behind vertical on every frame and use the hip offset above. Earlier versions were rejected: `hang` legs swinging 55–75° at every hit looked busy, and still legs held forward, toward the target, looked wrong.
 
 ### Readability and cinematics
 
