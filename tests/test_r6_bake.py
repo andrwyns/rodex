@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, limb_angles, retime, stance  # noqa: E402
+from r6_bake import breathe, check_leg_forms, classify_island, hang, float_loop, interpolate, limb_angles, retime, stance  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -151,6 +151,24 @@ class LimbAnglesTest(unittest.TestCase):
         t = math.radians(28)
         a = limb_angles((0, 0, 2), (0, 2 * math.sin(t), 2 - 2 * math.cos(t)))
         self.assertAlmostEqual(a["forward"], -28.0)
+
+class FloatLoopTest(unittest.TestCase):
+    POSE = {"t": ((0, 0, 4.3), -10, -6, 0), "h": (6, 6),
+            "Right Arm": ("local", (-0.5, -1.3, 0.3), 20), "Left Arm": ("local", (0.5, -1.5, 0.5), -20),
+            "Right Leg": stance(-28, -5), "Left Leg": stance(-16, 7)}
+
+    def test_loop_closes_and_passes_through(self):
+        spec = float_loop(self.POSE, "A", "Idle", frames=72)
+        keys = spec["keys"]
+        self.assertEqual(keys[0], keys[72])
+        self.assertEqual(sorted(spec["through"]), [f for f in sorted(keys) if 0 < f < 72])
+
+    def test_parts_move_by_the_given_amounts(self):
+        keys = float_loop(self.POSE, "A", "Idle", bob=0.2, legs=6)["keys"]
+        zs = [k["t"][0][2] for k in keys.values()]
+        self.assertAlmostEqual(max(zs) - 4.3, 0.2, places=3)
+        tilt = [math.degrees(math.atan2(-k["Left Leg"][1][1], -k["Left Leg"][1][2])) for k in keys.values()]
+        self.assertAlmostEqual(max(tilt) - min(tilt), 12, delta=0.5)
 
 if __name__ == "__main__":
     unittest.main()

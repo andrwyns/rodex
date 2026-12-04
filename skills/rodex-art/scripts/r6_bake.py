@@ -237,6 +237,48 @@ def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, o
     return {"armature": armature, "action": action, "keys": keys}
 
 
+def float_loop(pose, armature, action, frames=72, bob=0.2, sway=6.0, chest=4.0, arms=0.18, legs=6.0,
+               head=3.0, samples=8):
+    """Looping idle for a floating character: one pose that keeps moving. The body bobs `bob` studs and
+    turns `sway` degrees, the chest pitches `chest` degrees, the arms drift out and up by `arms` studs
+    (local arm targets only), the legs flutter `legs` degrees fore and aft in opposite phase (reach
+    legs only) and the head follows a quarter cycle late. Every channel is a sine wave with its own
+    phase, so the parts never move in unison, and the closing key equals the opening key. Keys are
+    sampled `samples` times per loop and passed through without stopping. `frames` is at 30 fps."""
+    def wave(i, phase):
+        return math.sin(2 * math.pi * i / samples + phase)
+
+    def arm(limb, i, side):
+        form, *a = limb
+        if form != "local":
+            return limb
+        x, y, z = a[0]
+        out, up = arms * wave(i, side), arms * 0.6 * wave(i, side + math.pi / 2)
+        return (form, (x + math.copysign(out, x), y, z + up), *a[1:])
+
+    def leg(limb, i, phase):
+        form, *a = limb
+        if form != "reach":
+            return limb
+        x, y, z = a[0]
+        r = math.radians(legs * wave(i, phase))   # tilt about the world X axis: forward and back
+        return (form, (x, y * math.cos(r) - z * math.sin(r), y * math.sin(r) + z * math.cos(r)), *a[1:])
+
+    keys = {}
+    for i in range(samples + 1):
+        j = i % samples                             # the last key repeats the first: a seamless loop
+        (c, yaw, pitch, roll) = pose["t"]
+        k = dict(pose, t=((c[0], c[1], c[2] + bob * wave(j, 0)), yaw + sway * wave(j, 1.3),
+                          pitch - chest * wave(j, 0.4), roll + sway * 0.3 * wave(j, 2.1)),
+                 h=(pose["h"][0] - sway * 0.5 * wave(j, 1.3 - math.pi / 2),
+                    pose["h"][1] + head * wave(j, -math.pi / 2)))
+        k["Right Arm"], k["Left Arm"] = arm(pose["Right Arm"], j, 0.8), arm(pose["Left Arm"], j, 2.4)
+        k["Right Leg"], k["Left Leg"] = leg(pose["Right Leg"], j, 0.2), leg(pose["Left Leg"], j, 0.2 + math.pi)
+        keys[round(frames * i / samples, 3)] = k
+    return {"armature": armature, "action": action, "keys": keys,
+            "through": [f for f in keys if 0 < f < frames]}
+
+
 def hang(forward, side=0.0, twist=0.0):
     """A "hang" leg key: the leg turned `forward` degrees ahead of the torso's long axis (the character
     faces -Y) and `side` degrees toward +X (the character's left). Straight R6 legs held forward of the

@@ -1,8 +1,11 @@
-"""Three floating stand idle poses for r6_bake.py, one per rig (loops of 72, 84 and 66 frames at 30 fps).
+"""Three floating stand idle poses for r6_bake.py, one per rig (loops of 96, 108 and 84 frames at 30 fps).
 
-Each stand holds one pose that breathes, bobs 0.1 studs and drifts 3 degrees of torso turn
-(breathe(..., rise=0.1, sway=3)), so it floats rather than standing still. The legs follow the approved
-stand recipe in references/production/r6-animation.md: straight legs trailing back, given as world
+Each stand holds one pose that keeps moving (float_loop): the body bobs 0.2 studs each way and turns
+6 degrees, the chest pitches, the arms drift out and up 0.18 studs, the legs flutter 6 degrees fore
+and aft in opposite phase and the head follows late. Every part runs on its own phase and the three
+loops differ in length, so nothing moves in unison. The user asked for this much motion: a version
+that only breathed (0.1-stud bob, 3-degree drift) looked too still. The legs follow the approved stand
+recipe in references/production/r6-animation.md: straight legs trailing back, given as world
 directions, with both hips moved 0.5 studs forward and 0.4 up. The torso sits 4.3 studs up, at
 shoulder height beside a user. Poses: arms crossed over the chest leaning back; both fists raised at
 head height with one shoulder forward; one arm out to the side with the other across the chest.
@@ -32,7 +35,7 @@ ARM_OUT = stand(((0, 0, Z), -20, 2, 4), (15, 0),
                 ("local", (-2.85, -0.75, 0.6), 0), ("local", (-0.3, -1.2, 0.65), -30), legs(24, 12, -20, (-4, 10)))
 
 SPECS = []
-for name, pose, frames in (("StandCrossed", CROSSED, 72), ("StandFistsUp", FISTS_UP, 84), ("StandArmOut", ARM_OUT, 66)):
-    spec = breathe(pose, name + "_Armature", name + "Idle", frames=frames, chest=2, rise=0.1, sway=3)
+for name, pose, frames in (("StandCrossed", CROSSED, 96), ("StandFistsUp", FISTS_UP, 108), ("StandArmOut", ARM_OUT, 84)):
+    spec = float_loop(pose, name + "_Armature", name + "Idle", frames=frames)
     spec["hip_offset"] = HIPS
     SPECS.append(spec)
