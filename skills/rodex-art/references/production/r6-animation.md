@@ -45,9 +45,11 @@ Pause on **any** frame, not only the keys, and check every socket. The top of ea
 
 - **Stance:** feet a little apart, torso centre 2.9–2.97.
 - **Split stance:** lead leg angled forward and rear leg back, each about 15–25° from vertical, with the torso at 2.8–2.9.
+- **Fighting stance triangle:** the split stance plus about 24° of outward splay on each leg, so the front view is an A and the profile is a split. Give these legs as fixed angles with `stance(forward, side, turn, twist)` rather than as foot positions. Turn both legs 16–20° with the hips on each hit, or the legs cross into an X when the torso twists.
+- **Why foot positions fail on a low torso.** The hip pivot sits on the leg's outer top edge, and the leg block hangs inward of it. Swinging a leg out to the side first lowers its inner bottom corner (deepest at about 27°). A foot placed far to the side of a lowered torso therefore forces the leg to 60–75° from vertical. A fore-aft swing is symmetric, so a split absorbs a lower torso. Lower the stance by splitting the legs further, not by spreading them sideways.
 - **Raised knee or chamber:** the whole leg forward 50–70°, the torso leaning back 10–20°.
 - **Kick:** the leg horizontal or 10–15° above it, the torso leaning away.
-- **Floating stand:** both legs straight and held forward of the hips, one further than the other: about 30–35° and 20° from the torso's long axis, with the torso upright or leaning back a few degrees, as in a flying pose. A straight R6 leg held forward reads as a bent knee. Legs hanging straight down, or swung back, read as standing on air. Give floating legs as `hang` keys (see [Floating stand attacks](#floating-stand-attacks)).
+- **Floating stand (only when asked for):** both legs straight and held forward of the hips, one further than the other: about 30–35° and 20° from the torso's long axis, with the torso upright or leaning back a few degrees, as in a flying pose. A straight R6 leg held forward reads as a bent knee. Legs hanging straight down, or swung back, read as standing on air. Give floating legs as `hang` keys (see [Floating stand attacks](#floating-stand-attacks)).
 
 ### Torso and head
 
@@ -101,6 +103,21 @@ Strikes use the same rigid limbs with a fighting stance. These phases come from 
 | Retract and recover | 37–53 | The fist un-tilts as it is pulled back. The torso dips below idle height, then rises into the ready stance on the loop key. |
 
 Keep the arm direction in **world space** while the torso turns, or the turn throws the fist across the body. Re-solve the legs after every torso change so the feet stay planted.
+
+### Attacks aimed at someone
+
+These rules hold for any R6 strike toward a target: punches, combos, a stand's punches, kicks and weapon swings. They come from the user's stand and battlegrounds references studied on 2026-12-03 (see the [reference library](r6-reference-library.md)). A stand attacks with the same grounded body mechanics unless the user asks for a floating stand.
+
+- **Stance.** Use the fighting stance triangle (see [Legs](#legs)). The feet never step during a strike or a combo.
+- **Guard.** Keep it compact: both fists at the face, close together or slightly crossed, the head tucked behind them. A guard at chest height with the arms forward reads as a pose, not a fighter.
+- **Pull-back in two stages.** First the torso turns away and the fist drops low and out beside the hip. Then comes the deepest load: the torso turned 45–50°, with the back almost toward the target and the fist behind the body. Route the arm low and out to the side. A pull-back that passes over the shoulder flips the arm's twist and pops on release.
+- **Hit.** Ease out over 2–3 frames into the contact pose. Turn the torso 30–38° through neutral, pitch it 24–27° in and tilt it 12–15° toward the punching side. Drop it 0.12–0.14 studs. The arm is horizontal along the target line, with a corkscrew of about 90°. The lead leg pushes 4–6° further forward, and both legs turn with the hips.
+- **Follow-through.** The fist holds the target line for about 5 frames while the body keeps settling by a few degrees.
+- **Chain.** The next strike loads from the twist of the previous one: the off fist drops low and out while the striking fist returns to the guard.
+- **Recover.** Dip the torso slightly below idle, then rise into the idle pose on the last key so the clip chains into a combo.
+- **Review cameras.** Check the leg triangle in an orthographic front view and the split and lean in an orthographic profile. Check the read in an over-the-shoulder view from behind the attacker, which is how battlegrounds players see it. A target rig in the scene blocks these views, so hide it while posing.
+
+[`double_punch.py`](../../scripts/examples/double_punch.py) is a tested rear cross and lead punch built this way. Its largest per-frame rotation is 73.5° on the right arm at the release, and under 14° on the legs. Because stance legs are fixed angles and not solved to the floor, the feet sink up to about 0.4 studs at the hits and slide up to about 0.18 studs as the torso travels. Check this in Studio before shipping, and reduce the torso drop if it shows.
 
 ## Other action types
 
@@ -210,7 +227,7 @@ Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are
 
 #### Floating stand attacks
 
-A floating stand has no floor, so the planted-leg rules do not apply. Its legs carry the bent-knee read instead: straight legs held forward of the hips, and swung further forward as the body pulls into an attack.
+Use this only when the user asks for a floating stand. A stand's attacks are grounded by default (see [Attacks aimed at someone](#attacks-aimed-at-someone)). A floating stand has no floor, so the planted-leg rules do not apply. Its legs carry the bent-knee read instead: straight legs held forward of the hips, and swung further forward as the body pulls into an attack.
 
 - **Key the legs in torso space.** Give each leg as `hang(forward, side, twist)` in `r6_bake.py`, an angle from the torso's long axis. A `hang` leg rides the body's lean and twist. A `reach` leg is a world direction: it stays vertical while the torso pitches into a punch, and the stand looks as if it is standing. Use `hang` on every key of the clip for that leg.
 - **Mind the lean.** In profile, a leg's angle ahead of vertical is roughly its `hang` angle minus the torso's forward pitch. A strike pitched 30° in with legs at 35° leaves the legs vertical. Keep each foot at least about 15° ahead of the hips on every frame.
@@ -219,7 +236,7 @@ A floating stand has no floor, so the planted-leg rules do not apply. Its legs c
 - **Contact:** the torso pitches 28–33° in and lunges about 0.5–0.8 studs, and the legs swing to 55–75° from the torso axis. The leg on the punching side leads by 15–20°. In the [punch tutorial](r6-reference-library.md#punch-animation-tutorial--moon-animator-_unfold), the lead leg at release is swung out close to horizontal.
 - **Recover:** return to the ready angles, not to vertical.
 
-[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested lead jab and rear cross built this way. In profile, every frame keeps both legs at least about 15° ahead of the hips.
+The floating stand idle in [`idle_poses.py`](../../scripts/examples/idle_poses.py) is built this way. A floating double punch built on these rules was rejected by the user on 2026-12-03 because they wanted a grounded combo; ask before floating an attack.
 
 ### Readability and cinematics
 
@@ -294,7 +311,7 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
 5. **Script poses in world space where it helps.** Compute each block's world matrix (a rotation about its pivot, axis and twist) and set the pose bone's armature-space matrix, parents first, updating the view layer between bones. Keep quaternion signs continuous between keys (negate a key whose dot product with the previous key is negative), or the interpolation can spin the long way round. In the UI, Pose → Flip Quats (Alt+F) fixes a single key. In Blender 5 (verified on 5.2.2), F-curves live under `action.layers[].strips[].channelbags[].fcurves`; `action.fcurves` does not exist.
 6. **Bake every frame from smooth controls.** Bone-rotation blending between distant keys does not follow the arm path you intended: the fist can swing through the body between two good key poses. Instead, describe each key pose as a small set of controls (torso centre, yaw, pitch and roll, head yaw and pitch, and per limb a target or direction and a twist). Interpolate each control with a monotone cubic (Fritsch–Carlson slopes: zero at turning points, no overshoot), aim the rigid limbs on every frame and key every frame. Store arm targets torso-local so the guard rides the body as it turns. Give an arm held along a world line (a punch) as a reach, so it stays on that line while the torso moves. For the strike segment, replace the cubic with an ease-out (`1 - (1 - t)^2`) so the punch leaves fast and settles into the hit. Retime by remapping key frames with `retime()`; the poses do not change. Measure the per-frame rotation of each bone after baking: the largest step should fall on the release frame only.
 
-   [`scripts/r6_bake.py`](../../scripts/r6_bake.py) does all of this. In Blender, `exec` the file, then call `bake(SPEC)`; it returns the frame range, each bone's largest per-frame rotation and each leg's largest floor-contact error. Keys are authored in 30 fps frame numbers and baked at 60 fps by default (`key_fps`, `bake_fps`), which doubles the samples the engine interpolates between and halves the largest per-frame step; the timing in seconds does not change. Tested specs show the format: [`heavy_punch.py`](../../scripts/examples/heavy_punch.py), [`front_kick.py`](../../scripts/examples/front_kick.py), the three-hit [`m1_combo.py`](../../scripts/examples/m1_combo.py) with its target, [`idle_poses.py`](../../scripts/examples/idle_poses.py) and the floating [`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py). Arms interpolate in torso space and legs in world space, except `hang` legs (floating characters), which interpolate in torso space. A leg keyed at z = 0 is solved every frame so the centre of its sole sits on the floor at any hip height. Lessons from building the kick with it:
+   [`scripts/r6_bake.py`](../../scripts/r6_bake.py) does all of this. In Blender, `exec` the file, then call `bake(SPEC)`; it returns the frame range, each bone's largest per-frame rotation and each leg's largest floor-contact error. Keys are authored in 30 fps frame numbers and baked at 60 fps by default (`key_fps`, `bake_fps`), which doubles the samples the engine interpolates between and halves the largest per-frame step; the timing in seconds does not change. Tested specs show the format: [`heavy_punch.py`](../../scripts/examples/heavy_punch.py), [`front_kick.py`](../../scripts/examples/front_kick.py), the three-hit [`m1_combo.py`](../../scripts/examples/m1_combo.py) with its target, [`idle_poses.py`](../../scripts/examples/idle_poses.py) and the grounded [`double_punch.py`](../../scripts/examples/double_punch.py). Arms interpolate in torso space and legs in world space, except `hang` legs (floating characters), which interpolate in torso space. A leg keyed at z = 0 is solved every frame so the centre of its sole sits on the floor at any hip height. Lessons from building the kick with it:
    - **Breakdown keys on arcs.** Arm targets are interpolated on a sphere around the shoulder. A swing of close to 180° between two keys (front to back) cuts through the shoulder and the arm flips. Add a breakdown with the arm hanging down by the hip and list it under `through`, so the limb passes it at speed.
    - **Pace big swings.** A limb turning through more than 100° needs about four frames at 30 fps; fewer gives steps above 40° per 30 fps frame.
    - **Older specs still run.** A bend hint and a reach length from a 3.7 spec are ignored. Raise the torso heights by about 0.4 studs, since the old specs assumed bent knees.
@@ -306,7 +323,8 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
 - **Sockets stay closed.** On every frame, the arms stay against the shoulders and the legs against the hips. Limb and head keys carry no translation.
 - **Floating legs forward.** On a floating stand, check in profile that both feet stay ahead of the hips on every frame, including the contacts, where the forward lean cancels the leg angle.
 - **Commit to the pose.** In profile, a strike should lean clearly into the target, a finisher should rise and arch, and the off arm should counterbalance. If a hit pose would look normal standing still, push it further.
-- **Two angles.** Review in true profile and in the gameplay's front three-quarter view. Profile shows the joint angles; three-quarter shows one limb hiding another. A compact pose can hide one leg behind the hand in profile; delaying or slightly lifting the passing hand fixes it.
+- **Stance triangle.** In an orthographic front view the legs form an A on every frame and never cross into an X. In profile they hold the split.
+- **Two angles.** Review in true profile and in the gameplay's front three-quarter view, plus an over-the-shoulder view for attacks. Profile shows the joint angles; three-quarter shows one limb hiding another. A compact pose can hide one leg behind the hand in profile; delaying or slightly lifting the passing hand fixes it.
 - **No pops.** List each bone's largest per-frame rotation. Outside the release, steps should stay small and change gradually. A step near 360° is a quaternion sign flip, not a real turn.
 - **Key poses first.** Approve contact, load and peak leg drive against the reference before polishing interpolation.
 - **Between keys.** Play through the Animator, or evaluate the mesh, at sub-frame steps. Check the lowest foot corner for floor penetration and sudden height jumps at takeoff and landing. Keyed contacts can pass while the interpolation dips below the floor.

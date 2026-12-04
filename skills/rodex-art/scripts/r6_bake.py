@@ -35,8 +35,9 @@ SPEC = {
   "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
 }
 limb = ("local", (x, y, z), twist)            # arm points at a torso-space target (rides the body)
-     | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), lowest corner at z
-     | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs)
+     | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), sole centre at z
+     | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs;
+                                              # stance(forward, side, turn) gives a grounded split-stance leg)
      | ("hang", direction, twist)             # leg points along a torso-space direction and rides the body's lean
                                               # and twist (floating stands: legs forward of the hips read as bent knees);
                                               # hang(forward_deg, side_deg, twist) builds one
@@ -238,6 +239,17 @@ def hang(forward, side=0.0, twist=0.0):
     hips read as bent knees on a floating body."""
     f, s = math.radians(forward), math.radians(side)
     return ("hang", (math.sin(s), -math.sin(f) * math.cos(s), -math.cos(f) * math.cos(s)), twist)
+
+
+def stance(forward, side=0.0, turn=0.0, twist=0.0):
+    """A grounded stance leg as a "reach" key: the leg `forward` degrees ahead of vertical (toward -Y,
+    negative for a rear leg) and `side` degrees toward +X (the character's left), the whole direction
+    turned `turn` degrees about Z so the stance can follow the hips into a hit. A fixed angle keeps the
+    split-stance triangle as the torso lowers; a foot placed far to the side of a low torso cannot be
+    reached at a natural angle, because the hip pivot sits on the leg's outer top edge."""
+    f, s, t = (math.radians(a) for a in (forward, side, turn))
+    x, y = math.tan(s), -math.tan(f)
+    return ("reach", (x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t), -1.0), twist)
 
 
 def check_leg_forms(keys):

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, retime  # noqa: E402
+from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, retime, stance  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -123,6 +123,18 @@ class HangLegTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Left Leg"):
             check_leg_forms(mixed)
 
+
+class StanceLegTest(unittest.TestCase):
+    def test_stance_angles_from_vertical(self):
+        form, (x, y, z), twist = stance(24, -24, 0, 12)
+        self.assertEqual((form, twist, z), ("reach", 12, -1.0))
+        self.assertAlmostEqual(math.degrees(math.atan(-y)), 24)          # forward is toward -Y
+        self.assertAlmostEqual(math.degrees(math.atan(x)), -24)          # negative side is toward -X
+
+    def test_turn_rotates_about_z(self):
+        _, (x, y, _), _ = stance(30, 0, 90)
+        self.assertAlmostEqual(x, math.tan(math.radians(30)))            # -Y turned 90 degrees is +X
+        self.assertAlmostEqual(y, 0)
 
 if __name__ == "__main__":
     unittest.main()
