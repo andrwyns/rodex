@@ -38,7 +38,8 @@ These recur across the strike references below. Apply them to every strike befor
 - 0.45 s: load. The torso turns away from the target and the striking arm pulls back behind the guard.
 - 0.67–0.80 s: impact. The torso turns side-on to the target, and the striking forearm reaches horizontally along the target line well past the shoulder. The rear leg extends.
 - 1.0 s onward: the clip repeats the punch from other angles with impact VFX.
-- Informs: cross punch, heavy punch, guard stance.
+- Re-read 2026-12-03 at 8 fps: the guard is compact, the fists crossed at the face and the head tucked. At the deepest load the torso turns so far that its back faces the camera, the punching arm behind the body. The release lands with the arm horizontal and the body low in a wide stance.
+- Informs: cross punch, heavy punch, guard stance, two-stage pull-back.
 
 ### Punch practice — Moon Animator 2 (`@developer_wesley`)
 
@@ -57,7 +58,7 @@ These recur across the strike references below. Apply them to every strike befor
 
 The tutorial's on-screen steps, in order:
 
-1. **Ready position** (about 17–23 s). The forearm blocks cross horizontally in front of the torso. Leg blocks are posed as shins with clear knee offsets.
+1. **Ready position** (about 17–23 s). The arm blocks cross horizontally in front of the torso. The legs are straight blocks swung forward from the hip, which reads as bent knees.
 2. **Pull back the punch** (about 24 s).
 3. **Hold torso; pull back the arm according to velocity** (about 26 s). The arm's pull-back distance follows how fast the punch will be.
 4. **Anticipation** (about 28 s).
@@ -65,8 +66,10 @@ The tutorial's on-screen steps, in order:
 6. **Hold torso, release the punch** (about 32 s).
 7. **Bounce and recoil, created from velocity** (about 34 s). The arm bounces back after full extension, then settles.
 
-- 5–8 s: grey rig showing leg blocks as shins. One block is near horizontal under a raised knee, the other planted. The legs leave the hip socket here; that reads as detached in game, so pose this with whole-leg rotation instead (see [Rigid limbs](r6-animation.md#rigid-limbs)).
-- Informs: any punch, anticipation and recoil timing, R6 strike posing.
+- 5–8 s: grey rig at the jab. One whole leg is swung forward from the hip close to horizontal, the other angled down and forward, under a torso pitched in. The straight legs held forward read as bent knees.
+- 32–36 s (release, bounce and recoil): the torso is pitched far into the punch and the lead leg is swung out close to horizontal. No leg hangs vertical. The user's approved floating stand does not copy these legs: it holds them still and trailing back (see [the approved recipe](r6-animation.md#floating-stand-attacks-the-approved-recipe)).
+- Re-read 2026-12-03 from frames sampled at 1 fps: an earlier note described the legs as shins with knee offsets that left the hip socket. The frames show whole straight legs rotated about the hip.
+- Informs: any punch, anticipation and recoil timing, R6 strike posing, floating stand leg angles.
 
 ### How to make punch animations — Moon Animator 2 tutorial (MonkeyDev)
 
@@ -88,7 +91,8 @@ The tutorial's on-screen steps, in order:
 - 9:00–10:15: follow-through. Slow and long. The fist face stays in place "as if hitting an invisible brick wall" while the body compresses.
 - 11:18–12:30: un-tilt the fist on the way back. The head is not slaved to the torso. Dip the torso before rising into idle.
 - 15:00: smooth only keyframes that are far apart.
-- Informs: hit pose, follow-through, return to idle.
+- 7:25–7:35 and 14:20–15:05, re-read 2026-12-03 from frames at 1 fps: the hit lasts about 2 frames, the lead leg pushes forward under the tipped torso, and the clip ends on the idle pose so it chains into a combo.
+- Informs: hit pose, follow-through, return to idle, combo chaining.
 
 ### M1 combos — Roblox Animation for Beginners (doc7090)
 
@@ -361,6 +365,29 @@ Smooth only long transitions, and keep strong key poses on short intervals. In e
 - 4:26–4:41: only the event name and parameter export. In game, listen with `GetMarkerReachedSignal` and play the effects on the client.
 - Informs: VFX timing, marker naming, effect spawn points.
 
+
+### Battleground Combat System (SKATER STUDIOS)
+
+<https://www.youtube.com/watch?v=m3-0fIT9P9E> · 23 s · supplied by the user, 2026-12-03 · no narration, read from frames at 2 fps
+
+- 0–7.5 s: an M1 chain on a dummy seen over the attacker's shoulder, the usual battlegrounds camera. Every hit lands from a wide stance with one leg forward and out, and the punching arm horizontal toward the dummy. The feet do not step between hits.
+- Each contact is sold by a white burst or ring at the fist and a damage number on the dummy.
+- Informs: M1 chains, the over-the-shoulder review camera for any attack.
+
+### JoJo's Bizarre Adventure Roblox Studio kit (just7)
+
+<https://www.youtube.com/watch?v=9M3yu9VKr_g> · 40 s · supplied by the user, 2026-12-03 · no narration, read from frames at 1.5 fps
+
+- 0–9 s: the player's equip and idle animations with on-screen captions; the kit has three M1s.
+- About 9 s onward: the stand appears beside and slightly behind the user. Its idle holds one straight leg swung forward high, about 50–60°, with the other hanging straight. To attack, it moves in front of the user and punches; its block crosses both arms into an X.
+- Informs: stand idle placement, floating stand idle legs, stand attacks and block.
+
+### JoJo stand giveaway (Mxyzz)
+
+<https://www.youtube.com/watch?v=6c7oK9fChpk> · 1:30 · supplied by the user, 2026-12-03 · Japanese auto captions (barrage shouts only)
+
+- Most sampled frames show the summon glow and effects. They give little evidence about limb poses, so no rule here depends on this clip.
+- Informs: summon effects only.
 ## General technique
 
 ### How to make an Attack Animation in 4 Minutes — Blender (distovi)

@@ -28,19 +28,27 @@ SPEC = {
   "keys": {frame: {
       "t": ((x, y, z), yaw, pitch, roll),       # torso centre (world) and degrees; character faces -Y, right is -X
       "h": (yaw, pitch),                        # head, degrees, relative to the torso
-      "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb}},
+      "Right Arm": limb, "Left Arm": limb, "Right Leg": limb, "Left Leg": limb,
+      "extend": {"Right Arm": studs}}},         # optional: slides an arm out of its socket along its own
+                                                # direction, interpolated (stand punches reaching further)
   "ease_out": [frame, ...],                     # segments starting here leave fast and decelerate (strikes)
   "ease_in": [frame, ...],                      # segments starting here accelerate into the next key (falls, landings)
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
   "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
-}
+  "hip_offset": (x, y, z),                      # optional, floating stands only: moves both hip joints in torso
+}                                               # space (studs; -y is forward), so whole legs sit forward or up
 limb = ("local", (x, y, z), twist)            # arm points at a torso-space target (rides the body)
-     | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), lowest corner at z
-     | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs)
+     | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), sole centre at z
+     | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs;
+                                              # stance(forward, side, turn) gives a grounded split-stance leg)
+     | ("hang", direction, twist)             # leg points along a torso-space direction and rides the body's lean
+                                              # and twist (floating stands: legs forward of the hips read as bent knees);
+                                              # hang(forward_deg, side_deg, twist) builds one
 twist = degrees about the limb's long axis. Older specs with a bend hint (and a reach length)
 still run; the extra values are ignored, because an R6 limb has no elbow or knee to bend.
-Arms interpolate in torso space and legs in world space, whatever form a key uses. A leg
-keyed at z=0 keeps its foot on the floor at any hip height: lower the torso and the legs splay.
+Arms interpolate in torso space and legs in world space, whatever form a key uses, except a leg
+given as "hang", which interpolates in torso space; such a leg uses "hang" on every key of the clip.
+A leg keyed at z=0 keeps its foot on the floor at any hip height: lower the torso and the legs splay.
 """
 
 # Standard R6 joints in studs, torso-local (right is -X, up is +Z), from the default Motor6D C0 values:
@@ -202,13 +210,14 @@ def retime(spec, pairs):
     return out
 
 
-def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, overlap=6, rise=0.0):
+def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, overlap=6, rise=0.0, sway=0.0):
     """Idle loop that holds one pose and only breathes: the chest lifts and tilts back slightly, the
     arms float out a little and the head settles a few frames later. Nothing drifts from the pose, so
     the stance reads the same on every frame. Feet keyed at z=0 stay planted. `frames` is at 30 fps.
     The closing key equals the opening key, so the clip loops without a seam. `rise` (studs) bobs the
     torso: use it for floating stands only, since a rigid leg cannot keep a planted foot still while
-    the hip moves up and down."""
+    the hip moves up and down. `sway` (degrees) turns the torso a little on the inhale, so a floating
+    stand drifts in the air instead of only bobbing."""
     def lift(limb, s):
         form, *a = limb
         if form != "local":
@@ -218,7 +227,7 @@ def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, o
 
     def inhale(s, h):
         (c, yaw, pitch, roll) = pose["t"]
-        k = dict(pose, t=((c[0], c[1], c[2] + rise * s), yaw, pitch - chest * s, roll), h=(pose["h"][0], pose["h"][1] + head * h))
+        k = dict(pose, t=((c[0], c[1], c[2] + rise * s), yaw + sway * s, pitch - chest * s, roll), h=(pose["h"][0], pose["h"][1] + head * h))
         for n in ARMS:
             k[n] = lift(pose[n], s)
         return k
@@ -226,6 +235,76 @@ def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, o
     half = frames / 2
     keys = {0: pose, half: inhale(1, 0.4), half + overlap: inhale(0.85, 1), frames: pose}
     return {"armature": armature, "action": action, "keys": keys}
+
+
+def float_loop(pose, armature, action, frames=72, bob=0.2, sway=6.0, chest=4.0, arms=0.18, legs=6.0,
+               head=3.0, samples=8):
+    """Looping idle for a floating character: one pose that keeps moving. The body bobs `bob` studs and
+    turns `sway` degrees, the chest pitches `chest` degrees, the arms drift out and up by `arms` studs
+    (local arm targets only), the legs flutter `legs` degrees fore and aft in opposite phase (reach
+    legs only) and the head follows a quarter cycle late. Every channel is a sine wave with its own
+    phase, so the parts never move in unison, and the closing key equals the opening key. Keys are
+    sampled `samples` times per loop and passed through without stopping. `frames` is at 30 fps."""
+    def wave(i, phase):
+        return math.sin(2 * math.pi * i / samples + phase)
+
+    def arm(limb, i, side):
+        form, *a = limb
+        if form != "local":
+            return limb
+        x, y, z = a[0]
+        out, up = arms * wave(i, side), arms * 0.6 * wave(i, side + math.pi / 2)
+        return (form, (x + math.copysign(out, x), y, z + up), *a[1:])
+
+    def leg(limb, i, phase):
+        form, *a = limb
+        if form != "reach":
+            return limb
+        x, y, z = a[0]
+        r = math.radians(legs * wave(i, phase))   # tilt about the world X axis: forward and back
+        return (form, (x, y * math.cos(r) - z * math.sin(r), y * math.sin(r) + z * math.cos(r)), *a[1:])
+
+    keys = {}
+    for i in range(samples + 1):
+        j = i % samples                             # the last key repeats the first: a seamless loop
+        (c, yaw, pitch, roll) = pose["t"]
+        k = dict(pose, t=((c[0], c[1], c[2] + bob * wave(j, 0)), yaw + sway * wave(j, 1.3),
+                          pitch - chest * wave(j, 0.4), roll + sway * 0.3 * wave(j, 2.1)),
+                 h=(pose["h"][0] - sway * 0.5 * wave(j, 1.3 - math.pi / 2),
+                    pose["h"][1] + head * wave(j, -math.pi / 2)))
+        k["Right Arm"], k["Left Arm"] = arm(pose["Right Arm"], j, 0.8), arm(pose["Left Arm"], j, 2.4)
+        k["Right Leg"], k["Left Leg"] = leg(pose["Right Leg"], j, 0.2), leg(pose["Left Leg"], j, 0.2 + math.pi)
+        keys[round(frames * i / samples, 3)] = k
+    return {"armature": armature, "action": action, "keys": keys,
+            "through": [f for f in keys if 0 < f < frames]}
+
+
+def hang(forward, side=0.0, twist=0.0):
+    """A "hang" leg key: the leg turned `forward` degrees ahead of the torso's long axis (the character
+    faces -Y) and `side` degrees toward +X (the character's left). Straight R6 legs held forward of the
+    hips read as bent knees on a floating body."""
+    f, s = math.radians(forward), math.radians(side)
+    return ("hang", (math.sin(s), -math.sin(f) * math.cos(s), -math.cos(f) * math.cos(s)), twist)
+
+
+def stance(forward, side=0.0, turn=0.0, twist=0.0):
+    """A grounded stance leg as a "reach" key: the leg `forward` degrees ahead of vertical (toward -Y,
+    negative for a rear leg) and `side` degrees toward +X (the character's left), the whole direction
+    turned `turn` degrees about Z so the stance can follow the hips into a hit. A fixed angle keeps the
+    split-stance triangle as the torso lowers; a foot placed far to the side of a low torso cannot be
+    reached at a natural angle, because the hip pivot sits on the leg's outer top edge."""
+    f, s, t = (math.radians(a) for a in (forward, side, turn))
+    x, y = math.tan(s), -math.tan(f)
+    return ("reach", (x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t), -1.0), twist)
+
+
+def check_leg_forms(keys):
+    """A "hang" leg is interpolated in torso space and the other forms in world space, so one leg
+    cannot mix them within a clip. Raises ValueError naming the leg."""
+    for n in LIMBS[2:]:
+        forms = {k[n][0] == "hang" for k in keys.values()}
+        if len(forms) > 1:
+            raise ValueError(n + " mixes 'hang' with other forms; use 'hang' on every key of the clip")
 
 
 def monotone_slopes(xs, ys, through=()):
@@ -359,15 +438,21 @@ def bake(spec, rig=RIG):
     # the shoulder along the arm (so a swing interpolates on a sphere around the joint); legs as world
     # targets plus an aim weight (0 for a foot placed at a height, 1 for a leg given as a reach).
     frames = sorted(spec["keys"])
+    check_leg_forms(spec["keys"])
+    # Optional torso-space offset of both hip joints (floating stands only: the legs leave their sockets).
+    hip = Vector(spec.get("hip_offset", (0, 0, 0)))
+    offset = {n: (Vector() if n in ARMS else hip) for n in LIMBS}
     def controls(k):
         c, yaw, pitch, roll = k["t"]
         T = torso_matrix(c, yaw, pitch, roll)
         v = [*c, yaw, pitch, roll, *k["h"]]
         for n in LIMBS:
             form, *a = k[n]
-            pw = T @ pivot[n]
+            pw = T @ (pivot[n] + offset[n])
             # a[0] is the target or direction and a[-1] the twist; a bend hint from older specs is ignored
-            if form == "reach":
+            if form == "hang":   # torso-space direction, stored as a torso-local point like an arm
+                p, w = pivot[n] + offset[n] + Vector(a[0]).normalized() * 2.0, 2.0
+            elif form == "reach":
                 p, w = pw + Vector(a[0]).normalized() * 2.0, 1.0
             else:
                 p, w = (T @ Vector(a[0]) if form == "local" else Vector(a[0])), 0.0
@@ -375,7 +460,7 @@ def bake(spec, rig=RIG):
                 p = T.inverted() @ p
                 p = pivot[n] + (p - pivot[n]).normalized() * 2.0
             v += [*p, a[-1], w]
-        return v
+        return v + [k.get("extend", {}).get(n, 0.0) for n in ARMS]
     C = [controls(spec["keys"][f]) for f in frames]
     ease = set(spec.get("ease_out", ()))
     through = set(spec.get("through", ()))
@@ -399,9 +484,12 @@ def bake(spec, rig=RIG):
         for i, n in enumerate(LIMBS):
             o = 8 + 5 * i
             p, tw, w = Vector(v[o:o + 3]), R(v[o + 3]), v[o + 4]
-            pw = T @ pivot[n]
-            if n in ARMS:
-                q = Tq @ swing((p - pivot[n]).normalized(), tw)
+            pw = T @ (pivot[n] + offset[n])
+            if n in ARMS or w > 1.5:
+                d = (p - pivot[n] - offset[n]).normalized()
+                q = Tq @ swing(d, tw)
+                if n in ARMS:   # "extend": slide the arm out of its socket along its own direction (punch reach)
+                    pw = pw + T.to_3x3() @ d * v[8 + 5 * len(LIMBS) + ARMS.index(n)]
             else:
                 q, low = leg_rotation(n, pw, p, tw, w)
                 if p.z <= 0.01 and w < 0.5:
@@ -417,6 +505,36 @@ def bake(spec, rig=RIG):
     sc.frame_start, sc.frame_end = first, last
     sc.frame_set(first)
     return {"frames": [first, last], "fps": sc.render.fps, "pops": pop_report(ao, first, last), "contact": contact}
+
+
+def limb_angles(head, tail, target=(0.0, -1.0)):
+    """Angles of one limb from its world head (joint) and tail (far end), in degrees:
+    off_line, the horizontal angle from the target direction (x, y), and elevation above horizontal
+    (arms: is the pulled-back fist still facing the target, is the arm horizontal); forward, the
+    fore-aft angle from straight down, positive toward the target (legs: forward or trailing)."""
+    d = [t - h for h, t in zip(head, tail)]
+    n = math.sqrt(sum(c * c for c in d)) or 1.0
+    d = [c / n for c in d]
+    flat = math.hypot(d[0], d[1])
+    tl = math.hypot(*target) or 1.0
+    cos = (d[0] * target[0] + d[1] * target[1]) / (flat * tl) if flat > 1e-6 else 1.0
+    along = (d[0] * target[0] + d[1] * target[1]) / tl
+    return {"off_line": round(math.degrees(math.acos(max(-1.0, min(1.0, cos)))), 1),
+            "elevation": round(math.degrees(math.asin(max(-1.0, min(1.0, d[2])))), 1),
+            "forward": round(math.degrees(math.atan2(along, -d[2])), 1)}
+
+
+def pose_report(armature, frames, target=(0.0, -1.0)):
+    """limb_angles for every limb on each listed baked frame: use it to check pull-backs, hits and
+    leg holds against the recipe numbers before rendering."""
+    import bpy
+    ao, sc = bpy.data.objects[armature], bpy.context.scene
+    out = {}
+    for f in frames:
+        sc.frame_set(f)
+        out[f] = {n: limb_angles(ao.matrix_world @ ao.pose.bones[n].head, ao.matrix_world @ ao.pose.bones[n].tail, target)
+                  for n in LIMBS}
+    return out
 
 
 def pop_report(ao, start, end):
