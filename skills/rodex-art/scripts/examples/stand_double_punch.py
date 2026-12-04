@@ -1,21 +1,24 @@
 """Floating stand double punch for r6_bake.py: rear cross, then lead punch (40 frames at 30 fps, baked at 60).
 
-Both hip joints are moved 0.5 studs forward and 0.4 up (hip_offset), so the whole legs sit further
-in front and higher. The legs trail back, away from the target, straight R6 legs 28 and 16 degrees
-behind vertical with the body leaning slightly toward the target, given as world directions that follow a fifth of the torso's turn, so they barely move while
-the arms and torso work. Each punch pulls the shoulder back with a 44-54 degree torso turn and the body drawn back 0.2-0.3 studs, the arm horizontal while the
-arm keeps pointing forward, the fist beside the ribs facing the target. The punch is a short raise to
-horizontal plus the torso turning about 50 degrees through and lunging about 0.85 studs, and the arm slides 0.6 studs out
-of its shoulder along the punch ("extend"), so the fist lands about 4.3 studs ahead (a target at
-y = -4.8). Two frames after contact the arm bounces back and the torso
-un-turns a little, then the arm re-extends and holds. The second punch loads from the first one's turn.
+Approved by the user on 2026-12-03; references/production/r6-animation.md ("Floating stand attacks:
+the approved recipe") explains each value. Copy it for new stand attacks and change the moves only.
+
+Legs: one held pose, 28 and 16 degrees behind vertical (trailing away from the target), as world
+directions that follow a fifth of the torso's turn. hip_offset moves both hip joints 0.5 studs forward
+and 0.4 up, so the whole legs sit in front and higher.
+Arms: each load turns the torso 44-52 degrees away while the punching arm stays horizontal and points
+forward, so the shoulder goes back and the fist still faces the target. Each hit turns about 50 degrees
+through and lunges about 0.85 studs, the arm on the target line with "extend" sliding it 0.6 studs out
+of its shoulder. Two frames later it bounces back (extend 0.35), then re-extends (0.55) and holds. The
+fist lands about 4.3 studs ahead (target origin at y = -4.8). The second punch loads from the first
+one's turn.
 Run after r6_bake.py in the same Blender namespace (it uses stance): bake(SPEC).
 """
 Z = 3.45
 
 
 def legs(yaw=0.0):
-    """Knees-up floating legs fixed in world space; they follow a fifth of the torso's turn so they barely move."""
+    """Trailing floating legs fixed in world space; they follow a fifth of the torso's turn so they barely move."""
     return stance(-28, -5, yaw / 5, 8), stance(-16, 7, yaw / 5, -6)
 
 

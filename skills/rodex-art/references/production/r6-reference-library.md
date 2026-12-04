@@ -67,7 +67,7 @@ The tutorial's on-screen steps, in order:
 7. **Bounce and recoil, created from velocity** (about 34 s). The arm bounces back after full extension, then settles.
 
 - 5–8 s: grey rig at the jab. One whole leg is swung forward from the hip close to horizontal, the other angled down and forward, under a torso pitched in. The straight legs held forward read as bent knees.
-- 32–36 s (release, bounce and recoil): the torso is pitched far into the punch and the lead leg is swung out close to horizontal. No leg hangs vertical. This is the leg read for [Floating stand attacks](r6-animation.md#floating-stand-attacks).
+- 32–36 s (release, bounce and recoil): the torso is pitched far into the punch and the lead leg is swung out close to horizontal. No leg hangs vertical. The user's approved floating stand does not copy these legs: it holds them still and trailing back (see [the approved recipe](r6-animation.md#floating-stand-attacks-the-approved-recipe)).
 - Re-read 2026-12-03 from frames sampled at 1 fps: an earlier note described the legs as shins with knee offsets that left the hip socket. The frames show whole straight legs rotated about the hip.
 - Informs: any punch, anticipation and recoil timing, R6 strike posing, floating stand leg angles.
 

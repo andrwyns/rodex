@@ -464,6 +464,36 @@ def bake(spec, rig=RIG):
     return {"frames": [first, last], "fps": sc.render.fps, "pops": pop_report(ao, first, last), "contact": contact}
 
 
+def limb_angles(head, tail, target=(0.0, -1.0)):
+    """Angles of one limb from its world head (joint) and tail (far end), in degrees:
+    off_line, the horizontal angle from the target direction (x, y), and elevation above horizontal
+    (arms: is the pulled-back fist still facing the target, is the arm horizontal); forward, the
+    fore-aft angle from straight down, positive toward the target (legs: forward or trailing)."""
+    d = [t - h for h, t in zip(head, tail)]
+    n = math.sqrt(sum(c * c for c in d)) or 1.0
+    d = [c / n for c in d]
+    flat = math.hypot(d[0], d[1])
+    tl = math.hypot(*target) or 1.0
+    cos = (d[0] * target[0] + d[1] * target[1]) / (flat * tl) if flat > 1e-6 else 1.0
+    along = (d[0] * target[0] + d[1] * target[1]) / tl
+    return {"off_line": round(math.degrees(math.acos(max(-1.0, min(1.0, cos)))), 1),
+            "elevation": round(math.degrees(math.asin(max(-1.0, min(1.0, d[2])))), 1),
+            "forward": round(math.degrees(math.atan2(along, -d[2])), 1)}
+
+
+def pose_report(armature, frames, target=(0.0, -1.0)):
+    """limb_angles for every limb on each listed baked frame: use it to check pull-backs, hits and
+    leg holds against the recipe numbers before rendering."""
+    import bpy
+    ao, sc = bpy.data.objects[armature], bpy.context.scene
+    out = {}
+    for f in frames:
+        sc.frame_set(f)
+        out[f] = {n: limb_angles(ao.matrix_world @ ao.pose.bones[n].head, ao.matrix_world @ ao.pose.bones[n].tail, target)
+                  for n in LIMBS}
+    return out
+
+
 def pop_report(ao, start, end):
     """Largest rotation of each bone between consecutive baked frames (degrees) and the frame it ends on."""
     import bpy

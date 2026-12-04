@@ -49,7 +49,7 @@ Pause on **any** frame, not only the keys, and check every socket. The top of ea
 - **Why foot positions fail on a low torso.** The hip pivot sits on the leg's outer top edge, and the leg block hangs inward of it. Swinging a leg out to the side first lowers its inner bottom corner (deepest at about 27°). A foot placed far to the side of a lowered torso therefore forces the leg to 60–75° from vertical. A fore-aft swing is symmetric, so a split absorbs a lower torso. Lower the stance by splitting the legs further, not by spreading them sideways.
 - **Raised knee or chamber:** the whole leg forward 50–70°, the torso leaning back 10–20°.
 - **Kick:** the leg horizontal or 10–15° above it, the torso leaning away.
-- **Floating stand (only when asked for):** both legs straight, one further than the other. In an idle, the legs can be held forward of the hips, about 30–35° and 20° from the torso's long axis, as in a sitting flying pose. When the stand attacks someone, the legs trail back, away from the target: about 28° and 16° behind vertical, with the body leaning 4–8° toward the target. Legs hanging straight down read as standing on air. Hold them still through attacks (see [Floating stand attacks](#floating-stand-attacks)).
+- **Floating stand (only when asked for):** both legs straight, one further than the other. In an idle, the legs can be held forward of the hips, about 30–35° and 20° from the torso's long axis, as in a sitting flying pose. When the stand attacks someone, the legs trail back, away from the target: about 28° and 16° behind vertical, with the body leaning 4–8° toward the target. Legs hanging straight down read as standing on air. Hold them still through attacks (see [the approved recipe](#floating-stand-attacks-the-approved-recipe)).
 
 ### Torso and head
 
@@ -110,7 +110,7 @@ These rules hold for any R6 strike toward a target: punches, combos, a stand's p
 
 - **Stance.** Use the fighting stance triangle (see [Legs](#legs)). The feet never step during a strike or a combo.
 - **Guard.** Keep it compact: both fists at the face, close together or slightly crossed, the head tucked behind them. A guard at chest height with the arms forward reads as a pose, not a fighter.
-- **Pull back the shoulder, not the fist.** On a stand, hold the pulled-back arm horizontal. This is the default for almost every punch. The torso turns 30–36° away (44–54° on a stand) and carries the shoulder back. The arm keeps pointing forward, within about 35° of the target line and 10–20° below horizontal, so the fist still faces the target, tucked beside the ribs. Key it as a `local` arm target in front of the shoulder, so it rides the torso turn. The punch is then a short arm raise to horizontal plus the torso turning through. An arm swung down and behind the body reads as a wide haymaker, so keep that for heavy or wind-up attacks only.
+- **Pull back the shoulder, not the fist.** This is the default for almost every punch. The torso turns 30–36° away (44–54° on a stand) and carries the shoulder back. The arm keeps pointing forward, within about 35° of the target line and 10–20° below horizontal, so the fist still faces the target, tucked beside the ribs. Key it as a `local` arm target in front of the shoulder, so it rides the torso turn. The punch is then a short arm raise to horizontal plus the torso turning through. An arm swung down and behind the body reads as a wide haymaker, so keep that for heavy or wind-up attacks only. A floating stand holds the pulled-back arm horizontal instead (see [the approved recipe](#floating-stand-attacks-the-approved-recipe)).
 - **Two stages for heavy punches.** First the torso turns away. Then the deepest load turns the torso 45–50°, with the back almost toward the target. Route the arm low and out to the side. A pull-back that passes over the shoulder flips the arm's twist and pops on release.
 - **Hit.** Ease out over 2–3 frames into the contact pose. Turn the torso 30–38° through neutral, pitch it 24–27° in and tilt it 12–15° toward the punching side. Drop it 0.12–0.14 studs. The arm is horizontal along the target line, with a corkscrew of about 90°. The lead leg pushes 4–6° further forward, and both legs turn with the hips.
 - **Bounce and recoil.** Two frames after contact the arm bounces back about 8–15° low and the torso un-turns about 4°. Two frames later it re-extends almost to the line. Put an `ease_out` on the hit key so the bounce leaves fast.
@@ -189,7 +189,7 @@ A first pass at a chain usually has the right timing but poses that are too safe
 | The off arm flips going to or from the counterweight | An arm swung straight from in front of the shoulder to behind it passes through vertical, where its twist flips. Route it both ways through a low breakdown with the hand down past the hip. |
 | The rear foot slides | If a foot travels more than about half a stud while the body rises or settles, step it. Key it lifted about 0.4–0.5 studs at the middle of the move. Do not drag it along the floor. |
 | A planted foot lifts off the floor | Rolling or pitching the torso raises a hip: 10° of roll lifts one hip about 0.17 studs, and an arch of 22° at full height leaves both feet in the air. Lower the torso on that key. `bake()` reports each leg's largest contact error. |
-| A floating stand looks as if it stands on air, or its legs thrash | Legs hanging straight down read as standing; legs that swing with every punch look busy. Trail them 28° and 16° back with `stance(-28, side, yaw / 3)`. See [Floating stand attacks](#floating-stand-attacks). |
+| A floating stand looks as if it stands on air, or its legs thrash | Legs hanging straight down read as standing; legs that swing with every punch look busy. Trail them 28° and 16° back with `stance(-28, side, yaw / 5)` and move them with `hip_offset`. See [the approved recipe](#floating-stand-attacks-the-approved-recipe). |
 | A punch looks like a wide swing | The arm swings down and behind the body on the pull-back. Pull the shoulder back with the torso turn and keep the arm pointing forward. See [Attacks aimed at someone](#attacks-aimed-at-someone). |
 | The big release pops | A swing of over 90° in two 30 fps frames gives steps above 60° per 60 fps frame. Three frames for the uppercut release brought its largest step down from 63° to 44°. |
 
@@ -228,19 +228,42 @@ Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are
 - A barrage alternates straight punches with the arm fully horizontal at contact and the torso twisting 30–45° each way. Keep a steady cadence, then roughly double it mid-barrage.
 - Animate the stand as a second rig, and the victim as a third, in one scene so the contacts line up (`copy_rig()`; see Animating the target).
 
-#### Floating stand attacks
+#### Floating stand attacks: the approved recipe
 
-Use this when the user asks for a floating stand; otherwise a stand's attacks are grounded (see [Attacks aimed at someone](#attacks-aimed-at-someone)). The arm rules there still apply. A floating stand has no floor, so the planted-leg rules do not apply. Its legs trail back, away from the target, so the stand reads as flying toward it.
+The user approved this stand double punch on 2026-12-03 after eleven review rounds. Start every floating stand attack from it: copy [`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) and change the moves, not the body mechanics. The approved key poses are in [images/stand-double-punch-keys.jpg](images/stand-double-punch-keys.jpg): over the shoulder on top, profile below; columns are guard, right load, right hit, bounce, left load and left hit (baked frames 0, 14, 20, 24, 38 and 44). It is a render of the plugin's own example, not a frame from someone else's video. A stand floats only when the user asks; otherwise its attacks are grounded (see [Attacks aimed at someone](#attacks-aimed-at-someone)).
 
-- **Keep the legs still and trailing.** The legs hold one pose while the arms and torso do the work: about 28° and 16° behind vertical, away from the target, splayed 5–7° out. Legs angled forward, toward the target, were rejected for attacks on 2026-12-03.
-- **Move the whole legs forward and up.** Set `"hip_offset": (0, -0.5, 0.4)` in the spec. It moves both hip joints 0.5 studs forward and 0.4 up in torso space, so the legs tuck under the front of the torso at the same angle. This is the one case where limbs leave their sockets: a floating stand has no floor, and Motor6D offsets play back in Studio. Never offset the hips of a character that stands. Give them as `stance(forward, side, yaw / 3, twist)`, a world direction that follows only a third of the torso's turn. Moving the legs on every punch looks busy. `hang` legs ride the torso's full twist and swing 60° between two punches, so use `hang` only for big body pitches such as a lunge or dive, and then on every key of that leg.
-- **Mind the lean (hang legs).** In profile, a leg's angle ahead of vertical is roughly its `hang` angle minus the torso's forward pitch. A strike pitched 30° in with legs at 35° leaves the legs vertical. Keep each foot at least about 15° ahead of the hips on every frame.
-- **Ready:** legs trailing 28° and 16°, the torso leaning 4° toward the target.
-- **Load:** the body draws back and up a little; the legs stay put.
-- **Contact:** the torso pitches about 12° in and lunges about 0.25 studs. The legs stay where they are. A lunge pitched 28–33° needs `hang` legs at 55–75° from the torso axis, as in the [punch tutorial](r6-reference-library.md#punch-animation-tutorial--moon-animator-_unfold).
-- **Recover:** return to the ready pose; the legs never pass through vertical.
+**Legs: one held pose, positioned by the hips.**
 
-[`stand_double_punch.py`](../../scripts/examples/stand_double_punch.py) is a tested floating cross and lead punch built this way, with the shoulder pull-back and the bounce. Its punches load with a 44–54° torso turn and the arm held horizontal, then twist about 50° through and lunge about 0.85 studs. At each hit the arm slides 0.6 studs out of its shoulder along the punch with a per-key `"extend": {"Right Arm": 0.6}`, eases to 0.35 on the bounce and returns to 0 by the next load, so the fist lands about 4.3 studs ahead. The user asked three times for more pull-back and reach, so stand punches should exaggerate both. Like `hip_offset`, `extend` leaves the socket, so keep it to stands. Its legs follow a fifth of the torso turn so the bigger turns do not swing them, trail behind vertical on every frame and use the hip offset above. Earlier versions were rejected: `hang` legs swinging 55–75° at every hit looked busy, and still legs held forward, toward the target, looked wrong.
+| Setting | Value | Why |
+| --- | --- | --- |
+| Leg angle | Right 28° and left 16° behind vertical, away from the target; splayed 5° and 7° out | Trailing legs read as flying at the target. Legs angled forward toward the target were rejected. |
+| Leg form | `stance(-28, -5, yaw / 5, 8)` and `stance(-16, 7, yaw / 5, -6)` on every key | A world direction that follows a fifth of the torso turn, so 50° turns barely move the legs. `hang` legs ride the full turn and swing about 60° between punches; the user rejected that as busy. |
+| Leg position | `"hip_offset": (0, -0.5, 0.4)` in the spec | Moves both hip joints 0.5 studs forward and 0.4 up, so the whole legs sit in front and higher. "Further forward" meant this position, not a bigger angle: a 48° forward angle was rejected. |
+| Body | Torso centre 3.45 studs up; leaning 4° toward the target at rest | |
+
+**Arms: pull back the shoulder, punch past the socket.**
+
+| Phase | Frames (30 fps) | Torso | Punching arm |
+| --- | --- | --- | --- |
+| Guard | 0 | Turned 10°, leaning 4° in | Both fists at the face, crossed slightly |
+| Load | 5–7 | Turns 44–52° away, draws back 0.2–0.3 studs, `ease_out` on the last load key | **Horizontal**, pointing forward and a little out in torso space (`local` target about (∓1.5, −1.3, 0.5)), so the turn carries it back and the fist still faces the target. Raise the target to compensate if the torso pitches on that load. Never swing it down or behind the body. |
+| Hit | 10 (3 frames after the load) | Turns about 50° through, pitches 24° in, tilts 12°, lunges about 0.85 studs; `ease_out` | `reach` along the target line, corkscrewed 90°, with `"extend": {"Right Arm": 0.6}`: the arm slides 0.6 studs out of its shoulder along the punch |
+| Bounce | 12 | Un-turns 6°, settles 0.13 back | Drops about 8° and eases to `extend` 0.35 |
+| Re-extend | 14 | Turns back 4° | Back on the line, `extend` 0.55 |
+| Next load | 17–19 | Stays turned from the hit, which loads the other side | `extend` returns to 0; the other arm takes the horizontal load pose |
+| Recover | 32–40 | Dips, then back to the guard | Both arms back to the guard |
+
+The fist lands about 4.3 studs ahead of the stand's start, so place the target with its front there (origin at y = −4.8 for a stand at the origin). The off arm holds a tight guard at the face during each hit.
+
+**Workflow.**
+
+1. Copy the example and change only the moves. Keep the leg, hip offset, pull-back and extend rules.
+2. Bake with `bake(SPEC)`. Check `pops`: the releases reach about 34° per 60 fps frame on the torso and 31° on the arms; everything else stays under about 15°.
+3. Run `pose_report(armature, frames)` on the load, hit and recover frames. On loads, the punching arm's `elevation` is within 5° of 0 and its `off_line` stays under about 80°. On hits, `off_line` is under 10°. The legs' `forward` stays within 2° of −28 and −16 on every frame.
+4. Measure the fist (the arm bone's tail) at each hit and place the target's front there.
+5. Render the over-the-shoulder, profile and three-quarter views with the target visible, real time and quarter speed, and send both videos. Compare the frames with the key-pose sheet.
+6. Change one thing per review round and record it. In the approved run, users asked three times for more pull-back and reach, so start exaggerated.
+7. `hip_offset` and `extend` move limbs out of their sockets. Use them only on stands, and check playback of the Motor6D offsets in Studio before shipping.
 
 ### Readability and cinematics
 

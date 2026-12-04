@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, retime, stance  # noqa: E402
+from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, limb_angles, retime, stance  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -141,6 +141,16 @@ class HipOffsetDocTest(unittest.TestCase):
         import r6_bake
         self.assertIn('"hip_offset"', r6_bake.SPEC_HELP)
         self.assertIn('"extend"', r6_bake.SPEC_HELP)
+
+class LimbAnglesTest(unittest.TestCase):
+    def test_horizontal_arm_on_the_target_line(self):
+        a = limb_angles((0, 0, 4), (0, -2, 4))
+        self.assertEqual((a["off_line"], a["elevation"], a["forward"]), (0.0, 0.0, 90.0))
+
+    def test_leg_trailing_back(self):
+        t = math.radians(28)
+        a = limb_angles((0, 0, 2), (0, 2 * math.sin(t), 2 - 2 * math.cos(t)))
+        self.assertAlmostEqual(a["forward"], -28.0)
 
 if __name__ == "__main__":
     unittest.main()
