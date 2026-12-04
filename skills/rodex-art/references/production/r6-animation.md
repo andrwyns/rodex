@@ -263,7 +263,7 @@ The fist lands about 4.3 studs ahead of the stand's start, so place the target w
 4. Measure the fist (the arm bone's tail) at each hit and place the target's front there.
 5. Render the over-the-shoulder, profile and three-quarter views with the target visible, real time and quarter speed, and send both videos. Compare the frames with the key-pose sheet.
 6. Change one thing per review round and record it. In the approved run, users asked three times for more pull-back and reach, so start exaggerated.
-7. `hip_offset` and `extend` move limbs out of their sockets. Use them only on stands, and check playback of the Motor6D offsets in Studio before shipping.
+7. `hip_offset` and `extend` move limbs out of their sockets. Use them only on stands. Mark the clip's KeyframeSequence with `IntendedOffsets = true` so the [socket audit](#fixing-existing-animations-in-studio) keeps the offsets, and check playback of the Motor6D offsets in Studio before shipping.
 
 ### Readability and cinematics
 
@@ -307,18 +307,19 @@ This follows from the Motor6D relation `Part1 = Part0 * C0 * Transform * C1:Inve
 
 ### Fixing existing animations in Studio
 
-Clips made by moving limbs out of their sockets show the shoulder and hip gaps. This Luau lists every limb or head Pose with a translation in a KeyframeSequence and can strip it:
+Clips made by moving limbs out of their sockets show the shoulder and hip gaps. This Luau lists every limb or head Pose with a translation in a KeyframeSequence and can strip it. A stand clip that uses `hip_offset` or `extend` moves its limbs on purpose: mark its KeyframeSequence with the attribute `IntendedOffsets = true`, and the audit still lists those offsets but never strips them:
 
 ```luau
 local MOVABLE = { HumanoidRootPart = true, Torso = true }
 
 local function auditSockets(sequence: KeyframeSequence, fix: boolean): number
+	local intended = sequence:GetAttribute("IntendedOffsets") == true
 	local found = 0
 	for _, pose in sequence:GetDescendants() do
 		if pose:IsA("Pose") and not MOVABLE[pose.Name] and pose.CFrame.Position.Magnitude > 0.01 then
 			found += 1
 			warn(pose:GetFullName(), "moves its part out of the socket by", pose.CFrame.Position.Magnitude)
-			if fix then
+			if fix and not intended then
 				pose.CFrame = pose.CFrame.Rotation
 			end
 		end
@@ -327,7 +328,7 @@ local function auditSockets(sequence: KeyframeSequence, fix: boolean): number
 end
 ```
 
-Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID.
+Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID. In a marked stand clip, compare the listed offsets with the spec instead: hips at `(0, -0.5, 0.4)` in torso space, arms out of the shoulder by no more than the largest `extend` (0.6 studs in the approved punch). Any other offset is a gap to fix by hand.
 
 ## Workflow in Blender
 
@@ -343,7 +344,7 @@ Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run t
    - **Pace big swings.** A limb turning through more than 100° needs about four frames at 30 fps; fewer gives steps above 40° per 30 fps frame.
    - **Older specs still run.** A bend hint and a reach length from a 3.7 spec are ignored. Raise the torso heights by about 0.4 studs, since the old specs assumed bent knees.
 7. **Keep feet on the floor.** Re-solve the legs on every frame from the interpolated torso. A tilted foot's back edge dips into the floor by half its depth times the tilt, as it does in game.
-8. **Export and check on the destination rig.** Limb keys carry rotation only, so the pose survives any importer. Play the result in Studio and run the socket audit above.
+8. **Export and check on the destination rig.** Limb keys carry rotation only, so the pose survives any importer. The exception is a stand clip that uses `hip_offset` or `extend`: its hip and arm keys also carry a translation, so check that the importer keeps it. Set `IntendedOffsets = true` on that clip's KeyframeSequence. Play the result in Studio and run the socket audit above.
 
 ## Review checklist
 

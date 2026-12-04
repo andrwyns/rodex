@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.9.1 — 2026-12-04
+
+- **The socket audit keeps intended stand offsets.** The Luau socket audit in [R6 animation](skills/rodex-art/references/production/r6-animation.md#fixing-existing-animations-in-studio) stripped every limb translation, which would remove a stand's `hip_offset` and `extend`. A KeyframeSequence with the attribute `IntendedOffsets = true` is still listed but never stripped. Export step 8 and the stand recipe tell you to set it on stand clips and to compare the listed offsets with the spec.
+
 ## 3.9.0 — 2026-12-04
 
 - **Floating stands keep their legs forward.** [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py) adds a `hang` leg form and a `hang(forward, side, twist)` helper. A `hang` leg is a torso-space direction, so it rides the body's lean and twist. Before, a floating leg could only follow a world direction, so a stand pitched into a punch kept its legs vertical and looked as if it stood on air. A leg that mixes `hang` with other forms in one clip raises an error.
