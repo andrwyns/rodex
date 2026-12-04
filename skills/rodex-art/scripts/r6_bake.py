@@ -37,10 +37,14 @@ SPEC = {
 limb = ("local", (x, y, z), twist)            # arm points at a torso-space target (rides the body)
      | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), lowest corner at z
      | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs)
+     | ("hang", direction, twist)             # leg points along a torso-space direction and rides the body's lean
+                                              # and twist (floating stands: legs forward of the hips read as bent knees);
+                                              # hang(forward_deg, side_deg, twist) builds one
 twist = degrees about the limb's long axis. Older specs with a bend hint (and a reach length)
 still run; the extra values are ignored, because an R6 limb has no elbow or knee to bend.
-Arms interpolate in torso space and legs in world space, whatever form a key uses. A leg
-keyed at z=0 keeps its foot on the floor at any hip height: lower the torso and the legs splay.
+Arms interpolate in torso space and legs in world space, whatever form a key uses, except a leg
+given as "hang", which interpolates in torso space; such a leg uses "hang" on every key of the clip.
+A leg keyed at z=0 keeps its foot on the floor at any hip height: lower the torso and the legs splay.
 """
 
 # Standard R6 joints in studs, torso-local (right is -X, up is +Z), from the default Motor6D C0 values:
@@ -228,6 +232,23 @@ def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, o
     return {"armature": armature, "action": action, "keys": keys}
 
 
+def hang(forward, side=0.0, twist=0.0):
+    """A "hang" leg key: the leg turned `forward` degrees ahead of the torso's long axis (the character
+    faces -Y) and `side` degrees toward +X (the character's left). Straight R6 legs held forward of the
+    hips read as bent knees on a floating body."""
+    f, s = math.radians(forward), math.radians(side)
+    return ("hang", (math.sin(s), -math.sin(f) * math.cos(s), -math.cos(f) * math.cos(s)), twist)
+
+
+def check_leg_forms(keys):
+    """A "hang" leg is interpolated in torso space and the other forms in world space, so one leg
+    cannot mix them within a clip. Raises ValueError naming the leg."""
+    for n in LIMBS[2:]:
+        forms = {k[n][0] == "hang" for k in keys.values()}
+        if len(forms) > 1:
+            raise ValueError(n + " mixes 'hang' with other forms; use 'hang' on every key of the clip")
+
+
 def monotone_slopes(xs, ys, through=()):
     """Fritsch-Carlson style slopes: zero at turning points, harmonic mean elsewhere, zero at the ends.
 
@@ -359,6 +380,7 @@ def bake(spec, rig=RIG):
     # the shoulder along the arm (so a swing interpolates on a sphere around the joint); legs as world
     # targets plus an aim weight (0 for a foot placed at a height, 1 for a leg given as a reach).
     frames = sorted(spec["keys"])
+    check_leg_forms(spec["keys"])
     def controls(k):
         c, yaw, pitch, roll = k["t"]
         T = torso_matrix(c, yaw, pitch, roll)
@@ -367,7 +389,9 @@ def bake(spec, rig=RIG):
             form, *a = k[n]
             pw = T @ pivot[n]
             # a[0] is the target or direction and a[-1] the twist; a bend hint from older specs is ignored
-            if form == "reach":
+            if form == "hang":   # torso-space direction, stored as a torso-local point like an arm
+                p, w = pivot[n] + Vector(a[0]).normalized() * 2.0, 2.0
+            elif form == "reach":
                 p, w = pw + Vector(a[0]).normalized() * 2.0, 1.0
             else:
                 p, w = (T @ Vector(a[0]) if form == "local" else Vector(a[0])), 0.0
@@ -400,7 +424,7 @@ def bake(spec, rig=RIG):
             o = 8 + 5 * i
             p, tw, w = Vector(v[o:o + 3]), R(v[o + 3]), v[o + 4]
             pw = T @ pivot[n]
-            if n in ARMS:
+            if n in ARMS or w > 1.5:
                 q = Tq @ swing((p - pivot[n]).normalized(), tw)
             else:
                 q, low = leg_rotation(n, pw, p, tw, w)

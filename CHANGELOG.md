@@ -2,6 +2,13 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- **Floating stands keep their legs forward.** [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py) adds a `hang` leg form and a `hang(forward, side, twist)` helper. A `hang` leg is a torso-space direction, so it rides the body's lean and twist. Before, a floating leg could only follow a world direction, so a stand pitched into a punch kept its legs vertical and looked as if it stood on air. A leg that mixes `hang` with other forms in one clip raises an error.
+- [R6 animation](skills/rodex-art/references/production/r6-animation.md) adds Floating stand attacks. Hold straight legs forward of the hips, 20–35° at rest, which reads as bent knees. Swing them 55–75° from the torso at contact, and keep both feet about 15° ahead of the hips on every frame in profile. The Floating stand preset, the weak-points table and the review checklist are updated to match.
+- Added a tested [stand double punch](skills/rodex-art/scripts/examples/stand_double_punch.py) (lead jab, rear cross). The floating stand idle in [`idle_poses.py`](skills/rodex-art/scripts/examples/idle_poses.py) now holds its legs 20–32° forward. Before, one leg swung back.
+- The [reference library](skills/rodex-art/references/production/r6-reference-library.md) entry for the Moon Animator punch tutorial was re-read from frames. The legs there are whole straight legs swung forward from the hip, not shins with knee offsets.
+
 ## 3.8.0 — 2026-12-03
 
 - **R6 limbs are rigid again.** [`r6_bake.py`](skills/rodex-art/scripts/r6_bake.py) no longer moves arm and leg blocks out of their sockets to suggest elbows and knees. Every limb now only rotates about its real Motor6D pivot (shoulder: the arm's inner face, 0.5 studs below its top; hip: the leg's outer top edge), as in game, so no frame shows a gap at the shoulder or hip and the pose no longer changes shape between keys. Planted legs are solved every frame so the sole stays on the floor at any hip height, and `bake()` reports each leg's largest contact error. `rig_from_mesh()` puts the bone heads on the pivots and locks limb and head location. Specs from 3.7 still run (bend hints and reach lengths are ignored) but need their torso heights raised by about 0.4 studs.

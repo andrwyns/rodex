@@ -1,11 +1,12 @@
 """Tests for the pure interpolation in skills/rodex-art/scripts/r6_bake.py (no Blender needed)."""
 
+import math
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "rodex-art" / "scripts"))
-from r6_bake import breathe, classify_island, interpolate, retime  # noqa: E402
+from r6_bake import breathe, check_leg_forms, classify_island, hang, interpolate, retime  # noqa: E402
 
 XS = [0, 6, 13, 19, 23, 26]
 YS = [0.0, -20.0, -45.0, -52.0, 28.0, 22.0]
@@ -104,6 +105,23 @@ class BreatheTest(unittest.TestCase):
     def test_rise_bobs_a_floating_stand(self):
         k = breathe(self.POSE, "R6_Armature", "Stand", rise=0.08)["keys"][45]
         self.assertAlmostEqual(k["t"][0][2], 2.97 + 0.08)
+
+
+class HangLegTest(unittest.TestCase):
+    def test_hang_points_forward_of_the_torso_axis(self):
+        form, (x, y, z), twist = hang(30, 0, 5)
+        self.assertEqual((form, twist), ("hang", 5))
+        self.assertAlmostEqual(x, 0)
+        self.assertAlmostEqual(y, -0.5)                                  # the character faces -Y
+        self.assertAlmostEqual(z, -math.cos(math.radians(30)))
+        self.assertGreater(hang(0, 10)[1][0], 0)                         # side is toward +X
+
+    def test_a_leg_cannot_mix_hang_with_world_forms(self):
+        base = {"Right Leg": hang(20), "Left Leg": hang(10)}
+        check_leg_forms({0: base, 4: base})
+        mixed = {0: base, 4: dict(base, **{"Left Leg": ("reach", (0, 0, -1), 0)})}
+        with self.assertRaisesRegex(ValueError, "Left Leg"):
+            check_leg_forms(mixed)
 
 
 if __name__ == "__main__":

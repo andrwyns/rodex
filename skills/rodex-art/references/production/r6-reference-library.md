@@ -57,7 +57,7 @@ These recur across the strike references below. Apply them to every strike befor
 
 The tutorial's on-screen steps, in order:
 
-1. **Ready position** (about 17–23 s). The forearm blocks cross horizontally in front of the torso. Leg blocks are posed as shins with clear knee offsets.
+1. **Ready position** (about 17–23 s). The arm blocks cross horizontally in front of the torso. The legs are straight blocks swung forward from the hip, which reads as bent knees.
 2. **Pull back the punch** (about 24 s).
 3. **Hold torso; pull back the arm according to velocity** (about 26 s). The arm's pull-back distance follows how fast the punch will be.
 4. **Anticipation** (about 28 s).
@@ -65,8 +65,10 @@ The tutorial's on-screen steps, in order:
 6. **Hold torso, release the punch** (about 32 s).
 7. **Bounce and recoil, created from velocity** (about 34 s). The arm bounces back after full extension, then settles.
 
-- 5–8 s: grey rig showing leg blocks as shins. One block is near horizontal under a raised knee, the other planted. The legs leave the hip socket here; that reads as detached in game, so pose this with whole-leg rotation instead (see [Rigid limbs](r6-animation.md#rigid-limbs)).
-- Informs: any punch, anticipation and recoil timing, R6 strike posing.
+- 5–8 s: grey rig at the jab. One whole leg is swung forward from the hip close to horizontal, the other angled down and forward, under a torso pitched in. The straight legs held forward read as bent knees.
+- 32–36 s (release, bounce and recoil): the torso is pitched far into the punch and the lead leg is swung out close to horizontal. No leg hangs vertical. This is the leg read for [Floating stand attacks](r6-animation.md#floating-stand-attacks).
+- Re-read 2026-12-03 from frames sampled at 1 fps: an earlier note described the legs as shins with knee offsets that left the hip socket. The frames show whole straight legs rotated about the hip.
+- Informs: any punch, anticipation and recoil timing, R6 strike posing, floating stand leg angles.
 
 ### How to make punch animations — Moon Animator 2 tutorial (MonkeyDev)
 
