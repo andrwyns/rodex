@@ -33,7 +33,8 @@ SPEC = {
   "ease_in": [frame, ...],                      # segments starting here accelerate into the next key (falls, landings)
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
   "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
-}
+  "hip_offset": (x, y, z),                      # optional, floating stands only: moves both hip joints in torso
+}                                               # space (studs; -y is forward), so whole legs sit forward or up
 limb = ("local", (x, y, z), twist)            # arm points at a torso-space target (rides the body)
      | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), sole centre at z
      | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs;
@@ -393,16 +394,19 @@ def bake(spec, rig=RIG):
     # targets plus an aim weight (0 for a foot placed at a height, 1 for a leg given as a reach).
     frames = sorted(spec["keys"])
     check_leg_forms(spec["keys"])
+    # Optional torso-space offset of both hip joints (floating stands only: the legs leave their sockets).
+    hip = Vector(spec.get("hip_offset", (0, 0, 0)))
+    offset = {n: (Vector() if n in ARMS else hip) for n in LIMBS}
     def controls(k):
         c, yaw, pitch, roll = k["t"]
         T = torso_matrix(c, yaw, pitch, roll)
         v = [*c, yaw, pitch, roll, *k["h"]]
         for n in LIMBS:
             form, *a = k[n]
-            pw = T @ pivot[n]
+            pw = T @ (pivot[n] + offset[n])
             # a[0] is the target or direction and a[-1] the twist; a bend hint from older specs is ignored
             if form == "hang":   # torso-space direction, stored as a torso-local point like an arm
-                p, w = pivot[n] + Vector(a[0]).normalized() * 2.0, 2.0
+                p, w = pivot[n] + offset[n] + Vector(a[0]).normalized() * 2.0, 2.0
             elif form == "reach":
                 p, w = pw + Vector(a[0]).normalized() * 2.0, 1.0
             else:
@@ -435,9 +439,9 @@ def bake(spec, rig=RIG):
         for i, n in enumerate(LIMBS):
             o = 8 + 5 * i
             p, tw, w = Vector(v[o:o + 3]), R(v[o + 3]), v[o + 4]
-            pw = T @ pivot[n]
+            pw = T @ (pivot[n] + offset[n])
             if n in ARMS or w > 1.5:
-                q = Tq @ swing((p - pivot[n]).normalized(), tw)
+                q = Tq @ swing((p - pivot[n] - offset[n]).normalized(), tw)
             else:
                 q, low = leg_rotation(n, pw, p, tw, w)
                 if p.z <= 0.01 and w < 0.5:

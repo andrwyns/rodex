@@ -136,5 +136,10 @@ class StanceLegTest(unittest.TestCase):
         self.assertAlmostEqual(x, math.tan(math.radians(30)))            # -Y turned 90 degrees is +X
         self.assertAlmostEqual(y, 0)
 
+class HipOffsetDocTest(unittest.TestCase):
+    def test_spec_help_documents_hip_offset(self):
+        import r6_bake
+        self.assertIn('"hip_offset"', r6_bake.SPEC_HELP)
+
 if __name__ == "__main__":
     unittest.main()

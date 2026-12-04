@@ -1,7 +1,8 @@
 """Floating stand double punch for r6_bake.py: rear cross, then lead punch (40 frames at 30 fps, baked at 60).
 
-The legs are held forward and up, straight R6 legs 48 and 34 degrees ahead of vertical (a knees-up
-read) with the body leaning slightly toward the target, given as world directions that follow a third of the torso's turn, so they barely move while
+Both hip joints are moved 0.5 studs forward and 0.4 up (hip_offset), so the whole legs sit further
+in front and higher. The legs trail back, away from the target, straight R6 legs 28 and 16 degrees
+behind vertical with the body leaning slightly toward the target, given as world directions that follow a third of the torso's turn, so they barely move while
 the arms and torso work. Each punch pulls the shoulder back with a 32-36 degree torso turn while the
 arm keeps pointing forward, the fist beside the ribs facing the target. The punch is a short raise to
 horizontal plus the torso turning through. Two frames after contact the arm bounces back and the torso
@@ -13,7 +14,7 @@ Z = 3.45
 
 def legs(yaw=0.0):
     """Knees-up floating legs fixed in world space; they follow a third of the torso's turn so they barely move."""
-    return stance(48, -5, yaw / 3, 8), stance(34, 7, yaw / 3, -6)
+    return stance(-28, -5, yaw / 3, 8), stance(-16, 7, yaw / 3, -6)
 
 
 GUARD_R = ("local", (-0.3, -1.25, 1.75), 15)
@@ -45,4 +46,4 @@ KEYS = {
     32: pose(((0, -0.08, Z - 0.08), -12, 10, -2), (10, 0), GUARD_R, ("local", (0.35, -1.4, 1.5), -15)),
     40: IDLE,
 }
-SPEC = {"armature": "R6_Armature", "action": "DoublePunch", "keys": KEYS, "ease_out": [7, 10, 19, 22]}
+SPEC = {"armature": "R6_Armature", "action": "DoublePunch", "keys": KEYS, "hip_offset": (0, -0.5, 0.4), "ease_out": [7, 10, 19, 22]}
