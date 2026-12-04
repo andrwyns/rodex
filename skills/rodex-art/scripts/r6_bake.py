@@ -1,13 +1,15 @@
 """Bake a smooth R6 animation in Blender from a few key poses.
 
-Each limb block is the forearm or shin. An invisible upper arm or thigh runs
-from the shoulder or hip to the block top, so the block top reads as the elbow
-or knee (see references/production/r6-animation.md, "The two-segment model").
+Each limb is one rigid block that only rotates about its Roblox Motor6D pivot
+(shoulder: the arm's inner face, 0.5 studs below its top; hip: the leg's outer
+top edge), exactly as the Motor6D does in game. No limb is ever moved out of its
+socket, so there is no gap at the shoulder or hip in any frame (see
+references/production/r6-animation.md, "Rigid limbs").
 
 Key poses are small sets of controls: torso centre, yaw, pitch and roll, head
-yaw and pitch, and per limb a target, an elbow or knee hint and a twist. The
-controls are interpolated with a monotone cubic (no overshoot, zero speed at
-turning points), every frame is solved and keyed, and planted feet stay fixed.
+yaw and pitch, and per limb a target or direction and a twist. The controls are
+interpolated with a monotone cubic (no overshoot, zero speed at turning points),
+every frame is solved and keyed, and planted feet stay on the floor.
 
 Run inside Blender (bpy and mathutils available):
 
@@ -32,21 +34,25 @@ SPEC = {
   "through": [frame, ...],                      # breakdown keys passed at speed (arcs), not stopped at
   "key_fps": 30, "bake_fps": 60,                # key frames are authored at key_fps; one key is baked per bake_fps frame
 }
-limb = ("local", (x, y, z), hint, twist)       # target in torso space (arms: rides the body)
-     | ("world", (x, y, z), hint, twist)       # target in world space (legs: z=0 keeps the foot planted)
-     | ("reach", direction, length, hint, twist)  # straight from the shoulder or hip along a world direction
-hint = world vector toward which the elbow or knee bends; twist = degrees about the block axis.
-Arms interpolate in torso space and legs in world space, whatever form a key uses.
+limb = ("local", (x, y, z), twist)            # arm points at a torso-space target (rides the body)
+     | ("world", (x, y, z), twist)            # arm points at a world target; leg: foot toward (x, y), lowest corner at z
+     | ("reach", direction, twist)            # limb points along a world direction (kicks, flung or dangling limbs)
+twist = degrees about the limb's long axis. Older specs with a bend hint (and a reach length)
+still run; the extra values are ignored, because an R6 limb has no elbow or knee to bend.
+Arms interpolate in torso space and legs in world space, whatever form a key uses. A leg
+keyed at z=0 keeps its foot on the floor at any hip height: lower the torso and the legs splay.
 """
 
-# Standard R6 proportions in studs (torso-local pivots, block length, implied upper segments).
+# Standard R6 joints in studs, torso-local (right is -X, up is +Z), from the default Motor6D C0 values:
+# Right Shoulder C0 (1, 0.5, 0), Right Hip C0 (1, -1, 0), Neck C0 (0, 1, 0) in Roblox axes.
 RIG = {
     "root": "HumanoidRootPart", "torso": "Torso", "head": "Head",
-    "pivot": {"Right Arm": (-1.0, 0, 0.75), "Left Arm": (1.0, 0, 0.75),
-              "Right Leg": (-0.5, 0, -1.0), "Left Leg": (0.5, 0, -1.0)},
-    "upper": {"Right Arm": 0.9, "Left Arm": 0.9, "Right Leg": 0.7, "Left Leg": 0.7},
-    "block": 2.0,
-    "pelvis_lift": 0.25,   # raises the torso so a rear leg can extend diagonally instead of folding flat
+    "pivot": {"Right Arm": (-1.0, 0, 0.5), "Left Arm": (1.0, 0, 0.5),
+              "Right Leg": (-1.0, 0, -1.0), "Left Leg": (1.0, 0, -1.0)},
+    "centre": {"Right Arm": (-1.5, 0, 0), "Left Arm": (1.5, 0, 0),
+               "Right Leg": (-0.5, 0, -2.0), "Left Leg": (0.5, 0, -2.0)},
+    "neck": (0, 0, 1.0),
+    "torso_rest": (0, 0, 3.0),   # torso centre when standing: the legs reach the floor straight down
 }
 LIMBS = ("Right Arm", "Left Arm", "Right Leg", "Left Leg")
 ARMS = ("Right Arm", "Left Arm")
@@ -101,11 +107,11 @@ def rig_from_mesh(mesh_name, face="+Y", armature="R6_Armature"):
     bpy.context.view_layer.objects.active = ao
     ao.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
-    # limb bone heads sit at the block tops: in the two-segment model they are the elbows and knees
+    # bone heads sit on the Motor6D pivots, so rotating a bone by hand turns the part about its real joint
     bones = (("HumanoidRootPart", (0, 0, 3), (0, 0, 3.6), None), ("Torso", (0, 0, 3), (0, 0, 4), "HumanoidRootPart"),
              ("Head", (0, 0, 4), (0, 0, 5), "Torso"),
-             ("Right Arm", (-1.5, 0, 4), (-1.5, 0, 2), "Torso"), ("Left Arm", (1.5, 0, 4), (1.5, 0, 2), "Torso"),
-             ("Right Leg", (-0.5, 0, 2), (-0.5, 0, 0), "Torso"), ("Left Leg", (0.5, 0, 2), (0.5, 0, 0), "Torso"))
+             ("Right Arm", (-1, 0, 3.5), (-1, 0, 1.5), "Torso"), ("Left Arm", (1, 0, 3.5), (1, 0, 1.5), "Torso"),
+             ("Right Leg", (-1, 0, 2), (-1, 0, 0), "Torso"), ("Left Leg", (1, 0, 2), (1, 0, 0), "Torso"))
     for n, h, t, p in bones:
         b = arm.edit_bones.new(n)
         b.head, b.tail, b.roll = h, t, 0
@@ -142,6 +148,8 @@ def rig_from_mesh(mesh_name, face="+Y", armature="R6_Armature"):
     o.modifiers.new("Armature", "ARMATURE").object = ao
     for pb in ao.pose.bones:
         pb.rotation_mode = "QUATERNION"
+        # R6 limbs and the head only rotate; locking G keeps hand posing from pulling them out of the socket
+        pb.lock_location = (pb.name not in ("HumanoidRootPart", "Torso"),) * 3
     return {n: len(ids) for n, ids in groups.items()}
 
 
@@ -194,6 +202,32 @@ def retime(spec, pairs):
     return out
 
 
+def breathe(pose, armature, action, frames=90, chest=1.5, arms=0.06, head=1.0, overlap=6, rise=0.0):
+    """Idle loop that holds one pose and only breathes: the chest lifts and tilts back slightly, the
+    arms float out a little and the head settles a few frames later. Nothing drifts from the pose, so
+    the stance reads the same on every frame. Feet keyed at z=0 stay planted. `frames` is at 30 fps.
+    The closing key equals the opening key, so the clip loops without a seam. `rise` (studs) bobs the
+    torso: use it for floating stands only, since a rigid leg cannot keep a planted foot still while
+    the hip moves up and down."""
+    def lift(limb, s):
+        form, *a = limb
+        if form != "local":
+            return limb
+        x, y, z = a[0]
+        return (form, (x + math.copysign(arms * s, x), y, z + arms * s * 0.5), *a[1:])
+
+    def inhale(s, h):
+        (c, yaw, pitch, roll) = pose["t"]
+        k = dict(pose, t=((c[0], c[1], c[2] + rise * s), yaw, pitch - chest * s, roll), h=(pose["h"][0], pose["h"][1] + head * h))
+        for n in ARMS:
+            k[n] = lift(pose[n], s)
+        return k
+
+    half = frames / 2
+    keys = {0: pose, half: inhale(1, 0.4), half + overlap: inhale(0.85, 1), frames: pose}
+    return {"armature": armature, "action": action, "keys": keys}
+
+
 def monotone_slopes(xs, ys, through=()):
     """Fritsch-Carlson style slopes: zero at turning points, harmonic mean elsewhere, zero at the ends.
 
@@ -235,7 +269,11 @@ def interpolate(xs, ys, x, ease_out=(), through=(), ease_in=()):
 
 
 def bake(spec, rig=RIG):
-    """Build spec["action"] on spec["armature"], one key per frame. Returns frame range and pop report."""
+    """Build spec["action"] on spec["armature"], one key per frame.
+
+    Returns the frame range, each bone's largest per-frame rotation ("pops") and, per leg, the largest
+    distance between the sole centre and a planted target's height ("contact", studs).
+    """
     import bpy
     from mathutils import Matrix, Quaternion, Vector
 
@@ -252,8 +290,10 @@ def bake(spec, rig=RIG):
     for pb in ao.pose.bones:
         pb.matrix_basis = Matrix.Identity(4)
 
-    upper, block = rig["upper"], rig["block"]
     pivot = {n: Vector(v) for n, v in rig["pivot"].items()}
+    centre = {n: Vector(v) for n, v in rig["centre"].items()}
+    torso_rest = Vector(rig["torso_rest"])
+    down = Vector((0, 0, -1))
 
     def rest(n):
         return ao.data.bones[n].matrix_local
@@ -263,26 +303,61 @@ def bake(spec, rig=RIG):
         bpy.context.view_layer.update()
 
     def torso_matrix(c, yaw, pitch, roll):
-        return (Matrix.Translation(Vector(c) + Vector((0, 0, rig["pelvis_lift"])))
-                @ Matrix.Rotation(R(yaw), 4, "Z") @ Matrix.Rotation(R(pitch), 4, "X")
-                @ Matrix.Rotation(R(roll), 4, "Y"))
+        return (Matrix.Translation(Vector(c)) @ Matrix.Rotation(R(yaw), 4, "Z")
+                @ Matrix.Rotation(R(pitch), 4, "X") @ Matrix.Rotation(R(roll), 4, "Y"))
 
-    def block_matrix(n, top, d, twist):
-        rot = Quaternion(d, twist) @ Vector((0, 0, -1)).rotation_difference(d)
-        return Matrix.Translation(top) @ (rot.to_matrix().to_4x4() @ rest(n).to_3x3().to_4x4())
+    def swing(d, twist):
+        """Rotation taking the rest limb axis (straight down) to d, then twisting about d."""
+        if d.dot(down) < -0.9999:      # straight up: rotation_difference is undefined, go via the front
+            d = (d + Vector((0, -1e-3, 0))).normalized()
+        return Quaternion(d, twist) @ down.rotation_difference(d)
 
-    def two_segment(root, target, up, hint):
-        """Upper segment from root to the joint, then the block to the target. Returns (joint, block dir)."""
-        d = target - root
-        L = max(abs(block - up) + 1e-3, min(d.length, up + block - 1e-3))
-        dn = d.normalized()
-        ca = (up * up + L * L - block * block) / (2 * up * L)
-        sa = math.sqrt(max(0, 1 - ca * ca))
-        h = (hint - hint.project(dn)).normalized()
-        joint = root + dn * up * ca + h * up * sa
-        return joint, (root + dn * L - joint).normalized()
+    def limb_delta(n, pw, q):
+        """World transform that turns limb n rigidly about its pivot (world pw) by rotation q."""
+        return (Matrix.Translation(pw) @ q.to_matrix().to_4x4()
+                @ Matrix.Translation(-(torso_rest + pivot[n])))
 
-    # Flatten every key into one control vector. Arms are stored torso-local, legs world.
+    def sole(n):
+        return centre[n] - pivot[n] + Vector((0, 0, -1.0))   # centre of the foot's underside, pivot-relative
+
+    def leg_rotation(n, pw, target, twist, aim_weight):
+        """Legs: rotate in the vertical plane toward the target so the centre of the sole sits at the
+        target height (planted feet stay on the floor at any hip height; a tilted foot's back edge dips
+        into the floor by half its depth times the tilt, as it does in game). aim_weight 1 points the leg
+        straight at the target instead (kicks, airborne legs given as a reach)."""
+        v = target - pw
+        h = Vector((v.x, v.y, 0))
+        h = h.normalized() if h.length > 1e-4 else Vector((math.copysign(1, pivot[n].x), 0, 0))
+        def d(th):
+            return down * math.cos(th) + h * math.sin(th)
+        def low(th):
+            q = swing(d(th), twist)
+            return pw.z + (q @ sole(n)).z
+        aim = math.atan2(h.dot(v), -v.z)
+        lo, hi = 0.0, math.radians(170)
+        a = min(max(aim, lo), hi)
+        f = lambda th: low(th) - target.z
+        # the solution closest to the aim angle: with the hip pivot on the leg's outer edge, a sideways
+        # splay has two solutions near vertical
+        best, step = None, math.radians(0.5)
+        for k in range(1, 341):
+            for x0, x1 in ((a + (k - 1) * step, a + k * step), (a - (k - 1) * step, a - k * step)):
+                if lo <= min(x0, x1) and max(x0, x1) <= hi and f(x0) * f(x1) <= 0:
+                    for _ in range(30):
+                        m = (x0 + x1) / 2
+                        x0, x1 = (x0, m) if f(x0) * f(m) <= 0 else (m, x1)
+                    best = (x0 + x1) / 2
+                    break
+            if best is not None or (a - k * step < lo and a + k * step > hi):
+                break
+        if best is None:   # out of reach: as close to the target height as the leg gets
+            best = min((lo + i * step for i in range(341)), key=lambda t: abs(f(t)))
+        th = best + (aim - best) * aim_weight
+        return swing(d(th), twist), low(th)
+
+    # Flatten every key into one control vector. Arms are stored as torso-local points two studs from
+    # the shoulder along the arm (so a swing interpolates on a sphere around the joint); legs as world
+    # targets plus an aim weight (0 for a foot placed at a height, 1 for a leg given as a reach).
     frames = sorted(spec["keys"])
     def controls(k):
         c, yaw, pitch, roll = k["t"]
@@ -290,15 +365,16 @@ def bake(spec, rig=RIG):
         v = [*c, yaw, pitch, roll, *k["h"]]
         for n in LIMBS:
             form, *a = k[n]
+            pw = T @ pivot[n]
+            # a[0] is the target or direction and a[-1] the twist; a bend hint from older specs is ignored
             if form == "reach":
-                dr, ln, hint, tw = a
-                p = T @ pivot[n] + Vector(dr).normalized() * ln
+                p, w = pw + Vector(a[0]).normalized() * 2.0, 1.0
             else:
-                pos, hint, tw = a
-                p = T @ Vector(pos) if form == "local" else Vector(pos)
+                p, w = (T @ Vector(a[0]) if form == "local" else Vector(a[0])), 0.0
             if n in ARMS:
                 p = T.inverted() @ p
-            v += [*p, *hint, tw]
+                p = pivot[n] + (p - pivot[n]).normalized() * 2.0
+            v += [*p, a[-1], w]
         return v
     C = [controls(spec["keys"][f]) for f in frames]
     ease = set(spec.get("ease_out", ()))
@@ -309,29 +385,28 @@ def bake(spec, rig=RIG):
     scale = spec.get("bake_fps", 60) / spec.get("key_fps", 30)
     sc.render.fps, sc.render.fps_base = int(spec.get("bake_fps", 60)), 1.0
     first, last = round(frames[0] * scale), round(frames[-1] * scale)
-    lastq = {}
+    lastq, contact = {}, {}
     for f in range(first, last + 1):
         v = [interpolate(frames, [c[ch] for c in C], f / scale, ease, through, ease_in) for ch in range(len(C[0]))]
         sc.frame_set(f)
         T = torso_matrix(v[0:3], *v[3:6])
+        Tq = T.to_quaternion()
         setm(rig["root"], rest(rig["root"]))
-        setm(rig["torso"], T @ rest(rig["torso"]).to_3x3().to_4x4())
-        setm(rig["head"], T @ Matrix.Translation((0, 0, 1)) @ Matrix.Rotation(R(v[6]), 4, "Z")
-             @ Matrix.Rotation(R(v[7]), 4, "X") @ rest(rig["head"]).to_3x3().to_4x4())
+        setm(rig["torso"], T @ Matrix.Translation(-torso_rest) @ rest(rig["torso"]))
+        setm(rig["head"], T @ Matrix.Translation(Vector(rig["neck"])) @ Matrix.Rotation(R(v[6]), 4, "Z")
+             @ Matrix.Rotation(R(v[7]), 4, "X") @ Matrix.Translation(-(torso_rest + Vector(rig["neck"])))
+             @ rest(rig["head"]))
         for i, n in enumerate(LIMBS):
-            o = 8 + 7 * i
-            target, hint, tw = Vector(v[o:o + 3]), Vector(v[o + 3:o + 6]), R(v[o + 6])
-            root = T @ pivot[n]
+            o = 8 + 5 * i
+            p, tw, w = Vector(v[o:o + 3]), R(v[o + 3]), v[o + 4]
+            pw = T @ pivot[n]
             if n in ARMS:
-                joint, d = two_segment(root, T @ target, upper[n], hint)
+                q = Tq @ swing((p - pivot[n]).normalized(), tw)
             else:
-                # lift the foot so the lowest corner of the tilted shin sits on (never below) the floor
-                floor = target.z
-                for _ in range(3):
-                    joint, d = two_segment(root, target, upper[n], hint)
-                    M = block_matrix(n, joint, d, tw).to_3x3()
-                    target.z = max(floor, 0.5 * (abs(M.col[0].z) + abs(M.col[2].z)))
-            setm(n, block_matrix(n, joint, d, tw))
+                q, low = leg_rotation(n, pw, p, tw, w)
+                if p.z <= 0.01 and w < 0.5:
+                    contact[n] = round(max(contact.get(n, 0), abs(low - p.z)), 3)
+            setm(n, limb_delta(n, pw, q) @ rest(n))
         for pb in ao.pose.bones:
             q = pb.rotation_quaternion
             if pb.name in lastq and q.dot(lastq[pb.name]) < 0:
@@ -341,7 +416,7 @@ def bake(spec, rig=RIG):
             pb.keyframe_insert("rotation_quaternion", frame=f)
     sc.frame_start, sc.frame_end = first, last
     sc.frame_set(first)
-    return {"frames": [first, last], "fps": sc.render.fps, "pops": pop_report(ao, first, last)}
+    return {"frames": [first, last], "fps": sc.render.fps, "pops": pop_report(ao, first, last), "contact": contact}
 
 
 def pop_report(ao, start, end):

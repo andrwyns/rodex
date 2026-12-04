@@ -7,7 +7,7 @@ Timestamps come from sampled frames and are accurate to about 0.1 s. These are t
 ## How to study a reference
 
 1. Open the video and pause it on each phase. Short-form videos can be sampled by seeking the page's `video` element and drawing frames onto a canvas to build a contact sheet in the browser. Crop to the character so the limb blocks are readable.
-2. For each key pose, mark shoulder → block top → fist and hip → block top → foot, as in the [two-segment model](r6-animation.md#the-two-segment-model). Note where each block top sits relative to its socket.
+2. For each key pose, note the angle of each whole limb at its socket (forward, out, twist), the torso height, lean and twist, and whether the limbs stay attached. See [Rigid limbs](r6-animation.md#rigid-limbs).
 3. Record the phase order, the rough frame spacing, the torso turn and lean, and what the non-striking limbs do.
 4. Add the entry below. Keep observations specific: which limb, which direction, which phase.
 
@@ -65,8 +65,8 @@ The tutorial's on-screen steps, in order:
 6. **Hold torso, release the punch** (about 32 s).
 7. **Bounce and recoil, created from velocity** (about 34 s). The arm bounces back after full extension, then settles.
 
-- 5–8 s: grey rig showing leg blocks as shins. One block is near horizontal under a raised knee, the other planted. This is a clear example of block tops leaving the hip socket.
-- Informs: any punch, anticipation and recoil timing, R6 implied-joint posing.
+- 5–8 s: grey rig showing leg blocks as shins. One block is near horizontal under a raised knee, the other planted. The legs leave the hip socket here; that reads as detached in game, so pose this with whole-leg rotation instead (see [Rigid limbs](r6-animation.md#rigid-limbs)).
+- Informs: any punch, anticipation and recoil timing, R6 strike posing.
 
 ### How to make punch animations — Moon Animator 2 tutorial (MonkeyDev)
 
