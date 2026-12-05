@@ -80,6 +80,17 @@ local function deepCopy<T>(value: T): T
 	return copy :: any
 end
 
+local function reconcile(data: { [any]: any }, template: { [any]: any })
+	for field, default in template do
+		local current = data[field]
+		if current == nil then
+			data[field] = deepCopy(default)
+		elseif type(current) == "table" and type(default) == "table" and next(default) ~= nil and #default == 0 then
+			reconcile(current, default)
+		end
+	end
+end
+
 local Profile = {}
 Profile.__index = Profile
 
@@ -264,11 +275,7 @@ function PlayerDataStore._load(self: PlayerDataStore, player: Player): (Profile?
 		if ok and (outcome == "new" or outcome == "loaded" or outcome == "takeover") then
 			local record = result :: any
 			local data = record.data
-			for field, default in options.template do
-				if data[field] == nil then
-					data[field] = deepCopy(default)
-				end
-			end
+			reconcile(data, options.template)
 			local profile: Profile = setmetatable(
 				{
 					Player = player,

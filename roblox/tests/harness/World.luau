@@ -175,6 +175,40 @@ function World:_installServices()
 				end
 				return found
 			end,
+			GetPartBoundsInBox = function(workspace, cframe, size, params)
+				world.perf.spatialQueries += 1
+				local half = size / 2
+				local found = {}
+				for _, part in workspace:GetDescendants() do
+					if part:IsA("BasePart") then
+						world.perf.partsScanned += 1
+						local partHalf = part.Size / 2
+						local low = Vector3.new(math.huge, math.huge, math.huge)
+						local high = -low
+						for _, sx in { -1, 1 } do
+							for _, sy in { -1, 1 } do
+								for _, sz in { -1, 1 } do
+									local corner = part.CFrame
+										* Vector3.new(sx * partHalf.X, sy * partHalf.Y, sz * partHalf.Z)
+									local localCorner = cframe:PointToObjectSpace(corner)
+									low = low:Min(localCorner)
+									high = high:Max(localCorner)
+								end
+							end
+						end
+						local overlaps = low.X <= half.X
+							and high.X >= -half.X
+							and low.Y <= half.Y
+							and high.Y >= -half.Y
+							and low.Z <= half.Z
+							and high.Z >= -half.Z
+						if overlaps and world:_passesFilter(part, params) then
+							table.insert(found, part)
+						end
+					end
+				end
+				return found
+			end,
 			Raycast = function(workspace, origin, direction, params)
 				world.perf.raycasts += 1
 				local best, bestT = nil, math.huge

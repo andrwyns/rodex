@@ -273,6 +273,111 @@
 			"name": "light left on after its flash",
 			"find": "\t\t\t\tif not cancelled then\n\t\t\t\t\t(instance :: any).Enabled = false",
 			"replace": "\t\t\t\tif false then\n\t\t\t\t\t(instance :: any).Enabled = false"
+		},
+		{
+			"file": "src/shared/Cleanup.luau",
+			"filter": "Cleanup",
+			"name": "release in creation order",
+			"find": "for index = #items, 1, -1 do",
+			"replace": "for index = 1, #items do"
+		},
+		{
+			"file": "src/shared/Cleanup.luau",
+			"filter": "Cleanup",
+			"name": "keep items added after destroy",
+			"find": "\tif self._destroyed then\n\t\trelease(item)\n\telse\n\t\ttable.insert(self._items, item)\n\tend",
+			"replace": "\ttable.insert(self._items, item)"
+		},
+		{
+			"file": "src/shared/StateMachine.luau",
+			"filter": "StateMachine",
+			"name": "run nested transitions immediately",
+			"find": "\tif self._transitioning then\n\t\tself._queued = name\n\t\treturn\n\tend\n",
+			"replace": ""
+		},
+		{
+			"file": "src/shared/ServiceLoader.luau",
+			"filter": "ServiceLoader",
+			"name": "init services in reverse priority",
+			"find": "\t\treturn pa < pb",
+			"replace": "\t\treturn pa > pb"
+		},
+		{
+			"file": "src/server/RoundService.luau",
+			"filter": "RoundService",
+			"name": "stay in intermission when players leave",
+			"find": "\t\t\t\tif #self:eligiblePlayers() < options.minPlayers then\n\t\t\t\t\treturn \"Waiting\"\n\t\t\t\tend\n\t\t\t\treturn if due()",
+			"replace": "\t\t\t\treturn if due()"
+		},
+		{
+			"file": "src/server/RoundService.luau",
+			"filter": "RoundService",
+			"name": "ignore eligibility",
+			"find": "\t\tif isEligible == nil or isEligible(player) then",
+			"replace": "\t\tif true then"
+		},
+		{
+			"file": "src/server/Inventory.luau",
+			"filter": "Inventory",
+			"name": "buy without a balance check",
+			"find": "\tif balance < cost then",
+			"replace": "\tif balance < 0 then"
+		},
+		{
+			"file": "src/server/Inventory.luau",
+			"filter": "Inventory",
+			"name": "accept fractional amounts",
+			"find": "value == value and value % 1 == 0 and value >= 1",
+			"replace": "value == value and value >= 1"
+		},
+		{
+			"file": "src/server/Inventory.luau",
+			"filter": "Inventory",
+			"name": "ignore stack limits",
+			"find": "\tif current + amount > math.min(",
+			"replace": "\tif current > math.min("
+		},
+		{
+			"file": "src/server/CombatHitbox.luau",
+			"filter": "CombatHitbox",
+			"name": "hit a model once per part",
+			"find": "\t\tif model and not found[model] and not (seen and seen[model])",
+			"replace": "\t\tif model and not (seen and seen[model])"
+		},
+		{
+			"file": "src/server/CombatHitbox.luau",
+			"filter": "CombatHitbox",
+			"name": "no cooldown",
+			"find": "\tif last and now - last < move.cooldown then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/server/CombatHitbox.luau",
+			"filter": "CombatHitbox",
+			"name": "unbounded rewind",
+			"find": "\tif viewTime > now or viewTime < now - self._maxRewind then",
+			"replace": "\tif viewTime > now then"
+		},
+		{
+			"file": "src/server/CombatHitbox.luau",
+			"filter": "CombatHitbox",
+			"name": "no obstruction check",
+			"find": "\tif workspace:Raycast(attackerAt.Position",
+			"replace": "\tif false and workspace:Raycast(attackerAt.Position"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "nested template fields not filled",
+			"find": "\t\t\treconcile(current, default)",
+			"replace": "\t\t\tlocal _ = current"
+		},
+		{
+			"file": "src/server/PlayerDataStore.luau",
+			"filter": "PlayerDataStore",
+			"name": "arrays merged with template entries",
+			"find": "type(default) == \"table\" and next(default) ~= nil and #default == 0 then",
+			"replace": "type(default) == \"table\" and next(default) ~= nil then"
 		}
 	]
 }

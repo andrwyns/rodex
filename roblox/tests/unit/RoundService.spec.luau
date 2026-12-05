@@ -1,0 +1,161 @@
+--!nocheck
+local Test = require("@harness/Test")
+local World = require("@harness/World")
+local describe, it, expect = Test.describe, Test.it, Test.expect
+
+local function setup(options)
+	local world = World.new({ project = "roblox" })
+	local RoundService = world:require("ServerScriptService.Server.RoundService")
+	local events = { starts = {}, ends = {} }
+	local service = world:call(function()
+		local opts = {
+			minPlayers = 2,
+			intermission = 10,
+			roundLength = 60,
+			results = 5,
+			onRoundStart = function(participants, roundId)
+				table.insert(events.starts, { participants = participants, roundId = roundId })
+			end,
+			onRoundEnd = function(winners, reason, roundId)
+				table.insert(events.ends, { winners = winners, reason = reason, roundId = roundId })
+			end,
+		}
+		for key, value in options or {} do
+			opts[key] = value
+		end
+		return RoundService.new(opts)
+	end)
+	local function tick(seconds)
+		world:advance(seconds or 0)
+		world:call(function()
+			service:update(seconds or 0)
+		end)
+	end
+	local published = world.game:GetService("ReplicatedStorage")
+	return world, service, events, tick, published
+end
+
+describe("RoundService", function()
+	it("waits for enough players, counts down, then locks participants", function()
+		local world, service, events, tick, published = setup()
+		local a = world.players.add()
+		tick()
+		expect(service:state()).toBe("Waiting")
+		expect(published:GetAttribute("RoundState")).toBe("Waiting")
+		local b = world.players.add()
+		tick()
+		expect(service:state()).toBe("Intermission")
+		expect(published:GetAttribute("RoundEndsAt")).toBeCloseTo(world:now() + 10, 3)
+		tick(10)
+		expect(service:state()).toBe("Playing")
+		expect(published:GetAttribute("RoundId")).toBe(1)
+		expect(#events.starts).toBe(1)
+		expect(#events.starts[1].participants).toBe(2)
+		local late = world.players.add()
+		expect(service:isAlive(late)).toBe(false)
+		expect(service:isAlive(a)).toBe(true)
+		expect(service:isAlive(b)).toBe(true)
+	end)
+
+	it("returns to waiting when players leave during intermission", function()
+		local world, service, events, tick = setup()
+		world.players.add()
+		local b = world.players.add()
+		tick()
+		expect(service:state()).toBe("Intermission")
+		world.players.remove(b)
+		tick(1)
+		expect(service:state()).toBe("Waiting")
+		expect(#events.starts).toBe(0)
+	end)
+
+	it("ends on the last player standing, shows results, then restarts", function()
+		local world, service, events, tick = setup()
+		local a = world.players.add()
+		local b = world.players.add()
+		tick()
+		tick(10)
+		service:eliminate(a)
+		tick(1)
+		expect(service:state()).toBe("Results")
+		expect(events.ends[1].reason).toBe("lastStanding")
+		expect(events.ends[1].winners[1]).toBe(b)
+		expect(service:isAlive(b)).toBe(false)
+		tick(5)
+		expect(service:state()).toBe("Waiting")
+	end)
+
+	it("applies the timeout reward policy and drops players who leave", function()
+		local world, _, events, tick = setup({ timeoutWinners = "none" })
+		world.players.add()
+		world.players.add()
+		local c = world.players.add()
+		tick()
+		tick(10)
+		world.players.remove(c)
+		tick(60)
+		expect(events.ends[1].reason).toBe("timeout")
+		expect(#events.ends[1].winners).toBe(0)
+
+		local world2, _, events2, tick2 = setup({ lastStanding = false })
+		world2.players.add()
+		world2.players.add()
+		tick2()
+		tick2(10)
+		tick2(60)
+		expect(events2.ends[1].reason).toBe("timeout")
+		expect(#events2.ends[1].winners).toBe(2)
+	end)
+
+	it("only lets eligible players take part", function()
+		local world, service, events, tick = setup({
+			isEligible = function(player)
+				return player.UserId ~= 999
+			end,
+		})
+		world.players.add()
+		local unloaded = world.players.add({ UserId = 999 })
+		tick()
+		expect(service:state()).toBe("Waiting")
+		world.players.add()
+		tick()
+		tick(10)
+		expect(#events.starts[1].participants).toBe(2)
+		expect(service:isAlive(unloaded)).toBe(false)
+	end)
+
+	it("keeps running when a round callback errors", function()
+		local world, service, _, tick = setup({
+			onRoundStart = function()
+				error("map missing")
+			end,
+		})
+		world.players.add()
+		world.players.add()
+		tick()
+		tick(10)
+		expect(service:state()).toBe("Playing")
+		expect(world:warningsMatching("onRoundStart failed")).toBe(1)
+	end)
+
+	it("runs from Heartbeat once started and eliminates leaving players", function()
+		local world, service, events = setup()
+		local a = world.players.add()
+		world.players.add()
+		world:call(function()
+			service:start()
+		end)
+		world:step(1, 0)
+		world:advance(10)
+		world:step(1, 0)
+		expect(service:state()).toBe("Playing")
+		world.players.remove(a)
+		world:step(1, 0)
+		expect(service:state()).toBe("Results")
+		expect(events.ends[1].reason).toBe("lastStanding")
+		service:stop()
+		expect(function()
+			service:stop()
+		end).never.toThrow()
+	end)
+end)

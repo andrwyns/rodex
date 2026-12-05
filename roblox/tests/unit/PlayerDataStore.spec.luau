@@ -52,6 +52,27 @@ describe("PlayerDataStore", function()
 		expect(type(profile.Data.inventory)).toBe("table")
 	end)
 
+	it("fills nested record fields without merging arrays or overwriting stored values", function()
+		local world, store = server(nil, {
+			template = {
+				coins = 0,
+				settings = { music = true, volume = 5 },
+				tags = { "starter", "daily" },
+				inventory = {},
+			},
+		})
+		world.backend:put(STORE, "player_3", {
+			data = { coins = 7, settings = { volume = 2 }, tags = { "veteran" }, inventory = { sword = 1 } },
+			schema = 1,
+		})
+		local _, profile = join(world, store, 3)
+		expect(profile.Data.settings.volume).toBe(2)
+		expect(profile.Data.settings.music).toBe(true)
+		expect(#profile.Data.tags).toBe(1)
+		expect(profile.Data.tags[1]).toBe("veteran")
+		expect(profile.Data.inventory.sword).toBe(1)
+	end)
+
 	it("leaves a newer schema untouched when an older server opens it", function()
 		local world, store = server()
 		world.backend:put(STORE, "player_20", { data = { coins = 14 }, schema = 2 })
