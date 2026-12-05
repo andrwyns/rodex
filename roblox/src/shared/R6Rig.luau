@@ -123,17 +123,31 @@ function R6Rig.rotation(part: PartName, angles: Angles): CFrame
 		* CFrame.Angles(0, math.rad(spin), 0)
 end
 
-function R6Rig.transform(part: PartName, angles: Angles, offset: Vector3?): CFrame
+function R6Rig.transform(part: PartName, angles: Angles, offset: Vector3?, slide: number?): CFrame
 	local joint = joints[part]
 	assert(joint, "not an animated R6 part: " .. tostring(part))
-	local pivot = joint.c0.Position + (offset or Vector3.zero)
-	return joint.c0:Inverse() * CFrame.new(pivot) * R6Rig.rotation(part, angles) * joint.c0.Rotation
+	local turn = R6Rig.rotation(part, angles) * joint.c0.Rotation
+	local towardSocket = (turn * joint.c1.Rotation:Inverse()).UpVector * -joint.freeEnd
+	local pivot = joint.c0.Position + (offset or Vector3.zero) + towardSocket * (slide or 0)
+	return joint.c0:Inverse() * CFrame.new(pivot) * turn
 end
 
 function R6Rig.partFrame(part: PartName, transform: CFrame, parentFrame: CFrame?): CFrame
 	local joint = joints[part]
 	assert(joint, "not an animated R6 part: " .. tostring(part))
 	return (parentFrame or CFrame.identity) * joint.c0 * transform * joint.c1:Inverse()
+end
+
+function R6Rig.socketGap(part: PartName, transform: CFrame): number
+	local joint = joints[part]
+	assert(joint, "not an animated R6 part: " .. tostring(part))
+	local socket = R6Rig.partFrame(part, transform):PointToObjectSpace(joint.c0.Position)
+	local half = R6Rig.partSize[part] / 2
+	return Vector3.new(
+		math.max(math.abs(socket.X) - half.X, 0),
+		math.max(math.abs(socket.Y) - half.Y, 0),
+		math.max(math.abs(socket.Z) - half.Z, 0)
+	).Magnitude
 end
 
 function R6Rig.fromRig(model: Model): { [string]: Motor6D }

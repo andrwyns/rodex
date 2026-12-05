@@ -5,6 +5,7 @@ All notable changes to this plugin are recorded here. Skill names and routing be
 ## 3.11.0 — 2026-12-04
 
 - **Blocking preview and spacing guidance.** `R6Clip.stepped(spec)` returns a copy of a clip spec whose poses all hold until the next key (`Constant` + `Out`, measured in Studio), so key poses can be reviewed before splining. The R6 animation guide gains a section on blocking, leading with the driving part, hand-set spacing, contacts that arrive at speed and planted feet, drawn from four Roblox animation Shorts.
+- **Tucked limbs: implied knees and elbows without gaps.** Limbs may now translate as long as the block still covers its joint. `R6Rig.socketGap` measures the distance from a joint to its block, and the new `slide` pose field moves a limb or the head along its own axis toward its joint. `R6Clip.validate` accepts any offset or slide that leaves the joint covered, rejects gaps above 0.05 studs at a key and above 0.1 studs partway through a blend, and `R6Clip.auditSockets` now lists only gaps. Five reference-style poses (sword crouch, raised-knee guard, two-handed overhead, seated, high kick) were built and measured in Studio; the guide's new "Tucked limbs" section gives their values.
 - **Stand arms may slide further out.** `R6Clip.validate` now allows intended limb offsets up to 1.5 studs, up from 1. The user's approved Star Platinum, King Crimson Requiem and The World clips slide an arm up to 1.36 studs out of the shoulder on heavy punches, barrages and rush strikes, which the old limit rejected.
 
 ## 3.10.0 — 2026-12-04

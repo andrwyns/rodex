@@ -233,6 +233,34 @@
 			"replace": "\t\t\theld.direction = \"In\"\n"
 		},
 		{
+			"file": "src/shared/R6Clip.luau",
+			"filter": "R6Clip",
+			"name": "offset that opens a gap at the socket accepted",
+			"find": "if gap > SOCKET_TOLERANCE then\n\t\t\t\t\t\treport(",
+			"replace": "if gap > 99 then\n\t\t\t\t\t\treport("
+		},
+		{
+			"file": "src/shared/R6Rig.luau",
+			"filter": "R6Clip",
+			"name": "socket gap measured from the part centre",
+			"find": "PointToObjectSpace(joint.c0.Position)",
+			"replace": "PointToObjectSpace(R6Rig.partFrame(part, transform).Position)"
+		},
+		{
+			"file": "src/shared/R6Rig.luau",
+			"filter": "R6Clip",
+			"name": "slide pushes the limb away from its joint",
+			"find": "UpVector * -joint.freeEnd",
+			"replace": "UpVector * joint.freeEnd"
+		},
+		{
+			"file": "src/shared/R6Clip.luau",
+			"filter": "R6Clip",
+			"name": "gap opened between covered keys accepted",
+			"find": "if widest > BLEND_TOLERANCE then",
+			"replace": "if widest > 99 then"
+		},
+		{
 			"file": "src/shared/VFXKit.luau",
 			"filter": "VFXKit",
 			"name": "burst layer keeps streaming",

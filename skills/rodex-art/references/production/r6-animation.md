@@ -2,7 +2,7 @@
 
 An R6 character has six rigid parts: Head, Torso, two arms and two legs. Each limb is one block with no elbow or knee, joined to the torso by a Motor6D that **only rotates**. Top R6 games pose this way: the A Universal Time stand and spec renders, battlegrounds M1 chains and stand showcases all turn whole limbs about their sockets, and no limb is pulled out of its socket. The pose reads through the angle of each whole limb, the torso's height, lean and twist, and a clear silhouette.
 
-Versions up to 3.7.1 taught a "two-segment model" that moved each block out of its socket to suggest an elbow or knee. In games that read as a stretched, detached arm, and the shoulder opened and closed between keys as the limb straightened and bent. Do not use it. Existing clips made that way can be found and fixed with the audit in [Fixing existing animations](#fixing-existing-animations-in-studio).
+Versions up to 3.7.1 taught a "two-segment model" that moved each block away from its socket to suggest an elbow or knee. In games that read as a stretched, detached arm, and the shoulder opened and closed between keys as the limb straightened and bent. Do not use it. What failed was the gap, not the translation: a limb slid **along its own axis toward its joint** still covers the joint and reads as a bent knee or elbow (see [Tucked limbs](#tucked-limbs-implied-knees-and-elbows)). Existing clips with gaps can be found and fixed with the audit in [Fixing existing animations](#fixing-existing-animations-in-studio).
 
 These workflows come from repeated passes on one R6 rig in Blender and in Roblox Studio. Frame counts and distances are starting points from that rig.
 
@@ -19,7 +19,7 @@ Pause on **any** frame, not only the keys, and check every socket. The top of ea
 | Left/Right Shoulder | (∓1, 0.5, 0) | The arm's inner face, 0.5 studs below its top |
 | Left/Right Hip | (∓1, −1, 0) | The leg's outer top edge |
 
-- **Rotate limbs and the head; move only the torso.** In Animation Editor or Moon Animator use Rotate on limbs and the head, never Move. In Blender, [`rig_from_mesh()`](../../scripts/r6_bake.py) puts each bone head on its pivot and locks limb and head location.
+- **Rotate limbs and the head first; translate only to tuck.** Rotation alone never opens a socket. A limb may also move, but only so that the block still covers its joint: slide it along its own long axis toward the torso (`slide` in `R6Clip`). Moving a rotated limb along the torso's axes usually opens a gap. In Blender, [`rig_from_mesh()`](../../scripts/r6_bake.py) puts each bone head on its pivot and locks limb and head location; unlock location only for a tuck.
 - **Torso height sets the stance.** The hips sit 1 stud below the torso centre and the legs are 2 studs long, so a standing torso centre is 3 studs above the feet. Lowering it splays the planted legs: about 18° at 2.9, 26° at 2.8 and 32° at 2.7. Below about 2.7 the stance turns into a split.
 - **Roll and pitch move the hips.** 10° of roll lifts one hip about 0.17 studs, and that foot leaves the floor unless the torso drops by the same amount. A forward pitch swings the hips back.
 - **Planted feet travel with the hips.** A rigid leg cannot keep its foot still while the torso moves. Keep torso travel inside a clip under about half a stud, step the foot for anything larger, and move the character with the combat script's velocity.
@@ -299,11 +299,38 @@ Four Roblox animation Shorts studied on 2026-12-04 (listed under [Sources](#sour
 
 **Blender export through a third-party add-on.** One Short exports with the community "Roblox Animations Importer/Exporter" Blender add-on and its "Blender Animations" Studio plugin: install the add-on (Edit → Preferences → Add-ons → Install from Disk), open the R6 rig file, pose the armature in Pose Mode with Auto Keying on, then use Rbx Animations → Export animation and paste the result into the Studio plugin's Import animation before uploading. The files come from a Google Drive link in the video's comments. Treat them as untrusted and read the `.py` before installing it. Rodex's own path, [`export_luau`](#workflow-in-blender), needs no add-on or Studio plugin.
 
+## Tucked limbs: implied knees and elbows
+
+Reference packs for R6 (sword crouches, raised-knee guards, seated and kicking poses, studied 2026-12-04) shorten a limb's visible length to suggest a bend. A crouching leg that stays vertical but sits higher, with its top inside the torso, reads as a bent knee. A thigh raised forward and pushed back toward the hip reads as a knee drawn up. An arm pulled into the shoulder reads as a bent elbow. The blocks never stretch or split.
+
+**The rule: the limb must cover its joint.** The joint is the Motor6D's C0 point on the torso (shoulder or hip). If that point lies inside or on the limb block, the limb reads as attached, whatever its angle. `R6Rig.socketGap(part, transform)` returns the distance from the joint to the block (0 when covered), and `R6Clip.validate` rejects any limb or head pose whose gap exceeds 0.05 studs unless the clip sets `intendedOffsets`.
+
+**`slide`, in studs, moves a limb along its own long axis.** Positive slides it toward its joint (a tuck); negative pushes it out. It stays covered for arms between −0.5 and +1.5 (the shoulder sits 0.5 below the arm's top) and for legs between 0 and +2 (the hip sits on the leg's top edge), at any rotation. A torso-space `offset` on a rotated limb moves the joint diagonally through the block: on the first Studio pass, a leg rotated 38° and moved up and forward in torso space opened a 0.36-stud gap; the same pose with `slide` had none.
+
+**Plant a leg under a lowered torso by sliding it.** For a leg at angle θ from the torso's vertical, a torso drop of d needs a slide of about d / cos θ to keep the foot on the floor. Check the lowest corner of the foot.
+
+**Limits seen in Studio.**
+
+- An arm raised over the shoulder (out 150° or more) sinks into the torso and pokes through its front when slid 0.7. Keep raised-arm slides at about 0.3 or less.
+- A slide blended from rest together with a large rotation opens a small gap partway, because the Animator interpolates the joint's position in a straight line while the rotation turns. The worst measured was 0.088 studs, on an arm slid 0.45 into a guard from rest. `R6Clip.validate` samples each blend at a quarter, half and three quarters and reports a gap above 0.1 studs. Add a breakdown key or change the slide less between keys.
+
+| Pose | Torso | Legs | Arms |
+| --- | --- | --- | --- |
+| Sword crouch | `offset (0, −0.75, 0)`, forward 10, yaw 14 | forward 8 and 40, slides 0.85 and 0.95 (both planted) | sword arm forward 22, twist −25, slide 0.15; other arm out 24 |
+| Raised-knee guard | `offset (0, −0.3, 0)`, forward 12, yaw −22, tilt 5 | support leg forward −6, slide 0.51 (planted); knee leg forward 80, out −8, slide 0.7 | guard arm forward 80, out −40, slide 0.45 (across the chest); other arm forward 45, slide 0.2 |
+| Two-handed overhead | `offset (0, 0.4, 0)`, forward −10 | lifted knee forward 75, slide 0.7; other leg forward −15 | both forward 164–168, out −36 to −38 (hands meet over the face) |
+| Seated | `offset (0, −1, 0)` | forward 78–90, slides 0.5–0.6 | forward 30–35, slide 0.2 |
+| High kick | `offset (0, −0.15, 0)`, forward −22, yaw 15 | kick leg forward 115, slide 0.3; support leg forward −12, slide 0.22 (planted) | arms flung out 30–40° for balance |
+
+Each pose was built with these values on a default R6 rig in Studio on 2026-12-04, blended from rest by the Animator, and measured on every eighth of the blend. Every key had a gap of 0.000 studs and every planted foot sat on the floor. Head yaw is set against the torso yaw in every pose so the face stays on the target. Review each pose from the front, side, back and front three-quarter view; a tuck that reads in three-quarter view can hide the thigh in profile.
+
+**Motor6D, in short.** `Part1 = Part0 * C0 * Transform * C1:Inverse()`. C0 and C1 are the rig's fixed joint frames; leave them alone. The Animator writes `Transform` every frame, so poses belong in keyframes, and a procedural layer writes `Transform` after the Animator (in `RunService.PreSimulation`). A Pose's CFrame is that `Transform`: its position moves the joint in C0's frame, which is why `R6Rig.transform` builds it from torso-space values.
+
 ## Workflow in Roblox Studio
 
 1. **Inspect the rig.** Confirm the Humanoid uses R6. Find HumanoidRootPart, the Animator and the six Motor6Ds, and follow each joint's Part0 and Part1. Usually RootJoint connects HumanoidRootPart to Torso and the other five joints hang off Torso. The model's PrimaryPart may differ from the joint root; use the joint chain.
 2. **Ground the preview.** If the rig stands above the floor in Edit mode, preview on a grounded copy so a placement offset is not mistaken for a hop.
-3. **Block contacts in Animation Editor.** Create a clip and block both contact poses. Rotate the limbs and the head; Move only the torso. Scrub away and back to confirm each key was recorded.
+3. **Block contacts in Animation Editor.** Create a clip and block both contact poses. Rotate the limbs and the head and move the torso. To tuck a limb, move it along its own long axis only (local move handles), so the block still covers its joint. Scrub away and back to confirm each key was recorded.
 4. **Fill passing and push-off,** applying the posing rules above to both sides together.
 5. **Close the loop.** Copy the opening pose to the end time, enable looping and set Movement priority for locomotion.
 6. **Save the editable clips.** Animation Editor stores them under `ServerStorage.RBX_ANIMSAVES`; the rig's `AnimSaves` ObjectValue points at its folder when several rigs share a name. Gameplay playback needs a published animation ID that the experience has permission to use.
@@ -345,12 +372,14 @@ local sequence = R6Clip.build(jab)
 | Torso and head | `tilt` | The top tips toward the character's left |
 | Torso and head | `yaw` | Turn toward the character's left, as `CFrame.Angles(0, θ, 0)` does |
 | Torso | `offset` | Studs in the root part's space: +Y up, −Z forward |
+| Head and limbs | `slide` | Studs along the part's own long axis toward its joint (a tuck); negative pushes it out |
+| Head and limbs | `offset` | Studs in torso space; allowed when the part still covers its joint |
 
 Limb fields mirror, so equal numbers on both sides give a symmetric pose. `r6_bake.py` uses world sides instead (`side` and `twist` are toward the character's left on both legs); convert when porting a spec. Order of application: twist, then out, then forward, so `forward = 90, out = 30` is a horizontal arm angled 30° out.
 
 **Blocking preview.** `R6Clip.stepped(spec)` returns a copy whose poses all use `Constant` + `Out`, so each key pose holds until the next key. Build and play it to review the key poses before splining. Measured in Studio on 2026-12-04: a 120° arm key held at 0° until 0.5 s, then jumped, while `Linear` passed 60° at 0.25 s.
 
-**Validation.** `R6Clip.validate` returns every problem, not the first. It rejects HumanoidRootPart poses (the root carries no joint: pose Torso), tilt or yaw on a limb, limb offsets unless `intendedOffsets` is set (then at most 1.5 studs; the approved stands slide an arm up to 1.36 studs out of the shoulder), a part that appears after the first key without being keyed there, key times that do not increase, a looped clip whose last pose differs from its first, and any turn above 170° between two keys of one part. That last rule exists because keys interpolate the short way round: add a breakdown key.
+**Validation.** `R6Clip.validate` returns every problem, not the first. It rejects HumanoidRootPart poses (the root carries no joint: pose Torso), tilt or yaw on a limb, a limb or head offset or slide that leaves a gap of more than 0.05 studs at its joint, or a blend between two keys that opens one of more than 0.1 studs, unless `intendedOffsets` is set (limb translations stay within 1.5 studs either way; the approved stands slide an arm up to 1.36 studs out of the shoulder), `slide` on the torso or beyond ±1.5 studs, a part that appears after the first key without being keyed there, key times that do not increase, a looped clip whose last pose differs from its first, and any turn above 170° between two keys of one part. That last rule exists because keys interpolate the short way round: add a breakdown key.
 
 **Engine facts the builder relies on** (measured in Studio on 2026-12-04 by stepping `Animator:StepAnimations` on registered clips):
 
@@ -373,28 +402,9 @@ This follows from `Part1 = Part0 * C0 * Transform * C1:Inverse()`. For limbs and
 
 ### Fixing existing animations in Studio
 
-Clips made by moving limbs out of their sockets show the shoulder and hip gaps. This Luau lists every limb or head Pose with a translation in a KeyframeSequence and can strip it. A stand clip that uses `hip_offset` or `extend` moves its limbs on purpose: mark its KeyframeSequence with the attribute `IntendedOffsets = true`, and the audit still lists those offsets but never strips them:
+Clips made by moving limbs away from their sockets show the shoulder and hip gaps. `R6Clip.auditSockets(sequence, fix)` lists every limb or head Pose in a KeyframeSequence whose joint lies outside its block, and with `fix` strips that Pose's translation. Tucked poses that still cover the joint are not listed. A stand clip that uses `hip_offset` or `extend` moves its limbs on purpose: mark its KeyframeSequence with the attribute `IntendedOffsets = true`, and the audit still lists those offsets but never strips them.
 
-```luau
-local MOVABLE = { HumanoidRootPart = true, Torso = true }
-
-local function auditSockets(sequence: KeyframeSequence, fix: boolean): number
-	local intended = sequence:GetAttribute("IntendedOffsets") == true
-	local found = 0
-	for _, pose in sequence:GetDescendants() do
-		if pose:IsA("Pose") and not MOVABLE[pose.Name] and pose.CFrame.Position.Magnitude > 0.01 then
-			found += 1
-			warn(pose:GetFullName(), "moves its part out of the socket by", pose.CFrame.Position.Magnitude)
-			if fix and not intended then
-				pose.CFrame = pose.CFrame.Rotation
-			end
-		end
-	end
-	return found
-end
-```
-
-`R6Clip.auditSockets(sequence, fix)` is the same audit as a module function. Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID. In a marked stand clip, compare the listed offsets with the spec instead: hips at `(0, -0.5, 0.4)` in torso space, arms out of the shoulder by no more than the largest `extend` (0.6 studs in the approved punch). Any other offset is a gap to fix by hand.
+Animation Editor saves editable clips under `ServerStorage.RBX_ANIMSAVES`. Run the audit first with `fix = false`. Stripping the translation keeps each limb's angle, but a pose that relied on the offset (a hand meant to rest on the hip) needs re-aiming after the fix. Re-publish the clip afterwards, since the game plays the published animation ID. In a marked stand clip, compare the listed offsets with the spec instead: hips at `(0, -0.5, 0.4)` in torso space, arms out of the shoulder by no more than the largest `extend` (0.6 studs in the approved punch). Any other offset is a gap to fix by hand.
 
 ## Workflow in Blender
 

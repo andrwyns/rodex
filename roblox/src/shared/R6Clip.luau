@@ -13,6 +13,7 @@ export type PartPose = {
 	yaw: number?,
 	twist: number?,
 	offset: Vector3?,
+	slide: number?,
 	easing: Easing?,
 	direction: Direction?,
 }
@@ -43,6 +44,9 @@ local LIMITS: { [string]: number } = { forward = 200, out = 200, tilt = 90, yaw 
 local MAX_SEGMENT_TURN = 170
 local MAX_ROOT_OFFSET = 4
 local MAX_LIMB_OFFSET = 1.5
+local MAX_SLIDE = 1.5
+local SOCKET_TOLERANCE = 0.05
+local BLEND_TOLERANCE = 0.1
 
 local R6Clip = {}
 
@@ -63,7 +67,7 @@ local function turnBetween(a: CFrame, b: CFrame): number
 end
 
 function R6Clip.transform(part: PartName, pose: PartPose): CFrame
-	return R6Rig.transform(part, pose, pose.offset)
+	return R6Rig.transform(part, pose, pose.offset, pose.slide)
 end
 
 function R6Clip.validate(spec: Spec): (boolean, { string })
@@ -130,18 +134,34 @@ function R6Clip.validate(spec: Spec): (boolean, { string })
 			if pose.direction and not DIRECTIONS[pose.direction] then
 				report(label .. ": unknown direction " .. tostring(pose.direction))
 			end
-			if pose.offset then
-				local size = pose.offset.Magnitude
+			if
+				pose.slide ~= nil
+				and (type(pose.slide) ~= "number" or not finite(pose.slide) or math.abs(pose.slide) > MAX_SLIDE)
+			then
+				report(label .. ": slide must be a finite number of studs within ±" .. MAX_SLIDE)
+			elseif pose.slide and part == "Torso" then
+				report(label .. ": the torso moves with offset; slide belongs to the head and limbs")
+			elseif pose.offset or pose.slide then
+				local size = if part == "Torso"
+					then (pose.offset :: Vector3).Magnitude
+					else R6Clip.transform(part, pose).Position.Magnitude
 				if part == "Torso" then
 					if not finite(size) or size > MAX_ROOT_OFFSET then
 						report(label .. ": torso offset must stay within " .. MAX_ROOT_OFFSET .. " studs")
 					end
-				elseif not spec.intendedOffsets then
-					report(
-						label .. ": offset moves the part out of its socket; rotate it instead or set intendedOffsets"
-					)
 				elseif not finite(size) or size > MAX_LIMB_OFFSET then
-					report(label .. ": intended offsets stay within " .. MAX_LIMB_OFFSET .. " studs")
+					report(label .. ": limb offsets stay within " .. MAX_LIMB_OFFSET .. " studs")
+				elseif not spec.intendedOffsets then
+					local gap = R6Rig.socketGap(part, R6Clip.transform(part, pose))
+					if gap > SOCKET_TOLERANCE then
+						report(
+							label
+								.. string.format(
+									": offset opens a %.2f-stud gap at the socket; move the part along its own axis with slide so it still covers the joint, or set intendedOffsets",
+									gap
+								)
+						)
+					end
 				end
 			end
 			local transform = R6Clip.transform(part, pose)
@@ -155,6 +175,22 @@ function R6Clip.validate(spec: Spec): (boolean, { string })
 							label,
 							turn,
 							lastTime[part]
+						)
+					)
+				end
+			end
+			if previous and part ~= "Torso" and not spec.intendedOffsets then
+				local widest = 0
+				for _, alpha in { 0.25, 0.5, 0.75 } do
+					widest = math.max(widest, R6Rig.socketGap(part, previous:Lerp(transform, alpha)))
+				end
+				if widest > BLEND_TOLERANCE then
+					report(
+						string.format(
+							"%s: the blend from the key at %.3fs opens a %.2f-stud gap between keys; add a breakdown key or change slide less",
+							label,
+							lastTime[part],
+							widest
 						)
 					)
 				end
@@ -271,14 +307,13 @@ function R6Clip.auditSockets(sequence: KeyframeSequence, fix: boolean): number
 	local intended = sequence:GetAttribute("IntendedOffsets") == true
 	local found = 0
 	for _, pose in sequence:GetDescendants() do
-		if
-			pose:IsA("Pose")
-			and pose.Name ~= "HumanoidRootPart"
-			and pose.Name ~= "Torso"
-			and pose.CFrame.Position.Magnitude > 0.01
-		then
+		if not pose:IsA("Pose") or pose.Name == "Torso" or not R6Rig.joints[pose.Name] then
+			continue
+		end
+		local gap = R6Rig.socketGap(pose.Name :: PartName, pose.CFrame)
+		if gap > SOCKET_TOLERANCE then
 			found += 1
-			warn(pose:GetFullName(), "moves its part out of the socket by", pose.CFrame.Position.Magnitude)
+			warn(pose:GetFullName(), "opens a gap of", gap, "studs at its socket")
 			if fix and not intended then
 				pose.CFrame = pose.CFrame.Rotation
 			end

@@ -88,7 +88,7 @@ describe("R6Clip.validate", function()
 				{
 					time = 0.2,
 					poses = {
-						["Right Arm"] = { forward = 179, offset = Vector3.new(0, 0.3, 0) },
+						["Right Arm"] = { forward = 179, offset = Vector3.new(0.3, 0, 0) },
 						HumanoidRootPart = {},
 						["Left Arm"] = { yaw = 10 },
 						Head = { twist = 5 },
@@ -104,8 +104,8 @@ describe("R6Clip.validate", function()
 				"priority must be",
 				"first key must be at time 0",
 				"use CubicV2",
-				"out of its socket",
-				"breakdown key",
+				"gap at the socket",
+				"interpolate the short way",
 				"HumanoidRootPart carries no joint",
 				"tilt and yaw belong to Torso",
 				"out and twist belong to limbs",
@@ -136,6 +136,140 @@ describe("R6Clip.validate", function()
 		expect((problems(R6Clip, spec(false, 0.6)))).toBe(false)
 		expect((problems(R6Clip, spec(true, 1.4)))).toBe(true)
 		expect((problems(R6Clip, spec(true, 1.6)))).toBe(false)
+	end)
+
+	it("allows tucked limb offsets that keep the socket covered and rejects ones that open a gap", function()
+		local _, R6Rig, R6Clip = modules()
+		local function gap(part, angles, offset)
+			return R6Rig.socketGap(part, R6Rig.transform(part, angles, offset))
+		end
+		for _, part in R6Rig.parts do
+			if part ~= "Torso" then
+				expect(gap(part, { forward = 70, twist = 40 }) < 1e-4).toBe(true)
+			end
+		end
+		expect(gap("Right Leg", {}, Vector3.new(0, 0.5, 0)) < 1e-4).toBe(true)
+		expect(math.abs(gap("Right Leg", {}, Vector3.new(0, -0.5, 0)) - 0.5) < 1e-4).toBe(true)
+		expect(gap("Left Arm", {}, Vector3.new(0.4, 0, 0)) < 1e-4).toBe(true)
+		expect(math.abs(gap("Left Arm", {}, Vector3.new(-0.4, 0, 0)) - 0.4) < 1e-4).toBe(true)
+		local function clip(offset)
+			return {
+				name = "Crouch",
+				priority = "Action",
+				looped = false,
+				keys = {
+					{ time = 0, poses = { ["Right Leg"] = {}, ["Left Arm"] = {} } },
+					{
+						time = 0.3,
+						poses = {
+							["Right Leg"] = { forward = 10, offset = offset },
+							["Left Arm"] = { forward = 80, out = -40, offset = Vector3.new(0.4, 0, 0) },
+						},
+					},
+				},
+			}
+		end
+		local function slid(part, angles, slide)
+			local transform = R6Rig.transform(part, angles, nil, slide)
+			return R6Rig.socketGap(part, transform), R6Rig.partFrame(part, transform)
+		end
+		for _, angles in { {}, { forward = 70, out = 20, twist = 35 }, { forward = -40, out = -15 } } do
+			for _, part in R6Rig.limbs do
+				expect(slid(part, angles, 0.8) < 1e-4).toBe(true)
+			end
+			expect(slid("Right Arm", angles, -0.4) < 1e-4).toBe(true)
+			expect(math.abs(slid("Right Leg", angles, -0.3) - 0.3) < 1e-4).toBe(true)
+			expect(slid("Head", { forward = angles.forward }, 0.3) < 1e-4).toBe(true)
+		end
+		local _, raised = slid("Left Leg", {}, 0.5)
+		local _, rest = slid("Left Leg", {}, 0)
+		expect(near(raised.Position - rest.Position, Vector3.new(0, 0.5, 0))).toBe(true)
+		local _, kneeUp = slid("Right Leg", { forward = 90 }, 0.5)
+		local _, kneeRest = slid("Right Leg", { forward = 90 }, 0)
+		expect(near(kneeUp.Position - kneeRest.Position, Vector3.new(0, 0, 0.5))).toBe(true)
+		local _, tucked = problems(R6Clip, clip(Vector3.new(0, 0.6, 0)))
+		expect(tucked).toBe("")
+		local ok, gapped = problems(R6Clip, clip(Vector3.new(0, -0.6, 0)))
+		expect(ok).toBe(false)
+		expect(string.find(gapped, "Right Leg: offset opens a 0.5", 1, true) ~= nil).toBe(true)
+		local bent = clip(nil)
+		bent.keys[2].poses["Right Leg"] = { forward = 75, slide = 0.9 }
+		expect(select(2, problems(R6Clip, bent))).toBe("")
+		bent.keys[2].poses["Right Leg"] = { forward = 75, slide = -0.4 }
+		expect(string.find(select(2, problems(R6Clip, bent)), "gap at the socket", 1, true) ~= nil).toBe(true)
+		bent.keys[2].poses["Right Leg"] = { forward = 75, slide = 3 }
+		expect(string.find(select(2, problems(R6Clip, bent)), "slide must be", 1, true) ~= nil).toBe(true)
+		bent.keys[2].poses.Torso = { slide = 0.2 }
+		bent.keys[1].poses.Torso = {}
+		expect(string.find(select(2, problems(R6Clip, bent)), "slide belongs to the head and limbs", 1, true) ~= nil).toBe(
+			true
+		)
+	end)
+end)
+
+describe("R6Clip reference poses", function()
+	local V = Vector3.new
+	local poses = {
+		SwordCrouch = {
+			Torso = { offset = V(0, -0.75, 0), forward = 10, yaw = 14 },
+			Head = { yaw = -16, forward = 8 },
+			["Right Leg"] = { forward = 8, out = 6, slide = 0.85 },
+			["Left Leg"] = { forward = 40, out = 8, slide = 0.95 },
+			["Right Arm"] = { forward = 22, out = 10, twist = -25, slide = 0.15 },
+			["Left Arm"] = { forward = 14, out = 24 },
+		},
+		KneeGuard = {
+			Torso = { offset = V(0, -0.3, 0), forward = 12, yaw = -22, tilt = 5 },
+			Head = { yaw = 24, forward = -4 },
+			["Left Leg"] = { forward = -6, out = 8, slide = 0.51 },
+			["Right Leg"] = { forward = 80, out = -8, slide = 0.7 },
+			["Right Arm"] = { forward = 80, out = -40, twist = 20, slide = 0.45 },
+			["Left Arm"] = { forward = 45, out = 18, twist = -10, slide = 0.2 },
+		},
+		Sit = {
+			Torso = { offset = V(0, -1, 0), forward = -4 },
+			Head = { yaw = 10, forward = 4 },
+			["Right Leg"] = { forward = 90, slide = 0.6 },
+			["Left Leg"] = { forward = 78, out = 6, slide = 0.5 },
+			["Right Arm"] = { forward = 35, out = -6, slide = 0.2 },
+			["Left Arm"] = { forward = 30, out = 4, slide = 0.2 },
+		},
+	}
+
+	it("validates tucked reference poses blended from rest", function()
+		local _, R6Rig, R6Clip = modules()
+		for name, pose in poses do
+			local rest = {}
+			for _, part in R6Rig.parts do
+				rest[part] = {}
+			end
+			local _, list = problems(R6Clip, {
+				name = name,
+				priority = "Action",
+				looped = false,
+				keys = { { time = 0, poses = rest }, { time = 0.4, poses = pose } },
+			})
+			expect(list).toBe("")
+		end
+	end)
+
+	it("reports a blend that opens a gap between two covered keys", function()
+		local _, R6Rig, R6Clip = modules()
+		local start = {}
+		local finish = { forward = 120, slide = 1.5 }
+		expect(R6Rig.socketGap("Right Arm", R6Clip.transform("Right Arm", start)) < 1e-4).toBe(true)
+		expect(R6Rig.socketGap("Right Arm", R6Clip.transform("Right Arm", finish)) < 1e-4).toBe(true)
+		local ok, list = problems(R6Clip, {
+			name = "Swing",
+			priority = "Action",
+			looped = false,
+			keys = {
+				{ time = 0, poses = { ["Right Arm"] = start } },
+				{ time = 0.3, poses = { ["Right Arm"] = finish } },
+			},
+		})
+		expect(ok).toBe(false)
+		expect(string.find(list, "gap between keys", 1, true) ~= nil).toBe(true)
 	end)
 end)
 
@@ -215,7 +349,7 @@ describe("R6Clip.build", function()
 				looped = false,
 				intendedOffsets = intended,
 				keys = {
-					{ time = 0, poses = { ["Right Arm"] = { offset = Vector3.new(0, 0, -0.5) } } },
+					{ time = 0, poses = { ["Right Arm"] = { offset = Vector3.new(0, 0, -0.8) } } },
 					{ time = 0.5, poses = { ["Right Arm"] = {} } },
 				},
 			})
