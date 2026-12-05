@@ -2,7 +2,7 @@
 
 Video references for R6 animation: punches, kicks, weapon swings, idles, walks, runs, jumps and hit reactions. Read the entries for the move you are about to author, study the listed timestamps, and pose against them. The observations are the transferable part; exact timings belong to each creator's clip.
 
-Timestamps come from sampled frames and are accurate to about 0.1 s. These are third-party videos. Link to them and describe what they show; do not redistribute frames or re-upload the clips.
+The [R6 technique digest](r6-technique-digest.md) distils a later study of 227 public videos into rules by theme (parries and stuns, grabs, deaths, traversal, weapons, emotes, tooling), each with a timestamped link. Timestamps come from sampled frames and are accurate to about 0.1 s. These are third-party videos. Link to them and describe what they show; do not redistribute frames or re-upload the clips.
 
 ## How to study a reference
 
@@ -148,7 +148,7 @@ The tutorial's on-screen steps, in order:
 <https://www.youtube.com/watch?v=P8C_OOvxiiE> · 1:50 · found by search, 2026-12-02 · the audio is a song; storyboards studied
 
 - On-screen labels in order: wind-up ("ignore the leg here, this is meant to be linear"), middle (impact), exaggerating the impact, follow-through, end.
-- Informs: kick phase order, linear interpolation for a snapping wind-up.
+- Informs: kick phase order, linear interpolation for a snapping wind-up. Frame-level key times for this kick are in the [technique digest](r6-technique-digest.md#timing-and-impact) (#54b).
 
 ## Weapon swings
 
@@ -423,8 +423,8 @@ Smooth only long transitions, and keep strong key poses on short intervals. In e
 
 - [How to animate R6 smoothly](https://www.youtube.com/watch?v=0vjAiAR-YFk) (Charlotte, 12:41, no captions; needs frame study).
 - ["One Inch Killer Punch" remake](https://www.youtube.com/watch?v=W5Lsdf_ofGk) (Mr. Squiggly, 0:48).
-- [How to animate combos in 3 minutes](https://www.youtube.com/watch?v=7cMjUAtkB8k) (distovi, 3:21).
+- [How to animate combos in 3 minutes](https://www.youtube.com/watch?v=7cMjUAtkB8k) (distovi, 3:21): studied since; its combo workflow is under Tools and pipeline in the [technique digest](r6-technique-digest.md#tools-and-pipeline).
 - [Chesburbger idle tutorial](https://www.youtube.com/watch?v=7l1tT4GHN0w) (8:17) and [v-film-studio walking](https://www.youtube.com/watch?v=TMeQQYcB2Cg) (14:34): long tutorials to study next.
-- Block and parry: search results were mostly paid packs, including a 50-animation pack that is almost all R15 ([BITS^2](https://www.youtube.com/watch?v=TyUVrPhJfIs)). No R6 block, parry or dash *tutorial* was found; the combat system showcases above show those moves in play.
-- Emotes: no usable R6 emote tutorial was found. One search result is an exploit script; do not use it.
+- Block and parry: search results were mostly paid packs, including a 50-animation pack that is almost all R15 ([BITS^2](https://www.youtube.com/watch?v=TyUVrPhJfIs)). No R6 block, parry or dash *tutorial* was found; the combat system showcases above show those moves in play, and the [technique digest](r6-technique-digest.md#stuns-defence-and-reactions) collects parry, block and stun timings from more showcases.
+- Emotes: no usable R6 emote tutorial was found. One search result is an exploit script; do not use it. Emote and dance practice clips are summarised in the [technique digest](r6-technique-digest.md#idles-emotes-and-dance).
 - Already archived in the workspace wiki: Janxt and LeftRight fighting animations.

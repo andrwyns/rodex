@@ -40,6 +40,19 @@ Use this topic for performance triage and optimization.
 - Treat avatar animation cost as part of the frame and memory budget. Remove unnecessary animation metadata from frequently cloned rigs and avoid creating duplicate animation tracks in hot paths.
 - For UI, measure large lists, image density, layout churn, and transparency effects on the baseline device; preserve readable touch targets and controller focus while reducing unnecessary redraw work.
 
+## Scaling patterns and traded costs
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real project; (Unverified) starting value to tune in Studio.
+
+- One `Heartbeat` connection per plant, pickup or NPC does not scale. Use one scheduler that updates objects in time buckets at 2–10 Hz, or derive state from timestamps and touch models only at stage changes. (Field note)
+- Stagger AI decisions with a random phase offset per NPC ([starting values](../../../rodex-engineering/references/npc/guide.md#navigation-limits-and-starting-values)). Measure the population you plan to ship.
+- Physical assemblies stream in as complete units with their constraints and attachments. A moving assembly with many instances streams in all at once and can cause network and CPU spikes; keep moving assemblies lean. (Docs)
+- `Highlight` count and particle quality levels limit what effects can show; see the [VFX performance budget](../../../rodex-art/references/production/vfx-recipes.md#performance-budget).
+- Offer reduced-flash and reduced-shake settings for heavy combat effects, and measure the effect budget with them both on and off. (Unverified)
+- Watch for traded costs: server ownership moves physics work to the server, aggressive preloading raises memory, and a cosmetic improvement can add network traffic. Confirm the gameplay, visuals and interaction still match before accepting a resource gain. (Unverified)
+
+Sources: [Streaming](https://create.roblox.com/docs/workspace/streaming), [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight), `memory_workspace/wiki/roblox/91-shared-references/reference/performance-optimization.md`.
+
 ## Workflow
 
 1. Decide whether the problem is frame rate, memory, or load time.

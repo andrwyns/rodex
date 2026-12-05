@@ -29,6 +29,22 @@ Use this topic to review an existing Roblox project.
 8. Classify performance issues by whether they are constant, high-frequency, or load-time costs.
 9. End with prioritized fixes that are smallest first and safest first.
 
+## Player text, targets and imports
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real project.
+
+- Every player-written string shown outside the chat pipeline needs filtering: signs, pet names, external content and stored text shown again later. Use `TextService:FilterStringAsync(text, fromUserId)` on the server, then `GetNonChatStringForBroadcastAsync()` for text everyone sees or `GetNonChatStringForUserAsync()` for one viewer. (Docs)
+- Refilter stored text each time it is retrieved for display; a name that passed last month is not a filtered result today. (Docs)
+- `TextFilterResult:GetChatForUserAsync()` is deprecated and returns an empty string. Route chat through the chat service instead. (Docs)
+- Fail closed: wrap both calls in `pcall`, and when either errors show nothing or a placeholder, never the raw text. The documented example displays nothing on failure. Hiding a raw name in one client UI does not secure a replicated world label. (Docs)
+- Check that every target belongs to the requester. One farming game accepted a tool used on any player's plot. Avoid punishments a false positive can trigger, such as a permanent ban on one ownership mismatch. (Field note)
+- `ProximityPrompt.RequiresLineOfSight` only hides the prompt when the camera's view of it is blocked. It is a client presentation check; keep server distance and obstruction checks. (Docs)
+- Reject aim directions and positions that are NaN, infinite or zero-length before any cost is spent: no ammo, cooldown or charge consumed. (Field note)
+- Count scripts after inserting any third-party asset, before Play. A Creator Store listing that said "No scripts" contained two. (Field note, Studio, 2026-12-03)
+- For remotes, check in this order: rate, type and bounds, allowlist, then ownership and state. Cheap checks first keep floods from reaching expensive work (Unverified; see [networking](../../../rodex-engineering/references/networking/guide.md)).
+
+Sources: [Text filtering](https://create.roblox.com/docs/ui/text-filtering), [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult), [ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt), [Third-party vulnerabilities](https://create.roblox.com/docs/scripting/security/third-party-vulnerabilities), `memory_workspace/wiki/roblox/91-shared-references/reference/security-release.md`.
+
 ## Output
 
 - Lead with findings by severity.

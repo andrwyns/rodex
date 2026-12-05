@@ -46,6 +46,7 @@ See [DevForum UI/status topics](../../../docs/research/devforum-review.md).
 ## Adaptation check
 
 Explain the player decision → choose an original hierarchy/state/input contract
-→ implement with [interface recipes](interface-patterns.md) → test layout and
+→ implement with [interface recipes](interface-patterns.md) (simulator layouts:
+[HUD recipes](simulator-hud-recipes.md)) → test layout and
 actual controls → compare authoritative results and same-device cost. A visual
 match alone does not establish navigation, entitlement or performance.

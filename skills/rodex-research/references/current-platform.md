@@ -132,12 +132,32 @@ requires a verified endpoint and permissions before it is promised.
 Check paid-random-item odds and per-player restrictions, including indirect paid
 currency and odds-changing boosts. Unknown eligibility remains unresolved.
 Experimental script capabilities do not replace application validation or
-harness permission. Roadmap dates are plans. Server Authority is released and opt-in. Verify the required Workspace properties and test shared simulation under latency. [Server Authority release](https://devforum.roblox.com/t/4727993)
+harness permission. Roadmap dates are plans. Server Authority is released and opt-in. Verify the required Workspace properties and test shared simulation under latency. [Server Authority release](https://devforum.roblox.com/t/4727993) Setting `Workspace.AuthorityMode` to `Server` turns it on and automatically sets the five other required Workspace properties; `Automatic` is the traditional distributed model. The setup page carries no beta notice on 2026-12-05. (Docs) [Server authority model](https://create.roblox.com/docs/projects/server-authority)
 
 Roblox still describes InputActionLabel as a non-publishable Studio beta. Keep a shippable binding-hint fallback. StyleQuery is released. [InputActionLabel announcement](https://devforum.roblox.com/t/4779420) Use the latest dated evidence for each feature.
 [Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items),
 [capabilities](https://create.roblox.com/docs/scripting/capabilities),
 [DevForum status review](../../../docs/research/devforum-review.md).
+
+## Discovery, audience and roadmap
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Unverified) Roblox announcement or roadmap target, not a release.
+
+- **Kids and Select.** Evaluation completes at 100 unique plays by highly engaged age-checked users within a 60-day window. Recheck the page before a timed launch. (Docs) Older guidance said 500, then 250 from August 19, 2026; both are superseded (Unverified, DevForum). [Kids and Select](https://create.roblox.com/docs/production/publishing/kids-and-select) · [August change](https://devforum.roblox.com/t/4820164)
+- **Discovery signals.** Roblox announced the removal of qPTR on June 15, 2026, replacing it with play-through rate and first-play bounce rate. Qualified play sessions per user remain a separate signal. Treat qPTR advice and older six-signal charts as historical. (Unverified, DevForum; the current Discovery page no longer lists qPTR) [Discovery](https://create.roblox.com/docs/discovery) · [June announcement](https://devforum.roblox.com/t/4684575)
+- **Diagnosis order.** When impressions drop, check play-through rate, play days per user, playtime per user and first-play bounce first, across D1, D2–D7 and D8–D28; then co-play days, qualified sessions and spend. (Docs)
+
+**Roadmap, dated September 18, 2026.** Plan against these targets; do not depend on them. Confirm the build, beta setting, docs and release announcement before adoption. (Unverified)
+
+| Capability | Announced target | Plan for now |
+| --- | --- | --- |
+| Orthographic camera, animated image containers, sprite-sheet import | Late 2026 | Prototype with available tools |
+| Client sessions and logs, observability platform | Late 2026 | Keep current logs and profiling |
+| Branch and merge, Studio teleports, player-data management | Early 2027 | Keep today's collaboration, deployment and persistence safeguards |
+| Native UI blur, new primitive parts | Early 2027 | Isolate replaceable presentation and collision code |
+| Offline play, material layering, terrain scattering | Mid 2027 | Optional future work, never a launch dependency |
+
+Sources: [Fall roadmap update](https://devforum.roblox.com/t/creator-roadmap-2026-fall-update/4880208), `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-reference.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-signals.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/platform-priorities.md`.
 
 ## Refresh procedure
 

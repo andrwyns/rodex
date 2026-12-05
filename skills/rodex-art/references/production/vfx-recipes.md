@@ -224,7 +224,7 @@ Seen in *Molten Slashes*, *Frigid Rush*, *Claw Slash*, *Hinokami V2* and *How to
 
 From *How to Make Slash VFX* (Twist VFX), a wind slash built from layered particles and curved beams, timed to a sword swing.
 
-1. **Particle body.** In one attachment, stack three to six `ParticleEmitter`s with `Orientation` set to `VelocityPerpendicular`. Use `Lifetime` about 0.3, `Speed` 0.01 (at 0 the perpendicular particles disappear) and `LightInfluence` 0. Give each layer a different slash texture: a dark base, a brighter mid layer and a few small, nearly opaque highlights. Separate layers with tiny `ZOffset` steps such as 0.01; large offsets are only needed to draw over a character or the ground. With a short lifetime, `RotSpeed` must be well above 360 for the texture to turn visibly. Set `EmitDirection` so the texture sweeps the right way, and add a `Transparency` key that holds at 0 before fading, so the layer does not start fading at once. Store each emitter's count in an `EmitCount` attribute.
+1. **Particle body.** In one attachment, stack three to six `ParticleEmitter`s with `Orientation` set to `VelocityPerpendicular`. Use `Lifetime` about 0.3, `Speed` 0.01 (at 0 the perpendicular particles disappear) and `LightInfluence` 0. Give each layer a different slash texture: a dark base, a brighter mid layer and a few small, nearly opaque highlights. Separate layers with tiny `ZOffset` steps such as 0.01; large offsets are only needed to draw over a character or the ground. With a short lifetime, `RotSpeed` must be well above 360 for the texture to turn visibly. Set `EmissionDirection` so the texture sweeps the right way (the property is not `EmitDirection`; the wrong name throws and aborts the whole builder script), and add a `Transparency` key that holds at 0 before fading, so the layer does not start fading at once. Store each emitter's count in an `EmitCount` attribute.
 2. **Beam ring.** Put two attachments on opposite sides of the swing, then add a `Beam` between them. For a half circle, set `CurveSize0` and `CurveSize1` to about two-thirds of the distance between the attachments, with opposite signs when both attachments face the same way, then turn the attachments 90° so the curve stands out. Turn on `FaceCamera` so the ring reads from above. Raise `Segments` only on curved beams. Add several beams around the arc: thinner ones further from the main slash, a dark copy behind the bright one, and jagged textures with their ends cut off by `Transparency` keys. Store each beam's starting `Width0` and `Width1` as attributes. Keep all beam attachments on one invisible, anchored pivot part so the script can rotate the whole ring.
 3. **Specks.** Add three to five small invisible parts along the arc. Emit star or dot particles from their back face, with `LockedToPart` on and a little `Acceleration` to curve them. Two quick brightness bumps in the `Transparency` sequence make them sparkle.
 4. **Ground.** On the floor below, emit wind streaks with `LightEmission` 1, a `SpreadAngle` of about 25 and opposite rotations, plus one flat shockwave that grows on a linear size curve. Add faint smoke from a `Disc` shape. Neon wind meshes that grow and fade add a stylized ring; neon needs a high end transparency to vanish.
@@ -288,6 +288,45 @@ Seen in *Thunder Dragon*, *Lightning Strike* (ZeroFX), *Thunderclap and Flash*.
 - Ground shockwave rings and cracked-rock debris parts.
 - A dust trail along a dash path, made with low `LightEmission` smoke spawned along the route.
 - Electric effects read best on dark or stormy scenes. *Thunder Dragon* uses a near-black environment so the purple bolts dominate.
+
+#### Electrical strike starter
+
+A melee strike with arcs, built as five layers with one job each. Evidence labels: `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced; `(Unverified)` a proposed starting value, tune it in Studio.
+
+| Layer | Build | Starting value |
+| --- | --- | --- |
+| Anticipation | Sparse `ParticleEmitter` on the acting limb, short-lived, never covering the pose | Cancel on server denial |
+| Direction | One `Beam` from the hand attachment to an endpoint attachment, `FaceCamera` on, narrow `Width0`/`Width1`, muted color | One main beam plus two short branches, 0.2 s from the server outcome time (Unverified) |
+| Movement | `Trail` between two attachments across the limb, enabled only for the authored swing | `Lifetime` 0.12 with a simple fade (Unverified) |
+| Confirmed contact | Disabled spark emitter fired with `Emit` at a server-chosen presentation point | `Emit(6)`, particle lifetime 0.15–0.3 s, fading at the end (Unverified) |
+| Aftermath | Separate short emitter for small sparks and dust | Bounded count |
+
+Block gets its own smaller cue; miss and rejection show no hit burst. Branches use their own endpoints; curve them with `CurveSize0`, `CurveSize1` and attachment orientation, or chain short beams for a jagged route. On late confirmation show only the remaining lifetime and skip a fully expired branch instead of restarting it.
+
+Beam and trail pitfalls:
+
+- **Carrier part.** Put the endpoint attachment on an invisible, anchored carrier with `CanCollide`, `CanTouch` and `CanQuery` all `false`, parented to an effect-owned container. Never move the real target to line up a beam.
+- **Segments.** Each segment shows one transition, so a `Color` or `Transparency` sequence with n keypoints needs at least n−1 `Segments` to display correctly (Docs). Do not raise segments beyond that without a curve to resolve.
+- **Transparency runs along the beam**, from attachment 0 to attachment 1, not over time (Docs). Tween or replace the sequence for a time fade. `Trail` and particle transparency vary over lifetime instead.
+- **Missing texture.** An unset, invalid or not-yet-loaded `Texture` draws the beam as a solid line (Docs). Never let the texture alone carry gameplay meaning; test the unloaded state.
+- **Cleanup.** On normal completion disable emission and let trail and particle tails expire before removing the carrier. On a hard cancel only, disable and call `Trail:Clear()` or `ParticleEmitter:Clear()`, which remove existing segments or particles at once (Docs), and only on instances owned by the cancelled action.
+- **Reduced effects.** Keep one non-flashing directional cue and the confirmed-result accent; drop branches, full-screen flashes and shake.
+
+Server validation decides the hit. A client endpoint, marker or beam end never grants damage. If the endpoint streams out or the target moves through a wall, use an explicit fallback position or skip the line.
+
+### Ground cracks
+
+A stomp or slam mark from a single slow particle, from a Studio tutorial (Unverified for all values):
+
+1. Put an invisible, anchored, non-colliding carrier and an attachment at the impact point, with a `ParticleEmitter` under the attachment and an original transparent crack texture.
+2. Set `Orientation` to `VelocityPerpendicular` so the flat image faces along its travel direction. Give it a tiny nonzero `Speed` (the tutorial went from 0.01 to 0.001) along the surface normal so it stays at the emission point.
+3. Tune `Size` (about 3 in the tutorial) against the real camera, a `Lifetime` near 0.4 and a `Transparency` sequence that fades at the end, optionally fading in.
+4. Keep `Enabled` off and fire one particle with `Emit(1)` from the accepted impact event.
+5. Duplicate the emitter with a larger size or a different color for a second layer; add dust from a `Disc` emitter or a short shock ring only if the mark reads alone.
+
+Placement caveats: raycast down for the hit position and normal and orient the carrier to the normal. `VelocityPerpendicular` follows the particle's direction, not the terrain, so check level ground, slopes, walls and moving platforms. Client raycasts miss geometry that has not streamed in; fall back or skip the mark. A particle image does not make a hole or physical debris, and cosmetic placement never decides gameplay. Keep the carrier alive until the particle finishes.
+
+Sources: [Beam](https://create.roblox.com/docs/reference/engine/classes/Beam), [Trail](https://create.roblox.com/docs/reference/engine/classes/Trail), [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters), [Roblox VFX Ground Cracks Tutorial](https://www.youtube.com/watch?v=umopkB9uAuA&t=24s) (look at 01:05–02:35 for the emitter property panel); `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/electrical-vfx-production.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/ground-crack-vfx-study.md`.
 
 ### Beams and energy orbs
 
@@ -361,6 +400,8 @@ To compare stills of a particle effect, emit, wait the exact age you want to see
 
 - Pick a dominant hue for each ability and support it with white cores. Several showcases switch to a dark environment to make glowing effects pop; in a real game, test against the actual map and time of day.
 - Keep the character readable. Effects that swallow the actor fail the [review checks](animation-vfx-and-cinematics.md#inspection-completion-and-handoff).
+- An impact insert (a held graphic frame at contact) works as a two-tone silhouette of the real contact pose with a few directional strokes. Tie it to the confirmed outcome and a stated audience; it is not a global time stop. Check it with color, text and shake removed, and give reduced-flash players a non-flashing alternative (Unverified). [Impact Frames Showcase](https://www.youtube.com/watch?v=_n-Jv9EnRis&t=10s) shows the style at 00:10–00:25; do not trace its art.
+- Heavy hits hide targets easily. A stack of 14 star particles at `Brightness` 10 plus large sparks hid the target for about 0.3 s; scaling stars to 0.7x size at `Brightness` 4, sparks to 0.65x at `Brightness` 3 and the flash to 0.5x kept it readable (Field note, single-client Studio Play, 2026-12-02).
 - Give each beat its own moment: anticipation, release, impact and aftermath. The best samples show a short calm frame before the payoff.
 - Use camera shake, screen flashes and whiteouts sparingly. Several samples go fully white for a frame or more, so provide a reduced-flash and reduced-motion setting.
 
@@ -371,6 +412,12 @@ To compare stills of a particle effect, emit, wait the exact age you want to see
 - Remove or pool clones and clear trails before reuse.
 - Lower density on low quality levels while keeping the silhouette and contact cues.
 - Measure on a representative low-end device. A dense effect that runs well in Studio on a desktop is not evidence of shipping performance.
+- Particle emission drops at low graphics quality. At `QualityLevel` Level01 several aura emitters were nearly invisible while a `Highlight` outline still read (Field note, 2026-12-03). Pair always-on identity particles with a part or `Highlight` layer and preview at the lowest and highest Editor Quality Level.
+- A client displays at most 255 `Highlight` instances at once, and a disabled `Highlight` still takes a slot (Docs). Destroy highlights you no longer need instead of disabling them.
+- `Debris` holds at most 1,000 items; past that it destroys the oldest at once, so treat `AddItem` lifetime as a maximum (Docs). Pool frequent bursts rather than queueing every clone.
+- Check Toolbox textures before use. Several VFX decals are dark opaque pixels rather than white on alpha: they pass on additive particles (`LightEmission` 1) but show as black discs in an `ImageLabel` and cannot be tinted (Field note). Test on a decal wall first; a `PreloadAsync` failure did not predict whether an ID rendered.
+
+Sources: [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight), [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters); `memory_workspace/wiki/roblox/91-shared-references/reference/assets-modeling-animation.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/battlegrounds-combat.md`.
 
 ## Source index
 

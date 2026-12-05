@@ -44,6 +44,36 @@ asset uploads, or announcements. Apply existing user authorization to the exact
 target and scope. Record the resulting place/version and live verification when
 publication is requested; report unverified steps and blockers explicitly.
 
+## Data-safe rollout
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real project; (Unverified) proposed practice to confirm in Studio.
+
+- A place rollback restores code and content only. Saved player data written by the bad release stays written, so a version revert cannot undo corruption. (Field note)
+- Every change to the saved data shape ships with a schema version bump and a migration that the loader runs. Ship destructive data changes behind a flag. (Unverified)
+- Never rename or delete a saved field in the release that stops using it. Keep reading the old field for at least one release, migrate it, and remove it in a later release. (Unverified)
+- Gate risky systems with server-read flags so a broken feature can be turned off without a publish. Experience configs reach running servers only after the cached snapshot refreshes: connect `UpdateAvailable` to `snapshot:Refresh()`, and read them with `ConfigService:GetConfigAsync()` then `ConfigSnapshot:GetValue(key)`, on the server only. A missing key returns nil, so code the off state as the default. (Docs)
+- The server waits 30 seconds for all BindToClose callbacks combined, then shuts down anyway. Release every profile in parallel and test with Studio's stop button and a server shutdown on a test place. (Docs) Give the whole save a deadline near 25 s (Unverified).
+- Funnel and economy analytics events can only be sent from the server in published games, never from the client or Studio. Validate any client-reported step on the server before logging it. (Docs)
+
+### Engineering release checklist
+
+1. All specs pass; temporary test scripts and fixtures are removed.
+2. A two-client `Server & Clients` run of the core loop, with added network latency.
+3. Data: fresh player; returning player on the old schema (migration runs); failed load (player kicked, nothing saved); rejoin within seconds on another server (session lock waits).
+4. Purchases: one receipt handler, a complete product map, test purchases on a test place.
+5. Server Output clean of new errors and warnings; memory stable after ten rounds or equivalent loops.
+6. Version note: what changed, data schema version, flags added, rollback plan.
+7. Publish only with explicit authorization, then confirm in a live server that it runs the new build.
+
+### Incident order
+
+1. Turn the feature flag off. Investigate second.
+2. If stored data may be corrupt, stop writes to the affected field (flag) before rolling back code. A rollback alone does not repair stored data.
+3. Shut down old servers after a fix only when players will not lose progress, that is, when profiles save on shutdown.
+4. Record cause, fix and prevention in the project's log.
+
+Sources: [Experience configs](https://create.roblox.com/docs/production/configs), [DataModel shutdown](https://create.roblox.com/docs/reference/engine/classes/DataModel), [Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events), [Economy events](https://create.roblox.com/docs/production/analytics/economy-events), `memory_workspace/wiki/roblox/91-shared-references/reference/deployment-live-service.md`. Engineering owns the saving module: see [the data guide](../../../rodex-engineering/references/datastore/guide.md).
+
 ## Output
 
 - Give a ship checklist in plain language.

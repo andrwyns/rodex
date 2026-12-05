@@ -28,6 +28,10 @@ Use this topic to make gameplay feel responsive and alive without hiding the rea
 For emitter settings, effect recipes and showing client-built effects to other
 players, read the [VFX recipes](../production/vfx-recipes.md).
 
+For combat sound (cue sheets, outcome-driven triggers, the `AudioPlayer` graph,
+scheduling against the mixer clock, punch layering and mix checks), read
+[Combat audio](../production/combat-audio.md).
+
 For room-wide lighting, ambient audio, or environmental effects, read the
 [environment pass](references/environment-pass.md). Geometry/interiors belong
 to `rodex-world`; read-only composition findings belong to
@@ -43,6 +47,10 @@ to `rodex-world`; read-only composition findings belong to
 - Avoid deprecated `AnimationController:LoadAnimation()` and `Humanoid:LoadAnimation()` paths; use an `Animator` directly. `AnimationController` can still host an `Animator` for non-Humanoid models.
 - For a short procedural pose with no uploaded clip, write `Motor6D.Transform` in `RunService.PreSimulation`. The Animator writes `Transform` before `PreSimulation`, so the script's value wins for that frame. Replicate the trigger, such as an attribute holding the clip name and server start time, and let each client pose locally.
 - Before blaming timing, confirm the clip's rig: `KeyframeSequenceProvider:GetKeyframeSequenceAsync` returns pose names, where `Torso` means R6 and `UpperTorso` means R15. Imported rigs may also weld visible parts to the root and keep their joints on a hidden skeleton; a part welded to both a limb and the root freezes that joint.
+- An empty `GetKeyframeSequenceAsync` result is not proof of an empty clip: for two creator-owned clips uploaded in 2020 it returned 0 children and no error, while `AnimationClipProvider:GetAnimationClipAsync` returned the full sequences (Field note, 2026-12-03). That call returned the same instance on every call in the session, so editing it changed later results; `:Clone()` it before editing and record original values first (Field note).
+- To publish a clip without the Studio editor, the Open Cloud Assets API accepts `Animation` assets as `.rbxm` or `.rbxmx` with content type `model/x-rbxm`, and warns that files edited outside Studio might not upload or work (Docs). An `.rbxmx` holding one `KeyframeSequence` uploaded, was approved within about 5 s of polling the operation, and reloaded poses differed by at most 0.07° (Field note, 2026-12-04). Binary `.rbxm`, group creators and minimum key scopes were not tested.
+
+Evidence labels in this list: `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced. Sources: [Assets API usage](https://create.roblox.com/docs/cloud/guides/usage-assets), [AnimationClipProvider](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider), [KeyframeSequenceProvider](https://create.roblox.com/docs/reference/engine/classes/KeyframeSequenceProvider); `memory_workspace/wiki/roblox/91-shared-references/reference/assets-modeling-animation.md`.
 
 ```lua
 local function playAttack(animator, animation)
@@ -80,7 +88,7 @@ If the same joint bends incorrectly in every clip, inspect the rig before retuni
 - Validate server-provided `Instance` references on the client before using them: check class, existence, and that the anchor is still in `Workspace`.
 - Prefer an `Attachment` or `BasePart` anchor that already exists in the replicated world. If streaming can hide it, send a validated position or use a client-visible anchor contract instead of guessing.
 - Keep effects bounded: cap `ParticleEmitter:Emit()` counts, avoid unbounded `Heartbeat` loops, clean temporary instances, and pool repeated bursts.
-- Keep audio intentional: use a sound group or priority policy, avoid stacking identical one-shots, and test volume on phone speakers and headphones.
+- Keep audio intentional: use a sound group or priority policy, avoid stacking identical one-shots, and test volume on phone speakers and headphones. Broadcast cue IDs, never asset IDs; see [Combat audio](../production/combat-audio.md#synchronize-to-the-action-clock).
 - Camera shake, blur, flash, and FOV changes must be brief, cancelable, and optional when they can cause discomfort.
 - If an API member, Studio-only feature, or platform limit is uncertain, consult `skills/rodex-research` and current official Creator Documentation before claiming it.
 

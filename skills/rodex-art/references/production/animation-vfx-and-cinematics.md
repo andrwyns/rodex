@@ -87,6 +87,91 @@ Evidence: `cine/UltimateDirector.luau:254` performs handoff; `:292` restores on 
 
 **Anime Bros example:** The recorded projectile contract required an execution-relative release at 1.25 seconds, facing-relative origin and one authoritative flight (`HANDOFF.md:35`). Its exact dimensions/speed are a project example. The reusable instruction is to align cinematic release, live projectile creation, pose contact and camera return.
 
+## Paired-rig strikes and ultimates
+
+Use this section for two-character finishers, grabs and ultimates that stage live player rigs. Evidence labels: `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced; `(Unverified)` research or a proposed rule, prove it in Studio.
+
+### Map the authored origin to the runtime anchor
+
+Author both rigs together in one scene around a recorded origin `A`, with an agreed facing, scale and ground plane. Store each rig's root offset from `A`. At runtime pick `R`, the world transform that corresponds to `A` (a validated action anchor, not just the attacker's root if the attacker was offset from `A` when authored), then place each rig at:
+
+```luau
+local defenderWorld = R * A:ToObjectSpace(B)
+```
+
+where `B` is the authored defender root. Decide whether `R` is fixed at commit or follows a moving anchor. Transform exported camera frames through the same mapping. Test differing avatar heights so contact and floor clearance still hold (Unverified).
+
+### Server-time presentation clock
+
+The server validates the move, commits the participants and sends a sequence ID plus an accepted start time from `workspace:GetServerTimeNow()`, the client's estimate of server time (Docs). Each client computes elapsed time on receipt, seeks to the current pose, skips expired one-shots and never replays old contact markers. Two start messages do not give frame-perfect sync; measure start offsets in the real game. If the project uses the rollback server-authority model, follow its simulation-time rules for core logic and keep this clock for presentation only.
+
+For animation replication, the `Animator` must be created on the server; see [Scripted avatar animation](../polish/guide.md#scripted-avatar-animation). A purely local presentation double does not need to replicate. Play each actor's clip from exactly one owner so two copies never compete.
+
+### Live-rig pitfalls
+
+A developer's two-player finisher drifted between server and client positions because of ownership, physics forces and the character controller (Field note). Their fix staged on the server and enforced position on each client. Before copying that approach:
+
+- Do not destroy every force under a rig. Knockback, vehicles and accessibility aids may own them. Release only state this action created.
+- Anchoring a lone assembly moves its ownership to the server; unanchoring returns it to automatic handling. Capture and restore the prior ownership policy instead of assigning it to a fixed player.
+- Do not stop every playing track or overwrite collision groups without saving the prior state; an older cinematic must not undo a newer owner.
+- `AnimationTrack.Stopped` fires when the track finishes, while its fade-out can still move the rig; `Ended` fires once it moves nothing (Docs). Treat complete, cancel and timeout as separate outcomes keyed by action ID, and make cleanup idempotent.
+- A wait for a positional condition needs a deadline and a failure path, or death or a missing limb leaves the sequence pending.
+
+### Interrupt at every stage
+
+Run this matrix on two Studio clients plus the server, recording positions, track state and ownership before and after:
+
+| Interrupt point | Expected server result | Expected presentation |
+| --- | --- | --- |
+| Before staging | No damage, no lock | Predicted windup removed |
+| During attacker clip | Damage policy for the interrupted move | Both rigs released, tracks stopped |
+| During defender clip | Same | Victim reaction or release, no frozen pose |
+| At the nominal contact | Damage applied once or not, by policy | One contact cue or none |
+| During release | Damage already final | Camera, controls and collision restored |
+
+Repeat with either rig removed, another system changing collision or movement, a character carrying unrelated forces, and two cinematics overlapping (Unverified). A screenshot of aligned rigs does not prove resources were restored.
+
+### Board an ultimate in four shots
+
+1. **Establishing wide:** arena, both participants, screen direction.
+2. **Contact or reaction close-up:** the pose that shows what happened to the target.
+3. **Impact treatment:** a brief flash, graphic insert or tint, replaceable and optional.
+4. **Exit wide:** the aftermath, restoring spatial orientation before control returns.
+
+Keep silhouettes and screen direction readable across palette changes. Branch variants can share shots 1 and 2 and differ at 3; give each its own miss, block and interrupt behavior. Offer a reduced-flash version that still shows the result. An arena-looking final shot does not prove input or camera returned (Unverified).
+
+### Camera lease and restore
+
+- Save `CameraType`, `CameraSubject`, `FieldOfView` and any other property you change before taking the camera.
+- In `Scriptable` mode, the default scripts no longer update `Focus`; set it every frame at `Enum.RenderPriority.Camera` alongside `CFrame` (Docs). `Focus` tells the engine where to prioritize detail such as lighting; it does not aim or move the camera (Docs).
+- Restore only if this sequence still owns the camera.
+- If the saved subject was destroyed by death or respawn, restore to the current character's humanoid instead.
+- Handle a missing actor and an overlapping cinematic by aborting cleanly.
+
+### Scope views per viewer
+
+Send close participant shots only to the participants and a simpler world-space cue to relevant bystanders, so other fights stay playable. For area ultimates, define who qualifies, whether entering or leaving changes membership and what simultaneous casts do. A late joiner or a player who streams in gets the current state and remaining duration, not a replay of old one-shots (Unverified).
+
+### Presentation regression checklist
+
+Community update logs from battlegrounds games report these presentation bugs and settings (Unverified). Run each as a check:
+
+- Screen shake duration or strength changes with frame rate.
+- Footsteps or loops stack after rapid state changes, respawn or interrupted locomotion.
+- Flash, impact-frame, cutscene and custom-camera toggles change mid-sequence without leaving the camera stuck.
+- An essential cue (wake-up attack, counter readiness) is confused with optional spectacle; test it muted and with reduced effects.
+- Ultimate music too quiet or too loud for nearby players; dialogue and spectator awareness masked.
+- Volume sliders miss new sounds or reset on respawn; low-effects mode removes readability.
+- A decorative afterimage confuses opponents; consider showing it to the attacker only.
+- Visible telegraph disagrees with the hitbox window at high latency.
+- Counter state shown by color alone, or its cue arrives late and never expires.
+- Stale effect objects flash into a later action after an air-to-ground transition.
+- Effects linger after a counter; the camera breaks when respawning mid-attack.
+
+For each move record action ID, participant and bystander views, server outcome, presentation settings, audio scope, cancel owner and cleanup result.
+
+Sources: [CFrame](https://create.roblox.com/docs/reference/engine/datatypes/CFrame), [Workspace:GetServerTimeNow](https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow), [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator), [AnimationTrack.Stopped](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#Stopped), [Camera](https://create.roblox.com/docs/reference/engine/classes/Camera), [network ownership](https://create.roblox.com/docs/physics/network-ownership), [Synchronized Two-Player Animations in Roblox](https://kareemdev.co/blog/two-player-rig-sync), [Ultimate Battlegrounds showcase](https://www.youtube.com/watch?v=Lkshv3m0naM&t=110s), [Ultimate Battlegrounds variants](https://www.youtube.com/watch?v=RzpTaRtm-WQ&t=14s), [Heroes Battlegrounds update log](https://heroes-battlegrounds.fandom.com/wiki/Update_Log); `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/paired-cinematic-production.md`, `ultimate-cinematic-study.md`, `ultimate-cinematic-variants.md`, `jujutsu-domain-study.md`, `historical-presentation-regressions.md`. For sound in these sequences, see [Combat audio](combat-audio.md).
+
 ## Step 6: fit titles around the performance
 
 Treat titles as one part of composition. Decide which actor/effect region and controls must remain clear. Use measured safe areas rather than treating a fixed percentage as universal. Choose size, typography, texture, geometry and entry/exit rhythm that reinforce the action identity. Preserve reading direction when other graphics mirror.

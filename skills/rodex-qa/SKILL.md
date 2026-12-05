@@ -12,13 +12,13 @@ observed gameplay, visual review, profiling and release readiness are separate r
 
 | Signal | Primary topic |
 | --- | --- |
-| Observed error, desync, stale Play logs or cloned scripts | [Debugger](references/debugger/guide.md) |
-| Code review, saved-data compatibility and severity-ordered findings | [Audit](references/audit/guide.md) |
+| Observed error, desync, stale Play logs, cloned scripts or latency baselines | [Debugger](references/debugger/guide.md) |
+| Code review, saved-data compatibility, player-text filtering and severity-ordered findings | [Audit](references/audit/guide.md) |
 | Measured frame time, memory, load or server cost | [Performance](references/performance/guide.md) |
 | Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
 | Lint, types, Lune specs, place export, mutation and Open Cloud checks | [Executable QA](references/automation/executable-qa.md) |
 | Can a player complete the intended route? Does loading release the controls? | [Playtesting](references/playtesting/guide.md) |
-| Launch/update blockers, rollout and rollback readiness | [Release](references/release/guide.md) |
+| Launch/update blockers, feature flags, data-safe rollout, rollback and incident order | [Release](references/release/guide.md) |
 | Fixture evidence, integration acceptance, production handoff | [Validation and handoff](references/production/validation-and-handoff.md) |
 
 Check the [platform map](../rodex-research/references/current-platform.md)

@@ -1424,6 +1424,2431 @@
 			"last_verified": "2026-12-02",
 			"verified_by": "Compared with Roblox Creator Docs main (2026-12-02)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-remote-delivery-ordering",
+			"area": "Networking",
+			"claim": "RemoteEvents are reliable and ordered per direction, including across instances; RemoteFunction responses can return out of order when callbacks yield; handlers start in order but a yielding handler lets the next one start.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "Reliable and ordered per direction, including across different instances of the type"
+				},
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "the caller yields, and responses can return out of order when callbacks yield"
+				},
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "Handlers start in message order, but a handler that yields lets the next one start"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "Messages arrive in the order you fire them, **including across different `Class.RemoteEvent` instances**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "if a callback yields, responses can come back in a different order than the invocations were sent"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "Roblox can start handling the next message before the earlier handler resumes"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-unreliable-payload-drop",
+			"area": "Networking",
+			"claim": "UnreliableRemoteEvents guarantee neither delivery nor order, and payloads larger than 1,000 bytes are dropped.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "No delivery or order guarantee; payloads over 1,000 bytes are dropped"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "The payload is larger than 1,000 bytes."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "Events with payloads larger than 1000 bytes are dropped."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-remote-throughput",
+			"area": "Networking",
+			"claim": "Client-to-server remotes are limited to about 500 requests per second per client, shared across all remotes of the same type; excess reliable events are delayed and excess unreliable ones dropped.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "about 500 client-to-server requests per second per client"
+				},
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "[Remote event throttling](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteEvent.yaml",
+					"quote": "approximately 500 requests per second, per client"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "the server processes the excess events later instead of dropping them"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "the server drops the excess messages instead of delaying them"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-remote-payload-rules",
+			"area": "Networking",
+			"claim": "Functions passed through remotes arrive as nil, metatables are lost, mixed numeric/string key tables should not be sent, and instances the receiver cannot access arrive as nil.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "a function arrives as `nil`, a metatable is lost"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "the resulting argument on the receiving side will be `nil`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "all of the metatable information is lost in the transfer"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "do not pass a mixed table of numeric and string keys"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "because client can't access ServerStorage"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-invokeclient-never-await",
+			"area": "Networking",
+			"claim": "If a client never returns from RemoteFunction:InvokeClient, the server yields forever.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "Never await `InvokeClient`: if the client does not return, the server yields forever"
+				},
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "[Remote function reference](https://create.roblox.com/docs/reference/engine/classes/RemoteFunction)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction#InvokeClient",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteFunction.yaml",
+					"quote": "If the client doesn't return a value, the server yields forever."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-replication-order",
+			"area": "Networking",
+			"claim": "A property change and a later remote can replicate to the client in either order; changes of the same type generally arrive in order.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "a property or attribute change followed by a remote can reach the client in either order"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/attributes",
+					"docs_source": "content/en-us/scripting/attributes.md",
+					"quote": "the property change might replicate to the client before or after"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/attributes",
+					"docs_source": "content/en-us/scripting/attributes.md",
+					"quote": "Changes of the same type, such as two attribute changes, generally **do** arrive in order."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-server-time-now",
+			"area": "Networking",
+			"claim": "Workspace:GetServerTimeNow returns the client's best approximation of the current server Unix time, for synchronized timing.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "the function returns the client's best estimate of server time"
+				},
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "Publish `RoundState` and `RoundEndsAt = workspace:GetServerTimeNow() + duration` as attributes"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "This method returns the client's best approximation of the current time on"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-overlap-bounding-boxes",
+			"area": "Combat",
+			"claim": "GetPartBoundsInBox tests part bounding boxes, not actual shapes; GetPartsInPart or extra filtering is recommended when accuracy matters.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
+					"anchor": "It tests bounding boxes, so cylinders, spheres, unions and MeshParts over-reach"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot#GetPartBoundsInBox",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "accuracy especially matters, use `Class.WorldRoot:GetPartsInPart()`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot#GetPartBoundsInBox",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "of parts' bounding boxes rather than their actual occupied volume. This"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-overlapparams-exclude-include",
+			"area": "Combat",
+			"claim": "OverlapParams.FilterDescendantsInstances is superseded by ExcludeInstances and IncludeInstances for new work.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
+					"anchor": "`FilterDescendantsInstances` is documented as superseded"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams",
+					"docs_source": "content/en-us/reference/engine/datatypes/OverlapParams.yaml",
+					"quote": "Note that this property has been superseded by"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-cframe-lookvector",
+			"area": "Combat",
+			"claim": "CFrame.LookVector is the negated Z column, so forward is -Z.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
+					"anchor": "`CFrame.LookVector` points along −Z"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/CFrame",
+					"docs_source": "content/en-us/reference/engine/datatypes/CFrame.yaml",
+					"quote": "Equivalent to -`Datatype.CFrame.LookVector|LookVector`."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-debris-cap",
+			"area": "Combat",
+			"claim": "Debris has a hardcoded maximum of 1,000 items; beyond it the oldest are destroyed immediately.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
+					"anchor": "`Debris` has a hardcoded 1,000-item cap"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Debris",
+					"docs_source": "content/en-us/reference/engine/classes/Debris.yaml",
+					"quote": "Note that `Class.Debris` has a hardcoded maximum of 1,000 objects, so if more"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-server-authority-resimulation",
+			"area": "Combat",
+			"claim": "Server Authority requires Workspace.AuthorityMode set to Server and re-runs functions bound with RunService:BindToSimulation during resimulation.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/production/actions-and-game-feel.md",
+					"anchor": "Functions bound with `RunService:BindToSimulation` re-run during resimulation"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/server-authority",
+					"docs_source": "content/en-us/projects/server-authority/index.md",
+					"quote": "`Class.Workspace.AuthorityMode` must be `Enum.AuthorityMode.Server|Server`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/server-authority",
+					"docs_source": "content/en-us/projects/server-authority/index.md",
+					"quote": "During a resimulation, Roblox will re-run the functions bound to the simulation"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-assembly-anchoring",
+			"area": "Physics",
+			"claim": "Forces act on the whole assembly and ApplyImpulse at its center of mass; anchoring one part anchors the assembly, anchoring two splits it and deactivates the weld; joints work only in Workspace or a WorldModel.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "and `ApplyImpulse` acts at its center of mass"
+				},
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "Anchoring one part implicitly anchors its whole assembly"
+				},
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "Joints that build assemblies work only in Workspace or a WorldModel"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/assemblies",
+					"docs_source": "content/en-us/physics/assemblies.md",
+					"quote": "applies impulse to the assembly at `Class.BasePart.AssemblyCenterOfMass`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/assemblies",
+					"docs_source": "content/en-us/physics/assemblies.md",
+					"quote": "all of the other parts become implicitly anchored with it"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/assemblies",
+					"docs_source": "content/en-us/physics/assemblies.md",
+					"quote": "since you cannot have an active weld between two anchored assemblies"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/assemblies",
+					"docs_source": "content/en-us/physics/assemblies.md",
+					"quote": "The joints that combine multiple parts into assemblies are only active in the `Class.Workspace` or another `Class.WorldModel` instance."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-assembly-velocity-constraints",
+			"area": "Physics",
+			"claim": "Setting assembly velocity directly may cause unrealistic motion; velocity or force constraints, or ApplyImpulse, are preferred.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "Setting assembly velocity directly can produce unrealistic motion"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/assemblies",
+					"docs_source": "content/en-us/physics/assemblies.md",
+					"quote": "Setting the velocity directly may lead to unrealistic motion"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-set-network-owner",
+			"area": "Physics",
+			"claim": "SetNetworkOwner(nil) makes the server the owner; anchored parts are always server-owned and their ownership cannot be set; client-owned physics cannot be verified.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "`SetNetworkOwner(nil)` gives an unanchored assembly to the server"
+				},
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "Anchored parts are always server-owned and their ownership cannot be changed"
+				},
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "A client that owns an assembly controls its physics"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#SetNetworkOwner",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "When playerInstance is `nil`, the server will be the owner instead of a"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#SetNetworkOwner",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "Network ownership cannot be set on anchored parts."
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "the server **always** owns anchored `Class.BasePart|BaseParts` and you cannot manually change their ownership"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "Roblox cannot verify physics calculations when a client has ownership"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-vehicle-passenger-ownership",
+			"area": "Physics",
+			"claim": "Under default rules a passenger who sits first owns the entire vehicle, making the driver input lag.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "a passenger who sits first owns the whole vehicle"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "gains physical ownership of the entire vehicle because they entered first"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-model-pivot-primarypart",
+			"area": "Physics",
+			"claim": "A Model with a PrimaryPart uses that part's pivot; WorldPivot is ignored.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "A model with a `PrimaryPart` pivots around that part"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Model#WorldPivot",
+					"docs_source": "content/en-us/reference/engine/classes/Model.yaml",
+					"quote": "pivot of the `Class.Model` is equal to the pivot of that primary part"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-bone-worldcframe",
+			"area": "Physics",
+			"claim": "Bone world properties inherited from Attachment return the un-transformed position; TransformedWorldCFrame includes the animated offset.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/physics.md",
+					"anchor": "A bone's inherited `WorldCFrame` returns the un-transformed position"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Bone",
+					"docs_source": "content/en-us/reference/engine/classes/Bone.yaml",
+					"quote": "world properties return the initial un-transformed position."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-reserved-server",
+			"area": "Rounds",
+			"claim": "Reserved servers are created by teleporting with a new TeleportOptions.ReservedServerId GUID; reusing it routes later teleports there; ReserveServer is deprecated; TeleportAsync is server-only.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "The first teleport with a new ID creates the server; reusing the ID routes later players there"
+				},
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "`TeleportAsync` can be called only from server scripts"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "The first teleport using a new ID creates the server; reusing the same ID routes subsequent teleports to that server."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TeleportService#ReserveServer",
+					"docs_source": "content/en-us/reference/engine/classes/TeleportService.yaml",
+					"quote": "This function is deprecated and no longer supported."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "you can only call `Class.TeleportService:TeleportAsync()|TeleportAsync()` from server scripts"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-failure-data",
+			"area": "Rounds",
+			"claim": "Teleports can fail at the last moment without an error, firing TeleportInitFailed; teleport data is visible to the client and unencrypted.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "A teleport can still fail without an error and fire `TeleportInitFailed`"
+				},
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "Teleport data is visible to the client and unencrypted"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "it can still fail at the last moment without throwing an error"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "the data is visible to the client and unencrypted"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-quotas",
+			"area": "Rounds",
+			"claim": "Memory store memory quota is 64 KB + 1.2 KB per user and the request quota 1000 + 120 per concurrent user per minute, game-wide; expirations range 0 to 3,888,000 seconds.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "the memory quota is 64 KB + 1.2 KB per user"
+				},
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "the allowed range is 0 to 3,888,000 seconds"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "**64 KB + 1.2 KB \\* [number of users]**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "**1000 + 120 \\* [number of concurrent users]** request units per minute"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "The field 'expiration' time must be between 0 and 3,888,000."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-messaging-limits",
+			"area": "Rounds",
+			"claim": "MessagingService messages are limited to 1kB, typically arrive within 1-2 seconds, and delivery is best effort.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "MessagingService messages are capped at 1 kB"
+				},
+				{
+					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "[Cross-server messaging reference](https://create.roblox.com/docs/reference/engine/classes/MessagingService)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MessagingService",
+					"docs_source": "content/en-us/reference/engine/classes/MessagingService.yaml",
+					"quote": "typically within 1-2 seconds"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MessagingService",
+					"docs_source": "content/en-us/reference/engine/classes/MessagingService.yaml",
+					"quote": "Delivery is best effort and not guaranteed."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-datastore-budgets-sizes",
+			"area": "DataStore",
+			"claim": "Standard read and write budgets are 60 + numPlayers x 40 per minute and UpdateAsync spends both; names and keys are capped at 50 characters, values at 4,194,304, and per-key throughput at 25 MB/min read and 4 MB/min write.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "each default to 60 + numPlayers × 40 per minute"
+				},
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "one key allows 25 MB per minute of reads and 4 MB per minute of writes"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "60 + numPlayers × 40"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "consumes from both the read and write request budgets"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "Key name exceeds the 50 character limit."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "4,194,304 per key"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "25 MB per minute"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "4 MB per minute"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-datastore-retry-jitter",
+			"area": "DataStore",
+			"claim": "Data store guidance is to retry transient failures with exponential backoff plus random jitter, capping delay and attempts.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "Retry transient failures with exponential backoff plus random jitter"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/data-stores/best-practices.md",
+					"quote": "retry transient failures with exponential backoff. Add random jitter to each delay"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-path-agent-defaults",
+			"area": "NPC",
+			"claim": "Path agent defaults: AgentRadius 2, AgentHeight 5, AgentCanJump true, AgentCanClimb false, WaypointSpacing 4; material cost defaults to 1 and math.huge makes it impassable.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "Path agent defaults are `AgentRadius` 2, `AgentHeight` 5"
+				},
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "Every material costs 1 by default"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "All materials have a default cost of `1`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "<td>Agent radius, in studs. Useful for determining the minimum separation from obstacles.</td>"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-path-limits-blocked",
+			"area": "NPC",
+			"claim": "Path requests fail beyond 3,000 studs straight-line and can exhaust a 20,000-node budget; Path.Blocked passes the 1-based blocked waypoint index.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "A path request fails when the straight-line distance exceeds 3,000 studs"
+				},
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "`Path.Blocked` passes the 1-based index of the blocked waypoint"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "must not exceed 3,000 studs"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "A pathfinding computation may exceed 20,000 nodes"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Path#Blocked",
+					"docs_source": "content/en-us/reference/engine/classes/Path.yaml",
+					"quote": "The 1-based index of the waypoint at which the path became blocked."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-moveto-timeout",
+			"area": "NPC",
+			"claim": "Humanoid:MoveTo times out after 8 seconds unless called again; MoveToFinished reports whether the goal was reached.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "times out after 8 seconds if the goal is not reached"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#MoveTo",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "Note that the movement operation will time out after 8 seconds if the"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-module-require-cache",
+			"area": "Luau",
+			"claim": "A ModuleScript runs once and require returns the same reference; circular requires raise a recursive-require error.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/luau-assistant/guide.md",
+					"anchor": "later `require` calls return the same reference"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/module",
+					"docs_source": "content/en-us/scripting/module.md",
+					"quote": "returns the exact same reference"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/module",
+					"docs_source": "content/en-us/scripting/module.md",
+					"quote": "Requested module was required recursively"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-attribute-name-rules",
+			"area": "Luau",
+			"claim": "Attribute names allow alphanumerics plus periods, hyphens, slashes and underscores, with no spaces, up to 100 characters.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/luau-assistant/guide.md",
+					"anchor": "Attribute names allow letters, numbers, periods, hyphens, slashes and underscores, but no spaces"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute",
+					"docs_source": "content/en-us/reference/engine/classes/Instance.yaml",
+					"quote": "You may also include periods, hyphens, slashes, and underscores."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute",
+					"docs_source": "content/en-us/reference/engine/classes/Instance.yaml",
+					"quote": "No spaces or unique symbols (such as @, ~, !) are allowed."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-receipt-redelivery-triggers",
+			"area": "Purchases",
+			"claim": "An unresolved ProcessReceipt is called again only when the user starts another developer product purchase or rejoins any server; there is no time-based retry.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "is delivered again only when the buyer starts another developer-product purchase or rejoins any server"
+				},
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "[Marketplace service reference](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "`ProcessReceipt` has no time-based retry mechanism"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "The user successfully initiates another developer product purchase."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "The user re-joins any server under the same experience."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-gamepass-ownership-cache",
+			"area": "Purchases",
+			"claim": "UserOwnsGamePassAsync results are cached, updated when PromptGamePassPurchaseFinished fires, and outside purchases may take several minutes to propagate.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "Game-pass ownership results are cached per session"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "The results of this function are cached so that repeated calls are"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "process might take several minutes to propagate."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-economy-events-limits",
+			"area": "Analytics",
+			"claim": "Economy events are server-only in published games; 10 resource types; transaction types past 20 and item SKUs past 100 are grouped as Other.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "Economy events can be sent only from the server and only in published games"
+				},
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "An experience can track 10 currency types"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "Events can only be sent from the server and in published games."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "Unlimited — After 20, values will be grouped as \"Other\""
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "Unlimited — After 100, values will be grouped as \"Other\""
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-objects-preferred",
+			"area": "Audio",
+			"claim": "Sound, SoundGroup and SoundEffect are discouraged for new work in favor of audio objects.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "Roblox now discourages `Sound`, `SoundGroup` and `SoundEffect` for new work"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/audio/objects",
+					"docs_source": "content/en-us/audio/objects.md",
+					"quote": "objects are now discouraged in favor of the more robust functionality of audio objects"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-wire-connected-acyclic",
+			"area": "Audio",
+			"claim": "Wire.Connected is true only when both instances and pins are valid and the graph is not cyclic.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "A `Wire` reports `Connected` only when source, target and both pin names are valid"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Wire",
+					"docs_source": "content/en-us/reference/engine/classes/Wire.yaml",
+					"quote": "connection does not result in a cyclic processing graph"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audioplayer-isready-unload",
+			"area": "Audio",
+			"claim": "AudioPlayer.IsReady can become false when assets are unloaded under extreme memory pressure.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`AudioPlayer.IsReady` is local and can turn false again"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "may have their assets unloaded at runtime if there is extreme memory pressure"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audioplayer-ended-limits",
+			"area": "Audio",
+			"claim": "AudioPlayer.Ended does not fire for looping audio or when playback is stopped early.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`AudioPlayer.Ended` does not fire for a looping player or when playback is stopped early"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "This event will also **not** fire when the audio is stopped before playback has completed"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audioplayer-assetid-deprecated",
+			"area": "Audio",
+			"claim": "AudioPlayer.AssetId is deprecated in favor of Asset.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`AudioPlayer.AssetId` is deprecated; set `Asset`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "This property is deprecated; use `Class.AudioPlayer.Asset|Asset` instead."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audioplayer-play-replicates",
+			"area": "Audio",
+			"claim": "AudioPlayer Play and Stop replicate from server to client.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`AudioPlayer:Play()` and `Stop()` replicate from server to client"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "Replicates from server to client"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-sound-isloaded-before-loaded",
+			"area": "Audio",
+			"claim": "Check Sound.IsLoaded before connecting to Loaded, which fires only at load time.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "Check `Sound.IsLoaded` before connecting to `Loaded`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "it's recommended to check the sound's `Class.Sound.IsLoaded|IsLoaded` property prior to connecting to this event"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-sound-timelength-unloaded",
+			"area": "Audio",
+			"claim": "Sound.TimeLength is 0 until the sound has loaded.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`TimeLength` is 0 until the sound loads"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "If the `Class.Sound` is not loaded, this value will be `0`."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-getmixertime-local-clock",
+			"area": "Audio",
+			"claim": "GetMixerTime starts at an arbitrary value that differs between machines; Play and Stop atTime schedule against it and Cancel revokes a scheduled action.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/combat-audio.md",
+					"anchor": "`SoundService:GetMixerTime()` is a sample-accurate local mixer clock"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "starts at an arbitrary value, and can differ between machines"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "Passing that `actionId` to this method prevents the scheduled action from taking effect."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-camera-focus-scriptable",
+			"area": "Camera",
+			"claim": "Focus does not update automatically for a Scriptable camera and does not position or orient the camera.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/animation-vfx-and-cinematics.md",
+					"anchor": "In `Scriptable` mode, the default scripts no longer update `Focus`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "has no bearing on the position or orientation of the camera"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "`Enum.CameraType.Scriptable` or when the default camera scripts are not being used"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-getservertimenow-estimate",
+			"area": "Networking",
+			"claim": "Workspace:GetServerTimeNow returns the client's best approximation of current server time.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/animation-vfx-and-cinematics.md",
+					"anchor": "the client's estimate of server time"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "returns the client's best approximation of the current time on the server"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-anchor-lone-assembly-ownership",
+			"area": "Physics",
+			"claim": "Anchoring a lone assembly gives ownership to the server; unanchoring reverts it to automatic handling.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/animation-vfx-and-cinematics.md",
+					"anchor": "Anchoring a lone assembly moves its ownership to the server"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "its previous ownership state is lost and it reverts to automatic handling by the engine"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-animationtrack-stopped-fade",
+			"area": "Animation",
+			"claim": "AnimationTrack.Stopped fires when the track finishes while fade-out may still animate; Ended fires when fully done.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/animation-vfx-and-cinematics.md",
+					"anchor": "`AnimationTrack.Stopped` fires when the track finishes"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "might still animate the subject while the animation \"fades out\""
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-beam-segments-keypoints",
+			"area": "VFX",
+			"claim": "A beam needs at least n-1 segments to display an n-keypoint color or transparency sequence.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Each segment shows one transition, so a `Color` or `Transparency` sequence"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Beam",
+					"docs_source": "content/en-us/reference/engine/classes/Beam.yaml",
+					"quote": "will need to have at least `n-1` segments in order to display correctly"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-beam-transparency-length",
+			"area": "VFX",
+			"claim": "Beam.Transparency varies across the length of the beam.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "**Transparency runs along the beam**"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Beam",
+					"docs_source": "content/en-us/reference/engine/classes/Beam.yaml",
+					"quote": "allowing the transparency to be configured to vary across the length of the beam"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-beam-texture-solid-line",
+			"area": "VFX",
+			"claim": "A beam with no, invalid or unloaded texture renders as a solid line.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "An unset, invalid or not-yet-loaded `Texture` draws the beam as a solid line"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Beam",
+					"docs_source": "content/en-us/reference/engine/classes/Beam.yaml",
+					"quote": "this also occurs when the texture is set to an invalid content ID or the image associated with the texture has not yet loaded"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-trail-particle-clear",
+			"area": "VFX",
+			"claim": "Trail:Clear and ParticleEmitter:Clear immediately remove existing segments or particles.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "On a hard cancel only, disable and call `Trail:Clear()` or `ParticleEmitter:Clear()`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Trail",
+					"docs_source": "content/en-us/reference/engine/classes/Trail.yaml",
+					"quote": "This method immediately clears all segments of the trail"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "This method instantly clears all existing particles that have been emitted"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-highlight-255-limit",
+			"area": "VFX",
+			"claim": "A client displays at most 255 Highlight instances and disabled ones still take a slot.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "A client displays at most 255 `Highlight` instances at once"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Highlight",
+					"docs_source": "content/en-us/reference/engine/classes/Highlight.yaml",
+					"quote": "doesn't display, it still takes one of the 255 available slots"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-debris-1000-cap",
+			"area": "VFX",
+			"claim": "Debris holds at most 1,000 items and destroys the oldest when exceeded.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "`Debris` holds at most 1,000 items"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Debris",
+					"docs_source": "content/en-us/reference/engine/classes/Debris.yaml",
+					"quote": "has a hardcoded maximum of 1,000 objects"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-particle-emissiondirection",
+			"area": "VFX",
+			"claim": "The ParticleEmitter face property is EmissionDirection.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/vfx-recipes.md",
+					"anchor": "Set `EmissionDirection` so the texture sweeps the right way"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/ParticleEmitter.yaml",
+					"quote": "The `EmissionDirection` property determines the face"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "art-open-cloud-animation-upload",
+			"area": "Open Cloud",
+			"claim": "The Assets API accepts Animation as .rbxm or .rbxmx with model/x-rbxm and warns files edited outside Studio might not upload or function.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/polish/guide.md",
+					"anchor": "the Open Cloud Assets API accepts `Animation` assets as `.rbxm` or `.rbxmx`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+					"docs_source": "content/en-us/cloud/guides/usage-assets.md",
+					"quote": "files edited outside of [Roblox Studio](../../studio/setup.md) might not upload or function."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-bindtoclose-release-deadline",
+			"area": "Lifecycle",
+			"claim": "The server waits 30 seconds for all BindToClose callbacks combined, then shuts down regardless.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/release/guide.md",
+					"anchor": "The server waits 30 seconds for all BindToClose callbacks combined"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/DataModel",
+					"docs_source": "content/en-us/reference/engine/classes/DataModel.yaml",
+					"quote": "The experience server waits 30 seconds for all bound functions to stop"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-configservice-flags",
+			"area": "Live operations",
+			"claim": "Experience configs update values in running servers without a publish once a cached ConfigSnapshot is refreshed; ConfigService is server-only and GetValue returns nil for a missing key.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/release/guide.md",
+					"anchor": "read them with `ConfigService:GetConfigAsync()` then `ConfigSnapshot:GetValue(key)`, on the server only"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/configs",
+					"docs_source": "content/en-us/production/configs.md",
+					"quote": "let you update in-game values in real time without restarting servers"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ConfigService",
+					"docs_source": "content/en-us/reference/engine/classes/ConfigService.yaml",
+					"quote": "Configs can only be accessed by game servers"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/configs",
+					"docs_source": "content/en-us/production/configs.md",
+					"quote": "if the key doesn't exist, `Class.ConfigSnapshot:GetValue()` returns nil"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ConfigSnapshot#Refresh",
+					"docs_source": "content/en-us/reference/engine/classes/ConfigSnapshot.yaml",
+					"quote": "Refreshes the snapshot to the latest configuration values"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-analytics-server-only",
+			"area": "Analytics",
+			"claim": "Funnel and economy analytics events can only be sent from the server in published games.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/release/guide.md",
+					"anchor": "can only be sent from the server in published games, never from the client or Studio"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "Events can only be sent from the server and in published games."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "Events can't be sent from the client or Studio."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-text-filter-paths",
+			"area": "Chat and moderation",
+			"claim": "Custom displayed text is filtered with TextService:FilterStringAsync, then GetNonChatStringForBroadcastAsync for everyone or GetNonChatStringForUserAsync for one viewer.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/audit/guide.md",
+					"anchor": "Use `TextService:FilterStringAsync(text, fromUserId)` on the server"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/text-filtering",
+					"docs_source": "content/en-us/ui/text-filtering.md",
+					"quote": "for filtering text visible to all users in a game"
+				},
+				{
+					"url": "https://create.roblox.com/docs/ui/text-filtering",
+					"docs_source": "content/en-us/ui/text-filtering.md",
+					"quote": "to display filtered text for one specific user"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-text-refilter-stored",
+			"area": "Chat and moderation",
+			"claim": "Stored player text should be filtered when it is retrieved for display.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/audit/guide.md",
+					"anchor": "Refilter stored text each time it is retrieved for display"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/text-filtering",
+					"docs_source": "content/en-us/ui/text-filtering.md",
+					"quote": "should be filtered when retrieving them"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-getchatforuser-deprecated",
+			"area": "Chat and moderation",
+			"claim": "TextFilterResult:GetChatForUserAsync is deprecated and returns an empty string.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/audit/guide.md",
+					"anchor": "is deprecated and returns an empty string. Route chat through the chat service instead."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TextFilterResult",
+					"docs_source": "content/en-us/reference/engine/classes/TextFilterResult.yaml",
+					"quote": "This method is deprecated and returns an empty string."
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-prompt-line-of-sight",
+			"area": "Trust and remotes",
+			"claim": "ProximityPrompt.RequiresLineOfSight hides the prompt when the path from the player's camera to the object is obstructed.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/audit/guide.md",
+					"anchor": "only hides the prompt when the camera's view of it is blocked"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt",
+					"docs_source": "content/en-us/reference/engine/classes/ProximityPrompt.yaml",
+					"quote": "Whether the prompt is hidden if the path between the player's"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-debugger-logpoints",
+			"area": "Studio testing",
+			"claim": "Studio supports conditional breakpoints and logpoints; a logpoint logs to Output without pausing.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/debugger/guide.md",
+					"anchor": "a logpoint writes values to Output without pausing"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/debugging",
+					"docs_source": "content/en-us/studio/debugging.md",
+					"quote": "A logpoint is a special breakpoint that logs messages to the [Output](./output.md) window without pausing the script"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/debugging",
+					"docs_source": "content/en-us/studio/debugging.md",
+					"quote": "A conditional breakpoint pauses your script only if a specified condition is true"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-network-simulator-baseline",
+			"area": "Studio testing",
+			"claim": "Network Simulator is beta, adds inbound/outbound latency on top of real conditions, and its Ideal Fiber preset adds 8 ms each way.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/debugger/guide.md",
+					"anchor": "the Ideal Fiber preset still adds 8 ms each way"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/network-simulator",
+					"docs_source": "content/en-us/studio/network-simulator.md",
+					"quote": "Network Simulator is in [beta]"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/network-simulator",
+					"docs_source": "content/en-us/studio/network-simulator.md",
+					"quote": "<td>8 ms / 0 ms / 0.00%</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/network-simulator",
+					"docs_source": "content/en-us/studio/network-simulator.md",
+					"quote": "10 ms of inbound latency and 10 ms of outbound latency add approximately 20 ms"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-device-simulator-service",
+			"area": "Studio testing",
+			"claim": "StudioDeviceSimulatorService is plugin-security, usable from an MCP-connected tool, and its state-changing methods error in PlayServer.",
+			"locations": [
+				{
+					"file": "skills/rodex/references/studio-capabilities.md",
+					"anchor": "its state-changing methods error in PlayServer but work in Edit and Play Client"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StudioDeviceSimulatorService",
+					"docs_source": "content/en-us/reference/engine/classes/StudioDeviceSimulatorService.yaml",
+					"quote": "They work in Edit mode and Play Client."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StudioDeviceSimulatorService",
+					"docs_source": "content/en-us/reference/engine/classes/StudioDeviceSimulatorService.yaml",
+					"quote": "security: PluginSecurity"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-assembly-streaming-spikes",
+			"area": "Streaming",
+			"claim": "Assemblies stream in as complete units; moving assemblies with many instances can cause network and CPU spikes.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Physical assemblies stream in as complete units"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Avoid creating moving assemblies with unnecessarily large numbers of instances"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-authoritymode-setup",
+			"area": "Policy",
+			"claim": "Setting Workspace.AuthorityMode to Server enables the server authority model and sets the other required Workspace properties automatically.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "Setting `Workspace.AuthorityMode` to `Server` turns it on"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/server-authority",
+					"docs_source": "content/en-us/projects/server-authority/index.md",
+					"quote": "(setting this automatically sets the following five)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/AuthorityMode",
+					"docs_source": "content/en-us/reference/engine/enums/AuthorityMode.yaml",
+					"quote": "Traditional distributed authority model"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-kids-select-threshold",
+			"area": "Publishing",
+			"claim": "Kids and Select evaluation completes at 100 unique plays by highly engaged age-checked users within 60 days.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "Evaluation completes at 100 unique plays by highly engaged age-checked users"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "benchmark of 100 unique plays by highly engaged age-checked users within a 60-day window"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-discovery-signals",
+			"area": "Discovery",
+			"claim": "Current discovery docs list play-through rate, first-play bounce rate and qualified play sessions; qPTR was removed in June 2026.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "Qualified play sessions per user remain a separate signal"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "**First play bounce rate**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "**Qualified play sessions per user**"
+				},
+				{
+					"url": "https://devforum.roblox.com/t/4684575",
+					"docs_source": null,
+					"quote": null
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05) and the linked Roblox announcement",
+			"status": "verified"
+		},
+		{
+			"id": "qa-discovery-diagnosis-order",
+			"area": "Discovery",
+			"claim": "Impression drops typically follow drops in play-through rate, play days and playtime per user, and rises in first-play bounce.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "When impressions drop, check play-through rate"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "Typically, impression drop follows drop in play through rate"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-mesh-import-specs",
+			"area": "Assets",
+			"claim": "Meshes: at most 20,000 triangles, 4 influences per vertex, frozen bones, one material, textures up to 4096.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "One mesh cannot exceed 20,000 triangles"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "A vertex takes at most 4 bone or joint influences"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "Freeze every bone or joint at scale 1, 1, 1"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "One material per mesh object."
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "Up to 4096×4096."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/art/modeling/specifications",
+					"docs_source": "content/en-us/art/modeling/specifications.md",
+					"quote": "Individual meshes can not exceed 20,000 triangles"
+				},
+				{
+					"url": "https://create.roblox.com/docs/art/modeling/specifications",
+					"docs_source": "content/en-us/art/modeling/specifications.md",
+					"quote": "A vertex can not be influenced by more than 4 bones or joints."
+				},
+				{
+					"url": "https://create.roblox.com/docs/art/modeling/specifications",
+					"docs_source": "content/en-us/art/modeling/specifications.md",
+					"quote": "must be frozen and have scale values set to `1`, `1`, `1`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+					"docs_source": "content/en-us/art/modeling/texture-specifications.md",
+					"quote": "Mesh objects can only have one material assigned."
+				},
+				{
+					"url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+					"docs_source": "content/en-us/art/modeling/texture-specifications.md",
+					"quote": "Roblox supports up to 4096×4096 pixel texture resolutions"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-custom-rig-animation",
+			"area": "Assets",
+			"claim": "Rigs without a Humanoid need an AnimationController with a child Animator; Bone inherits from Attachment.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "A rig without a `Humanoid` plays animations through an `AnimationController`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/animation/using",
+					"docs_source": "content/en-us/animation/using.md",
+					"quote": "you must create an `Class.AnimationController` with a child `Class.Animator`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Bone",
+					"docs_source": "content/en-us/reference/engine/classes/Bone.yaml",
+					"quote": "  - Attachment"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-importer-defaults",
+			"area": "Assets",
+			"claim": "Importer supports rigs and animation in FBX and glTF; imported parts are unanchored and use file pivots by default; glTF nests a Model per mesh.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "Imported parts are unanchored and keep their file pivots by default"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "A glTF import nests a Model per mesh"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/importer",
+					"docs_source": "content/en-us/studio/importer.md",
+					"quote": "The `.fbx` and `.gltf` formats support multiple mesh objects and hierachies"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/importer",
+					"docs_source": "content/en-us/studio/importer.md",
+					"quote": "on the selected child object. By default, this is **disabled**."
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/importer",
+					"docs_source": "content/en-us/studio/importer.md",
+					"quote": "containing one `Class.MeshPart` for each primitive in the glTF mesh"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-asset-privacy-rules",
+			"area": "Assets",
+			"claim": "Restricted assets need a game grant; Asset Privacy affects only Images, Decals and Meshes; Open Use and game grants are irreversible.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "Restricted assets load only in games granted permission"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "The Asset Privacy setting changes the creation default for Images, Decals and Meshes only"
+				},
+				{
+					"file": "skills/rodex-world/references/production/world-composition-and-assets.md",
+					"anchor": "Open Use cannot be changed back to Restricted"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "the asset is not visible or audible during runtime"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "Asset Privacy controls only the default privacy state assigned to **Images**, **Decals**, and **Meshes** when they are created."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "**Open Use is irreversible.**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "**Game grants are permanent.**"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-devicesafeinsets-no-topbar",
+			"area": "UI",
+			"claim": "DeviceSafeInsets avoids device cutouts but adds no inset for the Roblox top bar.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`DeviceSafeInsets` clears notches and cutouts but adds no inset for the Roblox top bar"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/ScreenInsets",
+					"docs_source": "content/en-us/reference/engine/enums/ScreenInsets.yaml",
+					"quote": "although no inset is added for Roblox core UI"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-udim2-scale-offset",
+			"area": "UI",
+			"claim": "UDim2 Scale is a fraction of the container along the same axis and Offset adds pixels.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Scale is a fraction of the parent's size on the same axis and Offset adds pixels"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/position-and-size",
+					"docs_source": "content/en-us/ui/position-and-size.md",
+					"quote": "of the container's size along the corresponding axis, additive of any"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-viewport-display-size",
+			"area": "UI",
+			"claim": "GuiService.ViewportDisplaySize reports Small, Medium or Large display categories and can change at runtime.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiService.ViewportDisplaySize` reports Small (most phones and tablets)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "represents the physical rendering size of the viewport"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-preferredinput-primary",
+			"area": "Input",
+			"claim": "UserInputService.PreferredInput tracks the primary input and changes with the most recent connected input; TouchEnabled is capability only.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`UserInputService.PreferredInput` tracks the primary input and changes when a gamepad or keyboard is used"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService",
+					"docs_source": "content/en-us/reference/engine/classes/UserInputService.yaml",
+					"quote": "the player's most recent interaction with a connected gamepad or"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-getinsetarea-rect",
+			"area": "UI",
+			"claim": "GuiService:GetInsetArea returns the usable Rect for a ScreenInsets value relative to the core UI safe area.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiService:GetInsetArea(insets)` returns each inset's usable `Rect` relative to the core-safe area"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "describing the inset region relative to the"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-preferred-transparency-multiply",
+			"area": "Accessibility",
+			"claim": "Multiply BackgroundTransparency by GuiService.PreferredTransparency (0 to 1, default 1).",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`PreferredTransparency` runs from 0 to 1 (default 1)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "recommended approach, such that backgrounds become more opaque"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-textscaled-ignores-preferredtextsize",
+			"area": "Accessibility",
+			"claim": "TextScaled text is not scaled by PreferredTextSize, and UITextSizeConstraint bounds cap it.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`TextScaled` text is not scaled by it, and `UITextSizeConstraint` bounds cap it"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "the element's text will **not** be scaled by the"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-reduced-motion-enabled",
+			"area": "Accessibility",
+			"claim": "GuiService.ReducedMotionEnabled indicates the player wants motion reduced or removed.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`ReducedMotionEnabled` asks for reduced or removed motion"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "want motion effects and animations to be reduced or completely"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-automaticsize-minimum",
+			"area": "UI",
+			"claim": "With AutomaticSize enabled, Size acts as the minimum size; AutomaticCanvasSize resizes the canvas, not the frame.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "With `AutomaticSize` on, `Size` is the minimum"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/size-modifiers",
+					"docs_source": "content/en-us/ui/size-modifiers.md",
+					"quote": "property controls its **minimum size**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/ui/size-modifiers",
+					"docs_source": "content/en-us/ui/size-modifiers.md",
+					"quote": "resizes the frame's `Class.ScrollingFrame.CanvasSize|CanvasSize`, not its base"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-rfy-organic-ranking",
+			"area": "Discovery",
+			"claim": "RFY ranking uses only users first acquired organically from RFY; ads and other sources only aid retrieval.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Ranking decides how far the game spreads and uses only users who first joined organically from RFY"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "Roblox doesn't count the engagement, monetization, or retention of users first acquired from ads"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-ads-no-rfy-penalty",
+			"area": "Discovery",
+			"claim": "Ads do not penalize or downrank a game in RFY.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Ads do not downrank a game"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery-faq",
+					"docs_source": "content/en-us/discovery-faq.md",
+					"quote": "Ads do not penalize or downrank your game in RFY"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-rfy-signal-tiers",
+			"area": "Discovery",
+			"claim": "RFY signals have most-important and important tiers, bounce bands under 60 s and 61-180 s, Day 1/2-7/8-28 windows and a 60-minute daily playtime cap.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "The table follows the Creator Docs signal list; Roblox publishes priority tiers, not numeric weights"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "There is a maximum of 60 minutes per user, per game, per day."
+				},
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "61-180 seconds average rate"
+				},
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "These recommendation signals are calculated as averages per user"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-rfy-new-games",
+			"area": "Discovery",
+			"claim": "New games do not wait 28 days for recommendations and are not penalized for a weak start.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "New games do not wait 28 days"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery-faq",
+					"docs_source": "content/en-us/discovery-faq.md",
+					"quote": "New games do not have to wait 28 days before Home can recommend them"
+				},
+				{
+					"url": "https://create.roblox.com/docs/discovery-faq",
+					"docs_source": "content/en-us/discovery-faq.md",
+					"quote": "There is no penalty for games that did not perform well at first"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-rfy-genre-not-factor",
+			"area": "Discovery",
+			"claim": "Genre and gameplay type are not explicit ranking factors.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Genre is not an explicit ranking factor"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery-faq",
+					"docs_source": "content/en-us/discovery-faq.md",
+					"quote": "Genre and gameplay type are not explicit ranking factors"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-impression-drop-order",
+			"area": "Discovery",
+			"claim": "Diagnose impression drops from the most important signals first, then the next set, across D1, D2-7 and D8-28.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Inspect the most important signals for the RFY-acquired cohort"
+				},
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "If those are stable, check co-play days, qualified sessions, spend days and Robux spent"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "Typically, impression drop follows drop in play through rate"
+				},
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "If your most important signals are stable, then focus on the next set of signals"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-benchmarks-no-rfy-effect",
+			"area": "Discovery",
+			"claim": "Benchmarks do not affect the RFY algorithm.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Benchmarks are comparisons only and do not affect RFY"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/discovery",
+					"docs_source": "content/en-us/discovery.md",
+					"quote": "benchmarks and benchmark games do not impact the Recommended for You algorithm"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-kids-select-eligibility",
+			"area": "Publishing",
+			"claim": "Kids and Select eligibility follows a 16+ trial and 100 unique plays by highly engaged age-checked users within 60 days.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "first runs a trial phase available only to age-checked users 16 and older"
+				},
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "after 100 unique plays by highly engaged age-checked users within a 60-day window"
+				},
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "a purchase anywhere on Roblox in the last 60 days plus time in your game in that window"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "The game is first made available only to age-checked users 16 and older"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "benchmark of 100 unique plays by highly engaged age-checked users within a 60-day window"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "have made a minimum purchase anywhere on Roblox in the last 60 days"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-kids-select-requirements",
+			"area": "Publishing",
+			"claim": "All-ages publishing also needs a safety review and account, verification, 2FA, rating and fee-or-subscription requirements.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "A safety review of real-time moderation reports and gameplay also applies"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "The game's real-time moderation reports and gameplay are reviewed for age-suitability"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "Two-factor authentication"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-kids-select-expedited-fee",
+			"area": "Publishing",
+			"claim": "A refundable 50,000 Robux per-game expedited review fee is available.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "A refundable 50,000 Robux expedited review fee per game"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/kids-and-select",
+					"docs_source": "content/en-us/production/publishing/kids-and-select.md",
+					"quote": "one-time, refundable fee of 50,000 Robux per game"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-luau-number-double",
+			"area": "Luau",
+			"claim": "Luau numbers are 64-bit double-precision floats.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/monetization/guide.md",
+					"anchor": "Luau numbers are 64-bit doubles (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/luau/numbers",
+					"docs_source": "content/en-us/luau/numbers.md",
+					"quote": "double-precision (64-bit) floating-point"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "design-funnel-economy-events",
+			"area": "Analytics",
+			"claim": "Funnel events support onboarding and recurring funnels keyed by funnelSessionId; economy events track sources and sinks.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/monetization/guide.md",
+					"anchor": "keyed by a funnel session ID (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "Use `funnelSessionId` to distinguish between different sessions"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "Use economy events to visualize your game's economy"
+				}
+			],
+			"last_verified": "2026-12-05",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
 		}
 	]
 }

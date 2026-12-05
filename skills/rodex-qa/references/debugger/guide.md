@@ -42,6 +42,28 @@ uses, including StarterPack and stored grant templates where applicable. A match
 name can hide different script versions. Fix the owning source, start a
 fresh character and exercise each affected grant and equip path.
 
+### Studio debugger and stale state
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in single-client Studio sessions on one place, 2026-12; (Unverified) not reproduced in a controlled test.
+
+- A breakpoint pauses on a line; a conditional breakpoint pauses only when its expression is true; a logpoint writes values to Output without pausing. Use the Watch and Call Stack views to see how state reached the failure. Prefer a logpoint for timing bugs that a pause would hide. (Docs)
+- `LogService:GetLogHistory()` in Play still returns entries from earlier Play sessions. Filter by timestamp, for example newer than `os.time() - workspace.DistributedGameTime` minus a small margin, before blaming the current run. (Field note)
+- In the Edit command context, `require` returns the cached module after you edit its source. Require a fresh `:Clone()` of the ModuleScript to test the new code. (Field note)
+- Sounds with inaccessible asset IDs inside ServerStorage models still raised load errors at Play start. Assets outside Workspace still load; remove the bad asset at its source. (Field note)
+- A tool can exist in StarterPack, ReplicatedStorage and Lighting at once. Search by name and fix every copy. (Field note)
+
+### Latency baseline
+
+Studio's Network Simulator (beta) adds separate inbound and outbound latency, jitter and packet loss on top of the real connection. For a zero-added-delay baseline, set all six values to zero and apply them; the Ideal Fiber preset still adds 8 ms each way. Ping is round trip: 10 ms inbound plus 10 ms outbound adds about 20 ms. (Docs)
+
+1. Record the baseline settings, place build, device, frame rate and physics ownership.
+2. Log attacker, defender and server events under a shared action ID. Raw timestamps from different machines cannot simply be subtracted; use an agreed clock mapping. (Unverified)
+3. Repeat with separate inbound and outbound delay, then jitter and loss. Treat a preset name as a test setting, not as a player's network.
+4. Compare outcomes, not only responsiveness: hit, block, escape, trade, late confirmation, duplicate effects. Test attacker, defender and a bystander, since latency is asymmetric. (Unverified)
+5. Include forged positions, non-finite values, replayed requests and legitimate high-latency cases, to catch false rejections. (Unverified)
+
+Sources: [Debugging](https://create.roblox.com/docs/studio/debugging), [Network Simulator](https://create.roblox.com/docs/studio/network-simulator), `memory_workspace/wiki/roblox/91-shared-references/reference/studio-workflow-testing.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/combat-networking-study.md`. MCP capture and input limits are in the [Studio capability contract](../../../rodex/references/studio-capabilities.md#mcp-field-notes).
+
 ## Output
 
 - Start with the most likely cause.

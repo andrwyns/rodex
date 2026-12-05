@@ -58,6 +58,44 @@ Treat an imported model as a candidate package whose contents need inspection. K
 
 **Source example — selected layers.** The ultimate pass recorded the adopted meshes, particles, sounds, creators, and template destinations (`ultimate-push/effects/PROVENANCE.md:7–24`; `ultimate-push/effects/ARENA_ADOPTION.json:1–100`). Its installer sanitizes imported source containers before active parenting and retains selected art (`ultimate-push/effects/install-toolbox-layers.luau:21–45`). The earlier `install-assets.luau` covers only its initial assets; it is not a complete installer for the final scene.
 
+## Import specifications and asset permissions
+
+Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real project; (Unverified) pipeline observation not confirmed in Studio.
+
+| Check | Rule |
+| --- | --- |
+| Triangles | One mesh cannot exceed 20,000 triangles. The limit is a ceiling, not a target; avatar bodies and accessories have their own budgets. (Docs) |
+| Skinning | A vertex takes at most 4 bone or joint influences; the Root bone gets none. (Docs) |
+| Bones | Freeze every bone or joint at scale 1, 1, 1 and rotation 0, 0, 0 before export. (Docs) |
+| Materials | One material per mesh object. Put glass or glowing parts on their own mesh. (Docs) |
+| Textures | Up to 4096×4096. Guidance: 256 for about 5×5-stud objects, 512 for 10×10, 1024 for 20×20. (Docs) |
+| Custom rigs | A rig without a `Humanoid` plays animations through an `AnimationController` with a child `Animator`. A Roblox `Bone` is a kind of `Attachment`, so effects can parent to bones. (Docs) |
+| Alpha and emission | Studio did not pick up FBX alpha or emission in one pipeline; set Transparency, Glass or Neon material after import. Export one animation action per FBX. (Unverified) |
+| Faces | FACS face controls are documented for avatar dynamic heads; a world creature can use plain skinned face bones. (Unverified) |
+
+Importer checks, in order:
+
+1. Use `.fbx` or `.gltf` for rigs, animation, PBR textures and multi-mesh hierarchies; `.obj` is geometry only. A glTF import nests a Model per mesh with one MeshPart per primitive, where FBX puts the MeshPart directly in the top-level Model. (Docs)
+2. Set Scale Unit, forward axis and up axis in the inspector; read every warning before importing. Imported parts are unanchored and keep their file pivots by default. (Docs)
+3. After import, confirm scale against a player character, orientation, pivot, material and texture assignment, and that parts meant to stay separate did. Export success alone is not a correct Studio asset.
+4. For a rig, check rest pose, bone hierarchy, deformation and ground contact. Some imported rigs weld visible meshes to the root and keep Motor6Ds on a hidden skeleton, so poses move nothing visible; repoint the visible parts and remove extra root welds. (Field note)
+5. Use a simple collision proxy where render geometry is detailed.
+
+Asset privacy:
+
+- Restricted assets load only in games granted permission; a missing grant shows a clickable error in Output and the asset is invisible or silent at runtime. A model working for its creator in Studio does not prove it loads in another game. (Docs)
+- The Asset Privacy setting changes the creation default for Images, Decals and Meshes only; Audio, Video, Models, MeshParts, Animations and Packages keep their own defaults. Without it, those three types are created as Open Use. (Docs)
+- Open Use cannot be changed back to Restricted, and a game's permission to a restricted asset cannot be revoked. Treat both as permanent sharing decisions that need the owner's approval. (Docs)
+
+Toolbox candidates:
+
+- Count scripts right after insertion, before Play; see the [audit guide](../../../rodex-qa/references/audit/guide.md#player-text-targets-and-imports).
+- Check VFX textures on a decal wall before GUI use, and confirm loading by sight; see the [VFX performance budget](../../../rodex-art/references/production/vfx-recipes.md#performance-budget).
+
+Terrain voxel writes (`Terrain:FillBlock`, `FillRegion`, `WriteVoxels`) are heavy. Chunk generated terrain across frames and measure memory and server frame time on the target device class. (Unverified)
+
+Sources: [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications), [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), [Importer](https://create.roblox.com/docs/studio/importer), [Using animations](https://create.roblox.com/docs/animation/using), [Bone](https://create.roblox.com/docs/reference/engine/classes/Bone), [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy), `memory_workspace/wiki/roblox/91-shared-references/reference/assets-modeling-animation.md`, `memory_workspace/wiki/roblox/05-models-and-materials/roblox-character-family-workflow.md`, `memory_workspace/wiki/roblox/91-shared-references/reference/procedural-generation.md`.
+
 ## Effects belong to the presentation and gameplay contract
 
 Decide what an effect communicates: anticipation, impact, movement, state, danger, reward, or environmental atmosphere. Specify its owner, trigger, origin, duration, cleanup, and fallback.

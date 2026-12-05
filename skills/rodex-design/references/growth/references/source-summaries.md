@@ -54,7 +54,7 @@ Connects ad CTR to the core fantasy, title clarity, and thumbnail design. Recomm
 
 ## Roblox's 500 Highly Engaged Players Update Explained Like You're 5
 
-Explains the speaker's interpretation of the 500 highly engaged player requirement and its safety rationale. Discusses verified engagement signals, ad traffic, audience access, and the uncertainty around exact qualification rules.
+Superseded: the current threshold is in [discovery and launch](discovery-launch.md). Explains the speaker's interpretation of the 500 highly engaged player requirement and its safety rationale. Discusses verified engagement signals, ad traffic, audience access, and the uncertainty around exact qualification rules.
 
 ## The #1 Reason Nobody Finds Your Roblox Game
 

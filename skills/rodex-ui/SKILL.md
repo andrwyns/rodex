@@ -35,6 +35,7 @@ experience's patterns with original assets.
 - [Author a screen in Studio](references/ui/guide.md#author-a-screen-in-studio) covers the editable tree, templates and runtime bindings.
 - [HUD safe areas, projected markers, inventory and modal recipes](references/interface-patterns.md).
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
+- [Simulator HUD recipes](references/simulator-hud-recipes.md): rail layout, chunky buttons, currency stack, panels, rarity colours and HUD weight by genre, from trending-video teardowns.
 - [Broader UI construction families](../../docs/research/workspace-findings.md#broader-ui-construction-findings):
   choose angular, native glossy or irregular art shells when those properties fit the brief.
 - [Preview and portable UI ownership](references/production/workspace-patterns.md):
@@ -69,7 +70,8 @@ experience's patterns with original assets.
    tweens/replies and clean up subscriptions and temporary preview state.
 8. Inspect actual primary/secondary screens and transitions. Test relevant
    narrow/orientation/long-text, empty/full, spam, reopen/respawn and slow-reply
-   cases; verify preferences, controls and same-device cost. Viewport/fit probes
+   cases; verify preferences, controls and same-device cost. Use the
+   [device acceptance matrix](references/interface-patterns.md#device-acceptance-matrix). Viewport/fit probes
    prove layout only. Record actual input tests separately; a blocked automation
    key is a tool limitation, not a passing controller test.
 
