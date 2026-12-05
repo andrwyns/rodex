@@ -40,7 +40,7 @@ Touch layout field notes:
 - The default touch controls hide `TouchGui.JumpButton` while `Humanoid.JumpPower` is 0. A button cluster positioned from the jump button disappeared for about a second during moves that zeroed jumping. Cache the last visible jump-button rectangle and keep using it while `TouchGui` is enabled (Field note, single-client Studio Play, 2026-12-02).
 - On portrait phones a top-right list can run into the game's own top-left HUD. Start the list below any HUD element whose right edge reaches the list's column (Field note, 2026-12-02).
 
-Sources: [on-screen containers](https://create.roblox.com/docs/ui/on-screen-containers), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService), [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design), `memory_workspace/wiki/roblox/91-shared-references/reference/responsive-ui-input-accessibility.md`, `memory_workspace/wiki/roblox/11-ui-and-ux/research/2026-10-22-cross-device-ui/README.md`.
+Sources: [on-screen containers](https://create.roblox.com/docs/ui/on-screen-containers), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService), [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design).
 
 ## Large inventory: stable model, bounded view
 
@@ -118,7 +118,7 @@ With `AutomaticSize` on, `Size` is the minimum, so a scale-sized panel never shr
 - `ImageColor3` multiplies the texture, so a dark opaque image cannot be tinted to a bright colour. Author tintable icons in white or light grey (Field note).
 - A cloned `ViewportFrame` lost its authored `Camera` child. Create the camera at runtime, parent it to the frame and set `CurrentCamera` after cloning (Field note).
 
-Sources: [accessibility](https://create.roblox.com/docs/production/publishing/accessibility), [size modifiers](https://create.roblox.com/docs/ui/size-modifiers), [ViewportFrame](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame), `memory_workspace/wiki/roblox/91-shared-references/reference/responsive-ui-input-accessibility.md`.
+Sources: [accessibility](https://create.roblox.com/docs/production/publishing/accessibility), [size modifiers](https://create.roblox.com/docs/ui/size-modifiers), [ViewportFrame](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame).
 
 ## Verification matrix
 
@@ -152,4 +152,4 @@ A proposed QA plan; every row is unproven until run on the target game (Unverifi
 
 Run the first pass in Studio's Device Simulator and Controller Emulator, covering runtime-created UI as well as authored StarterGui. Touch reach, viewing-distance readability and device cost need physical hardware. Record the Studio build, viewport, orientation, input and pass or fail per flow.
 
-Sources: [testing modes](https://create.roblox.com/docs/studio/testing-modes), [mobile input](https://create.roblox.com/docs/input/mobile), `memory_workspace/wiki/roblox/11-ui-and-ux/research/2026-10-22-cross-device-ui/README.md`.
+Sources: [testing modes](https://create.roblox.com/docs/studio/testing-modes), [mobile input](https://create.roblox.com/docs/input/mobile).

@@ -1,6 +1,6 @@
 # R6 technique digest
 
-Rules from a closed study of public R6 animation footage that [R6 animation](r6-animation.md) and the [R6 reference library](r6-reference-library.md) do not already cover. The study analysed 227 public YouTube videos (fight animations, battlegrounds gameplay, commercial pack previews and tutorials) and closed on 2026-12-05 with 127 numbered techniques. Each entry keeps its technique number (#NN) so it can be traced to the source packet: `memory_workspace/wiki/roblox/02-r6-animation/research/2026-12-05-r6-youtube-visual-library/` (internal research notes, not distributed). Each entry's public video link is its primary source.
+Rules from a closed study of public R6 animation footage that [R6 animation](r6-animation.md) and the [R6 reference library](r6-reference-library.md) do not already cover. The study analysed 227 public YouTube videos (fight animations, battlegrounds gameplay, commercial pack previews and tutorials) and closed on 2026-12-05 with 127 numbered techniques. Each entry keeps its technique number (#NN), matching the internal research notes it was distilled from (not distributed). Each entry's public video link is its primary source.
 
 **How to read it.** Every timing and angle here was read from sampled video frames. It is an observation, not a Studio measurement: use it as a starting value and tune it in Studio. Where this digest and `r6-animation.md` disagree, the Studio-measured rules in `r6-animation.md` win. Showcase holds run longer than gameplay holds; for combos a player controls, follow [Rhythm at fight speed](r6-animation.md#rhythm-at-fight-speed). "One source" marks an entry that rests on a single video. Never copy frames from these videos: open the link at the timestamp and look for what the entry names.
 
@@ -146,4 +146,4 @@ Footage could not settle these; each needs a hands-on test.
 - How to hold a spear or polearm with two R6 hands: no searched source explains or corrects it. The grips above are what creators use, not a tested rule.
 - Which keys Optimize Keyframes removes from an imported baked clip. Whether Roblox reduces keys on upload is also untested.
 
-Sources: `questions.md` and `README.md` in the library packet named at the top.
+Sources: internal research notes (not distributed).

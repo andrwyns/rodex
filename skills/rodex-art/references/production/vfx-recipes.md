@@ -326,7 +326,7 @@ A stomp or slam mark from a single slow particle, from a Studio tutorial (Unveri
 
 Placement caveats: raycast down for the hit position and normal and orient the carrier to the normal. `VelocityPerpendicular` follows the particle's direction, not the terrain, so check level ground, slopes, walls and moving platforms. Client raycasts miss geometry that has not streamed in; fall back or skip the mark. A particle image does not make a hole or physical debris, and cosmetic placement never decides gameplay. Keep the carrier alive until the particle finishes.
 
-Sources: [Beam](https://create.roblox.com/docs/reference/engine/classes/Beam), [Trail](https://create.roblox.com/docs/reference/engine/classes/Trail), [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters), [Roblox VFX Ground Cracks Tutorial](https://www.youtube.com/watch?v=umopkB9uAuA&t=24s) (look at 01:05–02:35 for the emitter property panel); `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/electrical-vfx-production.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/ground-crack-vfx-study.md`.
+Sources: [Beam](https://create.roblox.com/docs/reference/engine/classes/Beam), [Trail](https://create.roblox.com/docs/reference/engine/classes/Trail), [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters), [Roblox VFX Ground Cracks Tutorial](https://www.youtube.com/watch?v=umopkB9uAuA&t=24s) (look at 01:05–02:35 for the emitter property panel).
 
 ### Beams and energy orbs
 
@@ -417,7 +417,7 @@ To compare stills of a particle effect, emit, wait the exact age you want to see
 - `Debris` holds at most 1,000 items; past that it destroys the oldest at once, so treat `AddItem` lifetime as a maximum (Docs). Pool frequent bursts rather than queueing every clone.
 - Check Toolbox textures before use. Several VFX decals are dark opaque pixels rather than white on alpha: they pass on additive particles (`LightEmission` 1) but show as black discs in an `ImageLabel` and cannot be tinted (Field note). Test on a decal wall first; a `PreloadAsync` failure did not predict whether an ID rendered.
 
-Sources: [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight), [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters); `memory_workspace/wiki/roblox/91-shared-references/reference/assets-modeling-animation.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/battlegrounds-combat.md`.
+Sources: [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight), [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris), [Particle emitters guide](https://create.roblox.com/docs/effects/particle-emitters).
 
 ## Source index
 

@@ -40,7 +40,7 @@ Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Crea
 
 Verification matrix: failed first load, missing key, timeout after a write, overlapping saves, lock loss, duplicate receipt, crash after a grant, rejoin on another server, shutdown with a write pending, and old, malformed and future schema versions. Run the persistence cases in a separate test experience, never against production data.
 
-Sources: [Data store limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits), [Data store best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [Player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing), `memory_workspace/wiki/roblox/91-shared-references/reference/persistence-transactions.md`, `memory_workspace/wiki/roblox/08-scripting-and-apis/research/2026-10-30-roblox-development-handbook/README.md`.
+Sources: [Data store limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits), [Data store best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [Player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
 
 ## Output
 

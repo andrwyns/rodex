@@ -36,7 +36,7 @@ Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Crea
 - Private state goes to its owner with `FireClient(owner, ...)`. A profile broadcast to all clients leaked private fields in one inspected game (Field note).
 - In an existing game, match its remote layout. One game read direct children of `ReplicatedStorage.Remotes` while empty `Events` and `Functions` folders went unused (Field note). Do not re-layout silently.
 
-Sources: [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote), [Remote event throttling](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent), [Remote function reference](https://create.roblox.com/docs/reference/engine/classes/RemoteFunction), [Attribute replication order](https://create.roblox.com/docs/scripting/attributes), [Workspace:GetServerTimeNow](https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow), `memory_workspace/wiki/roblox/91-shared-references/reference/architecture-networking.md`, `memory_workspace/wiki/roblox/08-scripting-and-apis/research/2026-10-30-roblox-development-handbook/README.md`.
+Sources: [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote), [Remote event throttling](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent), [Remote function reference](https://create.roblox.com/docs/reference/engine/classes/RemoteFunction), [Attribute replication order](https://create.roblox.com/docs/scripting/attributes), [Workspace:GetServerTimeNow](https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow).
 
 ## Workflow
 

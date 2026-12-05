@@ -47,7 +47,7 @@ Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Crea
 - Start hit-stop at the animation's contact time, not at the server's first overlap (Unverified).
 - Damage dummies need a Humanoid, a HumanoidRootPart and finite health, or damage tests pass vacuously (Field note).
 
-Sources: [WorldRoot](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [OverlapParams](https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams), [CFrame](https://create.roblox.com/docs/reference/engine/datatypes/CFrame), [JJS builder hitbox tutorial](https://www.youtube.com/watch?v=TLIk9DnBjZI&t=1606) (a translucent debug volume placed relative to the torso), `memory_workspace/wiki/roblox/91-shared-references/reference/combat-hit-detection.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/jujutsu-builder-hitbox-branches.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/jujutsu-domain-study.md`.
+Sources: [WorldRoot](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [OverlapParams](https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams), [CFrame](https://create.roblox.com/docs/reference/engine/datatypes/CFrame), [JJS builder hitbox tutorial](https://www.youtube.com/watch?v=TLIk9DnBjZI&t=1606) (a translucent debug volume placed relative to the torso).
 
 ## Worked timeline: one heavy strike
 
@@ -102,7 +102,7 @@ Start with server-current resolution. Add history only when multi-client tests u
 
 Measure with QA's [latency baseline](../../../rodex-qa/references/debugger/guide.md#latency-baseline). Log one shared action ID on attacker, defender and server; record build, device, frame rate, ownership, chosen policy and whether the defender is a dummy or a person. Keep per-trial outcomes and rejection reasons, not only averages. Include legitimate launches and high latency to catch false rejections, then set the rewind cap and fairness limit from those trials.
 
-Sources: [Server authority](https://create.roblox.com/docs/projects/server-authority), [Network Simulator](https://create.roblox.com/docs/studio/network-simulator), [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/heavy-strike-blueprint.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/combat-networking-study.md`.
+Sources: [Server authority](https://create.roblox.com/docs/projects/server-authority), [Network Simulator](https://create.roblox.com/docs/studio/network-simulator), [Client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary).
 
 ## Weapons, projectiles and props
 
@@ -115,7 +115,7 @@ Sources: [Server authority](https://create.roblox.com/docs/projects/server-autho
 - Props: use `Available → Reserved → Resolving → Broken/Spent → ResetPending → Available`, with release or abort paths from `Reserved` and `Resolving`. Reserve atomically on the server with the action ID and prop generation; only the matching generation completes or resets it. Decide what a losing concurrent attacker gets. Save a trusted intact state before breaking, and restore at most once per generation after a timeout or round reset (Unverified).
 - `Debris` has a hardcoded 1,000-item cap, and past it the oldest items are destroyed at once (Docs). Use it only for expendable visuals, never for a lock or restoration deadline, and bound fragment counts.
 
-Sources: [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris), [Heroes environment showcase](https://www.youtube.com/watch?v=gAKIN4k9VPA&t=10s) (prop attacks: watch prop state and aftermath between labeled attacks), `memory_workspace/wiki/roblox/91-shared-references/reference/weapon-systems.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/heroes-environment-study.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/battlegrounds-combat.md` (field notes).
+Sources: [Debris](https://create.roblox.com/docs/reference/engine/classes/Debris), [Heroes environment showcase](https://www.youtube.com/watch?v=gAKIN4k9VPA&t=10s) (prop attacks: watch prop state and aftermath between labeled attacks).
 
 ## Make individuality mechanical and visible
 

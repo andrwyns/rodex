@@ -94,7 +94,7 @@ Toolbox candidates:
 
 Terrain voxel writes (`Terrain:FillBlock`, `FillRegion`, `WriteVoxels`) are heavy. Chunk generated terrain across frames and measure memory and server frame time on the target device class. (Unverified)
 
-Sources: [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications), [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), [Importer](https://create.roblox.com/docs/studio/importer), [Using animations](https://create.roblox.com/docs/animation/using), [Bone](https://create.roblox.com/docs/reference/engine/classes/Bone), [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy), `memory_workspace/wiki/roblox/91-shared-references/reference/assets-modeling-animation.md`, `memory_workspace/wiki/roblox/05-models-and-materials/roblox-character-family-workflow.md`, `memory_workspace/wiki/roblox/91-shared-references/reference/procedural-generation.md`.
+Sources: [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications), [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), [Importer](https://create.roblox.com/docs/studio/importer), [Using animations](https://create.roblox.com/docs/animation/using), [Bone](https://create.roblox.com/docs/reference/engine/classes/Bone), [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy).
 
 ## Effects belong to the presentation and gameplay contract
 

@@ -43,7 +43,7 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real pr
 - Count scripts after inserting any third-party asset, before Play. A Creator Store listing that said "No scripts" contained two. (Field note, Studio, 2026-12-03)
 - For remotes, check in this order: rate, type and bounds, allowlist, then ownership and state. Cheap checks first keep floods from reaching expensive work (Unverified; see [networking](../../../rodex-engineering/references/networking/guide.md)).
 
-Sources: [Text filtering](https://create.roblox.com/docs/ui/text-filtering), [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult), [ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt), [Third-party vulnerabilities](https://create.roblox.com/docs/scripting/security/third-party-vulnerabilities), `memory_workspace/wiki/roblox/91-shared-references/reference/security-release.md`.
+Sources: [Text filtering](https://create.roblox.com/docs/ui/text-filtering), [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult), [ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt), [Third-party vulnerabilities](https://create.roblox.com/docs/scripting/security/third-party-vulnerabilities).
 
 ## Output
 

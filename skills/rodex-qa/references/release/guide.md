@@ -72,7 +72,7 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real pr
 3. Shut down old servers after a fix only when players will not lose progress, that is, when profiles save on shutdown.
 4. Record cause, fix and prevention in the project's log.
 
-Sources: [Experience configs](https://create.roblox.com/docs/production/configs), [DataModel shutdown](https://create.roblox.com/docs/reference/engine/classes/DataModel), [Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events), [Economy events](https://create.roblox.com/docs/production/analytics/economy-events), `memory_workspace/wiki/roblox/91-shared-references/reference/deployment-live-service.md`. Engineering owns the saving module: see [the data guide](../../../rodex-engineering/references/datastore/guide.md).
+Sources: [Experience configs](https://create.roblox.com/docs/production/configs), [DataModel shutdown](https://create.roblox.com/docs/reference/engine/classes/DataModel), [Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events), [Economy events](https://create.roblox.com/docs/production/analytics/economy-events). Engineering owns the saving module: see [the data guide](../../../rodex-engineering/references/datastore/guide.md).
 
 ## Output
 

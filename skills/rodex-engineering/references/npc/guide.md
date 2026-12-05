@@ -48,7 +48,7 @@ Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Crea
 - Starting values for a chasing NPC: decide every 0.25 s with a random phase offset per NPC so decisions do not land on the same frame; repath only when the goal moves more than 6 studs, a waypoint is stuck for 2 s, or a forward block is reported; leave chase at 1.5 times sight range to avoid flip-flopping (Unverified). Tune them with the expected NPC count.
 - Set the NPC root to server network ownership, route attacks through the shared [CombatHitbox](../../../../roblox/src/server/CombatHitbox.luau) move table, and release connections and tasks with one [Cleanup](../../../../roblox/src/shared/Cleanup.luau) on death or removal. [StateMachine](../../../../roblox/src/shared/StateMachine.luau) fits Patrol, Chase and Attack states.
 
-Sources: [Pathfinding](https://create.roblox.com/docs/characters/pathfinding), [Path](https://create.roblox.com/docs/reference/engine/classes/Path), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid), `memory_workspace/wiki/roblox/91-shared-references/reference/npc-pathfinding.md`.
+Sources: [Pathfinding](https://create.roblox.com/docs/characters/pathfinding), [Path](https://create.roblox.com/docs/reference/engine/classes/Path), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid).
 
 ## Output and Verification
 

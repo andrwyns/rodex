@@ -157,7 +157,7 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Unverified) Roblox announceme
 | Native UI blur, new primitive parts | Early 2027 | Isolate replaceable presentation and collision code |
 | Offline play, material layering, terrain scattering | Mid 2027 | Optional future work, never a launch dependency |
 
-Sources: [Fall roadmap update](https://devforum.roblox.com/t/creator-roadmap-2026-fall-update/4880208), `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-reference.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-signals.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/platform-priorities.md`.
+Sources: [Fall roadmap update](https://devforum.roblox.com/t/creator-roadmap-2026-fall-update/4880208).
 
 ## Refresh procedure
 

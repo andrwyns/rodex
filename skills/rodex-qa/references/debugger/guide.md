@@ -62,7 +62,7 @@ Studio's Network Simulator (beta) adds separate inbound and outbound latency, ji
 4. Compare outcomes, not only responsiveness: hit, block, escape, trade, late confirmation, duplicate effects. Test attacker, defender and a bystander, since latency is asymmetric. (Unverified)
 5. Include forged positions, non-finite values, replayed requests and legitimate high-latency cases, to catch false rejections. (Unverified)
 
-Sources: [Debugging](https://create.roblox.com/docs/studio/debugging), [Network Simulator](https://create.roblox.com/docs/studio/network-simulator), `memory_workspace/wiki/roblox/91-shared-references/reference/studio-workflow-testing.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/research/2026-10-28-battlegrounds-combat/combat-networking-study.md`. MCP capture and input limits are in the [Studio capability contract](../../../rodex/references/studio-capabilities.md#mcp-field-notes).
+Sources: [Debugging](https://create.roblox.com/docs/studio/debugging), [Network Simulator](https://create.roblox.com/docs/studio/network-simulator). MCP capture and input limits are in the [Studio capability contract](../../../rodex/references/studio-capabilities.md#mcp-field-notes).
 
 ## Output
 

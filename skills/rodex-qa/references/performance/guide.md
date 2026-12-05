@@ -51,7 +51,7 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real pr
 - Offer reduced-flash and reduced-shake settings for heavy combat effects, and measure the effect budget with them both on and off. (Unverified)
 - Watch for traded costs: server ownership moves physics work to the server, aggressive preloading raises memory, and a cosmetic improvement can add network traffic. Confirm the gameplay, visuals and interaction still match before accepting a resource gain. (Unverified)
 
-Sources: [Streaming](https://create.roblox.com/docs/workspace/streaming), [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight), `memory_workspace/wiki/roblox/91-shared-references/reference/performance-optimization.md`.
+Sources: [Streaming](https://create.roblox.com/docs/workspace/streaming), [Highlight](https://create.roblox.com/docs/reference/engine/classes/Highlight).
 
 ## Workflow
 

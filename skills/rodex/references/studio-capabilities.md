@@ -65,7 +65,7 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen with the bui
 
 A result record names: build or commit, place version if known, test mode, server and client count, device, scenario, expected outcome, observed outcome and remaining gaps. Keep static checks, simulated play, published play, save confirmation and public release as separate results.
 
-Sources: [StudioDeviceSimulatorService](https://create.roblox.com/docs/reference/engine/classes/StudioDeviceSimulatorService), [Studio MCP](https://create.roblox.com/docs/studio/mcp), `memory_workspace/wiki/roblox/91-shared-references/reference/studio-workflow-testing.md`.
+Sources: [StudioDeviceSimulatorService](https://create.roblox.com/docs/reference/engine/classes/StudioDeviceSimulatorService), [Studio MCP](https://create.roblox.com/docs/studio/mcp).
 
 ## Evidence
 

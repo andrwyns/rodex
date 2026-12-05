@@ -210,7 +210,7 @@ A first pass at a chain usually has the right timing but poses that are too safe
 | Parry | A fast outward sweep of both arms | On success, a flash then a ring of sparks. The parried attacker flings both arms wide in one frame, holds them 0.25–0.45 s and is back to neutral about 0.75 s after the flash (Unverified). One preview showed about 0.5 s; five later sources hold shorter ([digest](r6-technique-digest.md#stuns-defence-and-reactions)). |
 | Guard break | The blocker hunches forward with the arms hanging | Hold the hunch 0.25–0.5 s with a dark burst, inside a guard-break stun of about 1 s ([digest](r6-technique-digest.md)). A critical guard break can freeze about 0.5 s as hit-stop. |
 
-Sources: [Parry-Based Combat System](https://www.youtube.com/watch?v=d3NkSxD58Js&t=51s), [R6 Parry Based Combat System](https://www.youtube.com/watch?v=38HzvcQi-GM&t=20s), [Parry-Based Combat X Dynamic Movement](https://www.youtube.com/watch?v=uPLoVDUfoO0&t=63s); `memory_workspace/wiki/roblox/02-r6-animation/research/2026-12-05-r6-youtube-visual-library/techniques.md` (#20, #124).
+Sources: [Parry-Based Combat System](https://www.youtube.com/watch?v=d3NkSxD58Js&t=51s), [R6 Parry Based Combat System](https://www.youtube.com/watch?v=38HzvcQi-GM&t=20s), [Parry-Based Combat X Dynamic Movement](https://www.youtube.com/watch?v=uPLoVDUfoO0&t=63s).
 
 ### Movement
 
@@ -230,7 +230,7 @@ Flips, cartwheels and tucks hide the fact that R6 limbs cannot bend, so they are
 - A barrage alternates straight punches with the arm fully horizontal at contact and the torso twisting 30–45° each way. Start at about 6 punches per second, a 0.33 s pose cycle in which both arms strike (Unverified). The 2026-12-03 stand study saw the cadence roughly double mid-barrage; two later barrages sampled over 0.5–0.7 s held a steady rate, so treat the speed-up as optional (Unverified).
 - Animate the stand as a second rig, and the victim as a third, in one scene so the contacts line up (`copy_rig()`; see Animating the target).
 
-Sources: [Josuke Barrage](https://www.youtube.com/watch?v=EI8m7oVcdz8&t=12s), [Star Platinum beatdown concept](https://www.youtube.com/watch?v=G55JNoAJnfE&t=8s); `memory_workspace/wiki/roblox/02-r6-animation/research/2026-12-05-r6-youtube-visual-library/techniques.md` (#61, #62). See the [technique digest](r6-technique-digest.md#game-specific-references).
+Sources: [Josuke Barrage](https://www.youtube.com/watch?v=EI8m7oVcdz8&t=12s), [Star Platinum beatdown concept](https://www.youtube.com/watch?v=G55JNoAJnfE&t=8s). See the [technique digest](r6-technique-digest.md#game-specific-references).
 
 #### Floating stand attacks: the approved recipe
 

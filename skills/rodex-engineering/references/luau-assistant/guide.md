@@ -51,7 +51,7 @@ return Thing
 - Setting `Name` after `Instance.new(className, parent)` fires `ChildAdded` with the default name (Field note). Set properties before parenting.
 - Studio's require cache can outlive a source edit; see [stale state](../../../rodex-qa/references/debugger/guide.md#studio-debugger-and-stale-state).
 
-Sources: [Module scripts](https://create.roblox.com/docs/scripting/module), [Instance:SetAttribute](https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute), [Type checking](https://create.roblox.com/docs/luau/type-checking), `memory_workspace/wiki/roblox/91-shared-references/reference/luau-types-modules.md`, `memory_workspace/wiki/roblox/91-shared-references/reference/weapon-systems.md`.
+Sources: [Module scripts](https://create.roblox.com/docs/scripting/module), [Instance:SetAttribute](https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute), [Type checking](https://create.roblox.com/docs/luau/type-checking).
 
 ## Output
 

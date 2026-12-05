@@ -86,4 +86,4 @@ Sources: [clean horror HUD](https://www.youtube.com/watch?v=WbkqRaooRzs&t=196s),
 - PC key letters printed on buttons (Q, E, F) need touch equivalents. Bottom-right round ability buttons of about 110–130 px with a key chip in the corner serve both (Unverified).
 - A hide-UI toggle in the utility cluster helps players and video creators capture clean footage (Unverified).
 
-Sources: [paid automation row and height tracker](https://www.youtube.com/watch?v=kael-OrEoeM&t=597s), [party-game ability buttons](https://www.youtube.com/watch?v=MqGqN-ZJpro&t=325s), `memory_workspace/wiki/roblox/11-ui-and-ux/research/2026-10-24-trending-video-ui-teardown/README.md` and its batch 2–4 folders.
+Sources: [paid automation row and height tracker](https://www.youtube.com/watch?v=kael-OrEoeM&t=597s), [party-game ability buttons](https://www.youtube.com/watch?v=MqGqN-ZJpro&t=325s).

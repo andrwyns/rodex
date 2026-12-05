@@ -67,7 +67,7 @@ Work through these in order before changing the product:
 
 Benchmarks are comparisons only and do not affect RFY (Docs). Seasonality, platform demand and stronger competitors can also lower impressions for an improving game.
 
-Sources: [Discovery](https://create.roblox.com/docs/discovery), [Discovery FAQ](https://create.roblox.com/docs/discovery-faq), [qPTR removal announcement](https://devforum.roblox.com/t/4684575), [measurement update](https://devforum.roblox.com/t/4930122), `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-signals.md`, `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-reference.md`.
+Sources: [Discovery](https://create.roblox.com/docs/discovery), [Discovery FAQ](https://create.roblox.com/docs/discovery-faq), [qPTR removal announcement](https://devforum.roblox.com/t/4684575), [measurement update](https://devforum.roblox.com/t/4930122).
 
 ### Experience detail-page CTR
 
@@ -90,7 +90,7 @@ The transcript's "500 highly engaged players" rule is stale. Current rules (Docs
 
 History: the entry bar fell from 500 to 250 on 2026-08-19, and Roblox announced a further cut to 100 (Unverified); the docs now state 100. Growth with age-checked 16+ players is what moves the counter, so plan launch traffic that reaches them and recheck the docs before launch.
 
-Sources: [Kids and Select requirements](https://create.roblox.com/docs/production/publishing/kids-and-select), [threshold announcement](https://devforum.roblox.com/t/4820164), `memory_workspace/wiki/roblox/07-game-design-and-combat/game-design-and-growth/discovery-reference.md`.
+Sources: [Kids and Select requirements](https://create.roblox.com/docs/production/publishing/kids-and-select), [threshold announcement](https://devforum.roblox.com/t/4820164).
 
 ## Discovery and market saturation
 
