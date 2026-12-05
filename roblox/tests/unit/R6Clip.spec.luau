@@ -134,7 +134,8 @@ describe("R6Clip.validate", function()
 		end
 		expect((problems(R6Clip, spec(true, 0.6)))).toBe(true)
 		expect((problems(R6Clip, spec(false, 0.6)))).toBe(false)
-		expect((problems(R6Clip, spec(true, 1.5)))).toBe(false)
+		expect((problems(R6Clip, spec(true, 1.4)))).toBe(true)
+		expect((problems(R6Clip, spec(true, 1.6)))).toBe(false)
 	end)
 end)
 
@@ -165,6 +166,38 @@ describe("R6Clip.build", function()
 		local marker = second:FindFirstChildOfClass("KeyframeMarker")
 		expect(marker.Name).toBe("Hit")
 		expect(marker.Value).toBe("jab")
+	end)
+
+	it("builds a stepped blocking copy that holds every key pose and leaves the spec untouched", function()
+		local _, _, R6Clip = modules()
+		local spec = {
+			name = "Wave",
+			priority = "Action",
+			looped = false,
+			keys = {
+				{
+					time = 0,
+					poses = { ["Right Arm"] = { out = 20, easing = "CubicV2", direction = "InOut" }, Head = {} },
+				},
+				{ time = 0.3, easing = "Linear", poses = { ["Right Arm"] = { out = 150 }, Head = { yaw = 10 } } },
+				{ time = 0.6, poses = { ["Right Arm"] = { out = 20 }, Head = {} } },
+			},
+		}
+		local blocking = R6Clip.stepped(spec)
+		local _, list = problems(R6Clip, blocking)
+		expect(list).toBe("")
+		expect(blocking.name).toBe("WaveBlocking")
+		expect(spec.keys[1].poses["Right Arm"].easing).toBe("CubicV2")
+		expect(spec.keys[2].easing).toBe("Linear")
+		local count = 0
+		for _, pose in R6Clip.build(blocking):GetDescendants() do
+			if pose:IsA("Pose") and pose.Weight == 1 then
+				count += 1
+				expect(pose.EasingStyle).toBe(roblox.Enum.PoseEasingStyle.Constant)
+				expect(pose.EasingDirection).toBe(roblox.Enum.PoseEasingDirection.Out)
+			end
+		end
+		expect(count).toBe(6)
 	end)
 
 	it("refuses an invalid spec", function()

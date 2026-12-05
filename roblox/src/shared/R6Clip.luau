@@ -42,7 +42,7 @@ local ANGLE_FIELDS = { "forward", "out", "tilt", "yaw", "twist" }
 local LIMITS: { [string]: number } = { forward = 200, out = 200, tilt = 90, yaw = 180, twist = 180 }
 local MAX_SEGMENT_TURN = 170
 local MAX_ROOT_OFFSET = 4
-local MAX_LIMB_OFFSET = 1
+local MAX_LIMB_OFFSET = 1.5
 
 local R6Clip = {}
 
@@ -141,7 +141,7 @@ function R6Clip.validate(spec: Spec): (boolean, { string })
 						label .. ": offset moves the part out of its socket; rotate it instead or set intendedOffsets"
 					)
 				elseif not finite(size) or size > MAX_LIMB_OFFSET then
-					report(label .. ": intended offsets stay within " .. MAX_LIMB_OFFSET .. " stud")
+					report(label .. ": intended offsets stay within " .. MAX_LIMB_OFFSET .. " studs")
 				end
 			end
 			local transform = R6Clip.transform(part, pose)
@@ -234,6 +234,28 @@ function R6Clip.build(spec: Spec): KeyframeSequence
 		keyframe.Parent = sequence
 	end
 	return sequence
+end
+
+function R6Clip.stepped(spec: Spec): Spec
+	local keys: { Key } = {}
+	for _, key in spec.keys do
+		local poses: { [PartName]: PartPose } = {}
+		for part, pose in key.poses do
+			local held = table.clone(pose)
+			held.easing = "Constant"
+			held.direction = "Out"
+			poses[part] = held
+		end
+		local held = table.clone(key)
+		held.easing = "Constant"
+		held.direction = "Out"
+		held.poses = poses
+		table.insert(keys, held)
+	end
+	local copy = table.clone(spec)
+	copy.name = spec.name .. "Blocking"
+	copy.keys = keys
+	return copy
 end
 
 function R6Clip.onMarkers(track: AnimationTrack, handlers: { [string]: (value: string) -> () }): { RBXScriptConnection }

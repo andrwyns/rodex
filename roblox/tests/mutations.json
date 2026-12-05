@@ -226,6 +226,13 @@
 			"replace": "if turn > 360 then"
 		},
 		{
+			"file": "src/shared/R6Clip.luau",
+			"filter": "R6Clip",
+			"name": "stepped blocking jumps to the next key instead of holding",
+			"find": "\t\t\theld.direction = \"Out\"\n",
+			"replace": "\t\t\theld.direction = \"In\"\n"
+		},
+		{
 			"file": "src/shared/VFXKit.luau",
 			"filter": "VFXKit",
 			"name": "burst layer keeps streaming",

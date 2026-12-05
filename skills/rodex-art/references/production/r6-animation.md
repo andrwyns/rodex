@@ -285,6 +285,20 @@ Mirror the two contacts with sides exchanged, then adjust hand paths and reversa
 
 In a hand-keyed Blender walk, a good build order is: torso tilt, contact pose (with IK foot targets if the rig has them), side-to-side shift, down and up poses, passing pose, foot arc, torso rotation and arc, head offset, stance width. On a 60-frame cycle, key the torso every 7.5 frames (contact 0/30/60, down 7/37, passing 15/45, up 23/53) with auto-clamped Bezier handles, so the torso traces a figure-eight from behind. Mirror with Copy Pose and Paste X-Flipped Pose, repeating every change on the other side. Duplicate the keys a full cycle before 0 and after the end, so the curves stay continuous across the loop seam. Too much forward tilt or torso rotation reads as waddling; legs that kick forward too early are fixed by retiming those keys a few frames later, not by re-posing.
 
+## Blocking, spacing and easing
+
+Four Roblox animation Shorts studied on 2026-12-04 (listed under [Sources](#sources)) teach one workflow. The steps below separate what the videos show from Rodex's own mapping.
+
+1. **Block key poses, then fill.** Pose-to-pose beats posing every frame in order: a 2026 Short contrasts a "noob" keying every frame with a "pro" who blocks a few key poses first. In Rodex, write the spec's key poses, then preview them held with `R6Clip.stepped(spec)`. It returns a copy named `<name>Blocking` in which every pose holds until the next key. In Blender, select all keys and set Key → Interpolation Mode → Constant. Approve the held poses before adding breakdowns.
+2. **Lead with the driving part.** In the Moon Animator Short, the pointing arm is keyed alone first, then the torso, head and other arm are keyed to follow it, then the feet. Key the part that carries the action through all its poses before the parts that react to it.
+3. **A gesture's key poses.** That arm runs through anticipation, drag, a middle pose, an exaggerated overshoot, more drag and follow-through, with a small wiggle as it settles.
+4. **Spacing is the easing.** Most motion starts slow, speeds up and slows into the end. A wave with four poses and linear interpolation looks robotic. Preset curves make it smoother, but two of the videos key the spacing by hand with linear interpolation instead, for control. The Moon Animator version zooms the 60 fps track until the ruler counts in fives, keys every 5 frames (twos at 24 fps), sets Ease Style to None and moves each key a small step. In Rodex this spacing is automated: [`r6_bake.py`](../../scripts/r6_bake.py) bakes every frame from monotone cubics with `ease_out` and `ease_in` segments. With `R6Clip`, add breakdown keys where the speed changes and keep `Linear` between them. The Animator's linear blend is not exactly linear (see the engine facts below).
+5. **Contacts arrive at speed.** Do not ease into a collision with something solid. The ease video shows a limb hitting a wall and a ball bouncing on the floor; easing into either looks off. Use `ease_in` (r6_bake) or `CubicV2` + `In` on the key before a floor or wall contact, and leave from the contact fast. Rodex reading: strikes on a target keep the approved rule of easing out into the contact (see [Attacks aimed at someone](#attacks-aimed-at-someone)), because hit-stop and effects sell the impact. This rule covers bounces, landings, slams and walls.
+6. **Keep planted feet planted.** The Moon Animator Short adds animatable ball anchors at the feet and uses the ghost model (B) to place them. `r6_bake.py` solves legs keyed at z = 0 to the floor every frame; in Studio, check the feet between keys as the review checklist says.
+7. **Polish last.** Make each movement flow into the next, then do polishing passes.
+
+**Blender export through a third-party add-on.** One Short exports with the community "Roblox Animations Importer/Exporter" Blender add-on and its "Blender Animations" Studio plugin: install the add-on (Edit → Preferences → Add-ons → Install from Disk), open the R6 rig file, pose the armature in Pose Mode with Auto Keying on, then use Rbx Animations → Export animation and paste the result into the Studio plugin's Import animation before uploading. The files come from a Google Drive link in the video's comments. Treat them as untrusted and read the `.py` before installing it. Rodex's own path, [`export_luau`](#workflow-in-blender), needs no add-on or Studio plugin.
+
 ## Workflow in Roblox Studio
 
 1. **Inspect the rig.** Confirm the Humanoid uses R6. Find HumanoidRootPart, the Animator and the six Motor6Ds, and follow each joint's Part0 and Part1. Usually RootJoint connects HumanoidRootPart to Torso and the other five joints hang off Torso. The model's PrimaryPart may differ from the joint root; use the joint chain.
@@ -334,7 +348,9 @@ local sequence = R6Clip.build(jab)
 
 Limb fields mirror, so equal numbers on both sides give a symmetric pose. `r6_bake.py` uses world sides instead (`side` and `twist` are toward the character's left on both legs); convert when porting a spec. Order of application: twist, then out, then forward, so `forward = 90, out = 30` is a horizontal arm angled 30° out.
 
-**Validation.** `R6Clip.validate` returns every problem, not the first. It rejects HumanoidRootPart poses (the root carries no joint: pose Torso), tilt or yaw on a limb, limb offsets unless `intendedOffsets` is set (then at most 1 stud), a part that appears after the first key without being keyed there, key times that do not increase, a looped clip whose last pose differs from its first, and any turn above 170° between two keys of one part. That last rule exists because keys interpolate the short way round: add a breakdown key.
+**Blocking preview.** `R6Clip.stepped(spec)` returns a copy whose poses all use `Constant` + `Out`, so each key pose holds until the next key. Build and play it to review the key poses before splining. Measured in Studio on 2026-12-04: a 120° arm key held at 0° until 0.5 s, then jumped, while `Linear` passed 60° at 0.25 s.
+
+**Validation.** `R6Clip.validate` returns every problem, not the first. It rejects HumanoidRootPart poses (the root carries no joint: pose Torso), tilt or yaw on a limb, limb offsets unless `intendedOffsets` is set (then at most 1.5 studs; the approved stands slide an arm up to 1.36 studs out of the shoulder), a part that appears after the first key without being keyed there, key times that do not increase, a looped clip whose last pose differs from its first, and any turn above 170° between two keys of one part. That last rule exists because keys interpolate the short way round: add a breakdown key.
 
 **Engine facts the builder relies on** (measured in Studio on 2026-12-04 by stepping `Animator:StepAnimations` on registered clips):
 
@@ -406,6 +422,7 @@ end
 - **Two angles.** Review in true profile and in the gameplay's front three-quarter view, plus an over-the-shoulder view for attacks. Profile shows the joint angles; three-quarter shows one limb hiding another. A compact pose can hide one leg behind the hand in profile; delaying or slightly lifting the passing hand fixes it.
 - **No pops.** List each bone's largest per-frame rotation. Outside the release, steps should stay small and change gradually. A step near 360° is a quaternion sign flip, not a real turn.
 - **Key poses first.** Approve contact, load and peak leg drive against the reference before polishing interpolation.
+- **Contacts arrive at speed.** A bounce, landing or wall hit does not slow into the contact frame.
 - **Between keys.** Play through the Animator, or evaluate the mesh, at sub-frame steps. Check the lowest foot corner for floor penetration and sudden height jumps at takeoff and landing. Keyed contacts can pass while the interpolation dips below the floor.
 - **Support and flight.** Walk keeps continuous support; Run has brief flight.
 - **Body path.** Measure peak-to-peak hip height and shoulder travel. On the reference rig, leveling the run cut peak-to-peak hip travel from 0.657 to 0.038 Blender units.
@@ -419,5 +436,6 @@ end
 - [A Universal Time wiki, Stands and Specs](https://a-universal-time-roblox.fandom.com/wiki/Stands_and_Specs): in-game renders of held stand and spec poses.
 - [Moon Animator run-cycle tutorial](https://www.youtube.com/watch?v=uMX291GehSc)
 - [Blender R6 run tutorial](https://www.youtube.com/watch?v=FoKSBfFGDBI)
+- Blocking, spacing and easing Shorts, studied 2026-12-04 from frames and captions: [Moon Animator smoothness tutorial](https://www.youtube.com/watch?v=clqZ8e4bHIs) (no speech; on-screen text only), [ease in and ease out](https://www.youtube.com/watch?v=jU_nO6C4qJg), [Blender to Roblox export](https://www.youtube.com/watch?v=5PpSwiQUTmc) and [noob versus pro key poses](https://www.youtube.com/watch?v=36Bq_sI-w-s) (no speech).
 - [Pose](https://create.roblox.com/docs/reference/engine/classes/Pose) and [KeyframeSequenceProvider](https://create.roblox.com/docs/reference/engine/classes/KeyframeSequenceProvider) reference, read 2026-12-04; easing, weight and interpolation behavior measured in Studio the same day.
 - [SyphoDev Roblox skills](https://github.com/SyphoDev-yt/roblox-ai-skills), reviewed 2026-12-04. Its traps list pointed to the `Cubic` direction swap, unkeyed-joint Poses and edit-mode stepping, each re-measured here before use.

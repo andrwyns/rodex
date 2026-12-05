@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## 3.11.0 — 2026-12-04
+
+- **Blocking preview and spacing guidance.** `R6Clip.stepped(spec)` returns a copy of a clip spec whose poses all hold until the next key (`Constant` + `Out`, measured in Studio), so key poses can be reviewed before splining. The R6 animation guide gains a section on blocking, leading with the driving part, hand-set spacing, contacts that arrive at speed and planted feet, drawn from four Roblox animation Shorts.
+- **Stand arms may slide further out.** `R6Clip.validate` now allows intended limb offsets up to 1.5 studs, up from 1. The user's approved Star Platinum, King Crimson Requiem and The World clips slide an arm up to 1.36 studs out of the shoulder on heavy punches, barrages and rush strikes, which the old limit rejected.
+
 ## 3.10.0 — 2026-12-04
 
 - **Typed reference modules for animation and VFX.** Agents and scripts can now read exact types instead of prose. [`R6Rig`](roblox/src/shared/R6Rig.luau) holds the default R6 Motor6D values (read from Studio) and turns named angles (`forward`, `out`, `twist` on limbs; `forward`, `tilt`, `yaw` on the torso and head) into a Motor6D transform that keeps every limb in its socket. [`R6Clip`](roblox/src/shared/R6Clip.luau) validates a typed clip spec and builds its KeyframeSequence, with markers, easing, priority, an `onMarkers` helper and the socket audit. [`VFXKit`](roblox/src/shared/VFXKit.luau) validates and plays typed effect recipes made of burst, stream, beam and light layers with the eight layer roles, tier length and particle budgets, reduced flash and cleanup.
