@@ -17,7 +17,7 @@ should make gameplay readable and satisfy the device budget.
 | Read-only scene review and showcase capture | [Review/capture contract](references/art-direction/references/review-and-capture.md) |
 | VFX, audio, animation, rig, camera and lighting implementation | [Polish](references/polish/guide.md) |
 | Authored action identity, pose/contact, layered VFX, cinematic handoff, paired-rig strikes and ultimates | [Animation, VFX and cinematics](references/production/animation-vfx-and-cinematics.md) |
-| Particle emitters, effect layering, flipbooks, recipes and replicating VFX to other players | [VFX recipes and replication](references/production/vfx-recipes.md) |
+| Particle emitters, effect layering, flipbooks, texture pipeline (After Effects, Blender), emitter tricks, playback scripts, recipes and replicating VFX to other players | [VFX recipes and replication](references/production/vfx-recipes.md) |
 | Combat sound: cue sheet, six-phase cue table, audio graph and legacy Sound pitfalls, mixer-clock scheduling, punch layering, mix checks | [Combat audio](references/production/combat-audio.md) |
 | R6 walk, run, idle, jump, punch, kick, weapon swing and knock-back, rigid limbs posed about their sockets, held and breathing idles, AUT-style stand poses, floating stand attacks (approved stand punch recipe: leg position, pull-back, reach), Studio or Blender keyframing, blocking key poses, spacing and easing, tucked limbs for implied knees and elbows | [R6 animation](references/production/r6-animation.md) |
 | Video references and per-type lessons for R6 animation; study them before authoring a move and add new ones | [R6 reference library](references/production/r6-reference-library.md) |
