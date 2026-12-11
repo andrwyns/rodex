@@ -17,7 +17,7 @@ project and requested outcome before assigning ownership.
 | Explorer and Workspace organization, service placement, shared modules, setup, architecture, Luau, remotes, saves, inventory, equipment, receipts, hitboxes and lag compensation, physics, rounds and matchmaking, NPC and camera/input code | `skills/rodex-engineering` |
 | Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodex-world` |
 | HUD, inventory screens, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodex-ui` |
-| Scene review, lighting, VFX, combat audio, animation (including R6 techniques), cinematics, camera shake/framing | `skills/rodex-art` |
+| Scene review, lighting, VFX, combat audio, animation (including R6 techniques and mocap retargeting), cinematics, camera shake/framing | `skills/rodex-art` |
 | Observed bug, exploit audit, profiling, automated tests, playtests, release | `skills/rodex-qa` |
 
 Common splits: a shop needs design (what and at what price), UI (the screen)

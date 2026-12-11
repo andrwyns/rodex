@@ -311,6 +311,8 @@ Reference packs for R6 (sword crouches, raised-knee guards, seated and kicking p
 
 **`slide`, in studs, moves a limb along its own long axis.** Positive slides it toward its joint (a tuck); negative pushes it out. It stays covered for arms between −0.5 and +1.5 (the shoulder sits 0.5 below the arm's top) and for legs between 0 and +2 (the hip sits on the leg's top edge), at any rotation. A torso-space `offset` on a rotated limb moves the joint diagonally through the block: on the first Studio pass, a leg rotated 38° and moved up and forward in torso space opened a 0.36-stud gap; the same pose with `slide` had none.
 
+**From mocap, shift the arm toward the missing elbow.** When retargeting a captured or R15 arm, placing the R6 arm's shoulder point halfway along the source upper arm and aiming the block at the wrist reads as a bent elbow and keeps the shoulder covered; the matching leg shift opens a hip gap. See [Mocap and retargeting](r6-mocap-and-retarget.md#r6-implied-elbows-and-knees-from-mocap).
+
 **Plant a leg under a lowered torso by sliding it.** For a leg at angle θ from the torso's vertical, a torso drop of d needs a slide of about d / cos θ to keep the foot on the floor. Check the lowest corner of the foot.
 
 **Limits seen in Studio.**
