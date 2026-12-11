@@ -127,6 +127,43 @@ Fade every particle in and out, by size or transparency; specs that pop in at fu
 - Let the linger outlast the peak, and end on drifting sparkles or ground dressing rather than a cut.
 - On a looping aura, animate the interior rather than the silhouette, and tie a floating element to the ground with a decal.
 
+### Pacing and contrast patterns from channel showcases
+
+The 2026-12-11 extension of the study covered four creator channels (plebarae, nyghtcorn, PidgeyDev, Smile_Dev), sampled frame by frame. Times are in each note's source video.
+
+- **Telegraph, then payoff.** Show a readable wind-up the target can dodge: spikes and ground cracks for about 1.75 s before an eruption, floor rings 2–3 s before fire rises, red rings where projectiles will land, or a storm cloud held for several seconds before a big strike. Cut the telegraph layer on the release frame, so the change of state reads.
+- **A beat of nothing before the burst.** Shrink the core to a dot, dim it for about 0.3 s, or drop the screen to near black one beat before release. Then overshoot: make the burst much larger than what remains after it.
+- **Impact frames.** Hold one or two frames of a colour override at the peak: an inverted white field with a black subject, high-contrast black and white, or a black sky behind a white splash. Build them with `ColorCorrectionEffect` or a full-screen frame, and offer a reduced-flash setting.
+- **Frame colour with neutral and dark layers.** Grey smoke, shockwave rings and ash in every effect of a kit; black, non-emissive shards around a glow; black smoke behind bright lightning; a black crescent trailing a bright slash.
+- **Let colour mark the stages.** Colour over life on one slash (cool on release, hot at the peak, black at the end) reads as burning out. Swap the palette between charge and payoff, or between transformation stages. A monochrome base with colour only in prismatic fringes reads as premium; in a single-hue kit, give each move its own shape (cone, ring, pentagram, star).
+- **Light the floor.** A coloured `PointLight` under an orb tints the ground and carries the colour story at a distance. Ripple rings and ground sigils anchor columns, geysers and bursts.
+- **Let the camera help.** Close-ups and low angles make blocky rigs read large. A long close-up build can cut to a short wide release.
+- **Leave aftermath.** Displaced floor tiles in a crater, ember craters that burn for seconds, or lifted ground slabs.
+
+### Colour and value rules
+
+- A gradient beats a flat colour. Start a focal burst at white and fall to the saturated hue along a curve, not a linear ramp. Pick a small palette of shades before building.
+- Check the effect in grayscale. The brightest whites belong on the most important part; if everything is equally bright, nothing reads.
+- Judge in the game's real lighting, since a dark baseplate flatters everything. Avoid washed-out colours and fully saturated 255-channel colours.
+- Constrain randomness: bolts or shards that fly off in any direction look like mistakes.
+- Pick one style and stay with it. Cartoony is chunky and snappy; stylized follows real timing with anticipation and follow-through; realistic is driven by physics and can turn muddy.
+
+### More texture and mesh pipelines
+
+- **Shockwave in After Effects.** A thin masked solid, then Turbulent Displace (evolution driven by time), then three Wave Warps at falling scale (heights 160, -76, 30; widths 32, 10, 3), Directional Blur, and Polar Coordinates (Rect to Polar), with a copy rotated -180°. Key the mask path over 16 frames and export as a 4×4 flipbook.
+- **Flipbook export.** Render a PNG sequence with alpha, pack it into a square grid (4×4 for 16 frames), upload it, set `Texture` and the matching `FlipbookLayout`. Fade the last frames inside the texture itself. A new place must be published before an image can be uploaded.
+- **Blender slash and tornado meshes.** A subdivided ring (or an extruded funnel) gets a vertex group, Vertex Weight Edit with a Clouds-texture falloff, a Mask modifier and Simple Deform Twist. Apply on a backup copy, trim to a crescent, and layer copies; for a tornado, join the layers and twist the whole stack once more. Export each layer as its own `MeshPart` so it can take its own colour, transparency and spin speed. Blender's Bloom does not carry over.
+- **Lightning in Blender.** A thin subdivided strip displaced by Clouds noise at two or three scales, with the noise driven by an animated Empty and both ends pinned by a weight gradient. Roblox cannot import the modifier animation, so bake it to a flipbook, or rebuild the idea at runtime with random offsets on `Beam` attachments that shrink toward the ends.
+
+### Small techniques worth reusing
+
+- **Star flash.** Two thin shard meshes crossed at 90°, tweened over about 0.1 s from a wide sliver to a long needle. The tutorial adds a `Highlight` with `DepthMode` `AlwaysOnTop` and a negative `FillTransparency`, so the shards draw as a flat colour over everything. Rendered highlights are limited per client; reuse one rather than creating one per hit.
+- **Surface-hugging trail.** Step from the caster toward the target and raycast down onto the surface at each step, then move a `Trail` and a spark emitter along those points, so the line climbs walls and ramps.
+- **Bezier projectile.** Fly the head along a quadratic Bezier whose control point has a random sideways offset, with a long `Trail` body behind a small head.
+- **Curved trail rig in Moon Animator.** Weld the trail part to a root part and key only the root's rotation, so the trail sweeps a clean arc.
+- **Skill to tool.** Changing a key-press skill into a `Tool` changes only the client trigger (`Tool.Activated`, or keys accepted only while equipped and while no other move is active). Keep the same remote, and keep hit detection and damage on the server; the tutorial's client-side checks are not a security boundary. For new input code, prefer the Input Action System to `UserInputService.InputBegan`.
+- **Two-layer fireball.** A flame emitter with `Speed` 0 and a black, non-emissive smoke emitter, with a higher `ZOffset` on the flame so it draws in front.
+
 ## Replicate without trusting the client
 
 The tutorial's rule: the server decides whether something happens (validation, cooldowns, damage) and each client decides how it looks. An effect created by one client's `LocalScript` is visible only to that client, so the server must relay the event to the others.
@@ -478,7 +515,7 @@ Sources: [Highlight](https://create.roblox.com/docs/reference/engine/classes/Hig
 
 ## Source index
 
-Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide content comes from their captions plus frames of the code and Studio panels. 3 of the playlist's 79 videos were hidden as unavailable; 57 visible showcases were not sampled.
+Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide content comes from their captions plus frames of the code and Studio panels. 3 of the playlist's 79 videos were hidden as unavailable; 57 visible showcases were not sampled. The 2026-12-11 channel rows were sampled frame by frame at 0.1–2 fps over the key moments.
 
 | Video | Creator | What it shows |
 | --- | --- | --- |
@@ -516,6 +553,14 @@ Showcases were viewed as 12 evenly spaced frames each. Tutorial and guide conten
 | [After Effects: Slash VFX Tutorial](https://www.youtube.com/watch?v=WCWH8AnEvbI) and [Export Flipbooks to Roblox Studio](https://www.youtube.com/watch?v=bwtqA4fIrFA) | plebarae | Polar-coordinates crescent, black backing, 4×4 flipbook export |
 | [Lotus](https://www.youtube.com/watch?v=0aWTYOV8VtA), [Cruel Sun Aura](https://www.youtube.com/watch?v=DhiDD7S14pw), [天藍 Slashes](https://www.youtube.com/watch?v=gFvjPyOB7bY), [Reversal Red and Lapse Blue](https://www.youtube.com/watch?v=-dysy9ksDbI) | plebarae | Finisher anticipation, hot-rim aura, dark-core starbursts, paired silhouettes |
 | [Yuta's Pure Love in ROBLOX](https://www.youtube.com/watch?v=QPLbLAwXNx4) | Pidgey | Charge-heavy beam, lull before release, sparkle-cloud ending |
+| [Roblox VFX: Chromatic Opus](https://www.youtube.com/watch?v=V-zNBHnx1kY) | plebarae | Monochrome base with prismatic fringes |
+| [After Effects: Shockwave VFX Tutorial](https://www.youtube.com/watch?v=Fp2jW8lDyeQ) | plebarae | Turbulent Displace and Wave Warp shockwave flipbook |
+| [VFX Academy: How to Make Roblox VFX](https://www.youtube.com/watch?v=UimSdBlsDzo), [Moon Animator for Roblox VFX](https://www.youtube.com/watch?v=2J5n4xqUf3s), [Style Guide](https://www.youtube.com/watch?v=YMttPJbT4Lo), [Principles of Color](https://www.youtube.com/watch?v=cB1SlvVyqNE), [Improvement Workshop](https://www.youtube.com/watch?v=dUGpbcebHCA) | plebarae | Appearance properties, root-rotation trail rig, style choice, gradients and grayscale value, critiques |
+| [Purgatory Eruption](https://www.youtube.com/watch?v=ITSnWBLF_fI), [Stellar Blaze](https://www.youtube.com/watch?v=ySBK89c2BxE), [Crimson Body](https://www.youtube.com/watch?v=zAImMP6iO4E), [Celestial Rain](https://www.youtube.com/watch?v=rLwXdIO5Yro), [Flame Pillar](https://www.youtube.com/watch?v=yvr5RPgiRGg), [Light Moveset](https://www.youtube.com/watch?v=5NqNGoV3a30) | nyghtcorn | Telegraphs, suck-in before a burst, palette acts, floor tint, mesh-core pillar, shape per move |
+| [Comet Slash](https://www.youtube.com/watch?v=VJqi1GW3JXY), [Atomic Explosion](https://www.youtube.com/watch?v=1_0IiQ67uak), [Excalibur Morgan](https://www.youtube.com/watch?v=QTtSiu-RsNM), [Hollow Purple](https://www.youtube.com/watch?v=nyhwsHF5F8I), [RNG Aura](https://www.youtube.com/watch?v=cAFvbnOFpJA) | Pidgey | Colour over life, inverted impact frame, long build and short release, floor lights, black smoke behind lightning |
+| [How to make star flash](https://www.youtube.com/watch?v=2QEKAKVnne4), [Skill script to tool version](https://www.youtube.com/watch?v=RuOwtf4z5q0), [Simple Ground Trail](https://www.youtube.com/watch?v=AZdDHw6XxUI), [Dragon Bezier](https://www.youtube.com/watch?v=mW4UAzbmglU) | Smile_Dev | Crossed-shard flash, tool triggers, surface-hugging trail, Bezier projectile |
+| [VFX Pack 1](https://www.youtube.com/watch?v=Y_oU_Aa8ySI), [Pack 2](https://www.youtube.com/watch?v=c6qdrIIL2bQ), [Pack 3](https://www.youtube.com/watch?v=vw2VJnY1ZZY), [Fire](https://www.youtube.com/watch?v=6fs8ehZeok0), [Lightning](https://www.youtube.com/watch?v=WvIS-UEBV3A) and [Water](https://www.youtube.com/watch?v=7fqPMeEb-A0) movesets, [Cutscene showcase](https://www.youtube.com/watch?v=R6h2z5Yhf3E) | Smile_Dev | Landing rings, neutral smoke and ash, black shards, storm-cloud telegraph, impact-frame colour treatments |
+| [Anime Sword Slash](https://www.youtube.com/watch?v=LObz5zCkcDQ), [Anime Tornado](https://www.youtube.com/watch?v=chOZWtuq-fY), [Anime Lightning Beam](https://www.youtube.com/watch?v=jb6kqizu01I), [Fireball VFX, Part 1](https://www.youtube.com/watch?v=KgiMcB_WWmA) | BlenderBuilder | Noise-masked slash and tornado meshes, pinned noise lightning, two-layer fireball |
 | [SyphoDev Roblox skills](https://github.com/SyphoDev-yt/roblox-ai-skills) (repository, not a video) | SyphoDev | Beat and tier timings, LightEmission washout measurement, burst-versus-stream checks, phase-frozen capture |
 
 These are links for study. Do not copy another creator's textures, meshes or scripts into a game without permission; the tutorial's scripts are offered for adaptation, and its description asks readers to adapt them to their own setup.
