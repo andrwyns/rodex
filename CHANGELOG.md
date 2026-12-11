@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- **VFX authoring workflow.** [VFX recipes](skills/rodex-art/references/production/vfx-recipes.md) gains "Authoring workflow from creator tutorials", from a 2026-12-10 study of 16 tutorials and showcases: white-on-transparent textures, an After Effects crescent-slash flipbook and Blender noise-masked shells, template aura rigs, a table of emitter tricks with their source times (steady glow from `Lifetime` 1 and `Rate` 2, `Speed` 0.001, ground ripples, black backing twins, flares, spiral beams), attribute-driven burst and linger playback, and design rules from the showcases.
+
 ## 3.12.0 — 2026-12-05
 
 Distilled from a private Roblox research wiki: 16 system reference pages, ten Studio-tested Luau templates, a closed 227-video R6 animation library and a battlegrounds combat study. Third-party frames, audio, asset and place IDs, transcripts and private project data were left out. New guidance carries an evidence label: (Measured) in Studio, (Docs) with a registered claim, (Field note) from a real project, or (Unverified) research to tune before relying on it. Each new section ends with its public sources.
