@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.14.0 — 2026-12-12
 
 - **VFX template library.** New [`VFXSpec`](roblox/src/shared/VFXSpec.luau) module captures any effect tree in Studio as JSON (only non-default properties, with sequences, enums, CFrames relative to the root and instance references as child paths) and builds it back at any CFrame, mapping `asset:<slot>` texture names to ids you supply. The new [VFX template library](skills/rodex-art/references/production/vfx-template-library.md) reference ships 83 templates and a 55-part flipbook library captured from a creator VFX pack, with every texture replaced by a slot name, plus a per-layer catalog, recurring emitter patterns counted over 281 emitters, eight archetypes, an original remix and capture pitfalls. A whole-pack round trip in Studio gave 0 differences over 941 instances. [`scripts/vfx_template_catalog.py`](scripts/vfx_template_catalog.py) turns any pack export into the same files. Four new Lune cases cover build, capture, asset slots and emit counts.
 
