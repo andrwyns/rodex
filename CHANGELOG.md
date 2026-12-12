@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.16.0 — 2026-12-12
 
 - **Ten more clips in the R6 clip library.** The [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) now holds 29 clips. The new ones are a guarded walk, a guarded sprint, a run-to-stop, a left punch, a right uppercut, a right side kick, an overhead sword cut, a spinning sword slash, and a paired clash (ClashA and ClashB, one animation placed facing itself). The sword clips document the weapon grip (`C0 = CFrame.new(0, -1.25, 0)` on the Right Arm). ClashA, ClashB and the sword clips were fitted to 2° and 0.035 studs per joint so every part stays within 3.3° and 0.074 studs in world space.
 
