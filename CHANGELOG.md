@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.15.0 — 2026-12-12
 
 - **R6 clip library.** New [R6 clip library](skills/rodex-art/references/production/r6-clip-library.md): 19 approved R6 clips from the user's Blender movement set, stored as `R6Clip` key-pose specs with a [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) of per-clip phases, angles, offsets and rendered sheets. The clips are idle, two walks, run, jump, float, block, combat idle, four dashes, three hit reactions, guard break, light combo, heavy cross and heavy punch. Each spec keeps the Blender keys, fits Roblox easing per segment and adds breakdowns until it replays the source within 3° and 0.05 studs on every part and frame. The page covers starting a new clip from the closest one, mirroring, retiming and chaining from the shared combat stance.
 - **`r6_bake.py` writes and reads specs.** `export_spec` turns a Blender action into an `R6Clip` spec module (`sample_clip`, `fit_spec`, `luau_spec`). `bake_spec` keys a spec back onto a rig. `transform_from_pose` and `pose_from_transform` port `R6Rig.transform`, and a Lune spec pins the port to the Luau module.
