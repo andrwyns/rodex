@@ -30,7 +30,7 @@ describe("R6 clip library", function()
 			expect(spec.name .. ".luau").toBe(file)
 			count += 1
 		end
-		expect(count).toBe(19)
+		expect(count).toBe(29)
 	end)
 
 	it("R6Clip.transform matches r6_bake.transform_from_pose, which wrote the specs", function()

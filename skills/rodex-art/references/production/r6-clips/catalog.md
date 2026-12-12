@@ -1,6 +1,6 @@
 # R6 clip catalog
 
-Nineteen R6 clips from the user's approved movement set (`r6_movement_set.blend`, 60 fps), stored as [`R6Clip`](../../../../../roblox/src/shared/R6Clip.luau) key-pose specs. How to load, edit and extend them: [R6 clip library](../r6-clip-library.md). Angle and offset meanings: [R6 animation](../r6-animation.md#authoring-keyframes-with-luau).
+Twenty-nine R6 clips from the user's approved movement set (`r6_movement_set.blend`, 60 fps), stored as [`R6Clip`](../../../../../roblox/src/shared/R6Clip.luau) key-pose specs. How to load, edit and extend them: [R6 clip library](../r6-clip-library.md). Angle and offset meanings: [R6 animation](../r6-animation.md#authoring-keyframes-with-luau).
 
 Every value below is read from the spec files. "Lean" is Torso `forward`, "drop" and "push" are Torso `offset` Y and Z in studs (−Z is forward), and frame numbers (`f12`) are the key names in each file, at 60 fps. Each sheet shows the clip rebuilt from its spec in Blender at eight even steps.
 
@@ -25,10 +25,20 @@ Every value below is read from the spec files. "Lean" is Torso `forward`, "drop"
 | [LightCombo](#lightcombo) | Action | no | 1.50 s | 60 | 1.3° / 0.13° |
 | [HeavyCross](#heavycross) | Action | no | 1.30 s | 21 | 2.9° / 0.40° |
 | [HeavyPunch](#heavypunch) | Action | no | 1.87 s | 32 | 2.5° / 0.34° |
+| [CombatWalk](#combatwalk) | Movement | yes | 1.00 s | 13 | 2.2° / 0.24° |
+| [CombatSprint](#combatsprint) | Movement | yes | 0.67 s | 21 | 2.7° / 0.23° |
+| [RunOutro](#runoutro) | Action | no | 1.15 s | 20 | 2.5° / 0.32° |
+| [Punch](#punch) | Action | no | 0.70 s | 13 | 1.6° / 0.31° |
+| [Uppercut](#uppercut) | Action | no | 0.80 s | 16 | 2.3° / 0.36° |
+| [Kick](#kick) | Action | no | 0.97 s | 27 | 2.2° / 0.21° |
+| [SwordSwing](#swordswing) | Action | no | 1.50 s | 29 | 1.5° / 0.18° |
+| [SwordSpinSlash](#swordspinslash) | Action | no | 1.40 s | 41 | 1.9° / 0.21° |
+| [ClashA](#clasha-and-clashb) | Action | yes | 2.20 s | 29 | 1.6° / 0.21° |
+| [ClashB](#clasha-and-clashb) | Action | yes | 2.20 s | 29 | 1.6° / 0.21° |
 
-Error is the largest and the mean turn of a joint (the Motor6D transform) between the spec, as Roblox interpolates it, and the Blender source, over every part and frame. Joint positions stay within 0.05 studs. In world space, where torso and limb errors add up, parts stay within 3.3° and 0.074 studs. Every spec sets `intendedOffsets`: the clips shift limbs toward their joints (implied elbows and knees, see [Tucked limbs](../r6-animation.md#tucked-limbs-implied-knees-and-elbows)).
+Error is the largest and the mean turn of a joint (the Motor6D transform) between the spec, as Roblox interpolates it, and the Blender source, over every part and frame. Joint positions stay within 0.05 studs. In world space, where torso and limb errors add up, parts stay within 3.3° and 0.074 studs. ClashA, ClashB and the two sword clips were fitted to 2° and 0.035 studs per joint to stay inside that world bound. Every spec sets `intendedOffsets`: the clips shift limbs toward their joints (implied elbows and knees, see [Tucked limbs](../r6-animation.md#tucked-limbs-implied-knees-and-elbows)).
 
-The combat clips share one stance. CombatIdle's first pose is the first and last pose of LightCombo, HeavyCross and GuardBreak, so they chain without a blend. The dashes and hits start and end on a relaxed stance (lean 3°, arms 6° forward and out) that is close to, but not equal to, Idle.
+The combat clips share one stance. CombatIdle's first pose is the first and last pose of LightCombo, HeavyCross, GuardBreak and ClashA, so they chain without a blend. Punch and Uppercut share a second stance with the left foot forward (left leg 21°). CombatWalk and CombatSprint carry the guard while moving. RunOutro ends on the relaxed stance. The dashes and hits start and end on a relaxed stance (lean 3°, arms 6° forward and out) that is close to, but not equal to, Idle.
 
 ## Locomotion
 
@@ -86,6 +96,33 @@ The rise is in the animation, not the physics. Under a Humanoid jump, use it for
 A hover loop for stands or floating characters. The torso sits 1.04 studs up and bobs to 1.23 at f62 (2 s cycle). The lean breathes from 4° to 7°. Arms rest 12–18° forward and 16–20° out. The right leg hangs 12° forward and the left leg drifts from −1° to 6°, so the legs never mirror.
 
 Reuse: keep the bob under 0.2 studs and offset the two legs so a floating pose does not look pinned.
+
+### CombatWalk
+
+![CombatWalk](sheets/CombatWalk.jpg)
+
+A 1 s walk that keeps the CombatIdle guard. The arms barely move (right 130–135°, left 116–122°). The legs swing between 29° forward and 18° back, the bladed torso sways its turn between −18° and −4° with the stride, and the head counters it. The bob is only 0.13 studs. Every Blender key (each 5 frames) stayed a Linear key; no breakdowns were needed.
+
+Reuse: a guarded walk is the combat idle's upper body on a small walk. Move the arms and torso no more than the idle does.
+
+### CombatSprint
+
+![CombatSprint](sheets/CombatSprint.jpg)
+
+A 0.67 s sprint, the same cycle length as Run, with the guard held high (right arm 141–152°, left 127–139°) instead of pumping. The legs swing to about ±50°, the lean runs 15–24°, and the body drops 0.36 studs just after each contact (f5, f25). The torso keeps the bladed stance, so its turn swings unevenly (−23° to +2°) with a tilt from −12° to +6°, and the head counters both. Like Run it was keyed every 5 frames and needed 12 breakdowns.
+
+### RunOutro
+
+![RunOutro](sheets/RunOutro.jpg)
+
+A run-to-stop transition, from mid-stride of Run to the relaxed stance.
+
+1. Two shortening strides, f0–f20, with the lean held at 18–20° and drops of 0.35–0.39.
+2. Brake, f22–f28: the lean flips to −10° (body back) and the arms come forward to 28–36° for balance, and the right leg plants ahead (20°) while the left swings back to −33°.
+3. Absorb at f38: lean 10° and a 0.35 drop.
+4. Stand from f54 (0.9 s).
+
+Reuse: a stop reads from the backward lean of the brake step and the dip after it. Play it at Action over the run when the input stops.
 
 ## Stances and guards
 
@@ -196,3 +233,82 @@ A big lunging straight punch with the left arm, from neutral.
 The lunge sets the rear leg up to 1.6 studs off the hip, so this clip uses `slide` on that leg and needs the 2-stud limb limit. The strike frames reach 4,900°/s on the left arm, which is why the fit added breakdowns at f5–f28 and f56–f99.
 
 Reuse: a heavy reads as heavy from the contrast, a 0.77 s coil against a 0.1 s release. Keep both.
+
+### Punch
+
+![Punch](sheets/Punch.jpg)
+
+A quick left punch from the left-foot-forward stance. The torso loads from −12° to −24° (further right) by f6–f9 (CubicV2 Out), then whips to +29° at f12 as the left arm drives to 136–139° and 33–35° in. It holds to f15, eases back through f20–f28 and is home at f36 (0.6 s). The strike takes 3 frames (f9–f12).
+
+### Uppercut
+
+![Uppercut](sheets/Uppercut.jpg)
+
+A right uppercut from the same stance as Punch.
+
+1. Dip, f6–f9: the body drops 0.28 and leans 13°, the torso turns −26°, and the right fist drops to the hip (90°, 36° in).
+2. Rise in 4 frames, f9–f13: the body comes up (to +0.05) and leans back 3°, and the torso turns to +30–35°. The right arm swings up to 148–152°, the fist above the head.
+3. Hold to f19.
+4. Return by f42.
+
+Reuse: an uppercut is a dip and a rise. The drop before it matters as much as the arm.
+
+### Kick
+
+![Kick](sheets/Kick.jpg)
+
+A right side kick from its own stance (right arm guarding at 121°, left arm out 53°).
+
+1. Turn and chamber, f7–f16: the torso turns 70–76° to the left and leans back 14–16°. The right knee comes up to 33–37° forward and 27–32° out, and the body moves 0.44 studs forward.
+2. Extend, f19–f27 (CubicV2 Out into the hold): the torso turns 87–90° and leans back 33–37°. The right leg is out 81–83° (sideways at hip height), and the left leg turns out to 33–37° to pivot.
+3. Retract along the same path: f34 mirrors f13 and f41 mirrors f7.
+4. Back at the start pose by f48.
+
+16 breakdowns were needed. The leg and arms arc between keys 4–7 frames apart.
+
+### SwordSwing
+
+![SwordSwing](sheets/SwordSwing.jpg)
+
+A one-handed overhead diagonal cut with a sword in the right hand (see [weapon grip](#weapon-grip)). It starts standing tall (body 0.15 studs up) with the arm raised to 146° and the blade vertical.
+
+1. Wind-up, f0–f28: the torso turns −58° and tilts 15°, the arm lifts to 172–174°, and the head counters 47–49° to keep watching.
+2. Cut, f28–f35 (7 frames): the torso whips to +30°, leans 32°, drops from +0.15 to −0.15 and lunges 0.5 studs forward. The arm swings from 174° to 22°, peaking at 2,000°/s, and the left arm throws back (−40°, 30° out) to counter.
+3. Follow-through hold with the blade low, f35–f52.
+4. Recovery, f52–f80 (CubicV2 In).
+
+### SwordSpinSlash
+
+![SwordSpinSlash](sheets/SwordSpinSlash.jpg)
+
+A spinning horizontal slash with the same sword grip.
+
+1. Low ready pose, arm 39°.
+2. Wind-up, f10–f18: the torso turns −47° and tilts −23°.
+3. Spin, f18–f36 (0.3 s): the torso turns left through −29° at f18, 53° at f22, 154° at f26, −106° (254°) at f30, −10° (350°) at f34 and 32° (392°) at f36, keyed in steps under 170°. From the wind-up at f15 to the slash's end at f42 that is 459° in all. The body pushes 0.78 studs forward mid-spin.
+4. Slash, f36–f42: the arm sweeps from 83° to 23° and 38° out, and the left arm flings out to 69°.
+5. Hold to f48, recover by f72.
+
+The spin needed 26 breakdowns.
+
+Reuse: a full turn must be keyed in steps under 170°, or the interpolation goes the short way back.
+
+### Weapon grip
+
+Both sword clips weld a sword to the Right Arm with no rotation, its origin 1.25 studs below the arm's centre (`CFrame.new(0, -1.25, 0)` from the arm). The sword model is 0.3 × 1.5 × 6.45 studs, with the blade along the arm's −Z: 5.9 studs ahead of the grip and 0.55 behind it, with the 1.5-stud crossguard height along the arm. Rebuild it as a `Motor6D` or `Weld` with `Part0 = Right Arm` and `C0 = CFrame.new(0, -1.25, 0)`, with the blade built along −Z.
+
+## Paired
+
+### ClashA and ClashB
+
+![ClashA](sheets/ClashA.jpg)
+
+A looped two-fighter clash. ClashA and ClashB are the same animation. Pair them by placing the second character 5.96 studs in front of the first, 0.86 studs to the side, turned 180°, as the Blender scene does, so their fists meet halfway.
+
+1. From CombatIdle, both load right (−26°) at f8 and strike with the left arm into each other at f12 (left arm 133°, torso +27°).
+2. Lock, f12–f60: they strain, pulsing 2–3° more lean and 0.04–0.06 studs lower at f28 and f51.
+3. Break at f60–f64: each is thrown back. Lean −6°, 0.52 studs back, arms knocked down from the guard.
+4. They slide back to 1.29–1.33 studs by f73, recover the guard by f100, and walk back to the start (f100–f118) so the loop closes.
+
+The knockback is in the Torso offset, so the HumanoidRootPart stays put. Move the roots in code for a gameplay clash and strip the 1.33-stud slide.
+
