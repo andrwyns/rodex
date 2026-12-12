@@ -1,0 +1,133 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Hit1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Texture": "asset:anime/punch-02/hit1",
+      "LockedToPart": true,
+      "Rate": 1.5,
+      "SpreadAngle": {
+       "v2": [
+        3,
+        3
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.106,
+         0,
+         0
+        ],
+        [
+         0.502,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LightEmission": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2.188,
+         0
+        ],
+        [
+         1,
+         4.813,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Punch-02",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Slash1",
+     "props": {
+      "Drag": 5,
+      "ZOffset": 1.5,
+      "TimeScale": 0.7,
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.2
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Brightness": 2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         6,
+         0
+        ],
+        [
+         1,
+         6,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 50,
+      "Rotation": {
+       "nr": [
+        180,
+        180
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.041,
+         0.465,
+         0
+        ],
+        [
+         0.095,
+         0,
+         0
+        ],
+        [
+         0.897,
+         0,
+         0
+        ],
+        [
+         0.956,
+         0.423,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LightEmission": 1,
+      "Texture": "asset:anime/slash-01/slash1",
+      "SpreadAngle": {
+       "v2": [
+        5,
+        5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Slash-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

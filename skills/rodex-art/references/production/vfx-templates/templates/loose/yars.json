@@ -1,0 +1,96 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Yars",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      5,
+      5
+     ]
+    },
+    "Color": {
+     "cs": [
+      [
+       0,
+       243,
+       255,
+       255
+      ],
+      [
+       1,
+       243,
+       255,
+       255
+      ]
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 3,
+    "Rotation": {
+     "nr": [
+      10,
+      120
+     ]
+    },
+    "ZOffset": -0.1,
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "LightEmission": 1,
+    "Texture": "asset:loose/yars/yars",
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       11,
+       0
+      ],
+      [
+       1,
+       11,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

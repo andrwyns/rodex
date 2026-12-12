@@ -1,0 +1,157 @@
+{
+ "children": [
+  {
+   "class": "SpecialMesh",
+   "name": "Mesh",
+   "props": {
+    "Scale": {
+     "v3": [
+      1.25,
+      1.25,
+      1.25
+     ]
+    }
+   }
+  },
+  {
+   "class": "Decal",
+   "name": "face",
+   "props": {
+    "Texture": "asset:heads/glowing-eyes-01/face"
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Confused",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         88,
+         226,
+         46
+        ],
+        [
+         1,
+         88,
+         226,
+         46
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 6,
+      "ZOffset": 0.1,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:heads/confused-01/confused",
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.7,
+         0
+        ],
+        [
+         1,
+         0.7,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      0,
+      -0.6,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Confused-01",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Anchored": true,
+  "Size": {
+   "v3": [
+    2,
+    1,
+    1
+   ]
+  }
+ }
+}

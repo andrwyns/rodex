@@ -1,0 +1,284 @@
+{
+ "children": [
+  {
+   "class": "SpecialMesh",
+   "name": "Mesh",
+   "props": {
+    "Scale": {
+     "v3": [
+      1.25,
+      1.25,
+      1.25
+     ]
+    }
+   }
+  },
+  {
+   "class": "Decal",
+   "name": "face",
+   "props": {
+    "Texture": "asset:heads/glowing-eyes-01/face"
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "RedGlow1",
+     "props": {
+      "ZOffset": 0.1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         217,
+         18,
+         18
+        ],
+        [
+         1,
+         217,
+         18,
+         18
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 6,
+      "Texture": "asset:heads/glowing-eyes-01/redglow1",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0.1
+        ],
+        [
+         1,
+         0,
+         0.1
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.4,
+         0
+        ],
+        [
+         1,
+         0.4,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "EyeL",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -0.115,
+      0.261,
+      -0.6,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "RedGlow1",
+     "props": {
+      "ZOffset": 0.1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         217,
+         18,
+         18
+        ],
+        [
+         1,
+         217,
+         18,
+         18
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 6,
+      "Texture": "asset:heads/glowing-eyes-01/redglow1",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0.1
+        ],
+        [
+         1,
+         0,
+         0.1
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.4,
+         0
+        ],
+        [
+         1,
+         0.4,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "EyeR",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.103,
+      0.261,
+      -0.6,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Glowing-Eyes-01",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Anchored": true,
+  "Size": {
+   "v3": [
+    2,
+    1,
+    1
+   ]
+  }
+ }
+}

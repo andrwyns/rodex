@@ -1,0 +1,282 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind2",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -20,
+        20
+       ]
+      },
+      "Drag": 5,
+      "Texture": "asset:anime/wind-01/wind2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.125,
+         0.784,
+         0.031
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "EmissionDirection": {
+       "e": "NormalId.Left"
+      },
+      "Speed": {
+       "nr": [
+        15,
+        15
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         2.54,
+         0
+        ],
+        [
+         0.2,
+         4.38,
+         0
+        ],
+        [
+         0.3,
+         5.806,
+         0
+        ],
+        [
+         0.4,
+         6.944,
+         0
+        ],
+        [
+         0.5,
+         7.862,
+         0
+        ],
+        [
+         0.6,
+         8.599,
+         0
+        ],
+        [
+         0.7,
+         9.178,
+         0
+        ],
+        [
+         0.8,
+         9.609,
+         0
+        ],
+        [
+         0.9,
+         9.892,
+         0
+        ],
+        [
+         1,
+         10,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Drag": 3,
+      "Texture": "asset:anime/wind-01/wind1",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.087,
+         0.806,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.8
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         2.286,
+         0
+        ],
+        [
+         0.2,
+         3.942,
+         0
+        ],
+        [
+         0.3,
+         5.226,
+         0
+        ],
+        [
+         0.4,
+         6.25,
+         0
+        ],
+        [
+         0.5,
+         7.076,
+         0
+        ],
+        [
+         0.6,
+         7.739,
+         0
+        ],
+        [
+         0.7,
+         8.26,
+         0
+        ],
+        [
+         0.8,
+         8.649,
+         0
+        ],
+        [
+         0.9,
+         8.903,
+         0
+        ],
+        [
+         1,
+         9,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Wind-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

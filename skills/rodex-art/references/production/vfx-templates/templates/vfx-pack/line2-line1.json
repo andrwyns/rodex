@@ -1,0 +1,332 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Line2",
+   "props": {
+    "Speed": {
+     "nr": [
+      8,
+      160
+     ]
+    },
+    "Texture": "asset:vfx-pack/line2-line1/line2",
+    "Rate": 100,
+    "Squash": {
+     "ns": [
+      [
+       0,
+       0.125,
+       0
+      ],
+      [
+       1,
+       4.149,
+       0.973
+      ]
+     ]
+    },
+    "Rotation": {
+     "nr": [
+      90,
+      90
+     ]
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0.031,
+       0.611,
+       0
+      ],
+      [
+       0.077,
+       0.296,
+       0
+      ],
+      [
+       0.14,
+       0.117,
+       0
+      ],
+      [
+       0.215,
+       0.025,
+       0
+      ],
+      [
+       0.276,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "EmissionDirection": {
+     "e": "NormalId.Right"
+    },
+    "Lifetime": {
+     "nr": [
+      0.07,
+      0.25
+     ]
+    },
+    "LightEmission": 0.3,
+    "Brightness": 7,
+    "Orientation": {
+     "e": "ParticleOrientation.VelocityParallel"
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       3,
+       0
+      ],
+      [
+       1,
+       3,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "class": "ParticleEmitter",
+   "name": "Line1",
+   "props": {
+    "Color": {
+     "cs": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "Squash": {
+     "ns": [
+      [
+       0,
+       0.125,
+       0
+      ],
+      [
+       1,
+       4.149,
+       0.973
+      ]
+     ]
+    },
+    "Rate": 100,
+    "Orientation": {
+     "e": "ParticleOrientation.VelocityParallel"
+    },
+    "Rotation": {
+     "nr": [
+      90,
+      90
+     ]
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0.031,
+       0.611,
+       0
+      ],
+      [
+       0.077,
+       0.296,
+       0
+      ],
+      [
+       0.14,
+       0.117,
+       0
+      ],
+      [
+       0.215,
+       0.025,
+       0
+      ],
+      [
+       0.276,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "Speed": {
+     "nr": [
+      8,
+      160
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.07,
+      0.25
+     ]
+    },
+    "LightEmission": 0.3,
+    "Brightness": 7,
+    "EmissionDirection": {
+     "e": "NormalId.Right"
+    },
+    "Texture": "asset:vfx-pack/line2-line1/line1"
+   }
+  },
+  {
+   "class": "ParticleEmitter",
+   "name": "star",
+   "props": {
+    "ZOffset": 2,
+    "SpreadAngle": {
+     "v2": [
+      100,
+      100
+     ]
+    },
+    "Texture": "asset:vfx-pack/explosion/blue-star-1",
+    "FlipbookFramerate": {
+     "nr": [
+      30,
+      30
+     ]
+    },
+    "Drag": 25,
+    "FlipbookStartRandom": true,
+    "Squash": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.349,
+       0,
+       0
+      ],
+      [
+       0.351,
+       -1,
+       0
+      ],
+      [
+       0.359,
+       1,
+       0
+      ],
+      [
+       0.368,
+       -1,
+       0
+      ],
+      [
+       0.37,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "VelocityInheritance": 1,
+    "Speed": {
+     "nr": [
+      20,
+      20
+     ]
+    },
+    "LockedToPart": true,
+    "Lifetime": {
+     "nr": [
+      0.1,
+      0.2
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 15,
+    "Rate": 100,
+    "Size": {
+     "ns": [
+      [
+       0,
+       5,
+       0
+      ],
+      [
+       1,
+       5,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "Transparency": 1,
+  "CanQuery": false,
+  "CanCollide": false,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CanTouch": false,
+  "Size": {
+   "v3": [
+    27.78,
+    18.04,
+    2
+   ]
+  }
+ }
+}

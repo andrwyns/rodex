@@ -1,0 +1,580 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Attachment2",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -2.569,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "Attachment",
+   "name": "Attachment1",
+   "props": {
+    "CFrame": {
+     "cf": [
+      2.594,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Smoke",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 0.395,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         255,
+         255
+        ],
+        [
+         0.216,
+         170,
+         85,
+         255
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 10,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/projectile/smoke",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.5,
+         0
+        ],
+        [
+         0.214,
+         0,
+         0
+        ],
+        [
+         0.491,
+         0,
+         0
+        ],
+        [
+         0.773,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -90,
+        90
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        2
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.563,
+        11.251
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid8x8"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.723,
+         0
+        ],
+        [
+         0.303,
+         4.254,
+         0.281
+        ],
+        [
+         1,
+         4.852,
+         0.774
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Smoke",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 0.459,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         255,
+         255
+        ],
+        [
+         0.054,
+         105,
+         61,
+         156
+        ],
+        [
+         0.185,
+         172,
+         99,
+         255
+        ],
+        [
+         0.499,
+         172,
+         99,
+         255
+        ],
+        [
+         0.606,
+         139,
+         80,
+         206
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 100,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/projectile/smoke-2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -90,
+        90
+       ]
+      },
+      "LockedToPart": true,
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.7
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.412,
+        4.122
+       ]
+      },
+      "Brightness": 100,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.337,
+         0
+        ],
+        [
+         0.301,
+         1.146,
+         0
+        ],
+        [
+         1,
+         1.146,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Spark",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 31,
+      "ZOffset": 3,
+      "Texture": "asset:vfx-pack/explosion/spark",
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.634,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.7,
+        0.7
+       ]
+      },
+      "LightEmission": 0.5,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         5,
+         0
+        ],
+        [
+         1,
+         5,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Spark",
+     "props": {
+      "ZOffset": 3,
+      "Color": {
+       "cs": [
+        [
+         0,
+         170,
+         85,
+         255
+        ],
+        [
+         1,
+         170,
+         85,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 31,
+      "Texture": "asset:vfx-pack/explosion/spark",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.634,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.7,
+        0.7
+       ]
+      },
+      "LightEmission": 0.5,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         5,
+         0
+        ],
+        [
+         1,
+         5,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "class": "Trail",
+   "name": "Trail",
+   "props": {
+    "FaceCamera": true,
+    "Color": {
+     "cs": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0.083,
+       170,
+       170,
+       255
+      ],
+      [
+       0.275,
+       170,
+       85,
+       255
+      ],
+      [
+       0.9,
+       1,
+       2,
+       3
+      ],
+      [
+       1,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "WidthScale": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.044,
+       0.188,
+       0
+      ],
+      [
+       0.164,
+       1,
+       0
+      ],
+      [
+       0.285,
+       0.287,
+       0
+      ],
+      [
+       0.421,
+       0.131,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "Lifetime": 0.25,
+    "Texture": "asset:vfx-pack/projectile/trail",
+    "Brightness": 4.5,
+    "Attachment0": {
+     "ref": [
+      2
+     ]
+    },
+    "Attachment1": {
+     "ref": [
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Projectile",
+ "props": {
+  "Transparency": 1,
+  "CanQuery": false,
+  "CanCollide": false,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CanTouch": false,
+  "Size": {
+   "v3": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

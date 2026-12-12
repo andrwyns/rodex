@@ -1,0 +1,158 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Rate": 2.5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:anime/splash-01/particleemitter",
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         1,
+         2.379,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         73,
+         155,
+         255
+        ],
+        [
+         1,
+         73,
+         155,
+         255
+        ]
+       ]
+      },
+      "Rate": 5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:anime/splash-01/particleemitter",
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         1,
+         2.961,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Splash-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact1",
+     "props": {
+      "ZOffset": 1,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Texture": "asset:big/big-crack-01/impact1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         41,
+         3
+        ],
+        [
+         1,
+         255,
+         41,
+         3
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 2,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         12,
+         0
+        ],
+        [
+         1,
+         12,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact2",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 0.5,
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "Texture": "asset:big/big-crack-01/impact2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         20,
+         0
+        ],
+        [
+         1,
+         20,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Ash1",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 2,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        30,
+        50
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.252,
+         0,
+         0
+        ],
+        [
+         0.458,
+         3.446,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 250,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "ZOffset": 0.6,
+      "Texture": "asset:big/ball-01/ash1",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "Drag": 2,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        30,
+        50
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.252,
+         0,
+         0
+        ],
+        [
+         0.458,
+         3.446,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 250,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "ZOffset": 0.7,
+      "LightEmission": 0.1,
+      "Texture": "asset:big/ball-01/fire1",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -0.6,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Big-Crack-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Water1",
+     "props": {
+      "ZOffset": 1.7,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -20,
+        20
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         153,
+         255
+        ],
+        [
+         1,
+         0,
+         153,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "FlipbookStartRandom": true,
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0.001,
+         0
+        ],
+        [
+         0.3,
+         0.004,
+         0
+        ],
+        [
+         0.4,
+         0.012,
+         0
+        ],
+        [
+         0.5,
+         0.028,
+         0
+        ],
+        [
+         0.6,
+         0.061,
+         0
+        ],
+        [
+         0.7,
+         0.124,
+         0
+        ],
+        [
+         0.8,
+         0.25,
+         0
+        ],
+        [
+         0.9,
+         0.508,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.3,
+      "Brightness": 2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.1,
+         0
+        ],
+        [
+         0.1,
+         0.294,
+         0
+        ],
+        [
+         0.2,
+         0.462,
+         0
+        ],
+        [
+         0.3,
+         0.621,
+         0
+        ],
+        [
+         0.4,
+         0.777,
+         0
+        ],
+        [
+         0.5,
+         0.935,
+         0
+        ],
+        [
+         0.6,
+         1.101,
+         0
+        ],
+        [
+         0.7,
+         1.28,
+         0
+        ],
+        [
+         0.8,
+         1.48,
+         0
+        ],
+        [
+         0.9,
+         1.711,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Water-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

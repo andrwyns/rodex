@@ -1,0 +1,1997 @@
+{
+ "class": "Model",
+ "name": "RNG-Aura-01",
+ "children": [
+  {
+   "children": [
+    {
+     "class": "SpecialMesh",
+     "name": "Mesh",
+     "props": {
+      "Scale": {
+       "v3": [
+        1.25,
+        1.25,
+        1.25
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "HairAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0.6,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "HatAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0.6,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "FaceFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        -0.6,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "FaceCenterAttachment",
+     "class": "Attachment"
+    },
+    {
+     "class": "Decal",
+     "name": "face",
+     "props": {
+      "Texture": "asset:heads/glowing-eyes-01/face"
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Head",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "NeckAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BodyFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BodyBackAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "LeftCollarAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "RightCollarAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistCenterAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistBackAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Right Shoulder",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        4
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        0.5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        0.5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Left Shoulder",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        3
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        0.5,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0.5,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Right Hip",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        6
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Left Hip",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        5
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Neck",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        1
+       ]
+      },
+      "C1": {
+       "cf": [
+        0,
+        -0.5,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        -0.3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        -0.3,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        0.85,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Torso",
+   "props": {
+    "Color": {
+     "c3": [
+      99,
+      95,
+      98
+     ]
+    },
+    "CFrame": {
+     "cf": [
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "LeftShoulderAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "LeftGripAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Left Arm",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      -1.5,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "RightShoulderAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "RightGripAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Right Arm",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      1.5,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "LeftFootAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Snap",
+     "name": "Snap",
+     "props": {
+      "Part0": {
+       "ref": [
+        5
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Left Leg",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      -0.5,
+      -3.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "RightFootAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Snap",
+     "name": "Snap",
+     "props": {
+      "Part0": {
+       "ref": [
+        6
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Right Leg",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      0.5,
+      -3.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "Humanoid",
+   "name": "Humanoid",
+   "children": [
+    {
+     "class": "HumanoidDescription",
+     "name": "HumanoidDescription",
+     "children": [
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "name": "RootAttachment",
+     "class": "Attachment"
+    },
+    {
+     "class": "Motor6D",
+     "name": "RootJoint",
+     "props": {
+      "Part0": {
+       "ref": [
+        8
+       ]
+      },
+      "Part1": {
+       "ref": [
+        2
+       ]
+      },
+      "C1": {
+       "cf": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "Floor1",
+       "props": {
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "LockedToPart": true,
+        "Rate": 1.5,
+        "Texture": "asset:auras/rng-aura-01/floor1",
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           0.293,
+           0,
+           0
+          ],
+          [
+           0.497,
+           0,
+           0
+          ],
+          [
+           0.701,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0.001,
+          0.001
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Orientation": {
+         "e": "ParticleOrientation.VelocityPerpendicular"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           3.155,
+           0
+          ]
+         ]
+        }
+       }
+      },
+      {
+       "class": "ParticleEmitter",
+       "name": "Floor2",
+       "props": {
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "LockedToPart": true,
+        "Rate": 1.5,
+        "Texture": "asset:auras/rng-aura-01/floor2",
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           0.497,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0.001,
+          0.001
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Orientation": {
+         "e": "ParticleOrientation.VelocityPerpendicular"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4.2,
+           0
+          ],
+          [
+           1,
+           4.2,
+           0
+          ]
+         ]
+        }
+       }
+      },
+      {
+       "class": "ParticleEmitter",
+       "name": "Floor3",
+       "props": {
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "LockedToPart": true,
+        "Rate": 1.5,
+        "Texture": "asset:auras/rng-aura-01/floor3",
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           1,
+           0
+          ],
+          [
+           0.497,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0.001,
+          0.001
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Orientation": {
+         "e": "ParticleOrientation.VelocityPerpendicular"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3.5,
+           0
+          ],
+          [
+           1,
+           3.5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "Main",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "CurveSize1": 5,
+        "Width1": 7.5,
+        "Width0": 7.5,
+        "Texture": "asset:auras/rng-aura-01/beam",
+        "CurveSize0": -5,
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          4
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Attachment1": {
+         "ref": [
+          8,
+          5
+         ]
+        }
+       }
+      },
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "CurveSize1": -5,
+        "Width1": 7.5,
+        "Width0": 7.5,
+        "Texture": "asset:auras/rng-aura-01/beam",
+        "CurveSize0": 5,
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          5
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Attachment1": {
+         "ref": [
+          8,
+          4
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -2.5,
+        -3.751,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -2.5,
+        3.749,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "FaceCamera": true,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Width1": 2,
+        "Width0": 2,
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0.701,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          6
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Texture": "asset:auras/rng-aura-01/beam-2",
+        "Attachment1": {
+         "ref": [
+          8,
+          7
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -1.5,
+        -3,
+        -2.251,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -1.5,
+        0,
+        -2.251,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        2,
+        2,
+        -1.251,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "FaceCamera": true,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Width1": 2,
+        "Width0": 2,
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0.701,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          9
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Texture": "asset:auras/rng-aura-01/beam-2",
+        "Attachment1": {
+         "ref": [
+          8,
+          8
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        2,
+        -3,
+        -1.251,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        1,
+        1.5,
+        1.749,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "FaceCamera": true,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Width1": 2,
+        "Width0": 2,
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0.701,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          11
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Texture": "asset:auras/rng-aura-01/beam-2",
+        "Attachment1": {
+         "ref": [
+          8,
+          10
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        1,
+        -3,
+        1.749,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -2,
+        0.5,
+        0.749,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "children": [
+      {
+       "class": "Beam",
+       "name": "Beam",
+       "props": {
+        "FaceCamera": true,
+        "Color": {
+         "cs": [
+          [
+           0,
+           209,
+           116,
+           255
+          ],
+          [
+           1,
+           209,
+           116,
+           255
+          ]
+         ]
+        },
+        "Width1": 2,
+        "Width0": 2,
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           0.701,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Segments": 50,
+        "Attachment0": {
+         "ref": [
+          8,
+          13
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 5,
+        "Texture": "asset:auras/rng-aura-01/beam-2",
+        "Attachment1": {
+         "ref": [
+          8,
+          12
+         ]
+        }
+       }
+      }
+     ],
+     "class": "Attachment",
+     "name": "BeamAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -2,
+        -3,
+        0.749,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "HumanoidRootPart",
+   "props": {
+    "Transparency": 1,
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      2,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Attachment",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter2",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -800,
+        800
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        30,
+        30
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         140,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 25,
+      "Texture": "asset:loose/particleemitter2/particleemitter2",
+      "LightInfluence": 0.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.206,
+         0.433,
+         0
+        ],
+        [
+         0.596,
+         0.593,
+         0
+        ],
+        [
+         0.832,
+         0.749,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.4
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 2,
+      "Rotation": {
+       "nr": [
+        -180,
+        180
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         18.416,
+         4.715
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -400,
+        400
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        180,
+        180
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         140,
+         0,
+         0
+        ],
+        [
+         1,
+         140,
+         0,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 25,
+      "Texture": "asset:loose/particleemitter2/particleemitter2",
+      "LightInfluence": 0.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.206,
+         0.433,
+         0
+        ],
+        [
+         0.596,
+         0.593,
+         0
+        ],
+        [
+         0.832,
+         0.749,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.6,
+        0.6
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 2,
+      "Rotation": {
+       "nr": [
+        -180,
+        180
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2.587,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Charged",
+     "props": {
+      "Enabled": false,
+      "Color": {
+       "cs": [
+        [
+         0,
+         148,
+         230,
+         255
+        ],
+        [
+         1,
+         148,
+         230,
+         255
+        ]
+       ]
+      },
+      "LightInfluence": 0.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.483,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:loose/particleemitter2/charged",
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         15.377,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Spark",
+     "props": {
+      "Enabled": false,
+      "SpreadAngle": {
+       "v2": [
+        180,
+        180
+       ]
+      },
+      "Drag": 6,
+      "Texture": "asset:loose/particleemitter2/spark",
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "LightInfluence": 0.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.498,
+         0,
+         0
+        ],
+        [
+         1,
+         0.489,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        50,
+        100
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.25,
+        0.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         0.436,
+         1.825,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,815 @@
+[
+ {
+  "group": "vfx-pack",
+  "slug": "explosion",
+  "name": "Explosion",
+  "file": "templates/vfx-pack/explosion.json",
+  "packIndex": [
+   1,
+   1
+  ]
+ },
+ {
+  "group": "vfx-pack",
+  "slug": "line2-line1",
+  "name": "Part",
+  "file": "templates/vfx-pack/line2-line1.json",
+  "packIndex": [
+   1,
+   2
+  ]
+ },
+ {
+  "group": "vfx-pack",
+  "slug": "projectile",
+  "name": "Projectile",
+  "file": "templates/vfx-pack/projectile.json",
+  "packIndex": [
+   1,
+   3
+  ]
+ },
+ {
+  "group": "vfx-pack",
+  "slug": "f",
+  "name": "f",
+  "file": "templates/vfx-pack/f.json",
+  "packIndex": [
+   1,
+   4
+  ]
+ },
+ {
+  "group": "big",
+  "slug": "explosion-01",
+  "name": "Explosion-01",
+  "file": "templates/big/explosion-01.json",
+  "packIndex": [
+   3,
+   1
+  ]
+ },
+ {
+  "group": "big",
+  "slug": "tornado-01",
+  "name": "Tornado-01",
+  "file": "templates/big/tornado-01.json",
+  "packIndex": [
+   3,
+   2
+  ]
+ },
+ {
+  "group": "big",
+  "slug": "ball-01",
+  "name": "Ball-01",
+  "file": "templates/big/ball-01.json",
+  "packIndex": [
+   3,
+   3
+  ]
+ },
+ {
+  "group": "big",
+  "slug": "lighting-01",
+  "name": "Lighting-01",
+  "file": "templates/big/lighting-01.json",
+  "packIndex": [
+   3,
+   4
+  ]
+ },
+ {
+  "group": "big",
+  "slug": "big-crack-01",
+  "name": "Big-Crack-01",
+  "file": "templates/big/big-crack-01.json",
+  "packIndex": [
+   3,
+   5
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "charge-01",
+  "name": "Charge-01",
+  "file": "templates/anime/charge-01.json",
+  "packIndex": [
+   4,
+   1
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "blood-02",
+  "name": "Blood-02",
+  "file": "templates/anime/blood-02.json",
+  "packIndex": [
+   4,
+   2
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "blood-01",
+  "name": "Blood-01",
+  "file": "templates/anime/blood-01.json",
+  "packIndex": [
+   4,
+   3
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "smoke-01",
+  "name": "Smoke-01",
+  "file": "templates/anime/smoke-01.json",
+  "packIndex": [
+   4,
+   4
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "slashes-01",
+  "name": "Slashes-01",
+  "file": "templates/anime/slashes-01.json",
+  "packIndex": [
+   4,
+   5
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "blood-punch-01",
+  "name": "Blood-Punch-01",
+  "file": "templates/anime/blood-punch-01.json",
+  "packIndex": [
+   4,
+   6
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "shiny-01",
+  "name": "Shiny-01",
+  "file": "templates/anime/shiny-01.json",
+  "packIndex": [
+   4,
+   7
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "lighting-02",
+  "name": "Lighting-02",
+  "file": "templates/anime/lighting-02.json",
+  "packIndex": [
+   4,
+   8
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "lighting-01",
+  "name": "Lighting-01",
+  "file": "templates/anime/lighting-01.json",
+  "packIndex": [
+   4,
+   9
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "forcefield-break-01",
+  "name": "ForceField-Break-01",
+  "file": "templates/anime/forcefield-break-01.json",
+  "packIndex": [
+   4,
+   10
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "forcefield-01",
+  "name": "ForceField-01",
+  "file": "templates/anime/forcefield-01.json",
+  "packIndex": [
+   4,
+   11
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "water-01",
+  "name": "Water-01",
+  "file": "templates/anime/water-01.json",
+  "packIndex": [
+   4,
+   12
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "water-02",
+  "name": "Water-02",
+  "file": "templates/anime/water-02.json",
+  "packIndex": [
+   4,
+   13
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "slash-01",
+  "name": "Slash-01",
+  "file": "templates/anime/slash-01.json",
+  "packIndex": [
+   4,
+   14
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "fire-03",
+  "name": "Fire-03",
+  "file": "templates/anime/fire-03.json",
+  "packIndex": [
+   4,
+   15
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "fire-02",
+  "name": "Fire-02",
+  "file": "templates/anime/fire-02.json",
+  "packIndex": [
+   4,
+   16
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "fire-01",
+  "name": "Fire-01",
+  "file": "templates/anime/fire-01.json",
+  "packIndex": [
+   4,
+   17
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "wind-01",
+  "name": "Wind-01",
+  "file": "templates/anime/wind-01.json",
+  "packIndex": [
+   4,
+   18
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "fire-slash-01",
+  "name": "Fire-Slash-01",
+  "file": "templates/anime/fire-slash-01.json",
+  "packIndex": [
+   4,
+   19
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "crack-01",
+  "name": "Crack-01",
+  "file": "templates/anime/crack-01.json",
+  "packIndex": [
+   4,
+   20
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "shoot-01",
+  "name": "Shoot-01",
+  "file": "templates/anime/shoot-01.json",
+  "packIndex": [
+   4,
+   21
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "wind-02",
+  "name": "Wind-02",
+  "file": "templates/anime/wind-02.json",
+  "packIndex": [
+   4,
+   22
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "punch-01",
+  "name": "Punch-01",
+  "file": "templates/anime/punch-01.json",
+  "packIndex": [
+   4,
+   23
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "punch-02",
+  "name": "Punch-02",
+  "file": "templates/anime/punch-02.json",
+  "packIndex": [
+   4,
+   24
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "punch-03",
+  "name": "Punch-03",
+  "file": "templates/anime/punch-03.json",
+  "packIndex": [
+   4,
+   25
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "lighting-03",
+  "name": "Lighting-03",
+  "file": "templates/anime/lighting-03.json",
+  "packIndex": [
+   4,
+   26
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "smoke-01-2",
+  "name": "Smoke-01",
+  "file": "templates/anime/smoke-01-2.json",
+  "packIndex": [
+   4,
+   27
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "slash-impact-01",
+  "name": "Slash-Impact-01",
+  "file": "templates/anime/slash-impact-01.json",
+  "packIndex": [
+   4,
+   28
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "portal-01",
+  "name": "Portal-01",
+  "file": "templates/anime/portal-01.json",
+  "packIndex": [
+   4,
+   29
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "portal-enter-01",
+  "name": "Portal-Enter-01",
+  "file": "templates/anime/portal-enter-01.json",
+  "packIndex": [
+   4,
+   30
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "stars-01",
+  "name": "Stars-01",
+  "file": "templates/anime/stars-01.json",
+  "packIndex": [
+   4,
+   31
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "splash-01",
+  "name": "Splash-01",
+  "file": "templates/anime/splash-01.json",
+  "packIndex": [
+   4,
+   32
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "realistic-explosion-01",
+  "name": "Realistic-Explosion-01",
+  "file": "templates/anime/realistic-explosion-01.json",
+  "packIndex": [
+   4,
+   33
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "flamethrower-01",
+  "name": "Flamethrower-01",
+  "file": "templates/anime/flamethrower-01.json",
+  "packIndex": [
+   4,
+   34
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "shield-01",
+  "name": "Shield-01",
+  "file": "templates/anime/shield-01.json",
+  "packIndex": [
+   4,
+   35
+  ]
+ },
+ {
+  "group": "anime",
+  "slug": "shield-break-01",
+  "name": "Shield-Break-01",
+  "file": "templates/anime/shield-break-01.json",
+  "packIndex": [
+   4,
+   36
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "glowing-eyes-01",
+  "name": "Glowing-Eyes-01",
+  "file": "templates/heads/glowing-eyes-01.json",
+  "packIndex": [
+   5,
+   1
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "angry-01",
+  "name": "Angry-01",
+  "file": "templates/heads/angry-01.json",
+  "packIndex": [
+   5,
+   2
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "surprised-01",
+  "name": "Surprised-01",
+  "file": "templates/heads/surprised-01.json",
+  "packIndex": [
+   5,
+   3
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "surprised-02",
+  "name": "Surprised-02",
+  "file": "templates/heads/surprised-02.json",
+  "packIndex": [
+   5,
+   4
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "confused-01",
+  "name": "Confused-01",
+  "file": "templates/heads/confused-01.json",
+  "packIndex": [
+   5,
+   5
+  ]
+ },
+ {
+  "group": "heads",
+  "slug": "flamming-eyes-01",
+  "name": "Flamming-Eyes-01",
+  "file": "templates/heads/flamming-eyes-01.json",
+  "packIndex": [
+   5,
+   6
+  ]
+ },
+ {
+  "group": "beams",
+  "slug": "waterfall-01",
+  "name": "Waterfall-01",
+  "file": "templates/beams/waterfall-01.json",
+  "packIndex": [
+   6,
+   1
+  ]
+ },
+ {
+  "group": "beams",
+  "slug": "wind-01",
+  "name": "Wind-01",
+  "file": "templates/beams/wind-01.json",
+  "packIndex": [
+   6,
+   2
+  ]
+ },
+ {
+  "group": "beams",
+  "slug": "lava-01",
+  "name": "Lava-01",
+  "file": "templates/beams/lava-01.json",
+  "packIndex": [
+   6,
+   3
+  ]
+ },
+ {
+  "group": "auras",
+  "slug": "fire-aura-01",
+  "name": "Fire-Aura-01",
+  "file": "templates/auras/fire-aura-01.json",
+  "packIndex": [
+   8,
+   1
+  ]
+ },
+ {
+  "group": "auras",
+  "slug": "water-aura-01",
+  "name": "Water-Aura-01",
+  "file": "templates/auras/water-aura-01.json",
+  "packIndex": [
+   8,
+   2
+  ]
+ },
+ {
+  "group": "auras",
+  "slug": "rng-aura-01",
+  "name": "RNG-Aura-01",
+  "file": "templates/auras/rng-aura-01.json",
+  "packIndex": [
+   8,
+   3
+  ]
+ },
+ {
+  "group": "auras",
+  "slug": "rng-aura-02",
+  "name": "RNG-Aura-02",
+  "file": "templates/auras/rng-aura-02.json",
+  "packIndex": [
+   8,
+   4
+  ]
+ },
+ {
+  "group": "auras",
+  "slug": "rng-aura-03",
+  "name": "RNG-Aura-03",
+  "file": "templates/auras/rng-aura-03.json",
+  "packIndex": [
+   8,
+   5
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "flash",
+  "name": "Part",
+  "file": "templates/loose/flash.json",
+  "packIndex": [
+   16
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "flash-2",
+  "name": "Part",
+  "file": "templates/loose/flash-2.json",
+  "packIndex": [
+   17
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "black",
+  "name": "Part",
+  "file": "templates/loose/black.json",
+  "packIndex": [
+   18
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "last-particle",
+  "name": "Part",
+  "file": "templates/loose/last-particle.json",
+  "packIndex": [
+   19
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "lightning-one",
+  "name": "Part",
+  "file": "templates/loose/lightning-one.json",
+  "packIndex": [
+   20
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "aura",
+  "name": "Part",
+  "file": "templates/loose/aura.json",
+  "packIndex": [
+   21
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "yars",
+  "name": "Part",
+  "file": "templates/loose/yars.json",
+  "packIndex": [
+   22
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "particleemitter2",
+  "name": "Part",
+  "file": "templates/loose/particleemitter2.json",
+  "packIndex": [
+   23
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "circle",
+  "name": "Part",
+  "file": "templates/loose/circle.json",
+  "packIndex": [
+   24
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "wave",
+  "name": "Part",
+  "file": "templates/loose/wave.json",
+  "packIndex": [
+   25
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "black-swirl",
+  "name": "Part",
+  "file": "templates/loose/black-swirl.json",
+  "packIndex": [
+   26
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "purple-expanding",
+  "name": "Part",
+  "file": "templates/loose/purple-expanding.json",
+  "packIndex": [
+   27
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "flare",
+  "name": "Part",
+  "file": "templates/loose/flare.json",
+  "packIndex": [
+   28
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "wave-2",
+  "name": "Part",
+  "file": "templates/loose/wave-2.json",
+  "packIndex": [
+   29
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "sparkles-beam",
+  "name": "Part",
+  "file": "templates/loose/sparkles-beam.json",
+  "packIndex": [
+   30
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "core",
+  "name": "Part",
+  "file": "templates/loose/core.json",
+  "packIndex": [
+   31
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "shockwave",
+  "name": "Part",
+  "file": "templates/loose/shockwave.json",
+  "packIndex": [
+   32
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "minisparks",
+  "name": "Part",
+  "file": "templates/loose/minisparks.json",
+  "packIndex": [
+   33
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "swirling",
+  "name": "Part",
+  "file": "templates/loose/swirling.json",
+  "packIndex": [
+   34
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "twirl",
+  "name": "Part",
+  "file": "templates/loose/twirl.json",
+  "packIndex": [
+   35
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "rays",
+  "name": "Part",
+  "file": "templates/loose/rays.json",
+  "packIndex": [
+   113
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "flash-3",
+  "name": "Part",
+  "file": "templates/loose/flash-3.json",
+  "packIndex": [
+   119
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "dots-1",
+  "name": "Part",
+  "file": "templates/loose/dots-1.json",
+  "packIndex": [
+   120
+  ]
+ },
+ {
+  "group": "loose",
+  "slug": "sparkles",
+  "name": "Part",
+  "file": "templates/loose/sparkles.json",
+  "packIndex": [
+   121
+  ]
+ },
+ {
+  "group": "flipbooks",
+  "slug": "flipbook-library",
+  "name": "Flipbooks",
+  "file": "templates/flipbooks/flipbook-library.json",
+  "packIndex": null
+ }
+]

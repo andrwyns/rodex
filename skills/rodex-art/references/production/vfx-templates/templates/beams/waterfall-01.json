@@ -1,0 +1,503 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Start",
+   "children": [
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "Color": {
+       "cs": [
+        [
+         0,
+         16,
+         151,
+         255
+        ],
+        [
+         1,
+         16,
+         151,
+         255
+        ]
+       ]
+      },
+      "TextureSpeed": 1.5,
+      "ZOffset": 0.1,
+      "Width1": 2.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.011,
+         0,
+         0
+        ],
+        [
+         0.991,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 2.5,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "TextureLength": 0.5,
+      "Brightness": 2,
+      "Texture": "asset:beams/waterfall-01/beam",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "TextureSpeed": 1.5,
+      "ZOffset": 0.3,
+      "Width1": 3.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.011,
+         0,
+         0
+        ],
+        [
+         0.991,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 3.5,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "TextureLength": 0.5,
+      "Texture": "asset:beams/waterfall-01/beam-2",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "TextureSpeed": 1.5,
+      "Width1": 3,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.011,
+         0,
+         0
+        ],
+        [
+         0.991,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 3,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "TextureLength": 0.5,
+      "Brightness": 2,
+      "Texture": "asset:beams/waterfall-01/beam",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "TextureSpeed": 1.5,
+      "ZOffset": 0.3,
+      "Width1": 1.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.011,
+         0,
+         0
+        ],
+        [
+         0.991,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 1.5,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "TextureLength": 0.5,
+      "Texture": "asset:beams/waterfall-01/beam-3",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Clouds",
+     "props": {
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Lifetime": {
+       "nr": [
+        1.1,
+        1.1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Brightness": 5,
+      "Texture": "asset:beams/waterfall-01/clouds",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Clouds",
+     "props": {
+      "LockedToPart": true,
+      "Rate": 10,
+      "ZOffset": 1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:beams/waterfall-01/clouds",
+      "Lifetime": {
+       "nr": [
+        1.1,
+        1.1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Brightness": 5,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Clouds",
+     "props": {
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Lifetime": {
+       "nr": [
+        1.1,
+        1.1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Brightness": 5,
+      "Texture": "asset:beams/waterfall-01/clouds",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Clouds",
+     "props": {
+      "LockedToPart": true,
+      "Rate": 10,
+      "ZOffset": 1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:beams/waterfall-01/clouds",
+      "Lifetime": {
+       "nr": [
+        1.1,
+        1.1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Brightness": 5,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "End",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -6.25,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Waterfall-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

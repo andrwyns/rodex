@@ -1,0 +1,228 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         122,
+         122,
+         122
+        ],
+        [
+         1,
+         122,
+         122,
+         122
+        ]
+       ]
+      },
+      "Drag": 1,
+      "Rate": 50,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.099,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/realistic-explosion-01/particleemitter-2",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        15,
+        15
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.408,
+         0
+        ],
+        [
+         1,
+         2.087,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Speed": {
+       "nr": [
+        3,
+        3
+       ]
+      },
+      "Texture": "asset:anime/realistic-explosion-01/particleemitter",
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         0
+        ]
+       ]
+      },
+      "Rate": 50,
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -90,
+        -90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.799,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LightEmission": 0.9,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2.524,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Flamethrower-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

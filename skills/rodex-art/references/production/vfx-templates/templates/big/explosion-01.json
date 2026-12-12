@@ -1,0 +1,608 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire2",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         125,
+         92
+        ],
+        [
+         1,
+         255,
+         125,
+         92
+        ]
+       ]
+      },
+      "Drag": 5,
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Brightness": 4.2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         10.7,
+         0.867
+        ],
+        [
+         1,
+         12.675,
+         5.193
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.699,
+         0,
+         0
+        ],
+        [
+         0.754,
+         0.4,
+         0
+        ],
+        [
+         0.829,
+         0.712,
+         0
+        ],
+        [
+         0.899,
+         0.881,
+         0
+        ],
+        [
+         0.952,
+         0.956,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:big/explosion-01/fire2",
+      "FlipbookFramerate": {
+       "nr": [
+        30,
+        30
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         -0.12,
+         0.24
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         125,
+         92
+        ],
+        [
+         1,
+         255,
+         125,
+         92
+        ]
+       ]
+      },
+      "Drag": 5,
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Brightness": 4.2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         10.7,
+         0.867
+        ],
+        [
+         1,
+         12.675,
+         5.193
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.695,
+         0,
+         0
+        ],
+        [
+         0.769,
+         0.538,
+         0
+        ],
+        [
+         0.862,
+         0.844,
+         0
+        ],
+        [
+         0.933,
+         0.95,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:big/explosion-01/fire1",
+      "FlipbookFramerate": {
+       "nr": [
+        30,
+        30
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         -0.12,
+         0.24
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "SmokeDark1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -18,
+        18
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 1,
+      "Rate": 6.167,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.169,
+         0.094
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:big/explosion-01/smokedark1",
+      "Lifetime": {
+       "nr": [
+        2,
+        4
+       ]
+      },
+      "LightEmission": 0.5,
+      "Brightness": 4,
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         13.5,
+         0
+        ],
+        [
+         0.25,
+         27,
+         0.5
+        ],
+        [
+         1,
+         27,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specks1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -700,
+        700
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         35,
+         6
+        ],
+        [
+         1,
+         255,
+         35,
+         6
+        ]
+       ]
+      },
+      "Drag": 2,
+      "Rate": 250,
+      "Texture": "asset:big/explosion-01/specks1",
+      "Rotation": {
+       "nr": [
+        0,
+        360
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Speed": {
+       "nr": [
+        30,
+        30
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.8,
+        2.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 500,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.401,
+         0.688,
+         0.688
+        ],
+        [
+         0.67,
+         0.055,
+         0.055
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire3",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         125,
+         92
+        ],
+        [
+         1,
+         255,
+         125,
+         92
+        ]
+       ]
+      },
+      "Drag": 5,
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Brightness": 4.2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         10.7,
+         0.867
+        ],
+        [
+         1,
+         12.675,
+         5.193
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.697,
+         0,
+         0
+        ],
+        [
+         0.77,
+         0.5,
+         0
+        ],
+        [
+         0.848,
+         0.788,
+         0
+        ],
+        [
+         0.925,
+         0.925,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:big/explosion-01/fire3",
+      "FlipbookFramerate": {
+       "nr": [
+        30,
+        30
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         -0.12,
+         0.24
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Explosion-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

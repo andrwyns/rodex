@@ -1,0 +1,6450 @@
+{
+ "class": "Model",
+ "name": "Flipbooks",
+ "children": [
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-2/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-3/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-4/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-5/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-6/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-7/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-8/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1.5,
+        "Texture": "asset:flipbooks/flipbook-9/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -3,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-10/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-11/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 0.7,
+        "Texture": "asset:flipbooks/flipbook-12/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -2,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-13/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -3,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          5,
+          5
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-14/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1.5,
+        "Texture": "asset:flipbooks/flipbook-15/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -2,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          3,
+          3
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1.3,
+        "Texture": "asset:flipbooks/flipbook-16/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1.5,
+        "Texture": "asset:flipbooks/flipbook-17/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Texture": "asset:flipbooks/flipbook-18/particleemitter",
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Texture": "asset:flipbooks/flipbook-19/particleemitter",
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-20/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -10,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-21/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -2,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          3,
+          3
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-22/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1.5,
+        "Texture": "asset:flipbooks/flipbook-23/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -10,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid2x2"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          3,
+          3
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-24/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-25/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -2,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Texture": "asset:flipbooks/flipbook-26/particleemitter",
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-27/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-28/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-29/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-30/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-31/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-32/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -7.765,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          5,
+          5
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-33/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-34/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-35/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-36/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-37/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Brightness": 555,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           5,
+           0
+          ],
+          [
+           1,
+           5,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-38/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -2,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          3,
+          3
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-39/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 1,
+        "Texture": "asset:flipbooks/flipbook-40/particleemitter",
+        "Rotation": {
+         "nr": [
+          -180,
+          180
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-41/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -10,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           2,
+           0
+          ],
+          [
+           1,
+           2,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:swatch/lighting-flipbook",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-43/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 30,
+        "Texture": "asset:flipbooks/flipbook-44/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      28.495,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          5,
+          5
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-45/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": 1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-46/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      35.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-47/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      44.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          3,
+          3
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-48/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          2,
+          2
+         ]
+        },
+        "LightEmission": -5,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      21.889,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-49/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -10,
+        "Brightness": 5,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      14.873,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          20,
+          20
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Texture": "asset:flipbooks/flipbook-50/particleemitter",
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      7.9,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-51/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid8x8"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           4,
+           0
+          ],
+          [
+           1,
+           4,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -16.765,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 3,
+        "Texture": "asset:flipbooks/flipbook-52/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -1,
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -24.527,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-53/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -33.527,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-54/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -51.527,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "Attachment",
+     "children": [
+      {
+       "class": "ParticleEmitter",
+       "name": "ParticleEmitter",
+       "props": {
+        "FlipbookMode": {
+         "e": "ParticleFlipbookMode.OneShot"
+        },
+        "RotSpeed": {
+         "nr": [
+          -10,
+          10
+         ]
+        },
+        "SpreadAngle": {
+         "v2": [
+          -1000,
+          1000
+         ]
+        },
+        "FlipbookFramerate": {
+         "nr": [
+          40,
+          40
+         ]
+        },
+        "Drag": 1,
+        "Rate": 2,
+        "Texture": "asset:flipbooks/flipbook-55/particleemitter",
+        "Rotation": {
+         "nr": [
+          -1000,
+          1000
+         ]
+        },
+        "Transparency": {
+         "ns": [
+          [
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           1,
+           0
+          ]
+         ]
+        },
+        "Speed": {
+         "nr": [
+          0,
+          0
+         ]
+        },
+        "Lifetime": {
+         "nr": [
+          1,
+          1
+         ]
+        },
+        "LightEmission": -5,
+        "Brightness": 15,
+        "FlipbookLayout": {
+         "e": "ParticleFlipbookLayout.Grid4x4"
+        },
+        "Size": {
+         "ns": [
+          [
+           0,
+           3,
+           0
+          ],
+          [
+           1,
+           3,
+           0
+          ]
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "class": "Part",
+   "name": "Part",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -42.527,
+      0.0,
+      53.366,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Transparency": 0.6,
+    "Size": {
+     "v3": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}
