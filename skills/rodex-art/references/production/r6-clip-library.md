@@ -1,6 +1,6 @@
 # R6 clip library
 
-Nineteen approved R6 clips stored as [`R6Clip`](../../../../roblox/src/shared/R6Clip.luau) key-pose specs: idle, walks, run, jump, float, block, combat idle, four dashes, three hit reactions, a guard break and three punches. Read them to learn what a working clip's numbers look like, start a new clip from the closest one, or build them in Studio as they are. Per-clip movement notes and rendered sheets: [`r6-clips/catalog.md`](r6-clips/catalog.md).
+Twenty-nine approved R6 clips stored as [`R6Clip`](../../../../roblox/src/shared/R6Clip.luau) key-pose specs: idle, walks, a guarded walk, run, a guarded sprint, a run-to-stop, jump, float, block, combat idle, four dashes, three hit reactions, a guard break, five punches, a side kick, two sword attacks and a paired clash. Read them to learn what a working clip's numbers look like, start a new clip from the closest one, or build them in Studio as they are. Per-clip movement notes and rendered sheets: [`r6-clips/catalog.md`](r6-clips/catalog.md).
 
 ## Contents
 
@@ -11,7 +11,7 @@ Nineteen approved R6 clips stored as [`R6Clip`](../../../../roblox/src/shared/R6
 | `r6-clips/sheets/<Name>.jpg` | Eight frames of the clip rebuilt from its spec in Blender. |
 | [`r6_bake.py`](../../scripts/r6_bake.py) | `export_spec` writes these files from a Blender action. `bake_spec` keys a spec back onto a Blender rig. |
 
-The clips came from the user's `r6_movement_set.blend` (60 fps) on 2026-12-12. Each spec keeps the Blender action's own key frames as keys (named `f<frame>`). It picks Linear, CubicV2 In, Out or InOut per part and segment, whichever follows the Blender curve best, and adds a breakdown key wherever a part strays more than 3° or 0.05 studs. Measured joint by joint against the source on every frame, the largest error is 2.9° (mean 0.03–0.47° per clip). Rebuilt on a fresh rig in Blender, where torso and limb errors add up, every part stays within 3.3° and 0.074 studs of the source.
+The clips came from the user's `r6_movement_set.blend` (60 fps) on 2026-12-12; ten were added later that day. Each spec keeps the Blender action's own key frames as keys (named `f<frame>`). It picks Linear, CubicV2 In, Out or InOut per part and segment, whichever follows the Blender curve best, and adds a breakdown key wherever a part strays more than 3° or 0.05 studs (2° and 0.035 for ClashA, ClashB and the sword clips, whose world error was otherwise larger). Measured joint by joint against the source on every frame, the largest error is 2.9° (mean 0.03–0.47° per clip). Rebuilt on a fresh rig in Blender, where torso and limb errors add up, every part stays within 3.3° and 0.074 studs of the source.
 
 ## Read a spec
 
@@ -40,7 +40,7 @@ local sequence = R6Clip.build(spec) -- validates first
 local id = game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(sequence) -- Studio preview only
 ```
 
-Publish the `KeyframeSequence` to get an asset id for a live game. Hit reactions and GuardBreak are `Action2`, so they override a punch already playing. The rest of the clips are at the priority their role needs (see the catalog table).
+Publish the `KeyframeSequence` to get an asset id for a live game. Hit reactions and GuardBreak are `Action2`, so they override a punch already playing. The sword clips need the sword welded as the catalog's [weapon grip](r6-clips/catalog.md#weapon-grip) describes; specs carry only the body. The rest of the clips are at the priority their role needs (see the catalog table).
 
 ## Make a new animation from the library
 
@@ -49,7 +49,7 @@ Start from the clip closest to the move, then change it the way the catalog's no
 - **Retime.** Multiply every key's `time` to change speed. To change rhythm instead, move only the keys of one phase. A heavy reads heavy from its contrast: HeavyPunch coils for 0.77 s and releases in 0.1 s, LightCombo strikes in 4–5 frames.
 - **Exaggerate or soften.** Scale the angles and offsets of the strike keys and leave the guard keys alone. Keep each part's turn between two keys under 170° (the validator's limit), and add a breakdown for anything faster.
 - **Upper body only.** Remove the `Right Leg` and `Left Leg` poses (and the Torso `offset`) from every key, and the walk keeps the legs. Do it on every key: a part must be keyed on the first key if it appears at all.
-- **Chain.** CombatIdle's first pose starts and ends LightCombo, HeavyCross and GuardBreak, so they play back to back without a blend. A new attack that should chain starts and ends on that pose.
+- **Chain.** CombatIdle's first pose starts and ends LightCombo, HeavyCross, GuardBreak and ClashA, so they play back to back without a blend. A new attack that should chain starts and ends on that pose.
 - **From scratch.** Use the numbers as targets: lean 20–40° on strikes and landings, drops of 0.25–0.75 studs, strike segments of 2–6 frames at 60 fps, recoveries of 0.3–0.5 s, and hit snaps within 2–4 frames. Counter-turn the head against the torso's twist and lean so the eyes stay level, as every clip here does.
 
 ### Mirror a clip

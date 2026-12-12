@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- **Ten more clips in the R6 clip library.** The [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) now holds 29 clips. The new ones are a guarded walk, a guarded sprint, a run-to-stop, a left punch, a right uppercut, a right side kick, an overhead sword cut, a spinning sword slash, and a paired clash (ClashA and ClashB, one animation placed facing itself). The sword clips document the weapon grip (`C0 = CFrame.new(0, -1.25, 0)` on the Right Arm). ClashA, ClashB and the sword clips were fitted to 2° and 0.035 studs per joint so every part stays within 3.3° and 0.074 studs in world space.
+
 ## 3.15.0 — 2026-12-12
 
 - **R6 clip library.** New [R6 clip library](skills/rodex-art/references/production/r6-clip-library.md): 19 approved R6 clips from the user's Blender movement set, stored as `R6Clip` key-pose specs with a [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) of per-clip phases, angles, offsets and rendered sheets. The clips are idle, two walks, run, jump, float, block, combat idle, four dashes, three hit reactions, guard break, light combo, heavy cross and heavy punch. Each spec keeps the Blender keys, fits Roblox easing per segment and adds breakdowns until it replays the source within 3° and 0.05 studs on every part and frame. The page covers starting a new clip from the closest one, mirroring, retiming and chaining from the shared combat stance.
