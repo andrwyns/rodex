@@ -718,3 +718,350 @@ def export_luau(armature, name, frames=None, priority="Action", looped=False, pa
         with open(path, "w") as fh:
             fh.write(source)
     return source
+
+
+# --- Key-pose clip specs (R6Clip.Spec) from sampled clips ---------------------------------------
+# R6Rig.transform in Python: a PartPose (forward, out, tilt, yaw, twist in degrees, offset in studs)
+# becomes the Motor6D Transform, and pose_from_transform inverts it, so a Blender clip can be written
+# as the key-pose specs R6Clip.build reads.
+_SIDE = {"Torso": 0, "Head": 0, "Right Arm": 1, "Left Arm": -1, "Right Leg": 1, "Left Leg": -1}
+_FREE_END = {"Torso": 1, "Head": 1, "Right Arm": -1, "Left Arm": -1, "Right Leg": -1, "Left Leg": -1}
+_POSE_LIMITS = {"forward": 180, "out": 180, "tilt": 90, "yaw": 180, "twist": 180}
+
+
+def _axis(axis, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return {"x": ((1, 0, 0), (0, c, -s), (0, s, c)), "y": ((c, 0, s), (0, 1, 0), (-s, 0, c)),
+            "z": ((c, -s, 0), (s, c, 0), (0, 0, 1))}[axis]
+
+
+def _rot(a, b):
+    return _compose((a, (0, 0, 0)), (b, (0, 0, 0)))[0]
+
+
+def _apply(rot, v):
+    return tuple(sum(rot[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def _transpose(r):
+    return tuple(tuple(r[j][i] for j in range(3)) for i in range(3))
+
+
+def transform_from_pose(part, pose):
+    """Motor6D Transform (rotation rows, position) for a PartPose, as R6Rig.transform builds it."""
+    flip, side = -_FREE_END[part], _SIDE[part]
+    lateral = pose.get("out", 0) * side if side else -pose.get("tilt", 0)
+    spin = -pose.get("twist", 0) * side if side else pose.get("yaw", 0)
+    turn = _rot(_rot(_axis("x", flip * pose.get("forward", 0)), _axis("z", flip * lateral)), _axis("y", spin))
+    c0 = ROBLOX_JOINTS[part][2]
+    pivot = [o + _FREE_END[part] * -turn[i][1] * pose.get("slide", 0) for i, o in enumerate(pose.get("offset", (0, 0, 0)))]
+    return _rot(_rot(_transpose(c0), turn), c0), _apply(_transpose(c0), pivot)
+
+
+def pose_from_transform(part, transform, digits=1, offset_digits=2, max_offset=1.5):
+    """PartPose dict whose transform_from_pose reproduces `transform` (offset form; slide stays 0).
+
+    Angles are rounded to `digits` decimals and offsets to `offset_digits`; zero fields are left out.
+    A limb or head offset longer than `max_offset` is split into `slide` along the limb plus the rest.
+    """
+    rot, pos = transform
+    c0 = ROBLOX_JOINTS[part][2]
+    m = _rot(_rot(c0, rot), _transpose(c0))  # = Rx(flip*forward) * Rz(flip*lateral) * Ry(spin)
+    a = math.degrees(math.atan2(m[2][1], m[1][1]))
+    b = math.degrees(math.asin(max(-1.0, min(1.0, -m[0][1]))))
+    c = math.degrees(math.atan2(m[0][2], m[0][0]))
+    flip, side = -_FREE_END[part], _SIDE[part]
+    pose = {"forward": a * flip}
+    if side:
+        pose["out"], pose["twist"] = b * flip * side, -c * side
+    else:
+        pose["tilt"], pose["yaw"] = -b * flip, c
+    pose = {k: round(v, digits) + 0.0 for k, v in pose.items() if abs(round(v, digits)) > 0}
+    offset = _apply(c0, pos)
+    if part != "Torso" and math.hypot(*offset) > max_offset:
+        # R6Clip caps a limb offset at 1.5 studs: move the part along the limb axis into `slide`.
+        axis = [-_FREE_END[part] * m[i][1] for i in range(3)]
+        slide = round(sum(o * a for o, a in zip(offset, axis)), offset_digits)
+        pose["slide"] = slide
+        offset = [o - a * slide for o, a in zip(offset, axis)]
+    offset = tuple(round(v, offset_digits) + 0.0 for v in offset)
+    if any(offset):
+        pose["offset"] = offset
+    return pose
+
+
+def ease(style, direction, t):
+    """Alpha of a Roblox Pose easing (CubicV2 follows TweenService; Pose easing runs to the next key)."""
+    if style == "Constant":
+        return 0.0 if t < 1 else 1.0
+    if style == "Linear":
+        return t
+    if style != "CubicV2":
+        raise ValueError("ease supports Linear, Constant and CubicV2")
+    if direction == "In":
+        return t ** 3
+    if direction == "Out":
+        return 1 - (1 - t) ** 3
+    return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+
+
+def _quat(r):
+    tr = r[0][0] + r[1][1] + r[2][2]
+    if tr > 0:
+        s = math.sqrt(tr + 1) * 2
+        q = (s / 4, (r[2][1] - r[1][2]) / s, (r[0][2] - r[2][0]) / s, (r[1][0] - r[0][1]) / s)
+    elif r[0][0] > r[1][1] and r[0][0] > r[2][2]:
+        s = math.sqrt(1 + r[0][0] - r[1][1] - r[2][2]) * 2
+        q = ((r[2][1] - r[1][2]) / s, s / 4, (r[0][1] + r[1][0]) / s, (r[0][2] + r[2][0]) / s)
+    elif r[1][1] > r[2][2]:
+        s = math.sqrt(1 + r[1][1] - r[0][0] - r[2][2]) * 2
+        q = ((r[0][2] - r[2][0]) / s, (r[0][1] + r[1][0]) / s, s / 4, (r[1][2] + r[2][1]) / s)
+    else:
+        s = math.sqrt(1 + r[2][2] - r[0][0] - r[1][1]) * 2
+        q = ((r[1][0] - r[0][1]) / s, (r[0][2] + r[2][0]) / s, (r[1][2] + r[2][1]) / s, s / 4)
+    n = math.sqrt(sum(v * v for v in q))
+    return tuple(v / n for v in q)
+
+
+def _turn_deg(r1, r2):
+    q1, q2 = _quat(r1), _quat(r2)
+    return math.degrees(2 * math.acos(min(1.0, abs(sum(a * b for a, b in zip(q1, q2))))))
+
+
+def _lerp_transform(t1, t2, alpha):
+    """CFrame:Lerp: slerp the rotation, lerp the position."""
+    q1, q2 = _quat(t1[0]), _quat(t2[0])
+    d = sum(a * b for a, b in zip(q1, q2))
+    if d < 0:
+        q2, d = tuple(-v for v in q2), -d
+    if d > 0.9995:
+        q = tuple(a + (b - a) * alpha for a, b in zip(q1, q2))
+    else:
+        th = math.acos(d)
+        q = tuple((math.sin((1 - alpha) * th) * a + math.sin(alpha * th) * b) / math.sin(th) for a, b in zip(q1, q2))
+    n = math.sqrt(sum(v * v for v in q))
+    w, x, y, z = (v / n for v in q)
+    rot = ((1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
+           (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
+           (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)))
+    return rot, tuple(a + (b - a) * alpha for a, b in zip(t1[1], t2[1]))
+
+
+_EASINGS = (("Linear", "In"), ("CubicV2", "InOut"), ("CubicV2", "Out"), ("CubicV2", "In"))
+
+
+def _transform_error(a, b):
+    return _turn_deg(a[0], b[0]), math.dist(a[1], b[1])
+
+
+def fit_spec(name, frames, keys, fps=60, priority="Action", looped=False, max_deg=3.0, max_studs=0.05,
+             parts=ROBLOX_PARTS):
+    """Key-pose R6Clip spec that replays sampled per-frame Motor6D transforms within tolerance.
+
+    `frames` is a list of {part: (rotation rows, position)} (joint_transforms output), one per frame;
+    `keys` the frame indices to keep (the source clip's own keys). Each part picks, per segment, the
+    Pose easing with the smallest error; the worst frame becomes a new key until every part is within
+    `max_deg` and `max_studs`. Returns (spec, report): report has max and mean errors and added keys.
+    """
+    last = len(frames) - 1
+    keys = sorted({0, last, *(k for k in keys if 0 <= k <= last)})
+    poses = {}
+
+    def quantised(f):
+        if f not in poses:
+            poses[f] = {p: pose_from_transform(p, frames[f][p]) for p in parts}
+        return poses[f]
+
+    cache = {}
+
+    def segment(a, b, part):
+        if (a, b, part) in cache:
+            return cache[a, b, part]
+        ta, tb = transform_from_pose(part, quantised(a)[part]), transform_from_pose(part, quantised(b)[part])
+        best = None
+        for style, direction in _EASINGS:
+            worst, at = (0.0, 0.0), None
+            for f in range(a + 1, b):
+                deg, studs = _transform_error(_lerp_transform(ta, tb, ease(style, direction, (f - a) / (b - a))),
+                                              frames[f][part])
+                score = max(deg / max_deg, studs / max_studs)
+                if at is None or score > worst[0]:
+                    worst, at = (score, deg), f
+            if best is None or worst[0] < best[0]:
+                best = (worst[0], style, direction, at)
+        cache[a, b, part] = best
+        return best
+
+    added = []
+    while True:
+        worst = None
+        plan = {}
+        for a, b in zip(keys, keys[1:]):
+            for part in parts:
+                fit = segment(a, b, part)
+                plan[a, part] = fit[1:3]
+                if fit[3] is not None and (worst is None or fit[0] > worst[0]):
+                    worst = (fit[0], fit[3])
+        if worst is None or worst[0] <= 1:
+            break
+        keys = sorted(keys + [worst[1]])
+        added.append(worst[1])
+
+    spec_keys = []
+    for i, k in enumerate(keys):
+        pose_map = {p: dict(quantised(k)[p]) for p in parts}
+        if i < len(keys) - 1:
+            styles = [plan[k, p] for p in parts]
+            common = max(set(styles), key=styles.count)
+            for p in parts:
+                if plan[k, p] != common:
+                    pose_map[p]["easing"], pose_map[p]["direction"] = plan[k, p]
+        else:
+            common = ("Linear", "In")
+        spec_keys.append({"time": round(k / fps, 4), "name": f"f{k}", "easing": common[0],
+                          "direction": common[1], "poses": pose_map})
+    spec = {"name": name, "priority": priority, "looped": looped, "keys": spec_keys}
+    errs = []
+    for f in range(len(frames)):
+        for p in parts:
+            errs.append(_transform_error(spec_transform(spec, p, f / fps), frames[f][p]))
+    spec["intendedOffsets"] = any(f in k["poses"][p] for k in spec_keys for p in parts if p != "Torso"
+                                  for f in ("offset", "slide"))
+    report = {"keys": len(keys), "added": sorted(added), "max_deg": max(e[0] for e in errs),
+              "mean_deg": sum(e[0] for e in errs) / len(errs), "max_studs": max(e[1] for e in errs)}
+    return spec, report
+
+
+def spec_transform(spec, part, time):
+    """The Motor6D Transform a built spec plays for `part` at `time` seconds (Roblox interpolation)."""
+    keys = [k for k in spec["keys"] if part in k["poses"]]
+    if time <= keys[0]["time"]:
+        return transform_from_pose(part, keys[0]["poses"][part])
+    for a, b in zip(keys, keys[1:]):
+        if time <= b["time"]:
+            pose = a["poses"][part]
+            t = (time - a["time"]) / (b["time"] - a["time"])
+            alpha = ease(pose.get("easing", a.get("easing", "Linear")), pose.get("direction", a.get("direction", "In")), t)
+            return _lerp_transform(transform_from_pose(part, pose), transform_from_pose(part, b["poses"][part]), alpha)
+    return transform_from_pose(part, keys[-1]["poses"][part])
+
+
+def luau_spec(spec, header=""):
+    """Luau module source returning `spec` as an R6Clip.Spec table (pass it to R6Clip.build)."""
+    def num(v):
+        text = f"{v:.4f}".rstrip("0").rstrip(".")
+        return "0" if text in ("", "-0") else text
+
+    def pose(p):
+        fields = [f"{k} = {num(p[k])}" for k in ("forward", "out", "tilt", "yaw", "twist") if k in p]
+        if "offset" in p:
+            fields.append("offset = Vector3.new(" + ", ".join(num(v) for v in p["offset"]) + ")")
+        if "slide" in p:
+            fields.append(f"slide = {num(p['slide'])}")
+        fields += [f'{k} = "{p[k]}"' for k in ("easing", "direction") if k in p]
+        return "{ " + ", ".join(fields) + " }" if fields else "{}"
+
+    lines = [f"-- {line}" if line else "--" for line in header.splitlines()]
+    lines += ["return {", f'\tname = "{spec["name"]}",', f'\tpriority = "{spec["priority"]}",',
+              f"\tlooped = {str(spec['looped']).lower()},"]
+    if spec.get("intendedOffsets"):
+        lines.append("\tintendedOffsets = true,")
+    lines.append("\tkeys = {")
+    for k in spec["keys"]:
+        lines.append(f'\t\t{{ time = {num(k["time"])}, name = "{k["name"]}", easing = "{k["easing"]}", '
+                     f'direction = "{k["direction"]}", poses = {{')
+        for p in ROBLOX_PARTS:
+            if p in k["poses"]:
+                lines.append(f'\t\t\t["{p}"] = {pose(k["poses"][p])},')
+        lines.append("\t\t} },")
+    lines += ["\t},", "}", ""]
+    return "\n".join(lines)
+
+
+def transforms_to_deltas(transforms):
+    """Inverse of joint_transforms: rest-to-posed part deltas (Roblox axes) from Motor6D transforms."""
+    frames = {"HumanoidRootPart": _affine(ROBLOX_REST["HumanoidRootPart"], ((1, 0, 0), (0, 1, 0), (0, 0, 1)))}
+    deltas = {}
+    for name in ROBLOX_PARTS:
+        parent, p0, r0, p1, r1 = ROBLOX_JOINTS[name]
+        frames[name] = _compose(_compose(_compose(frames[parent], _affine(p0, r0)), transforms[name]),
+                                _invert(_affine(p1, r1)))
+        rest = _affine(ROBLOX_REST[name], ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+        deltas[name] = _compose(frames[name], _invert(rest))
+    return deltas
+
+
+def bake_spec(armature, spec, action=None, fps=60):
+    """Key a Blender action from an R6Clip spec, one key per frame, as Roblox would play it.
+
+    Use it to preview a spec on a Rodex rig (rig_from_mesh or copy_rig) or to edit a library clip
+    in Blender and fit it back with sample_clip and fit_spec. Returns the last frame keyed.
+    """
+    import bpy
+    from mathutils import Matrix
+    ao = bpy.data.objects[armature]
+    ao.animation_data_create()
+    ao.animation_data.action = bpy.data.actions.new(action or spec["name"])
+    names = {"Torso": RIG["torso"], "Head": RIG["head"]}
+    last = round(spec["keys"][-1]["time"] * fps)
+    for f in range(last + 1):
+        deltas = transforms_to_deltas({p: spec_transform(spec, p, f / fps) for p in ROBLOX_PARTS})
+        for part in ROBLOX_PARTS:  # parents first, so each child reads its parent's new pose
+            pb = ao.pose.bones[names.get(part, part)]
+            rot, pos = blender_to_roblox([list(r) + [v] for r, v in zip(*deltas[part])] + [[0, 0, 0, 1]])
+            m = Matrix([list(r) + [v] for r, v in zip(rot, pos)] + [[0, 0, 0, 1]])
+            pb.matrix = m @ pb.bone.matrix_local
+            bpy.context.view_layer.update()
+            pb.keyframe_insert("location", frame=f)
+            pb.keyframe_insert("rotation_quaternion", frame=f)
+    return last
+
+
+def sample_clip(armature, frames=None):
+    """Per-frame Motor6D transforms of an R6 armature's action (joint_transforms form), for fit_spec.
+
+    Sampled like export_luau: HumanoidRootPart bone motion lands in the Torso transform.
+    """
+    import bpy
+    ao, sc = bpy.data.objects[armature], bpy.context.scene
+    first, last = frames or (sc.frame_start, sc.frame_end)
+    names = {"Torso": RIG["torso"], "Head": RIG["head"]}
+    out = []
+    for f in range(first, last + 1):
+        sc.frame_set(f)
+        deltas = {}
+        for part in ROBLOX_PARTS:
+            pb = ao.pose.bones[names.get(part, part)]
+            loc, rot, _ = (pb.matrix @ pb.bone.matrix_local.inverted()).decompose()
+            m = rot.to_matrix().to_4x4()
+            m.translation = loc
+            deltas[part] = blender_to_roblox([list(row) for row in m])
+        out.append(joint_transforms(deltas))
+    sc.frame_set(first)
+    return out
+
+
+def export_spec(armature, name, frames=None, priority="Action", looped=False, path=None, max_deg=3.0,
+                max_studs=0.05):
+    """Sample an R6 armature's action and write it as an R6Clip spec module (Luau). Returns (source, report).
+
+    Keeps the action's own key frames (HumanoidRootPart-only keys excluded) and adds breakdowns until
+    the spec replays the Blender clip within max_deg and max_studs on every part and frame.
+    """
+    import bpy
+    ao, sc = bpy.data.objects[armature], bpy.context.scene
+    first, last = frames or (sc.frame_start, sc.frame_end)
+    action = ao.animation_data.action
+    curves = [fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags
+              for fc in bag.fcurves] if hasattr(action, "layers") else list(action.fcurves)
+    keys = {round(kp.co.x) - first for fc in curves if RIG["root"] not in fc.data_path for kp in fc.keyframe_points}
+    spec, report = fit_spec(name, sample_clip(armature, (first, last)), keys, sc.render.fps / sc.render.fps_base,
+                            priority, looped, max_deg, max_studs)
+    header = (f"{name}: {action.name} on {armature}, frames {first}-{last}. Generated by r6_bake.export_spec.\n"
+              f"{report['keys']} keys; replays the source within {report['max_deg']:.1f} deg and "
+              f"{report['max_studs']:.2f} studs per part.")
+    source = luau_spec(spec, header)
+    if path:
+        with open(path, "w") as fh:
+            fh.write(source)
+    return source, report

@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- **R6 clip library.** New [R6 clip library](skills/rodex-art/references/production/r6-clip-library.md): 19 approved R6 clips from the user's Blender movement set, stored as `R6Clip` key-pose specs with a [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) of per-clip phases, angles, offsets and rendered sheets. The clips are idle, two walks, run, jump, float, block, combat idle, four dashes, three hit reactions, guard break, light combo, heavy cross and heavy punch. Each spec keeps the Blender keys, fits Roblox easing per segment and adds breakdowns until it replays the source within 3° and 0.05 studs on every part and frame. The page covers starting a new clip from the closest one, mirroring, retiming and chaining from the shared combat stance.
+- **`r6_bake.py` writes and reads specs.** `export_spec` turns a Blender action into an `R6Clip` spec module (`sample_clip`, `fit_spec`, `luau_spec`). `bake_spec` keys a spec back onto a rig. `transform_from_pose` and `pose_from_transform` port `R6Rig.transform`, and a Lune spec pins the port to the Luau module.
+- **Limb offsets up to 2 studs.** `R6Clip.validate` now allows intended limb offsets up to 2 studs, up from 1.5, because the approved heavy punch sets its rear leg 1.6 studs off the hip during the lunge.
+
 ## 3.14.0 — 2026-12-12
 
 - **VFX template library.** New [`VFXSpec`](roblox/src/shared/VFXSpec.luau) module captures any effect tree in Studio as JSON (only non-default properties, with sequences, enums, CFrames relative to the root and instance references as child paths) and builds it back at any CFrame, mapping `asset:<slot>` texture names to ids you supply. The new [VFX template library](skills/rodex-art/references/production/vfx-template-library.md) reference ships 83 templates and a 55-part flipbook library captured from a creator VFX pack, with every texture replaced by a slot name, plus a per-layer catalog, recurring emitter patterns counted over 281 emitters, eight archetypes, an original remix and capture pitfalls. A whole-pack round trip in Studio gave 0 differences over 941 instances. [`scripts/vfx_template_catalog.py`](scripts/vfx_template_catalog.py) turns any pack export into the same files. Four new Lune cases cover build, capture, asset slots and emit counts.

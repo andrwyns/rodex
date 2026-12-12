@@ -243,5 +243,58 @@ class RobloxExportTest(unittest.TestCase):
                 luau_keyframes(args.pop("frames"), args.pop("name"), **args)
 
 
+
+class ClipSpecTest(unittest.TestCase):
+    def test_pose_round_trip_including_slide_split(self):
+        from r6_bake import _transform_error, pose_from_transform, transform_from_pose
+        poses = {"Torso": {"forward": 25, "tilt": -10, "yaw": 40, "offset": (0.2, -0.6, -1.4)},
+                 "Head": {"forward": -15, "tilt": 8, "yaw": -35},
+                 "Right Arm": {"forward": 120, "out": 30, "twist": -45, "offset": (1.2, 0.9, -0.8)},
+                 "Left Leg": {"forward": -40, "out": 12, "twist": 9, "slide": 0.5}}
+        for part, pose in poses.items():
+            t = transform_from_pose(part, pose)
+            back = pose_from_transform(part, t, 6, 6)
+            deg, studs = _transform_error(transform_from_pose(part, back), t)
+            self.assertLess(deg, 1e-3, part)
+            self.assertLess(studs, 1e-4, part)
+        long_offset = pose_from_transform("Right Arm", transform_from_pose("Right Arm", poses["Right Arm"]), 6, 6)
+        self.assertIn("slide", long_offset)
+
+    def test_ease_endpoints_and_shapes(self):
+        from r6_bake import ease
+        for style, direction in (("Linear", "In"), ("CubicV2", "In"), ("CubicV2", "Out"), ("CubicV2", "InOut")):
+            self.assertAlmostEqual(ease(style, direction, 0), 0)
+            self.assertAlmostEqual(ease(style, direction, 1), 1)
+        self.assertLess(ease("CubicV2", "In", 0.5), 0.5)
+        self.assertGreater(ease("CubicV2", "Out", 0.5), 0.5)
+        self.assertEqual(ease("Constant", "In", 0.99), 0)
+
+    def test_fit_spec_adds_breakdowns_until_within_tolerance(self):
+        from r6_bake import ROBLOX_PARTS, _transform_error, fit_spec, spec_transform, transform_from_pose
+        frames = []
+        for f in range(31):  # an arm swing that is not an ease between its two end keys
+            swing = 90 * math.sin(math.pi * f / 30)
+            frames.append({p: transform_from_pose(p, {"forward": swing} if p == "Right Arm" else {})
+                           for p in ROBLOX_PARTS})
+        spec, report = fit_spec("Swing", frames, [0, 30], fps=30)
+        self.assertTrue(report["added"])
+        self.assertLessEqual(report["max_deg"], 3.0)
+        for f in range(31):
+            deg, _ = _transform_error(spec_transform(spec, "Right Arm", f / 30), frames[f]["Right Arm"])
+            self.assertLessEqual(deg, 3.0 + 1e-6)
+
+    def test_luau_spec_writes_fields_and_empty_poses(self):
+        from r6_bake import luau_spec
+        spec = {"name": "T", "priority": "Action", "looped": False, "intendedOffsets": True, "keys": [
+            {"time": 0, "name": "f0", "easing": "Linear", "direction": "In", "poses": {"Torso": {}}},
+            {"time": 0.5, "name": "f30", "easing": "CubicV2", "direction": "Out",
+             "poses": {"Torso": {"forward": 10, "offset": (0, -0.5, 0)}}}]}
+        src = luau_spec(spec, "header")
+        self.assertIn('["Torso"] = {},', src)
+        self.assertIn("forward = 10, offset = Vector3.new(0, -0.5, 0)", src)
+        self.assertIn("intendedOffsets = true", src)
+        self.assertTrue(src.startswith("-- header\nreturn {"))
+
+
 if __name__ == "__main__":
     unittest.main()

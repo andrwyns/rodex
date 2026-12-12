@@ -134,8 +134,8 @@ describe("R6Clip.validate", function()
 		end
 		expect((problems(R6Clip, spec(true, 0.6)))).toBe(true)
 		expect((problems(R6Clip, spec(false, 0.6)))).toBe(false)
-		expect((problems(R6Clip, spec(true, 1.4)))).toBe(true)
-		expect((problems(R6Clip, spec(true, 1.6)))).toBe(false)
+		expect((problems(R6Clip, spec(true, 1.9)))).toBe(true)
+		expect((problems(R6Clip, spec(true, 2.1)))).toBe(false)
 	end)
 
 	it("allows tucked limb offsets that keep the socket covered and rejects ones that open a gap", function()

@@ -43,7 +43,7 @@ local ANGLE_FIELDS = { "forward", "out", "tilt", "yaw", "twist" }
 local LIMITS: { [string]: number } = { forward = 200, out = 200, tilt = 90, yaw = 180, twist = 180 }
 local MAX_SEGMENT_TURN = 170
 local MAX_ROOT_OFFSET = 4
-local MAX_LIMB_OFFSET = 1.5
+local MAX_LIMB_OFFSET = 2
 local MAX_SLIDE = 1.5
 local SOCKET_TOLERANCE = 0.05
 local BLEND_TOLERANCE = 0.1
