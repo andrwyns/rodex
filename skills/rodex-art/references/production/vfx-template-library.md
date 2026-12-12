@@ -62,7 +62,7 @@ VFXSpec.emit(fx)
 ## Capture another pack
 
 1. Load `VFXSpec` in Studio and run `HttpService:JSONEncode(VFXSpec.capture(workspace.MyPack))`.
-2. Get the JSON out of Studio. The Studio Assistant blocks HTTP to localhost unless it is allowlisted, so return it in chunks of about 90 KB from `execute_luau` (a single result is cut at about 100 KB) and join them on disk.
+2. Get the JSON out of Studio. The Studio Assistant blocks HTTP to localhost unless it is allowlisted, so return it in chunks of about 90,000 characters from `execute_luau` (a single result was cut at about 100,000 characters in testing) and join them on disk.
 3. Run `python3 -I scripts/vfx_template_catalog.py pack.json out/ --slots --asset-map private/assets.json`. Each Model child of the pack becomes a group and each of its children with an emitter, beam or trail becomes a template; loose emitters, flipbook parts and decal swatches are sorted separately. Templates are re-rooted to the origin and their references rewritten to point inside the file. `--slots` replaces content ids with slot names; `--asset-map` writes the slot-to-id map to a path you keep private. `--self-test` checks the CFrame and reference rewriting.
 4. Respect the pack's licence. Publish slot-only output unless you own the textures.
 
