@@ -1,0 +1,115 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "MiniSparks",
+   "props": {
+    "Acceleration": {
+     "v3": [
+      0,
+      -50,
+      0
+     ]
+    },
+    "Color": {
+     "cs": [
+      [
+       0,
+       56,
+       27,
+       79
+      ],
+      [
+       0.076,
+       255,
+       255,
+       255
+      ],
+      [
+       0.25,
+       102,
+       15,
+       253
+      ],
+      [
+       1,
+       118,
+       29,
+       253
+      ]
+     ]
+    },
+    "Rate": 1000,
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ]
+    },
+    "Texture": "asset:loose/minisparks/minisparks",
+    "Lifetime": {
+     "nr": [
+      0.25,
+      0.25
+     ]
+    },
+    "Orientation": {
+     "e": "ParticleOrientation.VelocityParallel"
+    },
+    "Speed": {
+     "nr": [
+      15,
+      15
+     ]
+    },
+    "LightEmission": 1,
+    "SpreadAngle": {
+     "v2": [
+      360,
+      -360
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

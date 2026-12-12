@@ -1,0 +1,775 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Windspin1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         115,
+         115,
+         115
+        ],
+        [
+         1,
+         115,
+         115,
+         115
+        ]
+       ]
+      },
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        17.5,
+        17.5
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         14,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        250,
+        250
+       ]
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rate": 100,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:big/tornado-01/windspin1",
+      "LockedToPart": true,
+      "LightEmission": 0.75,
+      "SpreadAngle": {
+       "v2": [
+        6,
+        6
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact1",
+     "props": {
+      "ZOffset": 1,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Texture": "asset:big/tornado-01/impact1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         115,
+         115,
+         115
+        ],
+        [
+         1,
+         115,
+         115,
+         115
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         4.313,
+         0
+        ],
+        [
+         1,
+         13.028,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Windspin5",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         115,
+         115,
+         115
+        ],
+        [
+         1,
+         115,
+         115,
+         115
+        ]
+       ]
+      },
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        17.5,
+        17.5
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         14,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        250,
+        250
+       ]
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rate": 100,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:big/tornado-01/windspin5",
+      "LockedToPart": true,
+      "LightEmission": 0.75,
+      "SpreadAngle": {
+       "v2": [
+        6,
+        6
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact2",
+     "props": {
+      "ZOffset": 1,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Texture": "asset:big/tornado-01/impact2",
+      "Color": {
+       "cs": [
+        [
+         0,
+         115,
+         115,
+         115
+        ],
+        [
+         1,
+         115,
+         115,
+         115
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         10,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Windspin4",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         115,
+         115,
+         115
+        ],
+        [
+         1,
+         115,
+         115,
+         115
+        ]
+       ]
+      },
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        17.5,
+        17.5
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         9.146,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        250,
+        250
+       ]
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rate": 100,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:big/tornado-01/windspin4",
+      "LockedToPart": true,
+      "LightEmission": 0.75,
+      "SpreadAngle": {
+       "v2": [
+        6,
+        6
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Windspin2",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        100,
+        100
+       ]
+      },
+      "ZOffset": 1,
+      "SpreadAngle": {
+       "v2": [
+        5,
+        5
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 40,
+      "Texture": "asset:big/tornado-01/windspin2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.498,
+         0.869,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        2,
+        2
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         14.97,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Windspin3",
+     "props": {
+      "Speed": {
+       "nr": [
+        0,
+        9.585
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        100,
+        100
+       ]
+      },
+      "Texture": "asset:big/tornado-01/windspin3",
+      "Color": {
+       "cs": [
+        [
+         0,
+         83,
+         83,
+         83
+        ],
+        [
+         1,
+         83,
+         83,
+         83
+        ]
+       ]
+      },
+      "Drag": 9,
+      "Rate": 10,
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 0.3,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.487,
+         12.227,
+         0
+        ],
+        [
+         1,
+         19.584,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -0.6,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Tornado-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

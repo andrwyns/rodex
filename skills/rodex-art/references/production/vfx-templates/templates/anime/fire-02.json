@@ -1,0 +1,160 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "FlipbookFramerate": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.7,
+        0.7
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.565,
+         2.313,
+         0
+        ],
+        [
+         1,
+         2.375,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -20,
+        20
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.318,
+         0,
+         0
+        ],
+        [
+         0.489,
+         0.575,
+         0
+        ],
+        [
+         0.725,
+         0.95,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "ZOffset": 1.7,
+      "Texture": "asset:anime/fire-02/fire1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         73,
+         17
+        ],
+        [
+         1,
+         255,
+         73,
+         17
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Fire-02",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

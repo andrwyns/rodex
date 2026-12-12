@@ -1,0 +1,1682 @@
+{
+ "class": "Model",
+ "name": "Water-Aura-01",
+ "children": [
+  {
+   "children": [
+    {
+     "class": "SpecialMesh",
+     "name": "Mesh",
+     "props": {
+      "Scale": {
+       "v3": [
+        1.25,
+        1.25,
+        1.25
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "HairAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0.6,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "HatAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0.6,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "FaceFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        -0.6,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "FaceCenterAttachment",
+     "class": "Attachment"
+    },
+    {
+     "class": "Decal",
+     "name": "face",
+     "props": {
+      "Texture": "asset:heads/glowing-eyes-01/face"
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "H",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -2,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Head",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "NeckAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BodyFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "BodyBackAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        0,
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "LeftCollarAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        -1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "RightCollarAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistFrontAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistCenterAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "WaistBackAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Right Shoulder",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        4
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        0.5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        0.5,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Left Shoulder",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        3
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        0.5,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0.5,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Right Hip",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        6
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Left Hip",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        5
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Motor6D",
+     "name": "Neck",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "Part1": {
+       "ref": [
+        1
+       ]
+      },
+      "C1": {
+       "cf": [
+        0,
+        -0.5,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        -0.3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        -0.3,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "Weld",
+     "name": "Weld",
+     "props": {
+      "Part0": {
+       "ref": [
+        2
+       ]
+      },
+      "C0": {
+       "cf": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        0.85,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "T",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -2,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Torso",
+   "props": {
+    "Color": {
+     "c3": [
+      99,
+      95,
+      98
+     ]
+    },
+    "CFrame": {
+     "cf": [
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "LeftShoulderAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "LeftGripAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "LA",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Left Arm",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      -1.5,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "RightShoulderAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Attachment",
+     "name": "RightGripAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "RA",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Right Arm",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      1.5,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "LeftFootAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Snap",
+     "name": "Snap",
+     "props": {
+      "Part0": {
+       "ref": [
+        5
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        -0.5,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "LL",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Left Leg",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      -0.5,
+      -3.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "Attachment",
+     "name": "RightFootAttachment",
+     "props": {
+      "CFrame": {
+       "cf": [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "Snap",
+     "name": "Snap",
+     "props": {
+      "Part0": {
+       "ref": [
+        6
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C1": {
+       "cf": [
+        0.5,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "RL",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         21,
+         126,
+         255
+        ],
+        [
+         1,
+         21,
+         126,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "ZOffset": -1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/water-01/water1",
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.5,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.1,
+         0
+        ],
+        [
+         1,
+         1.1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Right Leg",
+   "props": {
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      0.5,
+      -3.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "Humanoid",
+   "name": "Humanoid",
+   "children": [
+    {
+     "class": "HumanoidDescription",
+     "name": "HumanoidDescription",
+     "children": [
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      },
+      {
+       "name": "BodyPartDescription",
+       "class": "BodyPartDescription"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "name": "RootAttachment",
+     "class": "Attachment"
+    },
+    {
+     "class": "Motor6D",
+     "name": "RootJoint",
+     "props": {
+      "Part0": {
+       "ref": [
+        8
+       ]
+      },
+      "Part1": {
+       "ref": [
+        2
+       ]
+      },
+      "C1": {
+       "cf": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "C0": {
+       "cf": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "HumanoidRootPart",
+   "props": {
+    "Transparency": 1,
+    "CanCollide": false,
+    "CFrame": {
+     "cf": [
+      0.0,
+      -1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      2,
+      2,
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

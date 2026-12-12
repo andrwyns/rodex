@@ -1,0 +1,96 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Purple Expanding",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      100,
+      100
+     ]
+    },
+    "Color": {
+     "cs": [
+      [
+       0,
+       174,
+       93,
+       255
+      ],
+      [
+       1,
+       174,
+       93,
+       255
+      ]
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 2,
+    "Rotation": {
+     "nr": [
+      -10,
+      10
+     ]
+    },
+    "ZOffset": 0.1,
+    "Lifetime": {
+     "nr": [
+      1,
+      1
+     ]
+    },
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Brightness": 5,
+    "Texture": "asset:loose/purple-expanding/purple-expanding",
+    "Size": {
+     "ns": [
+      [
+       0,
+       4.59,
+       0
+      ],
+      [
+       1,
+       8.5,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

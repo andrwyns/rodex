@@ -1,0 +1,128 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Sparkles_Beam",
+   "props": {
+    "Texture": "asset:swatch/star-thing",
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0.5,
+       0.5,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ]
+    },
+    "Speed": {
+     "nr": [
+      1,
+      2
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      4,
+      4.5
+     ]
+    },
+    "LightEmission": 1,
+    "LockedToPart": true,
+    "Rate": 2,
+    "Size": {
+     "ns": [
+      [
+       0,
+       0.2,
+       0.15
+      ],
+      [
+       1,
+       0.2,
+       0.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "class": "ParticleEmitter",
+   "name": "Sparkles",
+   "props": {
+    "ZOffset": 0.002,
+    "Texture": "asset:swatch/star-thing",
+    "Speed": {
+     "nr": [
+      0,
+      0
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.4,
+      0.6
+     ]
+    },
+    "LightEmission": 1,
+    "LockedToPart": true,
+    "Rate": 6,
+    "Size": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0.3,
+       0.1
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

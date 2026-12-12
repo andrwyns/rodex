@@ -1,0 +1,260 @@
+{
+ "children": [
+  {
+   "class": "SpecialMesh",
+   "name": "Mesh",
+   "props": {
+    "Scale": {
+     "v3": [
+      1.25,
+      1.25,
+      1.25
+     ]
+    }
+   }
+  },
+  {
+   "class": "Decal",
+   "name": "face",
+   "props": {
+    "Texture": "asset:heads/glowing-eyes-01/face"
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "RedGlow1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 0.1,
+      "Texture": "asset:heads/flamming-eyes-01/redglow1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         17,
+         0
+        ],
+        [
+         1,
+         255,
+         17,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 1.5,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0.1
+        ],
+        [
+         1,
+         0,
+         0.1
+        ]
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.4,
+         0
+        ],
+        [
+         1,
+         0.4,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "EyeL",
+   "props": {
+    "CFrame": {
+     "cf": [
+      -0.115,
+      0.411,
+      -0.6,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "RedGlow1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 0.1,
+      "Texture": "asset:heads/flamming-eyes-01/redglow1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         17,
+         0
+        ],
+        [
+         1,
+         255,
+         17,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 1.5,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0.1
+        ],
+        [
+         1,
+         0,
+         0.1
+        ]
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 0.1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.4,
+         0
+        ],
+        [
+         1,
+         0.4,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "EyeR",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0.103,
+      0.411,
+      -0.6,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Flamming-Eyes-01",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Anchored": true,
+  "Size": {
+   "v3": [
+    2,
+    1,
+    1
+   ]
+  }
+ }
+}

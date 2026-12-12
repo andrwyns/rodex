@@ -1,0 +1,2007 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Attachment",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        100,
+        300
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/particleemitter",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.501,
+         0.25,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LightInfluence": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        1.25
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        15,
+        15
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         2
+        ],
+        [
+         0.1,
+         7.184,
+         2
+        ],
+        [
+         0.2,
+         9.621,
+         2
+        ],
+        [
+         0.3,
+         10.814,
+         2
+        ],
+        [
+         0.4,
+         11.523,
+         2
+        ],
+        [
+         0.5,
+         12.03,
+         2
+        ],
+        [
+         0.6,
+         12.451,
+         2
+        ],
+        [
+         0.7,
+         12.837,
+         2
+        ],
+        [
+         0.8,
+         13.216,
+         2
+        ],
+        [
+         0.9,
+         13.601,
+         2
+        ],
+        [
+         1,
+         14,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        100,
+        300
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/particleemitter",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0.637,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        15,
+        15
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        1.25
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "LightInfluence": 1,
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         2
+        ],
+        [
+         0.1,
+         7.184,
+         2
+        ],
+        [
+         0.2,
+         9.621,
+         2
+        ],
+        [
+         0.3,
+         10.814,
+         2
+        ],
+        [
+         0.4,
+         11.523,
+         2
+        ],
+        [
+         0.5,
+         12.03,
+         2
+        ],
+        [
+         0.6,
+         12.451,
+         2
+        ],
+        [
+         0.7,
+         12.837,
+         2
+        ],
+        [
+         0.8,
+         13.216,
+         2
+        ],
+        [
+         0.9,
+         13.601,
+         2
+        ],
+        [
+         1,
+         14,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        100,
+        300
+       ]
+      },
+      "Rate": 5,
+      "Texture": "asset:vfx-pack/f/particleemitter-2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.501,
+         0.25,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        15,
+        15
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        1.25
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "LightInfluence": 1,
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         2
+        ],
+        [
+         0.1,
+         6.536,
+         2
+        ],
+        [
+         0.2,
+         8.668,
+         2
+        ],
+        [
+         0.3,
+         9.712,
+         2
+        ],
+        [
+         0.4,
+         10.333,
+         2
+        ],
+        [
+         0.5,
+         10.776,
+         2
+        ],
+        [
+         0.6,
+         11.144,
+         2
+        ],
+        [
+         0.7,
+         11.483,
+         2
+        ],
+        [
+         0.8,
+         11.814,
+         2
+        ],
+        [
+         0.9,
+         12.151,
+         2
+        ],
+        [
+         1,
+         12.5,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        100,
+        300
+       ]
+      },
+      "Rate": 5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.501,
+         0.25,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/particleemitter-3",
+      "Lifetime": {
+       "nr": [
+        0.5,
+        1.25
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        15,
+        15
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         2
+        ],
+        [
+         0.1,
+         6.32,
+         2
+        ],
+        [
+         0.2,
+         8.351,
+         2
+        ],
+        [
+         0.3,
+         9.345,
+         2
+        ],
+        [
+         0.4,
+         9.936,
+         2
+        ],
+        [
+         0.5,
+         10.358,
+         2
+        ],
+        [
+         0.6,
+         10.709,
+         2
+        ],
+        [
+         0.7,
+         11.031,
+         2
+        ],
+        [
+         0.8,
+         11.347,
+         2
+        ],
+        [
+         0.9,
+         11.668,
+         2
+        ],
+        [
+         1,
+         12,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -100,
+        100
+       ]
+      },
+      "Rate": 5,
+      "Texture": "asset:vfx-pack/f/particleemitter-4",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.501,
+         0.25,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        15,
+        15
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "LightInfluence": 1,
+      "Speed": {
+       "nr": [
+        0.01,
+        0.01
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         2
+        ],
+        [
+         0.1,
+         7.616,
+         2
+        ],
+        [
+         0.2,
+         10.256,
+         2
+        ],
+        [
+         0.3,
+         11.548,
+         2
+        ],
+        [
+         0.4,
+         12.316,
+         2
+        ],
+        [
+         0.5,
+         12.866,
+         2
+        ],
+        [
+         0.6,
+         13.321,
+         2
+        ],
+        [
+         0.7,
+         13.74,
+         2
+        ],
+        [
+         0.8,
+         14.151,
+         2
+        ],
+        [
+         0.9,
+         14.568,
+         2
+        ],
+        [
+         1,
+         15,
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "Drag": 12,
+      "Texture": "asset:vfx-pack/f/particleemitter-5",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.498,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.75
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        45,
+        100
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.126,
+         2.313,
+         1.5
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "BLACKSHARDS",
+     "props": {
+      "ZOffset": 2.026,
+      "SpreadAngle": {
+       "v2": [
+        360,
+        -360
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/blackshards",
+      "Drag": 9,
+      "Rate": 25,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0.188,
+         0
+        ],
+        [
+         1,
+         1.087,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.519,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        33.765,
+        54.024
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.35,
+        0.55
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Brightness": 0,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.351,
+         0.844
+        ],
+        [
+         1,
+         0.506,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "rocks(14",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Drag": 12,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.55,
+        2.15
+       ]
+      },
+      "Speed": {
+       "nr": [
+        55,
+        180
+       ]
+      },
+      "Brightness": 0.35,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid2x2"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.75,
+         0.313
+        ],
+        [
+         0.299,
+         0.437,
+         0.21
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.PingPong"
+      },
+      "RotSpeed": {
+       "nr": [
+        -720,
+        720
+       ]
+      },
+      "Rate": 100,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/rocks-14",
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.511,
+         -0.038,
+         0.513
+        ],
+        [
+         1,
+         0,
+         0.637
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        55,
+        55
+       ]
+      },
+      "Shape": {
+       "e": "ParticleEmitterShape.Disc"
+      },
+      "Acceleration": {
+       "v3": [
+        0,
+        -35,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "impact2",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Rate": 25,
+      "ZOffset": 4.052,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.7,
+         0
+        ],
+        [
+         0.976,
+         0.938,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/impact2",
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.2
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         6.753,
+         0
+        ],
+        [
+         0.1,
+         6.607,
+         0
+        ],
+        [
+         0.2,
+         5.815,
+         0
+        ],
+        [
+         0.3,
+         3.263,
+         0
+        ],
+        [
+         0.4,
+         1.723,
+         0
+        ],
+        [
+         0.5,
+         0.972,
+         0
+        ],
+        [
+         0.6,
+         0.534,
+         0
+        ],
+        [
+         0.7,
+         0.266,
+         0
+        ],
+        [
+         0.8,
+         0.107,
+         0
+        ],
+        [
+         0.9,
+         0.024,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "impact",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1.351,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         55,
+         85,
+         255
+        ],
+        [
+         1,
+         55,
+         85,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/impact",
+      "Rate": 25,
+      "SpreadAngle": {
+       "v2": [
+        50,
+        50
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.096,
+         0.506,
+         0
+        ],
+        [
+         0.382,
+         0.831,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.25,
+        0.4
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 0,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid2x2"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         1.351
+        ],
+        [
+         0.1,
+         4.581,
+         1.351
+        ],
+        [
+         0.2,
+         5.917,
+         1.351
+        ],
+        [
+         0.3,
+         6.72,
+         1.351
+        ],
+        [
+         0.4,
+         7.249,
+         1.351
+        ],
+        [
+         0.5,
+         7.605,
+         1.351
+        ],
+        [
+         0.6,
+         7.839,
+         1.351
+        ],
+        [
+         0.7,
+         7.985,
+         1.351
+        ],
+        [
+         0.8,
+         8.065,
+         1.351
+        ],
+        [
+         0.9,
+         8.098,
+         1.351
+        ],
+        [
+         1,
+         8.104,
+         1.351
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ground1",
+     "props": {
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.65,
+         0.051,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.75,
+        0.75
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Texture": "asset:vfx-pack/f/ground1",
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         9,
+         0
+        ],
+        [
+         1,
+         9,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "glow(1)",
+     "props": {
+      "Rate": 2,
+      "ZOffset": -0.675,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.209,
+         0.481,
+         0
+        ],
+        [
+         0.488,
+         0.837,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/glow-1",
+      "Lifetime": {
+       "nr": [
+        0.45,
+        0.45
+       ]
+      },
+      "LightEmission": 0.6,
+      "Brightness": 2,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         10.285,
+         0
+        ],
+        [
+         0.2,
+         11.285,
+         0
+        ],
+        [
+         0.3,
+         11.716,
+         0
+        ],
+        [
+         0.4,
+         11.934,
+         0
+        ],
+        [
+         0.5,
+         12.049,
+         0
+        ],
+        [
+         0.6,
+         12.109,
+         0
+        ],
+        [
+         0.7,
+         12.138,
+         0
+        ],
+        [
+         0.8,
+         12.151,
+         0
+        ],
+        [
+         0.9,
+         12.155,
+         0
+        ],
+        [
+         1,
+         12.155,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "flash(1",
+     "props": {
+      "ZOffset": 4,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.544,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/impact2",
+      "Lifetime": {
+       "nr": [
+        0.15,
+        0.15
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Brightness": 0.5,
+      "LightEmission": 1,
+      "Size": {
+       "ns": [
+        [
+         0,
+         35,
+         0
+        ],
+        [
+         0.1,
+         32.511,
+         0
+        ],
+        [
+         0.2,
+         20.725,
+         0
+        ],
+        [
+         0.3,
+         12.099,
+         0
+        ],
+        [
+         0.4,
+         7.405,
+         0
+        ],
+        [
+         0.5,
+         4.479,
+         0
+        ],
+        [
+         0.6,
+         2.563,
+         0
+        ],
+        [
+         0.7,
+         1.311,
+         0
+        ],
+        [
+         0.8,
+         0.537,
+         0
+        ],
+        [
+         0.9,
+         0.125,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "crescents",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1.351,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         55,
+         85,
+         255
+        ],
+        [
+         1,
+         55,
+         85,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/crescents",
+      "Rate": 25,
+      "SpreadAngle": {
+       "v2": [
+        30,
+        30
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.292,
+         0.731,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.65,
+        0.85
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 0,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         1.351
+        ],
+        [
+         0.1,
+         4.219,
+         1.351
+        ],
+        [
+         0.2,
+         4.944,
+         1.351
+        ],
+        [
+         0.3,
+         5.351,
+         1.351
+        ],
+        [
+         0.4,
+         5.613,
+         1.351
+        ],
+        [
+         0.5,
+         5.79,
+         1.351
+        ],
+        [
+         0.6,
+         5.911,
+         1.351
+        ],
+        [
+         0.7,
+         5.992,
+         1.351
+        ],
+        [
+         0.8,
+         6.042,
+         1.351
+        ],
+        [
+         0.9,
+         6.069,
+         1.351
+        ],
+        [
+         1,
+         6.078,
+         1.351
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "crescentblack(4",
+     "props": {
+      "Speed": {
+       "nr": [
+        5,
+        10
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:vfx-pack/f/crescentblack-4",
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 5,
+      "Rate": 54,
+      "SpreadAngle": {
+       "v2": [
+        30,
+        30
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.515,
+         0.452,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Lifetime": {
+       "nr": [
+        0.55,
+        1.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 0,
+      "Shape": {
+       "e": "ParticleEmitterShape.Disc"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         6.478,
+         5
+        ],
+        [
+         0.2,
+         9.063,
+         5
+        ],
+        [
+         0.3,
+         10.525,
+         5
+        ],
+        [
+         0.4,
+         11.449,
+         5
+        ],
+        [
+         0.5,
+         12.058,
+         5
+        ],
+        [
+         0.6,
+         12.464,
+         5
+        ],
+        [
+         0.7,
+         12.728,
+         5
+        ],
+        [
+         0.8,
+         12.89,
+         5
+        ],
+        [
+         0.9,
+         12.975,
+         5
+        ],
+        [
+         1,
+         13,
+         5
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "brightershards",
+     "props": {
+      "ZOffset": 6.753,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0.968,
+         0
+        ],
+        [
+         0.253,
+         0.226,
+         0
+        ],
+        [
+         1,
+         0.29,
+         0
+        ]
+       ]
+      },
+      "Drag": 10,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/f/blackshards",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.381,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        -360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.25,
+        0.35
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Speed": {
+       "nr": [
+        33.765,
+        74.283
+       ]
+      },
+      "LightEmission": 1,
+      "Size": {
+       "ns": [
+        [
+         0,
+         2.701,
+         0.675
+        ],
+        [
+         0.099,
+         1.857,
+         0.675
+        ],
+        [
+         0.201,
+         1.435,
+         0.675
+        ],
+        [
+         0.297,
+         1.097,
+         0.675
+        ],
+        [
+         0.397,
+         1.013,
+         0.675
+        ],
+        [
+         0.502,
+         0.844,
+         0.675
+        ],
+        [
+         0.601,
+         0.76,
+         0.675
+        ],
+        [
+         0.698,
+         0.506,
+         0.506
+        ],
+        [
+         0.802,
+         0.253,
+         0.253
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "Drag": 12,
+      "Texture": "asset:vfx-pack/f/particleemitter-6",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.498,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.75
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        45,
+        100
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.126,
+         2.313,
+         1.5
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "ParticleEmitter",
+     "props": {
+      "Drag": 12,
+      "Texture": "asset:vfx-pack/f/particleemitter-7",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.498,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.75
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        45,
+        100
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.126,
+         2.313,
+         1.5
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "f",
+ "props": {
+  "Transparency": 1,
+  "CanCollide": false,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Anchored": true,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

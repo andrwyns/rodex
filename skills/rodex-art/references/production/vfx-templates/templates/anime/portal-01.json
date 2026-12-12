@@ -1,0 +1,308 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "PortalOutline",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        1000,
+        1000
+       ]
+      },
+      "ZOffset": 1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         98,
+         255,
+         122
+        ],
+        [
+         1,
+         98,
+         255,
+         122
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 10,
+      "Texture": "asset:anime/portal-01/portaloutline",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         3,
+         0
+        ],
+        [
+         1,
+         3,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Portal",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        1000,
+        1000
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 5,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "ZOffset": 0.5,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Texture": "asset:anime/charge-01/core1",
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "PortalSuck",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        500,
+        500
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         98,
+         255,
+         122
+        ],
+        [
+         1,
+         98,
+         255,
+         122
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 4,
+      "Texture": "asset:anime/portal-01/portalsuck",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         5.485,
+         0
+        ],
+        [
+         1,
+         2.087,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Portal-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

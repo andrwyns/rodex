@@ -268,6 +268,7 @@ local handle = VFXKit.play(impact, hitCFrame, workspace.Effects, { reducedFlash 
 - **`VFXKit.validate`** reports every problem: missing or duplicate names, an unknown role or tier, a burst with no count or a non-zero `Rate`, a stream with no rate or duration, a layer that is invisible for its whole life (`Transparency` all 1 or `Size` all 0), `LightEmission` or `LightInfluence` outside 0–1, a missing `Lifetime` (the engine default is 5–10 s), a beam without both ends, a recipe longer than its tier (Basic 0.8 s, Skill 2 s, BigSkill 4 s, Ultimate 15 s, counting particle lifetimes) and more particles than `maxParticles` (400 by default).
 - **`VFXKit.play`** builds the instances on an invisible anchored part, removes it with `Debris` after the last particle dies, skips `Light` layers when `reducedFlash` is set, and returns a handle whose `cancel()` stops pending layers and removes everything. Call it on each client from the relayed event; it creates presentation only.
 - Checked in Studio on 2026-12-04: every typed property applies to a real `ParticleEmitter`, bursts stay at `Rate` 0, lights and streams switch on and off on schedule, and the effect removes itself. A fresh `ParticleEmitter` starts enabled with `Rate` 20, `Lifetime` 5–10 and `LightEmission` 0; `FlipbookBlendFrames` exists.
+- To rebuild or remix an existing effect instead of writing a recipe, capture it with `VFXSpec`; see the [VFX template library](vfx-template-library.md).
 
 ## Build in layers
 

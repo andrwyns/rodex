@@ -1,0 +1,83 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Circle",
+   "props": {
+    "LightInfluence": 1,
+    "Texture": "asset:loose/circle/circle",
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "Color": {
+     "cs": [
+      [
+       0,
+       222,
+       255,
+       250
+      ],
+      [
+       1,
+       222,
+       255,
+       250
+      ]
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 10,
+    "Size": {
+     "ns": [
+      [
+       0,
+       8,
+       0
+      ],
+      [
+       1,
+       8,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

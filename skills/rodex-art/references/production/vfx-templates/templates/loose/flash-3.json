@@ -1,0 +1,86 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Flash",
+   "props": {
+    "FlipbookMode": {
+     "e": "ParticleFlipbookMode.OneShot"
+    },
+    "ZOffset": 3.3,
+    "Rate": 2,
+    "Texture": "asset:loose/flash-3/flash",
+    "Rotation": {
+     "nr": [
+      -360,
+      360
+     ]
+    },
+    "SpreadAngle": {
+     "v2": [
+      -360,
+      360
+     ]
+    },
+    "Speed": {
+     "nr": [
+      0,
+      0
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.6,
+      0.6
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 10,
+    "FlipbookLayout": {
+     "e": "ParticleFlipbookLayout.Grid4x4"
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       4,
+       0
+      ],
+      [
+       1,
+       4,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

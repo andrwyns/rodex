@@ -1,0 +1,2070 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Hit",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "2",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Rate": 5,
+      "Texture": "asset:vfx-pack/explosion/2",
+      "Rotation": {
+       "nr": [
+        -90,
+        -90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.088,
+         0.519,
+         0.087
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.05,
+        0.05
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.65,
+        1.45
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "LightInfluence": 0.15,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.054,
+         9.509,
+         0.851
+        ],
+        [
+         0.189,
+         16.754,
+         2.038
+        ],
+        [
+         0.398,
+         22.188,
+         2.703
+        ],
+        [
+         0.633,
+         26.037,
+         3.328
+        ],
+        [
+         1,
+         31.244,
+         4.981
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "3",
+     "props": {
+      "Speed": {
+       "nr": [
+        0.058,
+        0.058
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/3",
+      "Rate": 8,
+      "TimeScale": 0.9,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.085,
+         0.738,
+         0.083
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "LightInfluence": 0.15,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.054,
+         11.031,
+         0.987
+        ],
+        [
+         0.189,
+         19.435,
+         2.364
+        ],
+        [
+         0.398,
+         25.738,
+         3.135
+        ],
+        [
+         0.633,
+         30.203,
+         3.861
+        ],
+        [
+         1,
+         36.243,
+         5.778
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "4",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -1050,
+        -700
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Rate": 25,
+      "Texture": "asset:vfx-pack/explosion/4",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.317,
+         0.675,
+         0
+        ],
+        [
+         0.5,
+         0.85,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        1.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 6,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.082,
+         15.937,
+         0
+        ],
+        [
+         0.231,
+         33.749,
+         4.389
+        ],
+        [
+         0.491,
+         49.685,
+         7.316
+        ],
+        [
+         1,
+         59.06,
+         10.242
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "5",
+     "props": {
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0.112
+        ],
+        [
+         1,
+         0,
+         0.338
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/5",
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 2,
+      "Rate": 10,
+      "TimeScale": 0.85,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.269,
+         0.512,
+         0.037
+        ],
+        [
+         0.528,
+         0.8,
+         0.027
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.5
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Speed": {
+       "nr": [
+        0.053,
+        0.053
+       ]
+      },
+      "LightInfluence": 0.1,
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.132,
+         0
+        ],
+        [
+         0.083,
+         12.867,
+         2.768
+        ],
+        [
+         0.371,
+         28.159,
+         5.273
+        ],
+        [
+         1,
+         49.21,
+         7.046
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "7",
+     "props": {
+      "Speed": {
+       "nr": [
+        0.084,
+        0.084
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/5",
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 2,
+      "Rate": 10,
+      "TimeScale": 0.7,
+      "LightInfluence": 0.1,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.137,
+         0.069,
+         0.018
+        ],
+        [
+         0.241,
+         0.306,
+         0.024
+        ],
+        [
+         0.309,
+         0.6,
+         0.029
+        ],
+        [
+         0.407,
+         0.769,
+         0.028
+        ],
+        [
+         0.557,
+         0.856,
+         0.037
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LightEmission": 1,
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.35
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.081,
+         15.306,
+         3.968
+        ],
+        [
+         0.261,
+         27.211,
+         4.315
+        ],
+        [
+         0.463,
+         33.447,
+         4.716
+        ],
+        [
+         1,
+         39.683,
+         5.669
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Shards",
+     "props": {
+      "Texture": "asset:vfx-pack/explosion/shards",
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0.188,
+         0
+        ],
+        [
+         1,
+         0.075,
+         2.925
+        ]
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 10,
+      "Rate": 100,
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Speed": {
+       "nr": [
+        158.498,
+        256.549
+       ]
+      },
+      "LockedToPart": true,
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.45
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Brightness": 5,
+      "LightEmission": 1,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.251,
+         10.21,
+         3.565
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Shards",
+     "props": {
+      "Texture": "asset:vfx-pack/explosion/shards",
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 10,
+      "Rate": 100,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0.188,
+         0
+        ],
+        [
+         1,
+         0.075,
+         2.925
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Speed": {
+       "nr": [
+        158.498,
+        256.549
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.45
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Brightness": 5,
+      "LockedToPart": true,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.251,
+         10.21,
+         3.565
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Shockwave",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Rate": 0,
+      "ZOffset": 5.587,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/shockwave",
+      "Lifetime": {
+       "nr": [
+        0.125,
+        0.175
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         3.725
+        ],
+        [
+         0.1,
+         6.159,
+         3.725
+        ],
+        [
+         0.2,
+         10.1,
+         3.725
+        ],
+        [
+         0.3,
+         12.924,
+         3.725
+        ],
+        [
+         0.4,
+         15.042,
+         3.725
+        ],
+        [
+         0.5,
+         16.662,
+         3.725
+        ],
+        [
+         0.6,
+         17.907,
+         3.725
+        ],
+        [
+         0.7,
+         18.859,
+         3.725
+        ],
+        [
+         0.8,
+         19.576,
+         3.725
+        ],
+        [
+         0.9,
+         20.104,
+         3.725
+        ],
+        [
+         1,
+         20.487,
+         3.725
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Spark",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 31,
+      "ZOffset": 20,
+      "Texture": "asset:vfx-pack/explosion/spark",
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.634,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.7,
+        0.7
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         8.272,
+         0
+        ],
+        [
+         0.207,
+         33.743,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Spark",
+     "props": {
+      "ZOffset": 20,
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 31,
+      "Texture": "asset:vfx-pack/explosion/spark",
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.634,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.7,
+        0.7
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         8.272,
+         0
+        ],
+        [
+         0.207,
+         33.743,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 7,
+      "Rate": 40,
+      "ZOffset": 3.674,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/specs",
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        2
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "Speed": {
+       "nr": [
+        70.497,
+        158.618
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         4.582,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 7,
+      "Rate": 40,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "ZOffset": 3.674,
+      "Texture": "asset:vfx-pack/explosion/specs",
+      "Lifetime": {
+       "nr": [
+        1,
+        2
+       ]
+      },
+      "Speed": {
+       "nr": [
+        70.497,
+        158.618
+       ]
+      },
+      "Brightness": 5,
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         4.582,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "SpecsDark",
+     "props": {
+      "ZOffset": 3.04,
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 8,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/explosion/specsdark",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.15,
+         0
+        ],
+        [
+         1,
+         0.15,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.45,
+        0.8
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 7.5,
+      "Speed": {
+       "nr": [
+        68.4,
+        136.8
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         1.368,
+         1.368
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "SpecsDark",
+     "props": {
+      "ZOffset": 3.723,
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 8,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/explosion/specsdark",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.15,
+         0
+        ],
+        [
+         1,
+         0.15,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.3
+       ]
+      },
+      "Speed": {
+       "nr": [
+        83.756,
+        167.513
+       ]
+      },
+      "Brightness": 7.5,
+      "LightInfluence": 0.3,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         1.675,
+         1.675
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "SpecsDark",
+     "props": {
+      "ZOffset": 3.04,
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 8,
+      "Rate": 100,
+      "Texture": "asset:vfx-pack/explosion/specsdark",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.15,
+         0
+        ],
+        [
+         1,
+         0.15,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.3
+       ]
+      },
+      "Speed": {
+       "nr": [
+        68.4,
+        136.8
+       ]
+      },
+      "Brightness": 7.5,
+      "LightInfluence": 0.3,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         1.368,
+         1.368
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Star",
+     "props": {
+      "ZOffset": 2,
+      "Acceleration": {
+       "v3": [
+        0,
+        -10,
+        0
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Texture": "asset:vfx-pack/explosion/star",
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 15,
+      "Rate": 10,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1.677,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.748,
+         3,
+         0
+        ],
+        [
+         0.871,
+         -2,
+         0
+        ],
+        [
+         1,
+         3,
+         0
+        ]
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.24,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        150,
+        250
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.6
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.984,
+         0
+        ],
+        [
+         0.544,
+         2.732,
+         0
+        ],
+        [
+         0.687,
+         2.404,
+         0.107
+        ],
+        [
+         0.753,
+         1.148,
+         0.099
+        ],
+        [
+         0.837,
+         2.623,
+         0.079
+        ],
+        [
+         0.899,
+         0.984,
+         0.06
+        ],
+        [
+         0.96,
+         1.093,
+         0.044
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind",
+     "props": {
+      "ZOffset": 8.227,
+      "Color": {
+       "cs": [
+        [
+         0,
+         63,
+         63,
+         63
+        ],
+        [
+         1,
+         63,
+         63,
+         63
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Rate": 28,
+      "Texture": "asset:vfx-pack/explosion/wind",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0.563,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.004,
+        0.004
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.3
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 0.68,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         20.568,
+         2.057
+        ],
+        [
+         1,
+         34.966,
+         6.171
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind",
+     "props": {
+      "ZOffset": 6.875,
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Rate": 60,
+      "Texture": "asset:vfx-pack/explosion/wind",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.278,
+         0.738,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.003,
+        0.003
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.1,
+        0.2
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 10,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         17.189,
+         1.719
+        ],
+        [
+         1,
+         29.221,
+         5.157
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "ZOffset": 1.19,
+      "Rate": 6,
+      "Texture": "asset:vfx-pack/explosion/wind1",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0.75,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.006,
+        0.006
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.25,
+        0.25
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         23.815,
+         0
+        ],
+        [
+         1,
+         39.691,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "Sound",
+     "name": "Impact",
+     "props": {
+      "SoundId": "asset:vfx-pack/explosion/impact",
+      "Volume": 3
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "blue star 1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         172,
+         98,
+         255
+        ],
+        [
+         0.351,
+         172,
+         98,
+         255
+        ],
+        [
+         0.359,
+         255,
+         255,
+         255
+        ],
+        [
+         0.368,
+         172,
+         98,
+         255
+        ],
+        [
+         1,
+         172,
+         98,
+         255
+        ]
+       ]
+      },
+      "Drag": 25,
+      "FlipbookStartRandom": true,
+      "TimeScale": 0.7,
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        300,
+        700
+       ]
+      },
+      "Brightness": 15,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.291,
+         0.313,
+         0
+        ],
+        [
+         0.36,
+         13,
+         0
+        ],
+        [
+         0.662,
+         0.31,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 100,
+      "VelocityInheritance": 1,
+      "ZOffset": 2,
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "LightEmission": 1,
+      "Texture": "asset:vfx-pack/explosion/blue-star-1",
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.349,
+         0,
+         0
+        ],
+        [
+         0.351,
+         -1,
+         0
+        ],
+        [
+         0.359,
+         1,
+         0
+        ],
+        [
+         0.368,
+         -1,
+         0
+        ],
+        [
+         0.37,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        30,
+        30
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Explosion",
+ "props": {
+  "Transparency": 1,
+  "CanQuery": false,
+  "CanCollide": false,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CanTouch": false,
+  "Size": {
+   "v3": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "Drag": 1,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.65,
+        0.65
+       ]
+      },
+      "Speed": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.845,
+         0
+        ],
+        [
+         0.276,
+         3.398,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 150,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "ZOffset": 0.5,
+      "LightEmission": 0.1,
+      "Texture": "asset:big/ball-01/fire1",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      },
+      "Acceleration": {
+       "v3": [
+        0,
+        0,
+        200
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Ash1",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 1,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        0.65,
+        0.65
+       ]
+      },
+      "Speed": {
+       "nr": [
+        20,
+        20
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         1.845,
+         0
+        ],
+        [
+         0.276,
+         3.398,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 150,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "ZOffset": 0.45,
+      "LightEmission": 0.1,
+      "Texture": "asset:big/ball-01/ash1",
+      "SpreadAngle": {
+       "v2": [
+        0,
+        360
+       ]
+      },
+      "Acceleration": {
+       "v3": [
+        0,
+        0,
+        200
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      0,
+      -3.4,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Circle",
+     "props": {
+      "ShapeStyle": {
+       "e": "ParticleEmitterShapeStyle.Surface"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "Drag": 1,
+      "FlipbookStartRandom": true,
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "Speed": {
+       "nr": [
+        -3,
+        -3
+       ]
+      },
+      "Brightness": 10,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         10,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LockedToPart": true,
+      "Rate": 2,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.201,
+         0,
+         0
+        ],
+        [
+         0.797,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "ZOffset": 1,
+      "Texture": "asset:big/ball-01/circle",
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "SpreadAngle": {
+       "v2": [
+        5,
+        5
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "LightEmission": 0.1
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      0,
+      -4.646,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "ParticleEmitter",
+   "name": "FireSpecs1",
+   "props": {
+    "ShapeStyle": {
+     "e": "ParticleEmitterShapeStyle.Surface"
+    },
+    "Color": {
+     "cs": [
+      [
+       0,
+       206,
+       57,
+       15
+      ],
+      [
+       1,
+       206,
+       57,
+       15
+      ]
+     ]
+    },
+    "Drag": 1,
+    "Rate": 125,
+    "Texture": "asset:big/ball-01/firespecs1",
+    "EmissionDirection": {
+     "e": "NormalId.Front"
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0.293,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    },
+    "SpreadAngle": {
+     "v2": [
+      20,
+      20
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.5,
+      0.75
+     ]
+    },
+    "Speed": {
+     "nr": [
+      -40,
+      -40
+     ]
+    },
+    "Brightness": 5,
+    "LockedToPart": true,
+    "Size": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0.257,
+       2.718,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Ball-01",
+ "props": {
+  "Anchored": true,
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Shape": {
+   "e": "PartType.Ball"
+  },
+  "Size": {
+   "v3": [
+    6.8,
+    6.8,
+    6.8
+   ]
+  }
+ }
+}

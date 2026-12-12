@@ -1,0 +1,562 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact1",
+     "props": {
+      "ZOffset": 0.5,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Texture": "asset:big/lighting-01/impact1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         43,
+         135,
+         255
+        ],
+        [
+         1,
+         43,
+         135,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         8.751,
+         0
+        ],
+        [
+         1,
+         13.369,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact2",
+     "props": {
+      "ZOffset": 0.5,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Texture": "asset:big/tornado-01/impact2",
+      "Color": {
+       "cs": [
+        [
+         0,
+         43,
+         135,
+         255
+        ],
+        [
+         1,
+         43,
+         135,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "SpreadAngle": {
+       "v2": [
+        1,
+        1
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         8,
+         0
+        ],
+        [
+         1,
+         8,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Impact3",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         43,
+         135,
+         255
+        ],
+        [
+         1,
+         43,
+         135,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "Texture": "asset:big/lighting-01/impact3",
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0
+        ],
+        [
+         0.801,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         20,
+         0
+        ],
+        [
+         1,
+         20,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         43,
+         135,
+         255
+        ],
+        [
+         1,
+         43,
+         135,
+         255
+        ]
+       ]
+      },
+      "Drag": 2,
+      "ZOffset": 2,
+      "Lifetime": {
+       "nr": [
+        0.8,
+        0.8
+       ]
+      },
+      "Speed": {
+       "nr": [
+        15,
+        15
+       ]
+      },
+      "Brightness": 10,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         6.359,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Rate": 15,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.494,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:big/lighting-01/lighting1",
+      "LightEmission": 1,
+      "SpreadAngle": {
+       "v2": [
+        60,
+        60
+       ]
+      },
+      "LockedToPart": true,
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Main",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -0.6,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Lightning",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         43,
+         135,
+         255
+        ],
+        [
+         1,
+         43,
+         135,
+         255
+        ]
+       ]
+      },
+      "ZOffset": 1,
+      "Rate": 5,
+      "Texture": "asset:big/lighting-01/lightning",
+      "Speed": {
+       "nr": [
+        0.1,
+        0.1
+       ]
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        32,
+        32
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.FacingCameraWorldUp"
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "LightEmission": 0.5,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         13,
+         0
+        ],
+        [
+         1,
+         13,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Lighting",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      9.9,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Lighting-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

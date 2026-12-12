@@ -1,0 +1,137 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Blood1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         91,
+         0,
+         0
+        ],
+        [
+         1,
+         91,
+         0,
+         0
+        ]
+       ]
+      },
+      "Rate": 5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.504,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/blood-01/blood1",
+      "Lifetime": {
+       "nr": [
+        0.75,
+        0.75
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.25,
+         0
+        ],
+        [
+         0.376,
+         2.063,
+         0.576
+        ],
+        [
+         1,
+         2.688,
+         0.125
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Blood-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

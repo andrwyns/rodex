@@ -1,0 +1,173 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         125,
+         92
+        ],
+        [
+         1,
+         255,
+         125,
+         92
+        ]
+       ]
+      },
+      "Drag": 5,
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "Speed": {
+       "nr": [
+        1.5,
+        1.5
+       ]
+      },
+      "Brightness": 4.2,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Rate": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.695,
+         0,
+         0
+        ],
+        [
+         0.769,
+         0.538,
+         0
+        ],
+        [
+         0.862,
+         0.844,
+         0
+        ],
+        [
+         0.933,
+         0.95,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Texture": "asset:big/explosion-01/fire1",
+      "FlipbookFramerate": {
+       "nr": [
+        30,
+        30
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         -0.12,
+         0.24
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Fire-03",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

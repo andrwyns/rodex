@@ -1,0 +1,246 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "SlashFireSpecs1",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         90,
+         30
+        ],
+        [
+         1,
+         255,
+         90,
+         30
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Brightness": 10,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         6.3,
+         0
+        ],
+        [
+         1,
+         6.3,
+         0
+        ]
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        100,
+        100
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 50,
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.304,
+         1,
+         0
+        ],
+        [
+         0.672,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/fire-slash-01/slashfirespecs1",
+      "LightEmission": -1,
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "SlashFire1",
+     "props": {
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        1000,
+        1000
+       ]
+      },
+      "Texture": "asset:anime/fire-slash-01/slashfire1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         17
+        ],
+        [
+         1,
+         255,
+         53,
+         17
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 50,
+      "SpreadAngle": {
+       "v2": [
+        5,
+        5
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.502,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        90,
+        90
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Brightness": 10,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         5,
+         0
+        ],
+        [
+         1,
+         5,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Fire-Slash-01",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Anchored": true,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

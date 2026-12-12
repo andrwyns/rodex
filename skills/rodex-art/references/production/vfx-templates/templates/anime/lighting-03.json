@@ -1,0 +1,454 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting4",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         132,
+         255
+        ],
+        [
+         1,
+         0,
+         132,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:anime/lighting-03/lighting4",
+      "Rate": 5.15,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -0.2,
+         0
+        ],
+        [
+         1,
+         -0.2,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting3",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         132,
+         255
+        ],
+        [
+         1,
+         0,
+         132,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:anime/lighting-03/lighting3",
+      "Rate": 5.35,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -0.2,
+         0
+        ],
+        [
+         1,
+         -0.2,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting2",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         132,
+         255
+        ],
+        [
+         1,
+         0,
+         132,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:anime/lighting-03/lighting2",
+      "Rate": 5.5,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -0.2,
+         0
+        ],
+        [
+         1,
+         -0.2,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.2
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid2x2"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         132,
+         255
+        ],
+        [
+         1,
+         0,
+         132,
+         255
+        ]
+       ]
+      },
+      "Texture": "asset:anime/lighting-03/lighting1",
+      "Rate": 5.5,
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -0.2,
+         0
+        ],
+        [
+         1,
+         -0.2,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0,
+        0
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.2
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid2x2"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Lighting-03",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Black",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      100,
+      100
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 5,
+    "Rotation": {
+     "nr": [
+      -180,
+      180
+     ]
+    },
+    "ZOffset": 0.5,
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Brightness": 0,
+    "Texture": "asset:loose/black/black",
+    "Size": {
+     "ns": [
+      [
+       0,
+       7.6,
+       0
+      ],
+      [
+       1,
+       7.6,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

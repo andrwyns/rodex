@@ -1,0 +1,210 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Stars",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         212,
+         57
+        ],
+        [
+         1,
+         255,
+         212,
+         57
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 4,
+      "Texture": "asset:anime/stars-01/stars",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 2,
+      "Brightness": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         1
+        ],
+        [
+         1,
+         2,
+         1
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Light",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         212,
+         57
+        ],
+        [
+         1,
+         255,
+         212,
+         57
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 2,
+      "Texture": "asset:anime/shiny-01/core1",
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0.736,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        1,
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         4.5,
+         0
+        ],
+        [
+         1,
+         4.5,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Stars-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

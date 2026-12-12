@@ -1,0 +1,526 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Start",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -20,
+        20
+       ]
+      },
+      "Drag": 5,
+      "Texture": "asset:anime/wind-01/wind2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.125,
+         0.784,
+         0.031
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Smoke1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        15,
+        15
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        16,
+        16
+       ]
+      },
+      "Texture": "asset:anime/wind-02/smoke1",
+      "Rate": 5,
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.276,
+         0.725,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         140,
+         140,
+         140
+        ],
+        [
+         1,
+         140,
+         140,
+         140
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.6,
+        0.6
+       ]
+      },
+      "LightEmission": 1,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "TextureSpeed": 1.5,
+      "ZOffset": 0.3,
+      "Width1": 5,
+      "TextureLength": 0.4,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.039,
+         0.751,
+         0
+        ],
+        [
+         0.955,
+         0.751,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 5,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 0.5,
+      "Texture": "asset:beams/waterfall-01/beam-2",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "TextureSpeed": 1.5,
+      "ZOffset": 0.3,
+      "Width1": 2,
+      "TextureLength": 0.4,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.039,
+         0.751,
+         0
+        ],
+        [
+         0.955,
+         0.751,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Width0": 2,
+      "Attachment0": {
+       "ref": [
+        1
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 0.5,
+      "Texture": "asset:beams/waterfall-01/beam-3",
+      "Attachment1": {
+       "ref": [
+        2
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Smoke1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        15,
+        15
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "FlipbookFramerate": {
+       "nr": [
+        16,
+        16
+       ]
+      },
+      "Texture": "asset:anime/wind-02/smoke1",
+      "Rate": 5,
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.276,
+         0.725,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         140,
+         140,
+         140
+        ],
+        [
+         1,
+         140,
+         140,
+         140
+        ]
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.6,
+        0.6
+       ]
+      },
+      "LightEmission": 1,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -20,
+        20
+       ]
+      },
+      "Drag": 5,
+      "Texture": "asset:anime/wind-01/wind2",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.125,
+         0.784,
+         0.031
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.3,
+        0.3
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "End",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -6.25,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Wind-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

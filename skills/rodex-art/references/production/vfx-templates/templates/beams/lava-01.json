@@ -1,0 +1,491 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "FireSpecs1",
+     "props": {
+      "Texture": "asset:big/ball-01/firespecs1",
+      "SpreadAngle": {
+       "v2": [
+        30,
+        360
+       ]
+      },
+      "Brightness": 5,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.75
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         206,
+         57,
+         15
+        ],
+        [
+         1,
+         206,
+         57,
+         15
+        ]
+       ]
+      },
+      "Drag": 5,
+      "Rate": 200,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0.701,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "Drag": 10,
+      "FlipbookStartRandom": true,
+      "Texture": "asset:big/ball-01/fire1",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        0,
+        180
+       ]
+      },
+      "Rate": 200,
+      "Lifetime": {
+       "nr": [
+        0.45,
+        0.55
+       ]
+      },
+      "LightEmission": 0.1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.142,
+         0.636,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "End",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      0,
+      6.25,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "TextureSpeed": 2,
+      "Width1": 1.5,
+      "Width0": 1.5,
+      "TextureLength": 0.5,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Segments": 14,
+      "Attachment0": {
+       "ref": [
+        2
+       ]
+      },
+      "LightEmission": 0.1,
+      "Brightness": 2.5,
+      "Texture": "asset:beams/waterfall-01/beam",
+      "Attachment1": {
+       "ref": [
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Fire1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         53,
+         12
+        ],
+        [
+         1,
+         255,
+         53,
+         12
+        ]
+       ]
+      },
+      "Drag": 10,
+      "FlipbookStartRandom": true,
+      "Texture": "asset:big/ball-01/fire1",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        0,
+        180
+       ]
+      },
+      "Rate": 200,
+      "Lifetime": {
+       "nr": [
+        0.45,
+        0.55
+       ]
+      },
+      "LightEmission": 0.1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.142,
+         0.636,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         149,
+         0
+        ],
+        [
+         1,
+         255,
+         149,
+         0
+        ]
+       ]
+      },
+      "TextureSpeed": 2,
+      "ZOffset": 0.1,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Segments": 14,
+      "Attachment0": {
+       "ref": [
+        2
+       ]
+      },
+      "TextureLength": 0.5,
+      "Brightness": 2,
+      "Texture": "asset:beams/waterfall-01/beam",
+      "Attachment1": {
+       "ref": [
+        1
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "FireSpecs1",
+     "props": {
+      "Texture": "asset:big/ball-01/firespecs1",
+      "SpreadAngle": {
+       "v2": [
+        30,
+        360
+       ]
+      },
+      "Brightness": 5,
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.75
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         206,
+         57,
+         15
+        ],
+        [
+         1,
+         206,
+         57,
+         15
+        ]
+       ]
+      },
+      "Drag": 5,
+      "Rate": 200,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0.701,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "Beam",
+     "name": "Beam",
+     "props": {
+      "FaceCamera": true,
+      "Color": {
+       "cs": [
+        [
+         0,
+         255,
+         8,
+         0
+        ],
+        [
+         1,
+         255,
+         8,
+         0
+        ]
+       ]
+      },
+      "TextureSpeed": 2,
+      "ZOffset": 0.2,
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Segments": 14,
+      "Attachment0": {
+       "ref": [
+        2
+       ]
+      },
+      "TextureLength": 0.6,
+      "Brightness": 5,
+      "Texture": "asset:beams/lava-01/beam",
+      "Attachment1": {
+       "ref": [
+        1
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Lava-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Dots 1",
+   "props": {
+    "Color": {
+     "cs": [
+      [
+       0,
+       160,
+       92,
+       255
+      ],
+      [
+       1,
+       160,
+       92,
+       255
+      ]
+     ]
+    },
+    "LockedToPart": true,
+    "ZOffset": 0.1,
+    "Texture": "asset:loose/dots-1/dots-1",
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0.663,
+       0
+      ]
+     ]
+    },
+    "SpreadAngle": {
+     "v2": [
+      360,
+      -360
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 50,
+    "Speed": {
+     "nr": [
+      1,
+      30
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       0.1,
+       0
+      ],
+      [
+       1,
+       0.627,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "class": "ParticleEmitter",
+   "name": "Dots 2",
+   "props": {
+    "Color": {
+     "cs": [
+      [
+       0,
+       160,
+       92,
+       255
+      ],
+      [
+       1,
+       160,
+       92,
+       255
+      ]
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 40,
+    "ZOffset": 0.1,
+    "Texture": "asset:loose/dots-1/dots-1",
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0.663,
+       0
+      ]
+     ]
+    },
+    "SpreadAngle": {
+     "v2": [
+      360,
+      -360
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 50,
+    "Speed": {
+     "nr": [
+      1,
+      8
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       0.1,
+       0
+      ],
+      [
+       1,
+       0.397,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

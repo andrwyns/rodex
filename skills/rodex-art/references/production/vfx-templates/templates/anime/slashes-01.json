@@ -1,0 +1,383 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Slashes1",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "RotSpeed": {
+       "nr": [
+        1250,
+        1250
+       ]
+      },
+      "ZOffset": 1,
+      "Drag": 15,
+      "Rate": 50,
+      "Texture": "asset:anime/slashes-01/slashes1",
+      "Rotation": {
+       "nr": [
+        0,
+        360
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.165,
+        0.165
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "LightEmission": -5,
+      "Brightness": 10,
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         4.5,
+         1
+        ],
+        [
+         1,
+         4.5,
+         1
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Wind1",
+     "props": {
+      "RotSpeed": {
+       "nr": [
+        -30,
+        30
+       ]
+      },
+      "Drag": 3,
+      "ZOffset": 1,
+      "Texture": "asset:anime/slashes-01/wind1",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.03,
+         0.837,
+         0.031
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        10,
+        10
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.8
+       ]
+      },
+      "LightEmission": 1,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.094,
+         2.437,
+         0
+        ],
+        [
+         0.195,
+         4.313,
+         0
+        ],
+        [
+         0.287,
+         5.625,
+         0
+        ],
+        [
+         0.392,
+         6.813,
+         0
+        ],
+        [
+         0.496,
+         7.75,
+         0
+        ],
+        [
+         0.593,
+         8.438,
+         0
+        ],
+        [
+         0.701,
+         9,
+         0
+        ],
+        [
+         0.795,
+         9.5,
+         0
+        ],
+        [
+         0.899,
+         9.75,
+         0
+        ],
+        [
+         1,
+         10,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Attachment",
+   "name": "Bottom",
+   "props": {
+    "CFrame": {
+     "cf": [
+      0,
+      -3.7,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "SlashesCrack",
+     "props": {
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "Drag": 3,
+      "Rate": 75,
+      "ZOffset": 1,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.496,
+         0.244,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Texture": "asset:anime/slashes-01/slashescrack",
+      "Lifetime": {
+       "nr": [
+        0.1,
+        0.1
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -1,
+         0
+        ],
+        [
+         1,
+         -1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "class": "Part",
+   "name": "Cracks",
+   "props": {
+    "Transparency": 1,
+    "Color": {
+     "c3": [
+      13,
+      105,
+      172
+     ]
+    },
+    "CFrame": {
+     "cf": [
+      0.0,
+      -3.65,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "Anchored": true,
+    "Size": {
+     "v3": [
+      5.6,
+      0.1,
+      5.6
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Slashes-01",
+ "props": {
+  "Transparency": 0.75,
+  "CanQuery": false,
+  "CanCollide": false,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CanTouch": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

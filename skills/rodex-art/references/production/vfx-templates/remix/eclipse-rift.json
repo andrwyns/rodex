@@ -1,0 +1,43 @@
+{
+ "class": "Part",
+ "name": "Eclipse-Rift",
+ "props": {"Anchored": true, "CanCollide": false, "CanQuery": false, "CanTouch": false, "Transparency": 1, "Size": {"v3": [1, 1, 1]}, "CFrame": {"cf": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]}},
+ "children": [
+  {"class": "Attachment", "name": "Main", "children": [
+   {"class": "ParticleEmitter", "name": "Core", "props": {
+    "Texture": "asset:anime/charge-01/core1", "Color": {"cs": [[0, 0, 0, 0], [1, 0, 0, 0]]},
+    "Orientation": {"e": "ParticleOrientation.VelocityPerpendicular"}, "EmissionDirection": {"e": "NormalId.Front"},
+    "Speed": {"nr": [0.001, 0.001]}, "Rate": 5, "Lifetime": {"nr": [1, 1]}, "LockedToPart": true, "ZOffset": 0.5,
+    "RotSpeed": {"nr": [800, 800]}, "Size": {"ns": [[0, 3, 0], [1, 4.5, 0]]},
+    "Transparency": {"ns": [[0, 1, 0], [0.1, 0, 0], [1, 0, 0]]}}},
+   {"class": "ParticleEmitter", "name": "Rim", "props": {
+    "Texture": "asset:anime/portal-01/portaloutline", "Color": {"cs": [[0, 255, 45, 85], [1, 255, 45, 85]]},
+    "Orientation": {"e": "ParticleOrientation.VelocityPerpendicular"}, "EmissionDirection": {"e": "NormalId.Front"},
+    "Speed": {"nr": [0.001, 0.001]}, "Rate": 10, "Lifetime": {"nr": [1, 1]}, "LockedToPart": true, "ZOffset": 1,
+    "RotSpeed": {"nr": [-1000, -1000]}, "LightEmission": 1, "Brightness": 6, "Size": {"ns": [[0, 5, 0], [1, 5, 0]]},
+    "Transparency": {"ns": [[0, 1, 0], [0.1, 0, 0], [1, 0, 0]]}}},
+   {"class": "ParticleEmitter", "name": "Inhale", "props": {
+    "Texture": "asset:anime/portal-01/portalsuck", "Color": {"cs": [[0, 255, 179, 71], [1, 255, 45, 85]]},
+    "Orientation": {"e": "ParticleOrientation.VelocityPerpendicular"}, "EmissionDirection": {"e": "NormalId.Front"},
+    "Speed": {"nr": [0.001, 0.001]}, "Rate": 4, "Lifetime": {"nr": [1, 1]}, "LockedToPart": true, "ZOffset": 1.2,
+    "RotSpeed": {"nr": [500, 500]}, "LightEmission": 1, "Brightness": 10, "Size": {"ns": [[0, 10, 0], [1, 4.5, 0]]},
+    "Transparency": {"ns": [[0, 1, 0], [0.5, 0, 0], [1, 1, 0]]}}},
+   {"class": "ParticleEmitter", "name": "DarkSlashes", "props": {
+    "Texture": "asset:anime/slashes-01/slashes1", "FlipbookMode": {"e": "ParticleFlipbookMode.OneShot"},
+    "Orientation": {"e": "ParticleOrientation.VelocityPerpendicular"}, "EmissionDirection": {"e": "NormalId.Front"},
+    "Speed": {"nr": [0.165, 0.165]}, "Drag": 15, "Rate": 20, "Lifetime": {"nr": [0.5, 0.5]}, "ZOffset": -0.5,
+    "Rotation": {"nr": [0, 360]}, "RotSpeed": {"nr": [1250, 1250]}, "LightEmission": -5, "Brightness": 10,
+    "Size": {"ns": [[0, 8, 1], [1, 8, 1]]}}},
+   {"class": "ParticleEmitter", "name": "Embers", "props": {
+    "Texture": "asset:anime/shield-break-01/specs", "Color": {"cs": [[0, 255, 45, 85], [1, 255, 179, 71]]},
+    "SpreadAngle": {"v2": [-360, 360]}, "Speed": {"nr": [10, 15]}, "Drag": 1, "Rate": 60, "Lifetime": {"nr": [0.25, 0.5]},
+    "Rotation": {"nr": [-360, 360]}, "LightEmission": 1, "Brightness": 5, "ZOffset": 1.4,
+    "Size": {"ns": [[0, 0.35, 0.25], [1, 0, 0]]}, "Transparency": {"ns": [[0, 1, 0], [0.1, 0, 0], [1, 0, 0]]}}},
+   {"class": "ParticleEmitter", "name": "EmbersShadow", "props": {
+    "Texture": "asset:anime/shield-break-01/specs", "Color": {"cs": [[0, 0, 0, 0], [1, 0, 0, 0]]},
+    "SpreadAngle": {"v2": [-360, 360]}, "Speed": {"nr": [10, 15]}, "Drag": 1, "Rate": 30, "Lifetime": {"nr": [0.25, 0.5]},
+    "Rotation": {"nr": [-360, 360]}, "ZOffset": 1.3,
+    "Size": {"ns": [[0, 0.45, 0.25], [1, 0, 0]]}, "Transparency": {"ns": [[0, 1, 0], [0.1, 0, 0], [1, 0, 0]]}}}
+  ]}
+ ]
+}

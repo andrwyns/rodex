@@ -1,0 +1,299 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "SlashImpact1",
+     "props": {
+      "ZOffset": 1,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityPerpendicular"
+      },
+      "Texture": "asset:anime/slash-impact-01/slashimpact1",
+      "SpreadAngle": {
+       "v2": [
+        3,
+        3
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 10,
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Front"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        88,
+        92
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.4
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs1",
+     "props": {
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.4
+       ]
+      },
+      "Speed": {
+       "nr": [
+        10,
+        10
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2.67,
+         0
+        ]
+       ]
+      },
+      "Acceleration": {
+       "v3": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "EmissionDirection": {
+       "e": "NormalId.Right"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        85,
+        95
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LightEmission": 1,
+      "Texture": "asset:anime/slash-impact-01/slashimpact1",
+      "SpreadAngle": {
+       "v2": [
+        5,
+        0
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs2",
+     "props": {
+      "ZOffset": 1,
+      "Lifetime": {
+       "nr": [
+        0.4,
+        0.4
+       ]
+      },
+      "Speed": {
+       "nr": [
+        10,
+        10
+       ]
+      },
+      "Brightness": 5,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2.67,
+         0
+        ]
+       ]
+      },
+      "Acceleration": {
+       "v3": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 15,
+      "EmissionDirection": {
+       "e": "NormalId.Left"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.499,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        85,
+        95
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "LightEmission": 1,
+      "Texture": "asset:anime/slash-impact-01/slashimpact1",
+      "SpreadAngle": {
+       "v2": [
+        5,
+        0
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Slash-Impact-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

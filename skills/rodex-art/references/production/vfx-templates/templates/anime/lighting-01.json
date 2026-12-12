@@ -1,0 +1,146 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Lighting1",
+     "props": {
+      "ZOffset": 2,
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Texture": "asset:big/lighting-01/lighting1",
+      "Color": {
+       "cs": [
+        [
+         0,
+         0,
+         132,
+         255
+        ],
+        [
+         1,
+         0,
+         132,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 8,
+      "SpreadAngle": {
+       "v2": [
+        360,
+        360
+       ]
+      },
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.185,
+         0.438,
+         0
+        ],
+        [
+         0.494,
+         0,
+         0
+        ],
+        [
+         0.757,
+         0.459,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "ShapeInOut": {
+       "e": "ParticleEmitterShapeInOut.Inward"
+      },
+      "Lifetime": {
+       "nr": [
+        0.6,
+        0.6
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         2,
+         0
+        ],
+        [
+         1,
+         2,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Lighting-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

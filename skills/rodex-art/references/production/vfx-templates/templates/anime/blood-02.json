@@ -1,0 +1,161 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Blood1",
+     "props": {
+      "Acceleration": {
+       "v3": [
+        0,
+        -15,
+        0
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         57,
+         0,
+         0
+        ],
+        [
+         1,
+         57,
+         0,
+         0
+        ]
+       ]
+      },
+      "Squash": {
+       "ns": [
+        [
+         0,
+         -0.5,
+         0
+        ],
+        [
+         1,
+         -0.5,
+         0
+        ]
+       ]
+      },
+      "Rate": 50,
+      "Texture": "asset:anime/blood-02/blood1",
+      "Rotation": {
+       "nr": [
+        -90,
+        -90
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.504,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "SpreadAngle": {
+       "v2": [
+        20,
+        20
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        2,
+        2
+       ]
+      },
+      "Orientation": {
+       "e": "ParticleOrientation.VelocityParallel"
+      },
+      "Speed": {
+       "nr": [
+        10,
+        10
+       ]
+      },
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.03,
+         0
+        ],
+        [
+         0.524,
+         0.388,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Blood-02",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CanCollide": false,
+  "Color": {
+   "c3": [
+    248,
+    248,
+    248
+   ]
+  },
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CastShadow": false,
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

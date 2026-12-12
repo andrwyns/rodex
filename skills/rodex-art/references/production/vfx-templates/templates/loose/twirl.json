@@ -1,0 +1,120 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Twirl",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      150,
+      150
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 10,
+    "ZOffset": -0.5,
+    "Rotation": {
+     "nr": [
+      -180,
+      180
+     ]
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0.5,
+       0.14,
+       0
+      ],
+      [
+       1,
+       0.457,
+       0
+      ]
+     ]
+    },
+    "Texture": "asset:loose/twirl/twirl",
+    "Lifetime": {
+     "nr": [
+      1,
+      2
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 15,
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       15,
+       0
+      ],
+      [
+       0.101,
+       12,
+       0
+      ],
+      [
+       0.261,
+       7.65,
+       0
+      ],
+      [
+       0.461,
+       4,
+       0
+      ],
+      [
+       0.713,
+       1.417,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

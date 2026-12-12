@@ -1,0 +1,89 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Black Swirl",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      360,
+      360
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 5,
+    "ZOffset": 0.2,
+    "Rotation": {
+     "nr": [
+      -180,
+      180
+     ]
+    },
+    "Texture": "asset:loose/black-swirl/black-swirl",
+    "SpreadAngle": {
+     "v2": [
+      360,
+      -360
+     ]
+    },
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "Orientation": {
+     "e": "ParticleOrientation.VelocityPerpendicular"
+    },
+    "Brightness": 0,
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       7,
+       0
+      ],
+      [
+       1,
+       7,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}

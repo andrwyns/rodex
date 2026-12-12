@@ -1,0 +1,317 @@
+{
+ "children": [
+  {
+   "class": "Attachment",
+   "name": "Main",
+   "children": [
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs",
+     "props": {
+      "ZOffset": 1.2,
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "Color": {
+       "cs": [
+        [
+         0,
+         139,
+         131,
+         255
+        ],
+        [
+         1,
+         139,
+         131,
+         255
+        ]
+       ]
+      },
+      "Drag": 1,
+      "Rate": 150,
+      "Texture": "asset:anime/shield-break-01/specs",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.101,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        10,
+        15
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.25,
+        0.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "LockedToPart": true,
+      "Size": {
+       "ns": [
+        [
+         0,
+         0.292,
+         0.25
+        ],
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Shockwave",
+     "props": {
+      "FlipbookMode": {
+       "e": "ParticleFlipbookMode.OneShot"
+      },
+      "ZOffset": 1,
+      "Color": {
+       "cs": [
+        [
+         0,
+         139,
+         131,
+         255
+        ],
+        [
+         1,
+         139,
+         131,
+         255
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Rate": 3,
+      "Texture": "asset:anime/shield-break-01/shockwave",
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.195,
+         0,
+         0
+        ],
+        [
+         0.699,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "Speed": {
+       "nr": [
+        0.001,
+        0.001
+       ]
+      },
+      "Lifetime": {
+       "nr": [
+        0.5,
+        0.5
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 10,
+      "FlipbookLayout": {
+       "e": "ParticleFlipbookLayout.Grid4x4"
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         0.368,
+         1.214,
+         0
+        ],
+        [
+         1,
+         5.437,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "class": "ParticleEmitter",
+     "name": "Specs",
+     "props": {
+      "ZOffset": 1.4,
+      "Speed": {
+       "nr": [
+        12,
+        12
+       ]
+      },
+      "Texture": "asset:anime/shield-break-01/specs-2",
+      "Color": {
+       "cs": [
+        [
+         0,
+         139,
+         131,
+         255
+        ],
+        [
+         1,
+         139,
+         131,
+         255
+        ]
+       ]
+      },
+      "Drag": 1,
+      "Rate": 100,
+      "SpreadAngle": {
+       "v2": [
+        -360,
+        360
+       ]
+      },
+      "EmissionDirection": {
+       "e": "NormalId.Bottom"
+      },
+      "Transparency": {
+       "ns": [
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0.026,
+         0,
+         0
+        ],
+        [
+         0.802,
+         0,
+         0
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "LockedToPart": true,
+      "Lifetime": {
+       "nr": [
+        0.2,
+        0.4
+       ]
+      },
+      "LightEmission": 1,
+      "Brightness": 5,
+      "Rotation": {
+       "nr": [
+        -360,
+        360
+       ]
+      },
+      "Size": {
+       "ns": [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         0.388,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "class": "Part",
+ "name": "Shield-Break-01",
+ "props": {
+  "Transparency": 0.75,
+  "Anchored": true,
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Material": {
+   "e": "Material.SmoothPlastic"
+  },
+  "Size": {
+   "v3": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

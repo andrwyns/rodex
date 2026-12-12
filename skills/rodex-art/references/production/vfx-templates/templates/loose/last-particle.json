@@ -1,0 +1,95 @@
+{
+ "children": [
+  {
+   "class": "ParticleEmitter",
+   "name": "Last Particle",
+   "props": {
+    "RotSpeed": {
+     "nr": [
+      120,
+      120
+     ]
+    },
+    "LockedToPart": true,
+    "Rate": 3,
+    "ZOffset": 0.1,
+    "Rotation": {
+     "nr": [
+      -180,
+      180
+     ]
+    },
+    "Transparency": {
+     "ns": [
+      [
+       0,
+       0.7,
+       0
+      ],
+      [
+       1,
+       0.7,
+       0
+      ]
+     ]
+    },
+    "Texture": "asset:loose/last-particle/last-particle",
+    "Lifetime": {
+     "nr": [
+      0.1,
+      1
+     ]
+    },
+    "LightEmission": 1,
+    "Brightness": 15,
+    "Speed": {
+     "nr": [
+      0.01,
+      0.01
+     ]
+    },
+    "Size": {
+     "ns": [
+      [
+       0,
+       7,
+       0
+      ],
+      [
+       1,
+       7,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "class": "Part",
+ "name": "Part",
+ "props": {
+  "CFrame": {
+   "cf": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Size": {
+   "v3": [
+    4,
+    1,
+    2
+   ]
+  }
+ }
+}
