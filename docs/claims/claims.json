@@ -1079,6 +1079,10 @@
 				{
 					"file": "skills/rodex-ui/references/replication/roblox-ui-facts.md",
 					"anchor": "`ScreenInsets.CoreUISafeInsets` is the default and is recommended for"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`ScreenInsets` = `CoreUISafeInsets` (the default)"
 				}
 			],
 			"sources": [
@@ -1093,8 +1097,8 @@
 					"quote": "This mode is recommended for any `Class.ScreenGui` that contains interactive and/or important UI elements"
 				}
 			],
-			"last_verified": "2026-12-01",
-			"verified_by": "Compared with Roblox Creator Docs 8d270407 (2026-12-01)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -3444,6 +3448,10 @@
 				{
 					"file": "skills/rodex-ui/references/interface-patterns.md",
 					"anchor": "`GuiService:GetInsetArea(insets)` returns each inset's usable `Rect` relative to the core-safe area"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Every visible interactive control lies inside `GuiService:GetInsetArea(Enum.ScreenInsets.CoreUISafeInsets)`"
 				}
 			],
 			"sources": [
@@ -3453,8 +3461,8 @@
 					"quote": "describing the inset region relative to the"
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -3502,11 +3510,15 @@
 		{
 			"id": "ui-reduced-motion-enabled",
 			"area": "Accessibility",
-			"claim": "GuiService.ReducedMotionEnabled indicates the player wants motion reduced or removed.",
+			"claim": "GuiService.ReducedMotionEnabled indicates the player wants motion reduced or removed. Creator Docs suggest a zero tween time or a fade instead of positional motion.",
 			"locations": [
 				{
 					"file": "skills/rodex-ui/references/interface-patterns.md",
 					"anchor": "`ReducedMotionEnabled` asks for reduced or removed motion"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui/guide.md",
+					"anchor": "With `GuiService.ReducedMotionEnabled` on, snap to the target or replace travel with a fade"
 				}
 			],
 			"sources": [
@@ -3514,10 +3526,15 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
 					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
 					"quote": "want motion effects and animations to be reduced or completely"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility#reduced-motion",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "set the `Datatype.TweenInfo.Time|Time` parameter of a `Datatype.TweenInfo` to `0`"
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -3848,6 +3865,646 @@
 			],
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-stylequery-conditions",
+			"area": "UI",
+			"claim": "StyleQuery conditions test the parent's AbsoluteSize (MaxSize, MinSize, AspectRatioRange) and player state (PreferredInput, PreferredTextSize, ReducedMotionEnabled, ViewportDisplaySize); built-in @ selectors cover display size, preferred input, text size and reduced motion without a StyleQuery instance.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Built-in selectors such as `@ViewportDisplaySizeLarge`, `@PreferredInputGamepad` and `@PreferredTextSizeLargest`"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "A `StyleQuery` condition evaluates the parent's `AbsoluteSize`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StyleQuery",
+					"docs_source": "content/en-us/reference/engine/classes/StyleQuery.yaml",
+					"quote": "Evaluates to <code>true</code> if the parent <code>Class.GuiBase2d.AbsoluteSize</code> is less than <code>MaxSize</code>."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StyleQuery",
+					"docs_source": "content/en-us/reference/engine/classes/StyleQuery.yaml",
+					"quote": "Evaluates to <code>true</code> if <code>ReducedMotionEnabled</code> matches <code>Class.GuiService.ReducedMotionEnabled</code>."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StyleRule",
+					"docs_source": "content/en-us/reference/engine/classes/StyleRule.yaml",
+					"quote": "There are also built-in selectors for <code>\"@ReducedMotionEnabledFalse\"</code>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-screeninsets-none-noninteractive",
+			"area": "UI",
+			"claim": "ScreenInsets None adds no insets and should only hold noninteractive content such as background images.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "A separate ScreenGui whose only content is noninteractive background art, with `ScreenInsets` = `None`"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Use `ScreenInsets` = `None` only for a ScreenGui that contains noninteractive content like background images"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "that contains noninteractive content like background images."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-ignoreguiinset-switches-insets",
+			"area": "UI",
+			"claim": "Setting IgnoreGuiInset to true while ScreenInsets is CoreUISafeInsets changes ScreenInsets to DeviceSafeInsets; GetGuiInset values only apply to ScreenGuis with IgnoreGuiInset false.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Turning `IgnoreGuiInset` on while `ScreenInsets` is `CoreUISafeInsets` switches `ScreenInsets` to `DeviceSafeInsets`"
+				},
+				{
+					"file": "skills/rodex-ui/references/simulator-ui/guide.md",
+					"anchor": "Preserve ScreenInsets intentionally rather than resetting IgnoreGuiInset"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "`Class.ScreenGui.ScreenInsets|ScreenInsets` will be set to `Enum.ScreenInsets|DeviceSafeInsets`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "Note that the inset values supplied by this method only take effect on"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-safeareacompatibility-clip",
+			"area": "UI",
+			"claim": "SafeAreaCompatibility defaults to FullscreenExtension but Roblox recommends avoiding fullscreen extensions for new work; ClipToDeviceSafeArea defaults to true and is ignored when ScreenInsets is None.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Roblox recommends that you avoid fullscreen extensions for new work"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`ClipToDeviceSafeArea` defaults to true"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "it's recommended that you avoid fullscreen extensions for new work"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "The default is `true` to maintain backwards compatibility"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+					"docs_source": "content/en-us/reference/engine/classes/ScreenGui.yaml",
+					"quote": "Note that this property will be ignored if you set"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-topbar-safe-insets",
+			"area": "UI",
+			"claim": "TopbarSafeInsets is a dynamic area limited to free space inside the top bar; GuiService.TopbarInset reports it and should be watched for changes.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "its position and size is dynamic and is limited to the space available within the top bar area itself"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/ScreenInsets",
+					"docs_source": "content/en-us/reference/engine/enums/ScreenInsets.yaml",
+					"quote": "this area's position and size is dynamic and is limited to the space available within the top bar area itself"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "you detect and react to changes of this property"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-absoluteposition-coordinates",
+			"area": "UI",
+			"claim": "In a ScreenGui, AbsolutePosition uses the CoreUISafeInsets coordinate system whose origin is the bottom-left corner of the top bar, the same system as InputObject.Position.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "whose origin is located at the bottom-left corner of the Roblox top bar, the same coordinates as `InputObject.Position`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiBase2d",
+					"docs_source": "content/en-us/reference/engine/classes/GuiBase2d.yaml",
+					"quote": "origin of this coordinate system is located at the bottom-left corner of the Roblox top bar"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiBase2d",
+					"docs_source": "content/en-us/reference/engine/classes/GuiBase2d.yaml",
+					"quote": "this is the same coordinate system used by the `Class.InputObject.Position` property"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-preferredinput-microgamepad",
+			"area": "Input",
+			"claim": "PreferredInput includes MicroGamepad for thumbstick-less gamepads such as TV remotes; the built-in style selectors name only Gamepad, KeyboardAndMouse and Touch.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`PreferredInput` also reports `MicroGamepad`, a gamepad without a thumbstick such as a TV remote"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/PreferredInput",
+					"docs_source": "content/en-us/reference/engine/enums/PreferredInput.yaml",
+					"quote": "without a thumbstick (for example, a TV remote or another limited-input gamepad)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StyleRule",
+					"docs_source": "content/en-us/reference/engine/classes/StyleRule.yaml",
+					"quote": "<code>\"@PreferredInputGamepad\"</code>, <code>\"@PreferredInputKeyboardAndMouse\"</code>, <code>\"@PreferredInputTouch\"</code>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-gamepad-selection-group",
+			"area": "Input",
+			"claim": "GuiBase2d.SelectionGroup is false by default; SelectionBehavior Escape (default) lets selection leave the group and Stop constrains it. GuiService:AddSelectionParent and AddSelectionTuple are deprecated.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiService:AddSelectionParent` and `AddSelectionTuple` are deprecated; use `SelectionGroup` with `Stop` for modal containment"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiBase2d",
+					"docs_source": "content/en-us/reference/engine/classes/GuiBase2d.yaml",
+					"quote": "`SelectionGroup` is `false` by default"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/SelectionBehavior",
+					"docs_source": "content/en-us/reference/engine/enums/SelectionBehavior.yaml",
+					"quote": "Constrains gamepad selection to the SelectionGroup."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13); AddSelectionParent and AddSelectionTuple carry the Deprecated tag in GuiService.yaml",
+			"status": "verified"
+		},
+		{
+			"id": "ui-gamepad-select-order",
+			"area": "Input",
+			"claim": "GuiService:Select picks the selectable, visible, on-screen descendant with the smallest SelectionOrder; SelectionOrder does not affect directional moves; SelectedObject may reset to nil when its object is off screen.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiService:Select(parent)` selects the visible, on-screen selectable descendant with the lowest `SelectionOrder`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "with the smallest `Class.GuiObject.SelectionOrder|SelectionOrder`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "This may reset to `nil` if the object is off screen."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiObject",
+					"docs_source": "content/en-us/reference/engine/classes/GuiObject.yaml",
+					"quote": "This property does not affect directional navigation."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-gamepad-focus-visuals",
+			"area": "Input",
+			"claim": "GuiButton.Selected is unrelated to controller navigation; SelectionImageObject overrides the gamepad highlight per object or, through PlayerGui.SelectionImageObject, for all objects.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiButton.Selected` only changes legacy button styles and is unrelated to controller focus"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiButton",
+					"docs_source": "content/en-us/reference/engine/classes/GuiButton.yaml",
+					"quote": "It is unrelated to gamepad and controller UI navigation"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiObject",
+					"docs_source": "content/en-us/reference/engine/classes/GuiObject.yaml",
+					"quote": "set the `Class.PlayerGui.SelectionImageObject` property."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/GuiState",
+					"docs_source": "content/en-us/reference/engine/enums/GuiState.yaml",
+					"quote": "The GUI is being pressed/held down by the user."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-activated-gamepad-back",
+			"area": "Input",
+			"claim": "GuiButton.Activated fires for A/cross in console UI navigation, and Roblox's common gamepad schema uses ButtonB to cancel prompts and GUI selections.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`GuiButton.Activated` fires for A/cross in UI navigation"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiButton",
+					"docs_source": "content/en-us/reference/engine/classes/GuiButton.yaml",
+					"quote": "is activated in UI navigation mode on console"
+				},
+				{
+					"url": "https://create.roblox.com/docs/input/gamepad",
+					"docs_source": "content/en-us/input/gamepad.md",
+					"quote": "Cancels player prompts or GUI selections."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-input-hints-fallback",
+			"area": "Input",
+			"claim": "InputActionLabel is still a beta; GetImageForKeyCode returns glyphs only for Xbox, PlayStation and Windows; InputAction.PreferredBinding names the binding for the current device.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`InputActionLabel` shows the right key or glyph for an `InputAction` and updates on device switch or rebinding, but it is still a beta"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/input/input-action-system",
+					"docs_source": "content/en-us/input/input-action-system.md",
+					"quote": "BetaAlert betaName=\"InputActionLabel\""
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService",
+					"docs_source": "content/en-us/reference/engine/classes/UserInputService.yaml",
+					"quote": "(limited to Xbox, PlayStation, and Windows)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/InputAction",
+					"docs_source": "content/en-us/reference/engine/classes/InputAction.yaml",
+					"quote": "child that matches the player's current input device"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-inputcontext-sink",
+			"area": "Input",
+			"claim": "An InputContext with Sink enabled stops bindings in lower-priority contexts from receiving the same input.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "enable an `InputContext` with a higher `Priority` and `Sink` on"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/InputContext",
+					"docs_source": "content/en-us/reference/engine/classes/InputContext.yaml",
+					"quote": "inputs will not be processed for connected `Class.InputAction` bindings within contexts of lower"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-touch-reserved-thumb-zones",
+			"area": "UI",
+			"claim": "Default mobile controls occupy the bottom-left and bottom-right corners; a button 40% below the top edge is reachable on a phone but almost unreachable on a tablet.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "On phones the default controls occupy a portion of the bottom-left and bottom-right corners of the screen"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "a button placed 40% below the screen's top edge is reachable on a phone but almost unreachable on a tablet"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/position-and-size",
+					"docs_source": "content/en-us/ui/position-and-size.md",
+					"quote": "the default controls occupy a portion of the bottom-left and bottom-right corners of the screen"
+				},
+				{
+					"url": "https://create.roblox.com/docs/ui/position-and-size",
+					"docs_source": "content/en-us/ui/position-and-size.md",
+					"quote": "A button placed 40% below the screen's top edge is reachable on a phone but almost unreachable on a tablet."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-localization-player-emulator",
+			"area": "Localization",
+			"claim": "Studio's Player Emulator offers Locale, Pseudolocalize and Elongate for translated text; Creator Docs say Spanish averages 30% longer than English and German more; AutoLocalize can be disabled for text that must not be translated.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Spanish is on average 30% longer than English and German longer still"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "open **Test → Player Emulator**"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/testing-modes",
+					"docs_source": "content/en-us/studio/testing-modes.md",
+					"quote": "Note that Spanish is on average 30% longer than English and the equivalent for German is even longer."
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/testing-modes",
+					"docs_source": "content/en-us/studio/testing-modes.md",
+					"quote": "accessible from Studio's **Test** menu"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/localization",
+					"docs_source": "content/en-us/production/localization/index.md",
+					"quote": "property for those objects in Studio"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-textbounds-textfits",
+			"area": "UI",
+			"claim": "TextService:GetTextBoundsAsync yields and should be wrapped in pcall; its results honor PreferredTextSize; TextLabel.TextFits is false when text is clipped or truncated.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "`TextService:GetTextBoundsAsync` yields, should be wrapped in `pcall`, and honors `PreferredTextSize`"
+				},
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "read-only `TextFits` is false when its text is clipped or truncated"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TextService",
+					"docs_source": "content/en-us/reference/engine/classes/TextService.yaml",
+					"quote": "it should be wrapped in `Global.LuaGlobals.pcall()` to catch and handle errors"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "`Class.TextService:GetTextBoundsAsync()` honor changes related to"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TextLabel",
+					"docs_source": "content/en-us/reference/engine/classes/TextLabel.yaml",
+					"quote": "`false` when the text is too large and is therefore clipped or truncated"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "studio-device-simulator-beta",
+			"area": "Studio testing",
+			"claim": "The Device Simulator toolbar is a Studio beta enabled under File > Beta Features.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Device Simulator is currently a Studio beta enabled under **File → Beta Features**"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui/guide.md",
+					"anchor": "Use the Device Simulator toolbar (a Studio beta)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/device-simulator",
+					"docs_source": "content/en-us/studio/device-simulator.md",
+					"quote": "Device Simulator is in [beta]"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/device-simulator",
+					"docs_source": "content/en-us/studio/device-simulator.md",
+					"quote": "then enable **New Device Simulator** and restart Studio"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-flex-layout-cost",
+			"area": "UI",
+			"claim": "UIListLayout flex adds a slight performance cost, especially when resizing or adding/removing flex items; UIFlexMode Fill keeps the line filling the container.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Flex costs a little more than a plain list, especially when resizing the layout or dynamically adding/removing flex items"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/list-flex-layouts",
+					"docs_source": "content/en-us/ui/list-flex-layouts.md",
+					"quote": "especially when resizing the layout or dynamically adding/removing flex items"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/UIFlexMode",
+					"docs_source": "content/en-us/reference/engine/enums/UIFlexMode.yaml",
+					"quote": "This setting ensures the flex line always fills the container, even if the container size changes."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-constraint-overrides-layout",
+			"area": "UI",
+			"claim": "A UISizeConstraint or UIAspectRatioConstraint overrides a list layout and controls the object's size.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "on a child of a list or grid layout overrides the layout and controls the object's size"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/size-modifiers",
+					"docs_source": "content/en-us/ui/size-modifiers.md",
+					"quote": "the constraint will **override** the layout and control the object's size."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-canvasgroup-cost",
+			"area": "UI",
+			"claim": "CanvasGroup uses extra texture memory, renders blank above the client's memory cap and is recommended with static sizes.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/ui/guide.md",
+					"anchor": "it costs extra texture memory, renders blank above the client's memory cap and works best at a static size"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/CanvasGroup",
+					"docs_source": "content/en-us/reference/engine/classes/CanvasGroup.yaml",
+					"quote": "When exceeding the memory cap, `CanvasGroup` will render as a blank texture."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/CanvasGroup",
+					"docs_source": "content/en-us/reference/engine/classes/CanvasGroup.yaml",
+					"quote": "It's recommended to use `CanvasGroup` with static sizes"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-style-state-selectors",
+			"area": "UI",
+			"claim": "StyleRule state selectors such as :Hover match GuiState values (Idle, Hover, Press, NonInteractable).",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/ui/guide.md",
+					"anchor": "add `:Hover` and `:Press` state rules with a transition in the Style Editor"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StyleRule",
+					"docs_source": "content/en-us/reference/engine/classes/StyleRule.yaml",
+					"quote": "Matches instances currently in a <code>Enum.GuiState</code>."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/GuiState",
+					"docs_source": "content/en-us/reference/engine/enums/GuiState.yaml",
+					"quote": "The GUI is being pressed/held down by the user."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-easing-default-quad",
+			"area": "Animation",
+			"claim": "TweenInfo's default EasingStyle is Quad.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/ui/guide.md",
+					"anchor": "`Quad` is the default `EasingStyle`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/animation",
+					"docs_source": "content/en-us/ui/animation.md",
+					"quote": "By default, easing style is set to `Enum.EasingStyle.Quad`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-mintextsize-floor",
+			"area": "Accessibility",
+			"claim": "Creator Docs advise against UITextSizeConstraint.MinTextSize values below 9 because the text is difficult to read.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Keep `MinTextSize` at 9 or above; Roblox calls smaller text difficult to read"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/ui/size-modifiers",
+					"docs_source": "content/en-us/ui/size-modifiers.md",
+					"quote": "values lower than `9` or the text will be difficult to read for many viewers."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		}
 	]

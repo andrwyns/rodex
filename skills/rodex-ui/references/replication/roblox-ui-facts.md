@@ -108,6 +108,8 @@ those before you depend on them.
 
 ## Layout
 
+For responsive decisions, breakpoints, safe areas, gamepad focus and device acceptance, use [interface patterns](../interface-patterns.md#quick-decisions).
+
 - [docs] Scale is a fraction of the parent; Offset is pixels; the two add.
   AnchorPoint sets the origin for Position and Size.
 - [docs] A UIAspectRatioConstraint or UISizeConstraint overrides a layout's
