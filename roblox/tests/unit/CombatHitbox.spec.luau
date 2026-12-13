@@ -73,6 +73,31 @@ describe("CombatHitbox", function()
 		expect(health(attacker)).toBe(100)
 	end)
 
+	it("hits a character through parts inside nested models such as armour", function()
+		local world, hitbox, attacker = setup()
+		local target = dummy(world, "Armoured", Vector3.new(0, 3, -30))
+		local armour = world.instances.new("Model")
+		armour.Name = "Armour"
+		local plate = world.instances.new("Part")
+		plate.Size = Vector3.new(2, 2, 1)
+		plate.CFrame = CFrame.new(0, 3, -3)
+		plate.Parent = armour
+		armour.Parent = target
+		local prop = world.instances.new("Model")
+		local crate = world.instances.new("Part")
+		crate.Size = Vector3.new(1, 1, 1)
+		crate.CFrame = CFrame.new(1, 3, -3)
+		crate.Parent = prop
+		prop.Parent = world.workspace
+		local ok, hits = world:call(function()
+			return hitbox:tryAttack(attacker, "Punch")
+		end)
+		expect(ok).toBe(true)
+		expect(#hits).toBe(1)
+		expect(hits[1]).toBe(target)
+		expect(health(target)).toBe(90)
+	end)
+
 	it("applies per-attacker cooldowns and rejects unknown moves and dead attackers", function()
 		local world, hitbox, attacker, clock = setup()
 		local other = dummy(world, "Other", Vector3.new(20, 3, 0))

@@ -1169,6 +1169,13 @@
 			"name": "adjusting a playing clip ignores priority, looping and markers",
 			"find": "\t\tconfigure(slot, track, options)\n\t\treturn track",
 			"replace": "\t\treturn track"
+		},
+		{
+			"file": "src/server/CombatHitbox.luau",
+			"filter": "CombatHitbox",
+			"name": "hitbox query stops at the first ancestor model",
+			"find": "local model = characterModel(part)",
+			"replace": "local model = part:FindFirstAncestorOfClass(\"Model\")"
 		}
 	]
 }

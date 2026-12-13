@@ -49,6 +49,17 @@ local function livingHumanoid(model: Instance?): Humanoid?
 	return nil
 end
 
+local function characterModel(part: Instance): Model?
+	local model = part:FindFirstAncestorOfClass("Model")
+	while model ~= nil do
+		if model:FindFirstChildOfClass("Humanoid") then
+			return model
+		end
+		model = model:FindFirstAncestorOfClass("Model")
+	end
+	return nil
+end
+
 local function characterOf(attacker: Instance): Model?
 	if attacker:IsA("Player") then
 		return (attacker :: Player).Character
@@ -88,7 +99,7 @@ function CombatHitbox.query(
 	local found: { [Model]: boolean } = {}
 	local list: { Model } = {}
 	for _, part in workspace:GetPartBoundsInBox(cframe, size, params) do
-		local model = part:FindFirstAncestorOfClass("Model")
+		local model = characterModel(part)
 		if model and not found[model] and not (seen and seen[model]) and livingHumanoid(model) then
 			found[model] = true
 			table.insert(list, model)
