@@ -15,16 +15,18 @@ project and requested outcome before assigning ownership.
 | Current API, limit, policy, beta/deprecation or tool facts | `skills/rodex-research` |
 | Concept, loop, progression, pricing, metrics, live events | `skills/rodex-design` |
 | Explorer and Workspace organization, service placement, shared modules, setup, architecture, Luau, remotes, saves, inventory, trades, equipment, receipts, hitboxes and lag compensation, projectiles, physics, rounds and matchmaking, NPC and camera/input code, performance fixes (streaming, replication cost, pooling, adaptive quality) | `skills/rodex-engineering` |
-| Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodex-world` |
+| Maps, terrain and water, rooms, interiors, routes and scale metrics, collision, props and procedural scattering, streaming-aware layout and world budgets, environment baseline (lighting style, sky, clouds, atmosphere distance, wind) | `skills/rodex-world` |
 | HUD, inventory screens, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodex-ui` |
-| Scene review, lighting, VFX, game audio (mix, music, spatial, UI, ambience, combat cues), animation (including R6 techniques, an R6 clip library, mocap retargeting, R15 rigs and animation playback), cinematics, camera shake/framing | `skills/rodex-art` |
+| Scene review, lighting mood, local lights and post-processing, VFX, game audio (mix, music, spatial, UI, ambience, combat cues), animation (including R6 techniques, an R6 clip library, mocap retargeting, R15 rigs and animation playback), cinematics, camera shake/framing | `skills/rodex-art` |
 | Observed bug, exploit audit, profiling and performance budgets, automated tests, playtests, release | `skills/rodex-qa` |
 
 Common splits: a shop needs design (what and at what price), UI (the screen)
 and engineering (receipts and grants); "camera" is art when it is feel or
 framing and engineering when it is control code; "NPC" is engineering for
 behavior and world for placement; "lag" is QA until a capture names the
-bottleneck, then engineering fixes it.
+bottleneck, then engineering fixes it; "lighting" is world when it is the baseline
+style, sky and atmosphere set during blockout and art when it is mood, color,
+local lights or post-processing.
 
 ## Behavior
 

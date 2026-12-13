@@ -66,8 +66,9 @@ For current animation, lighting, audio or permission facts, read the relevant
 
 ## Boundaries
 
-UI owns menus/HUD layout and interface interactions; world owns geometry and
-interiors; engineering owns NPC decisions and gameplay authority. QA diagnoses
+UI owns menus/HUD layout and interface interactions; world owns geometry,
+interiors and the environment baseline (lighting style, sky, clouds,
+atmosphere distance) that art then tunes for mood; engineering owns NPC decisions and gameplay authority. QA diagnoses
 runtime failures and establishes performance/gameplay evidence.
 Showcase images establish visible framing, not gameplay completion or release readiness.
 

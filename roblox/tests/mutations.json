@@ -714,6 +714,83 @@
 			"name": "burst count ignores density",
 			"find": "math.max(1, math.round((layer.count :: number) * density))",
 			"replace": "layer.count :: number"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "spacing check uses half the spacing",
+			"find": "if horizontal(point, other) < spacing then",
+			"replace": "if horizontal(point, other) < spacing / 2 then"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "neighbour search skips cells two away",
+			"find": "for ix = cx - 2, cx + 2 do",
+			"replace": "for ix = cx - 1, cx + 1 do"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "exclusion zones ignored",
+			"find": "if horizontal(point, zone.center) < zone.radius then",
+			"replace": "if horizontal(point, zone.center) < 0 then"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "slope test inverted",
+			"find": "normal.Unit:Dot(UP) < cosLimit",
+			"replace": "normal.Unit:Dot(UP) > cosLimit"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "attempt budget doubled",
+			"find": "local budget = options.count * attempts",
+			"replace": "local budget = options.count * attempts * 2"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "ground hit ignored",
+			"find": "\t\t\tposition = hit\n",
+			"replace": "\t\t\tposition = candidate\n"
+		},
+		{
+			"file": "src/shared/TerrainField.luau",
+			"filter": "TerrainField",
+			"name": "surface voxel rounded to full",
+			"find": "local solid = math.clamp((surface - bottom) / VOXEL, 0, 1)",
+			"replace": "local solid = if surface > bottom then 1 else 0"
+		},
+		{
+			"file": "src/shared/TerrainField.luau",
+			"filter": "TerrainField",
+			"name": "height sampled at the column corner",
+			"find": "local z = chunk.min.Z + (iz - 0.5) * VOXEL",
+			"replace": "local z = chunk.min.Z + (iz - 1) * VOXEL"
+		},
+		{
+			"file": "src/shared/TerrainField.luau",
+			"filter": "TerrainField",
+			"name": "water written inside solid voxels",
+			"find": "lx[iy][iz] = if solid < 1 then water else 0",
+			"replace": "lx[iy][iz] = water"
+		},
+		{
+			"file": "src/shared/TerrainField.luau",
+			"filter": "TerrainField",
+			"name": "area max snapped inward",
+			"find": "return math.ceil(value / VOXEL) * VOXEL",
+			"replace": "return math.floor(value / VOXEL) * VOXEL"
+		},
+		{
+			"file": "src/shared/TerrainField.luau",
+			"filter": "TerrainField",
+			"name": "voxel limit not enforced on columns",
+			"find": "assert(columnVoxels * columnVoxels * height <= TerrainField.MAX_VOXELS, \"chunk would exceed the voxel limit\")",
+			"replace": "assert(true, \"chunk would exceed the voxel limit\")"
 		}
 	]
 }

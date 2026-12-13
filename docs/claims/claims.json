@@ -7475,6 +7475,1334 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "world-terrain-voxel-grid",
+			"area": "Terrain",
+			"claim": "Terrain voxels are 4x4x4 studs; region-based voxel methods need resolution 4 and a grid-aligned region.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Terrain is a grid of 4×4×4-stud voxels"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "the `resolution` argument must be 4 and the region must be aligned to the voxel grid"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "based on a 4&times;4&times;4 grid of cells"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "The `resolution` parameter must be exactly `4`. The region must be aligned to the voxel grid"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-voxel-limit",
+			"area": "Terrain",
+			"claim": "ReadVoxels, WriteVoxels and the channel methods reject regions over 4,194,304 voxels, and arrays must match the region size.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "reject a region larger than 4,194,304 voxels"
+				},
+				{
+					"file": "skills/rodex-engineering/references/reference-implementations.md",
+					"anchor": "stay under the 4,194,304-voxel limit"
+				},
+				{
+					"file": "roblox/src/shared/TerrainField.luau",
+					"anchor": "TerrainField.MAX_VOXELS = 4194304"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "and the region cannot exceed 4,194,304 voxels"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "Both arrays must have dimensions that exactly match the target region in voxels"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-fill-overwrites",
+			"area": "Terrain",
+			"claim": "FillBlock, FillBall and FillRegion write full occupancy and overwrite existing terrain in the volume.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "existing terrain inside the volume is overwritten"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "Existing terrain inside the volume is overwritten."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "with the specified `Enum.Material` at full occupancy"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-maxextents",
+			"area": "Terrain",
+			"claim": "Terrain is editable from -32000 to 32000 cells per axis, about +/-128,000 studs.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "The editable terrain region spans -32000 to 32000 cells on each axis, about ±128,000 studs"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "`(-32000, -32000, -32000)` to `(32000, 32000, 32000)` in cell coordinates"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "of -128,000 to 128,000 studs on each axis"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrainregion-no-replicate",
+			"area": "Terrain",
+			"claim": "TerrainRegion data from CopyRegion does not replicate between server and client.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "`TerrainRegion` copies made with `CopyRegion` do not replicate between server and client"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "`Class.TerrainRegion` data does not replicate between server and client"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-material-colors",
+			"area": "Terrain",
+			"claim": "Terrain.MaterialColors is not scriptable; scripts use SetMaterialColor/GetMaterialColor.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "`Terrain.MaterialColors` cannot be edited by scripts; the setter can"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "and cannot be edited by scripts."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "To set the color of a material, use `Class.Terrain:SetMaterialColor()`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-materialvariant-overrides",
+			"area": "Materials",
+			"claim": "MaterialVariants work only under MaterialService; an override applies to every use of the base material including terrain; scripts use SetBaseMaterialOverride.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "A `MaterialVariant` only works as a descendant of `MaterialService`. An override applies to every use of the base material in the place, terrain included."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MaterialVariant",
+					"docs_source": "content/en-us/reference/engine/classes/MaterialVariant.yaml",
+					"quote": "MaterialVariant objects only work as descendants of MaterialService."
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/materials",
+					"docs_source": "content/en-us/parts/materials.md",
+					"quote": "Material overrides apply one custom material to every instance of a base material in a place, including terrain that uses that base material."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MaterialService",
+					"docs_source": "content/en-us/reference/engine/classes/MaterialService.yaml",
+					"quote": "`Class.MaterialService:SetBaseMaterialOverride()` to access it from scripts"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-custom-slots",
+			"area": "Terrain",
+			"claim": "Custom terrain materials use slots 23-63 written through SolidMaterialIndex; ReadVoxels reports them as Grass; ReplaceMaterial only replaces default materials; unset slots throw.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Write the slot through `SolidMaterialIndex`; `ReadVoxels` and the `SolidMaterial` channel report every custom material as Grass"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Replaces only default materials and leaves custom slots alone"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "slot 0 is Air and slot 1 is Water and neither can change; slots 2 to 22 hold the default materials"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "Slots 23 to 63 are free for custom materials."
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "report every custom material as `Enum.Material.Grass|Grass`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "replaces only default materials"
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "Writing the index of a slot that was never set throws an error"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-expanded-terrain",
+			"area": "Terrain",
+			"claim": "Expanded Terrain is off by default, per place, needs a reopen, and improves terrain file size, streaming and load times.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Expanded Terrain is off by default, is enabled per place and needs the place to reopen"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "Expanded Terrain is off by default and is enabled per place."
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "reduce terrain's contribution to place file size and improve terrain streaming and load times"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-water",
+			"area": "Terrain",
+			"claim": "WaterWaveSize is constrained to 0-1 studs, WaterWaveSpeed to 0-100 per minute, WaterTransparency defaults to 0.3.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Maximum wave height in studs, constrained to 0–1"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Wave cycles per minute, constrained to 0–100"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "0 opaque to 1 clear; default 0.3"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "This is currently constrained to between `0` and `1`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "This is currently constrained to between `0` and `100`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "The default value is `0.3`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-grass",
+			"area": "Terrain",
+			"claim": "Terrain.Decoration enables animated grass; GrassLength is 0.1-1; Reduce Motion slows grass.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "Grass speed drops when a player turns on Reduce Motion"
+				},
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "`GrassLength` | 0.1 to 1"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+					"docs_source": "content/en-us/reference/engine/classes/Terrain.yaml",
+					"quote": "Valid values are between `0.1` and `1`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/terrain",
+					"docs_source": "content/en-us/parts/terrain.md",
+					"quote": "Note that the speed of animated grass"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-terrain-thin-streaming",
+			"area": "Terrain",
+			"claim": "With a small streaming radius, terrain thinner than 16 voxels can disappear; thinning saves little memory with Expanded Terrain.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "thin terrain features under 16 voxels thick can disappear on the client"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "terrain thinner than 16 voxels can disappear on the client"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "thin terrain features (less than 16 voxels thick) might disappear on the client"
+				},
+				{
+					"url": "https://create.roblox.com/docs/parts/custom-terrain-materials",
+					"docs_source": "content/en-us/parts/custom-terrain-materials.md",
+					"quote": "making terrain thinner than 16 voxels saves little or no memory"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-math-noise",
+			"area": "Luau",
+			"claim": "math.noise returns 0 at all-integer coordinates, repeats every 256 units and can leave -1..1.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/terrain/guide.md",
+					"anchor": "`math.noise` returns 0 when x, y and z are all integers, repeats every 256 units on each axis"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "If `x`, `y`, and `z` are all integers, the return value will be `0`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "The noise repeats with a period of `256` on each axis"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "but sometimes may be outside that range"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-lighting-technology-deprecated",
+			"area": "Lighting",
+			"claim": "Lighting.Technology is deprecated, superseded by LightingStyle and PrioritizeLightingQuality, and is Studio-only.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "`Lighting.Technology` is deprecated, superseded by `LightingStyle` and `PrioritizeLightingQuality`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "This property has been superseded by"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "is non‑scriptable and only modifiable in Studio."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-lighting-style-priority",
+			"area": "Lighting",
+			"claim": "ShadowSoftness applies only with Realistic; PrioritizeLightingQuality chooses whether lighting quality or view distance scales down first; Soft with it on uses shadow maps.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "Soft with this on uses shadow maps rather than voxel lighting"
+				},
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "`ShadowSoftness` applies only with Realistic"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "Soft with that property enabled uses shadow maps rather than voxel lighting"
+				},
+				{
+					"url": "https://create.roblox.com/docs/environment/lighting",
+					"docs_source": "content/en-us/environment/lighting.md",
+					"quote": "This property is only valid when `Class.Lighting.LightingStyle|LightingStyle` is set to `Enum.LightingStyle|Realistic`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/environment/lighting",
+					"docs_source": "content/en-us/environment/lighting.md",
+					"quote": "a setting of `false` prioritizes view distance"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-globalshadows-voxel",
+			"area": "Lighting",
+			"claim": "GlobalShadows uses 4x4x4-stud lighting voxels, recalculates for moving parts, and without it OutdoorAmbient does nothing.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "objects need to be larger than that to show a realistic voxel shadow, and shadows are recalculated when parts move"
+				},
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "Without it, `OutdoorAmbient` does nothing and no shadows draw"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "objects need to be larger than 4&times;4&times;4 studs to display a realistic shadow"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "Shadows are also recalculated when `Class.BasePart|BaseParts` are moving."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+					"docs_source": "content/en-us/reference/engine/classes/Lighting.yaml",
+					"quote": "`Class.Lighting.OutdoorAmbient|OutdoorAmbient` will do nothing"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-shadow-cost",
+			"area": "Performance",
+			"claim": "Shadows degrade with quality and are disabled below quality level 4; CastShadow off can cause artifacts and Roblox recommends leaving it on; disable shadows on moving objects.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "eventually disabling shadows altogether at quality levels below 4"
+				},
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "Roblox recommends leaving it on in most situations"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "eventually disabling shadows altogether at quality levels below 4"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "we recommend leaving it enabled on all parts in most situations"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Disable shadows on moving objects when possible."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-lighting-profiler-scopes",
+			"area": "Performance",
+			"claim": "MicroProfiler lighting scopes include computeLightingPerform, LightGridCPU and ShadowMapSystem.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "MicroProfiler scopes `Perform/Scene/computeLightingPerform`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "<td>Perform/Scene/computeLightingPerform</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "<td>LightGridCPU</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "<td>ShadowMapSystem</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-atmosphere-fog",
+			"area": "Lighting",
+			"claim": "Fog properties are hidden when Lighting contains an Atmosphere; Offset must be balanced with Density.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "Fog properties are hidden when `Lighting` contains an `Atmosphere`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Atmosphere",
+					"docs_source": "content/en-us/reference/engine/classes/Atmosphere.yaml",
+					"quote": "Fog properties are hidden when Lighting contains an Atmosphere object."
+				},
+				{
+					"url": "https://create.roblox.com/docs/environment/atmosphere",
+					"docs_source": "content/en-us/environment/atmosphere.md",
+					"quote": "A low offset value may cause the"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-clouds-terrain",
+			"area": "Lighting",
+			"claim": "Clouds render only when parented under Terrain.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "`Clouds` render only when parented under `Workspace.Terrain`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/environment/clouds",
+					"docs_source": "content/en-us/environment/clouds.md",
+					"quote": "clouds only render if you parent the object under the `Class.Terrain` class"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-global-wind",
+			"area": "Lighting",
+			"claim": "GlobalWind drives grass and clouds; particles follow it with WindAffectsDrag and Drag above 0.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "particles follow it when `WindAffectsDrag` is on and `Drag` is above 0"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/environment/global-wind",
+					"docs_source": "content/en-us/environment/global-wind.md",
+					"quote": "property is enabled and its `Class.ParticleEmitter.Drag|Drag` property is greater than `0`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-sky-defaults",
+			"area": "Lighting",
+			"claim": "Sky.SunAngularSize defaults to 21, clamped 0-60; CelestialBodiesShown defaults to true.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "`SunAngularSize` defaults to 21 and is clamped to 0–60"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sky",
+					"docs_source": "content/en-us/reference/engine/classes/Sky.yaml",
+					"quote": "Defaults to `21` and is clamped to the range `[0, 60]`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sky",
+					"docs_source": "content/en-us/reference/engine/classes/Sky.yaml",
+					"quote": "Defaults to `true`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-postprocessing-scope",
+			"area": "Lighting",
+			"claim": "Post-processing under Lighting shows to all players; under Camera only to that player.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/environment/guide.md",
+					"anchor": "Effects under `Lighting` show to every player; effects under the player's `Camera` show to that player only"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/environment/post-processing-effects",
+					"docs_source": "content/en-us/environment/post-processing-effects.md",
+					"quote": "they display to **all players** who enter the game"
+				},
+				{
+					"url": "https://create.roblox.com/docs/environment/post-processing-effects",
+					"docs_source": "content/en-us/environment/post-processing-effects.md",
+					"quote": "they only display to a **specific player**"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-character-defaults",
+			"area": "Characters",
+			"claim": "Default WalkSpeed 16, UseJumpPower true with JumpPower 50 (0-1000), JumpHeight 7.2, Gravity 196.2, MaxSlopeAngle 89.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`StarterPlayer.CharacterWalkSpeed` 16 studs per second"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`CharacterUseJumpPower` true, so `CharacterJumpPower` 50 (0 to 1000) applies"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`CharacterJumpHeight` 7.2 studs, used only when `CharacterUseJumpPower` is false"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`Workspace.Gravity` 196.2 studs/s²"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`CharacterMaxSlopeAngle` 89°"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/StarterPlayer.yaml",
+					"quote": "with a default of `16`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/StarterPlayer.yaml",
+					"quote": "with a default of `50`, minimum of `0`, and maximum of `1000`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/StarterPlayer.yaml",
+					"quote": "in studs, with a default of `7.2`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/StarterPlayer.yaml",
+					"quote": "Defaults to `true`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "by default is set to 196.2 studs/second"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/StarterPlayer.yaml",
+					"quote": "It defaults to `89`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-humanoid-height",
+			"area": "Characters",
+			"claim": "R15 height is 0.5*RootPart.Size.Y + HipHeight; R6 adds LeftLeg.Size.Y.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`(0.5 * RootPart.Size.Y) + HipHeight`"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`LeftLeg.Size.Y + (0.5 * RootPart.Size.Y) + HipHeight`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "Height = (0.5 * RootPart.Size.Y) + HipHeight"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "Height = LeftLeg.Size.Y + (0.5 * RootPart.Size.Y) + HipHeight"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-path-agent-size",
+			"area": "Pathfinding",
+			"claim": "Path agents default to radius 2 and height 5; lower spaces are non-traversable; check Path.Status for Success.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`AgentRadius` 2, `AgentHeight` 5, `AgentCanJump` true"
+				},
+				{
+					"file": "skills/rodex-world/references/procedural/guide.md",
+					"anchor": "`PathfindingService` computes for an agent radius of 2 and height of 5 by default"
+				},
+				{
+					"file": "skills/rodex-world/references/procedural/guide.md",
+					"anchor": "a `PathfindingService` path as the final check from spawn to each goal"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "<td>integer</td> <td>`2`</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "<td>integer</td> <td>`5`</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "will be marked as non-traversable"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "path.Status ~= Enum.PathStatus.Success"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-avatar-body-bounds",
+			"area": "Characters",
+			"claim": "Avatar body validation allows totals from 1x4x0.5 to 8x10x4 studs (width, length, depth) for all body scales.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Roblox body validation allows a total of 1–8 studs wide, 4–10 long and 0.5–4 deep"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/avatar/character-bodies/specifications",
+					"docs_source": "content/en-us/avatar/character-bodies/specifications.md",
+					"quote": "The same bounding box limits apply to Normal, Slender, and Classic body scales."
+				},
+				{
+					"url": "https://create.roblox.com/docs/avatar/character-bodies/specifications",
+					"docs_source": "content/en-us/avatar/character-bodies/specifications.md",
+					"quote": "<td>**8.0**</td> <td>**10.0**</td> <td>**4.0**</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/avatar/character-bodies/specifications",
+					"docs_source": "content/en-us/avatar/character-bodies/specifications.md",
+					"quote": "<td>**1.0**</td> <td>**4.0**</td> <td>**0.5**</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-greybox-dimensions",
+			"area": "Layout",
+			"claim": "The Roblox greybox tutorial keeps doorways and hallways at least 10 studs wide and walls 10 tall, citing a default jump height of 5 studs.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Roblox's greybox tutorial keeps every doorway and hallway at least 10 studs wide so two users can pass at once"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Roblox's greybox tutorial instead calls the default jump height 5 studs"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/tutorials/curriculums/environmental-art/greybox-your-environment",
+					"docs_source": "content/en-us/tutorials/curriculums/environmental-art/greybox-your-environment.md",
+					"quote": "keeps every doorway and hallway at least 10 studs wide, and every wall at least 10 studs tall"
+				},
+				{
+					"url": "https://create.roblox.com/docs/tutorials/curriculums/environmental-art/greybox-your-environment",
+					"docs_source": "content/en-us/tutorials/curriculums/environmental-art/greybox-your-environment.md",
+					"quote": "jump over walls with Roblox's default jump height of 5 studs"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-canquery-cancollide",
+			"area": "Collision",
+			"claim": "CanQuery takes effect only when CanCollide is false; spatial queries never include CanQuery=false parts; CanTouch+CanCollide off parts can still be raycast.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "`CanQuery` takes effect only when `CanCollide` is false, so a blocking part is always queryable"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Spatial queries never include parts with `CanQuery` false"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Parts with both `CanTouch` and `CanCollide` off skip part-to-part collision work but can still be hit by raycasts and overlap queries"
+				},
+				{
+					"file": "skills/rodex-world/references/procedural/guide.md",
+					"anchor": "Spatial queries skip parts with `CanQuery` false"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "`Class.BasePart.CanCollide|CanCollide` must be disabled for `CanQuery` to take effect"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "spatial query functions will never include parts with `CanQuery` of `false`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "can still be hit by `Class.WorldRoot:Raycast()|Raycasts`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-cancollide-fall",
+			"area": "Collision",
+			"claim": "Unanchored parts with CanCollide off may fall and be destroyed at FallenPartsDestroyHeight.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "An unanchored part with `CanCollide` off can fall out of the world"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "may fall out of the world to be eventually destroyed by"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-collision-fidelity",
+			"area": "Collision",
+			"claim": "CollisionFidelity cost rises Box, Hull, Default, PreciseConvexDecomposition; non-colliding meshes still store collision geometry.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "A non-colliding mesh still keeps collision geometry in memory, so give it Box or Hull"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Box < Hull < Default < PreciseConvexDecomposition in cost; Default and Precise use far more memory"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/collisions",
+					"docs_source": "content/en-us/workspace/collisions.md",
+					"quote": "in order of fidelity and performance impact from lowest to highest"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "since the collision geometry is still stored in memory"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "The default and precise collision detection modes consumes significantly more memory"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "It's generally safe to set any small anchored part's collision fidelity to"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-renderfidelity",
+			"area": "Rendering",
+			"claim": "MeshPart.RenderFidelity defaults to Automatic with detail bands under 250, 250-500 and 500+ studs.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Default `Automatic`: highest under 250 studs, medium at 250–500, lowest beyond 500"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart",
+					"docs_source": "content/en-us/reference/engine/classes/MeshPart.yaml",
+					"quote": "The default value is `Enum.RenderFidelity.Automatic|Automatic`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart",
+					"docs_source": "content/en-us/reference/engine/classes/MeshPart.yaml",
+					"quote": "<td>Less than 250 studs</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart",
+					"docs_source": "content/en-us/reference/engine/classes/MeshPart.yaml",
+					"quote": "<td>500 or more studs</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-instancing",
+			"area": "Rendering",
+			"claim": "Meshes sharing MeshContent and matching SurfaceAppearance/texture/material draw in one call; importing whole scenes can break this.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Meshes with the same `MeshContent` draw in one call"
+				},
+				{
+					"file": "skills/rodex-world/references/procedural/guide.md",
+					"anchor": "Keep the same mesh asset across copies so the engine can instance them into one draw call"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "same `Class.MeshPart.MeshContent|MeshContent` are handled in a single draw call when"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "A common cause of this problem is when an entire scene is imported at once"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-streaming-properties",
+			"area": "Streaming",
+			"claim": "StreamingEnabled is on by default for new places and not scriptable; streaming properties are set in Studio; recommended defaults 64 and 1024.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "`Workspace.StreamingEnabled` is enabled by default for new places and cannot be set in a script"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Roblox recommends `StreamingMinRadius` at its default of 64, `StreamingTargetRadius` at its default of 1024"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "enabled by default for new places created in Studio. This property cannot be set in a script."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "All of these properties are **non-scriptable**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Use the default of `64` to maximize"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Use the default of `1024` to strike"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-streaming-scope",
+			"area": "Streaming",
+			"claim": "Streaming applies only under Workspace; regions inside StreamingMinRadius never stream out.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Streaming applies only to descendants of `Workspace`; an atomic model under `ReplicatedStorage` gets no atomic guarantee"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Regions inside `StreamingMinRadius` never stream out"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "model under `Class.ReplicatedStorage` does not guarantee atomic replication"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Regions inside the `Class.Workspace.StreamingMinRadius` range never stream out."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-model-streaming-modes",
+			"area": "Streaming",
+			"claim": "Atomic models stream initial descendants together; set ModelStreamingMode only in Studio or server Scripts; atomicity applies to initial replication; persistent nested in atomic forces persistence; Persistent is for rare cases.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "`ModelStreamingMode = Atomic` | Initial descendants arrive together"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Set `ModelStreamingMode` in Studio or in server `Script`s, never in `LocalScript`s"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Atomic guarantees apply only to initial replication"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Nesting a persistent model inside an atomic one makes the atomic one behave as persistent"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "all of its initial descendants are streamed in together"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Model",
+					"docs_source": "content/en-us/reference/engine/classes/Model.yaml",
+					"quote": "but never in `Class.LocalScript|LocalScripts` (doing so can result in undefined behavior)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Atomicity guarantees apply only during initial replication."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "model effectively forces the atomic model to behave as persistent"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Persistent models are intended for very rare circumstances"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-improved-model-streaming",
+			"area": "Streaming",
+			"claim": "With Improved model streaming, a model with parts streams out with its last part.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "a model with parts streams in when one of its parts is eligible and streams out with its last part"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "When the very last remaining `Class.BasePart` of the model streams **out**, the model itself will stream out along with it."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-anchored-assembly-streaming",
+			"area": "Streaming",
+			"claim": "Anchored assemblies stream in only the parts inside the radius.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "An anchored assembly streams in only its parts inside the radius"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "in which case only the `Class.BasePart|BaseParts` within the streaming radius are streamed in"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-client-physics-streamed",
+			"area": "Streaming",
+			"claim": "Client physics runs only in streamed areas, even for persistent instances.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Client physics, including server-authority prediction, runs only in streamed areas, even for persistent instances"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "only occurs in streamed areas, even for locally created instances and for `Enum.ModelStreamingMode.Persistent|Persistent` instances"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-predictive-streaming",
+			"area": "Streaming",
+			"claim": "Predictive streaming pre-fetches possible spawn locations and recently left areas.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Predictive streaming (`PredictiveStreamingMode = Enabled`) pre-fetches likely respawn points"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "rely on predictive streaming's spawn pre-fetching"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "When a player dies, the engine creates small, temporary streaming foci at possible spawn locations"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-model-lod",
+			"area": "Streaming",
+			"claim": "SLIM/StreamingMesh LOD has no physics, collision or raycasting; SLIM suits static models under about 64 cubic studs; SLIM avatars exclude R6, NPCs and custom proportions.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Neither supports physics, collision or raycasting"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "keep each model's extent under about 64 cubic studs"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "R6 avatars, NPCs and custom proportions are excluded"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Model",
+					"docs_source": "content/en-us/reference/engine/classes/Model.yaml",
+					"quote": "imposter meshes do not support physics, collision detection, or raycasting."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Keep the spatial extent of each model under ~64 cubic studs"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Models that are modified at runtime or play animations are not supported."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "R6 avatars, NPCs, and avatars with custom proportions are excluded."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "world-streaming-debug",
+			"area": "Performance",
+			"claim": "Network Stats (Shift+F3 live) has a Streaming panel; Render Stats opens with Shift+F2.",
+			"locations": [
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Shift+F3 in a live game"
+				},
+				{
+					"file": "skills/rodex-world/references/streaming/guide.md",
+					"anchor": "Render Stats (Shift+F2 in the client)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "In a live experience, press <kbd>Shift</kbd><kbd>F3</kbd>."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "The fourth panel is the **Streaming** debug view"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "You can view **Render Stats** in the client by pressing <kbd>Shift</kbd><kbd>F2</kbd>."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

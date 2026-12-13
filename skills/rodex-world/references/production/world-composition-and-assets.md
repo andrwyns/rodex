@@ -92,7 +92,7 @@ Toolbox candidates:
 - Count scripts right after insertion, before Play; see the [audit guide](../../../rodex-qa/references/audit/guide.md#player-text-targets-and-imports).
 - Check VFX textures on a decal wall before GUI use, and confirm loading by sight; see the [VFX performance budget](../../../rodex-art/references/production/vfx-recipes.md#performance-budget).
 
-Terrain voxel writes (`Terrain:FillBlock`, `FillRegion`, `WriteVoxels`) are heavy. Chunk generated terrain across frames and measure memory and server frame time on the target device class. (Unverified)
+Terrain voxel writes (`Terrain:FillBlock`, `FillRegion`, `WriteVoxels`) are heavy. Chunk generated terrain across frames and measure memory and server frame time on the target device class; see [terrain](../terrain/guide.md#generate-terrain-from-noise). (Unverified)
 
 Sources: [Modeling specifications](https://create.roblox.com/docs/art/modeling/specifications), [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), [Importer](https://create.roblox.com/docs/studio/importer), [Using animations](https://create.roblox.com/docs/animation/using), [Bone](https://create.roblox.com/docs/reference/engine/classes/Bone), [Asset privacy](https://create.roblox.com/docs/projects/assets/privacy).
 

@@ -34,7 +34,7 @@ Check current quotas through [rodex-research](../../rodex-research/references/cu
 - Prefer assembling authored rooms or tiles from ServerStorage, snapped by grid or attachment, over generating raw parts. Authored pieces keep collision, lighting and art quality under control.
 - Weighted roll: sum the weights, draw `rng:NextNumber() * total`, subtract weights until the draw reaches zero, and fall back to the last entry for float edge cases.
 - After placing rooms, check that the spawn reaches every goal before opening the round. A breadth-first search over the grid is enough for tiles; use a computed path only for the final check.
-- Budget the work. Build each chunk outside the DataModel, parent it once, then yield with `task.wait()` before the next chunk. Chunk voxel terrain writes the same way ([world assets](../../rodex-world/references/production/world-composition-and-assets.md#import-specifications-and-asset-permissions)).
+- Budget the work. Build each chunk outside the DataModel, parent it once, then yield with `task.wait()` before the next chunk. Chunk voxel terrain writes the same way ([terrain generation](../../rodex-world/references/terrain/guide.md#generate-terrain-from-noise)); prop scattering and placement validation are in [procedural environments](../../rodex-world/references/procedural/guide.md).
 - Normalize stacked modifiers with an explicit combination table, so two effects that merge into a third always resolve the same way, and index eligible objects per owner instead of scanning descendants (Unverified).
 
 ```lua
