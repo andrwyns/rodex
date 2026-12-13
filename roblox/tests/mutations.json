@@ -1106,6 +1106,118 @@
 			"name": "harness LoadCharacter passes the players API instead of the player",
 			"find": "world.players._spawnCharacter(self)",
 			"replace": "world.players:_spawnCharacter(self)"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "camera offset is never removed before the camera scripts run",
+			"find": "camera.CFrame = written.base",
+			"replace": "camera.CFrame = camera.CFrame"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "restore overwrites a camera another script moved",
+			"find": "if camera.CFrame == written.cframe then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "shake scales linearly with trauma",
+			"find": "local shake = self._trauma * self._trauma * self._intensity",
+			"replace": "local shake = self._trauma * self._intensity"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "positional shake uses the rotational cap",
+			"find": "* (self._maxOffset * shake)",
+			"replace": "* (self._maxAngle * shake)"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "reduced motion ignored while a shake is running",
+			"find": "if self._reducedMotion() or self._intensity <= 0 then",
+			"replace": "if self._intensity <= 0 then"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "shake applied before the camera update",
+			"find": "Enum.RenderPriority.Camera.Value + 1",
+			"replace": "Enum.RenderPriority.Camera.Value - 1"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "destroy leaves the apply step bound",
+			"find": "RunService:UnbindFromRenderStep(self._applyName)\n",
+			"replace": ""
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "destroy leaves animation slowed",
+			"find": "restore(self)\n\tsettle(self)\n\tsetTimeScale(self, 1)",
+			"replace": "restore(self)\n\tsettle(self)"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "chained hit-stops extend without a cap",
+			"find": "self._stopStart + self._maxHitStop",
+			"replace": "math.huge"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "a frame hitch decays the whole gap",
+			"find": "math.clamp(now - self._last, 0, self._maxStep)",
+			"replace": "now - self._last"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "FOV spring never snaps to rest",
+			"find": "\t\tself._fov = 0\n\t\tself._fovVelocity = 0\n\tend\nend",
+			"replace": "\tend\nend"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "track scaler compounds repeated hit-stops",
+			"find": "track:AdjustSpeed(speed * scale)",
+			"replace": "track:AdjustSpeed(track.Speed * scale)"
+		},
+		{
+			"file": "src/shared/HitFeedback.luau",
+			"filter": "HitFeedback",
+			"name": "damage indicator mirrors left and right",
+			"find": "local right = forward:Cross(Vector3.yAxis)",
+			"replace": "local right = Vector3.yAxis:Cross(forward)"
+		},
+		{
+			"file": "src/shared/HitFeedback.luau",
+			"filter": "HitFeedback",
+			"name": "top-down camera uses the wrong screen-up axis",
+			"find": "forward = flat(view.UpVector)",
+			"replace": "forward = flat(view.RightVector)"
+		},
+		{
+			"file": "src/shared/HitFeedback.luau",
+			"filter": "HitFeedback",
+			"name": "hit marker pops under reduced motion",
+			"find": "if reducedMotion then 1 else",
+			"replace": "if false then 1 else"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "render steps run in reverse priority order",
+			"find": "return a.priority < b.priority",
+			"replace": "return a.priority > b.priority"
 		}
 	]
 }

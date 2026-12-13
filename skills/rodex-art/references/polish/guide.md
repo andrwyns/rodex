@@ -36,6 +36,9 @@ For combat sound (cue sheets, outcome-driven triggers, the `AudioPlayer` graph,
 scheduling against the mixer clock, punch layering and mix checks), read
 [Combat audio](../production/combat-audio.md).
 
+For camera shake, FOV kicks, hit-stop, hit markers and damage direction, read
+[Camera and hit feel](../production/camera-and-hit-feel.md).
+
 For room-wide lighting, ambient audio, or environmental effects, read the
 [environment pass](references/environment-pass.md). Geometry/interiors belong
 to `rodex-world`, which also sets the baseline lighting style, sky, clouds and
