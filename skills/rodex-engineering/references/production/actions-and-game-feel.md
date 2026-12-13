@@ -106,6 +106,7 @@ Sources: [Server authority](https://create.roblox.com/docs/projects/server-autho
 
 ## Weapons, projectiles and props
 
+- For a server-authoritative stepped-raycast projectile with fire validation and client catch-up, use [Projectiles](../projectiles.md).
 - Kinematic projectiles: move an anchored projectile from a formula each Heartbeat and send clients the server start time so they draw their own copy. In one project, unanchored gravity-cancelled projectiles landed about 18 studs off after 2.5 s; the kinematic version matched ground impacts within 0.3 studs (Field note). Thrown items that should tumble stay physical.
 - Blasts: share one radius value across server damage, client VFX and debug volumes, and age them from server time. One project measured a diameter mismatch of at most 0.003 studs this way (Field note).
 - Muzzles: a physical muzzle can sit inside a floor or lag on the server. Push an obstructed origin out along the surface normal, validate the client aim point from that origin, and reject non-finite or distant points without spending ammo (Field note). Attach muzzle effects to weapon attachments; keep impacts world-anchored.

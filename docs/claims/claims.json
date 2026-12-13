@@ -3849,6 +3849,198 @@
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-ray-length",
+			"area": "Combat",
+			"claim": "WorldRoot:Raycast does not test objects beyond the direction vector's length, and the direction vector may be at most 15,000 studs long.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "a ray only tests its own length, up to 15,000 studs (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "objects/terrain further away than its length will not be tested"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "The maximum length of the direction vector is 15,000 studs."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-exclude-priority",
+			"area": "Combat",
+			"claim": "RaycastParams.ExcludeInstances and IncludeInstances supersede FilterDescendantsInstances; when an instance matches both, exclusion wins.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "exclusions take priority over inclusions (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams",
+					"docs_source": "content/en-us/reference/engine/datatypes/RaycastParams.yaml",
+					"quote": "If an instance matches both an exclude and include filter, exclusions take priority over inclusions."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams",
+					"docs_source": "content/en-us/reference/engine/datatypes/RaycastParams.yaml",
+					"quote": "which should be used for new work"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-client-streaming",
+			"area": "Combat",
+			"claim": "With instance streaming, a client may not have distant parts streamed in, so its raycasts may not detect a hit there.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "A client may not have streamed in distant parts, so a raycast there can miss (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/raycasting",
+					"docs_source": "content/en-us/workspace/raycasting.md",
+					"quote": "a client may not have streamed in distant `Class.BasePart|BaseParts`, so a raycast may not detect a hit"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-server-time",
+			"area": "Networking",
+			"claim": "Workspace:GetServerTimeNow is the client's best approximation of server time; it is monotonic, moves at the local clock's rate within 0.6%, and is not secure for timed rewards.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "never decreases and runs within 0.6% of the local clock, and it is not secure for timed rewards (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "This method returns the client's best approximation of the current time on"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "It is monotonic; its value will never decrease."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "It moves at the same rate as the local clock to within 0.6%."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "this method is not suitable for things like timed rewards"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-remote-throughput",
+			"area": "Networking",
+			"claim": "RemoteEvents and UnreliableRemoteEvents each allow about 500 client-to-server requests per second per client, shared among all remotes of the same type.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "share a limit of about 500 per second per client for each remote type (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "both have a limit of approximately 500 requests per second, per client"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "shared among all remote events of the same type"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-unreliable-payload",
+			"area": "Networking",
+			"claim": "UnreliableRemoteEvent messages are not resent when lost, payloads over 1,000 bytes are dropped, and encoding and compression make the size hard to verify before firing.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "is never resent, drops payloads over 1,000 bytes, and compression makes the size hard to check before firing (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "These events are not resent if they are lost"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "Events with payloads larger than 1000 bytes are dropped."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "can make it difficult to verify whether you are under the limit prior to firing"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "The payload is larger than 1,000 bytes."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-reliable-remote",
+			"area": "Networking",
+			"claim": "When ordering and reliability are needed, use a RemoteEvent rather than an UnreliableRemoteEvent.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "use a reliable RemoteEvent for ordering and delivery (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "When you need ordering and reliability, use a `Class.RemoteEvent` instead."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

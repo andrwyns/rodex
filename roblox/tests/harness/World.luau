@@ -591,18 +591,26 @@ function World:_installServices()
 	}
 end
 
+local function within(part, list)
+	for _, item in list do
+		if part == item or part:IsDescendantOf(item) then
+			return true
+		end
+	end
+	return false
+end
+
 function World:_passesFilter(part, params)
 	if params == nil then
 		return true
 	end
-	local list = params.FilterDescendantsInstances or {}
-	local inList = false
-	for _, item in list do
-		if part == item or part:IsDescendantOf(item) then
-			inList = true
-			break
-		end
+	if params.ExcludeInstances and within(part, params.ExcludeInstances) then
+		return false
 	end
+	if params.IncludeInstances and not within(part, params.IncludeInstances) then
+		return false
+	end
+	local inList = within(part, params.FilterDescendantsInstances or {})
 	if params.FilterType == Enum.RaycastFilterType.Include then
 		return inList
 	end
