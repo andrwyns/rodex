@@ -138,7 +138,13 @@ skills. `routing.py proxy --ref 0004d70 --ref HEAD` compares description sets
 with a BM25 ranker. It is deterministic but lexical: it cannot judge project
 context or negation. `routing.py live --agent claude --model <id>` asks a model
 to pick skills from the same catalog the agent sees. That is the meaningful
-measurement, but it is not the harness's own loader.
+measurement, but it is not the harness's own loader. Where no agent CLI or API
+key is available, `routing.py prompts --ref <ref> --out prompts.json` writes the
+same prompts, and `routing.py score --replies replies.json --label <who>` scores
+replies collected elsewhere (for example by in-session subagents) into
+`benchmark/results/routing/external-<label>.json`. Record who answered and
+whether each prompt was answered in an independent context, because answers
+given in one shared context are not independent trials.
 
 ## UI replication toolkit
 

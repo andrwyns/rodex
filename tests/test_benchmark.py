@@ -102,6 +102,28 @@ class RevisionTests(unittest.TestCase):
                 self.assertTrue(miss["forbidden"])
                 self.assertFalse(miss["correct"])
 
+    def test_external_replies_are_scored_against_the_gold_cases(self):
+        cases = json.loads(routing.CASES.read_text(encoding="utf-8"))["cases"]
+        first = next(case for case in cases if case["kind"] == "positive")
+        second = next(case for case in cases if case["kind"] == "positive" and case["id"] != first["id"])
+        with tempfile.TemporaryDirectory() as tmp:
+            prompts = Path(tmp) / "prompts.json"
+            routing.cmd_prompts(Namespace(ref=["HEAD"], out=str(prompts)))
+            entries = json.loads(prompts.read_text(encoding="utf-8"))["prompts"]
+            self.assertEqual(len(entries), len(cases))
+            self.assertIn(first["prompt"], entries[0]["prompt"] + "".join(e["prompt"] for e in entries))
+            replies = Path(tmp) / "replies.json"
+            replies.write_text(json.dumps({"replies": [
+                {"ref": "HEAD", "id": first["id"], "loaded": first["primary"] + ["not-a-skill"]},
+                {"ref": "HEAD", "id": second["id"], "loaded": second["forbidden"][:1]},
+            ]}), encoding="utf-8")
+            out = Path(tmp) / "report.json"
+            routing.cmd_score(Namespace(replies=str(replies), label="test", out=str(out)))
+            report = json.loads(out.read_text(encoding="utf-8"))["refs"]["HEAD"]
+            self.assertEqual(report["summary"]["correct_rate"], 0.5)
+            self.assertEqual(report["results"][0]["loaded"], first["primary"])
+            self.assertEqual(len(report["missing_cases"]), len(cases) - 2)
+
 
 class StatisticsTests(unittest.TestCase):
     def test_consistent_improvement_is_detected(self):

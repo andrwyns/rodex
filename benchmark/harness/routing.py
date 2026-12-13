@@ -7,6 +7,10 @@
     # Live: ask a real model to choose skills from the catalog for every case.
     python3 benchmark/harness/routing.py live --agent claude --model <id> --ref HEAD --trials 3
 
+    # External: write the live prompts, collect replies elsewhere, then score them.
+    python3 benchmark/harness/routing.py prompts --ref HEAD --out prompts.json
+    python3 benchmark/harness/routing.py score --replies replies.json --label <who answered>
+
 The proxy ranks skills by BM25 similarity between the request and each
 skill's name + description and "loads" the best match. It is a regression
 signal for description wording, NOT a measurement of how Codex or Claude
@@ -187,6 +191,47 @@ def cmd_live(args) -> int:
     return 0
 
 
+def cmd_prompts(args) -> int:
+    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    entries = []
+    for ref in args.ref:
+        catalog = skills_at(ref)
+        listing = "\n".join(f"- {name}: {text}" for name, text in sorted(catalog.items()))
+        for case in cases:
+            entries.append({"ref": ref, "id": case["id"],
+                            "prompt": LIVE_PROMPT.format(context=case["context"], catalog=listing, prompt=case["prompt"])})
+    Path(args.out).write_text(json.dumps({"prompts": entries}, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {len(entries)} prompts to {args.out}")
+    return 0
+
+
+def cmd_score(args) -> int:
+    cases = {case["id"]: case for case in json.loads(CASES.read_text(encoding="utf-8"))["cases"]}
+    replies = json.loads(Path(args.replies).read_text(encoding="utf-8"))["replies"]
+    report = {"mode": "external", "label": args.label, "refs": {}}
+    by_ref: Dict[str, List[dict]] = {}
+    for reply in replies:
+        case = cases[reply["id"]]
+        catalog = skills_at(reply["ref"])
+        loaded = reply.get("loaded")
+        if isinstance(loaded, list):
+            loaded = [name for name in loaded if name in catalog]
+            judgement = judge(case, loaded)
+        else:
+            loaded = None
+            judgement = {"correct": False, "primary_hit": False, "extra": 0, "forbidden": False, "unparseable": True}
+        by_ref.setdefault(reply["ref"], []).append({"id": case["id"], "kind": case["kind"], "trial": reply.get("trial", 0),
+                                                    "loaded": loaded, "judgement": judgement})
+    for ref, results in by_ref.items():
+        missing = sorted(set(cases) - {r["id"] for r in results})
+        report["refs"][ref] = {"summary": summarize(results), "missing_cases": missing, "results": results}
+        print(ref, report["refs"][ref]["summary"], f"missing {len(missing)}")
+    out = Path(args.out) if args.out else OUT / f"external-{re.sub(r'[^a-z0-9]+', '-', args.label.lower()).strip('-')}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -197,9 +242,17 @@ def main() -> int:
     live.add_argument("--model", required=True)
     live.add_argument("--ref", action="append", default=None)
     live.add_argument("--trials", type=int, default=3)
+    prompts = sub.add_parser("prompts")
+    prompts.add_argument("--ref", action="append", default=None)
+    prompts.add_argument("--out", required=True)
+    score = sub.add_parser("score")
+    score.add_argument("--replies", required=True)
+    score.add_argument("--label", required=True)
+    score.add_argument("--out")
     args = parser.parse_args()
-    args.ref = args.ref or ["HEAD"]
-    return {"proxy": cmd_proxy, "live": cmd_live}[args.command](args)
+    if hasattr(args, "ref"):
+        args.ref = args.ref or ["HEAD"]
+    return {"proxy": cmd_proxy, "live": cmd_live, "prompts": cmd_prompts, "score": cmd_score}[args.command](args)
 
 
 if __name__ == "__main__":
