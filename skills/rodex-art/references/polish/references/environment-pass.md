@@ -15,8 +15,11 @@ Scope extensions to the assigned areas and preserve existing shared settings.
   shafts. Validate attachment endpoints and streaming behavior. Cap active
   emitters and effect concurrency using measured project budgets, not fixed
   totals copied from another game.
-- **Lighting:** Preserve the existing global stack and modify owned effects
-  rather than duplicating them. Use motivated local sources and a coherent
+- **Lighting:** Start from the world role's recorded
+  [environment baseline](../../../../rodex-world/references/environment/guide.md)
+  (lighting style, sky, clouds, atmosphere distance) and ask world before
+  changing its style or distance choices. Preserve the existing global stack
+  and modify owned effects rather than duplicating them. Use motivated local sources and a coherent
   palette. Verify current lighting settings through `rodex-research` and
   [official lighting guidance](https://create.roblox.com/docs/environment/lighting);
   do not copy old `Lighting.Technology` recipes. Keep objectives, hazards,

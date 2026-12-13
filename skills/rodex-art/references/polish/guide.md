@@ -34,8 +34,9 @@ scheduling against the mixer clock, punch layering and mix checks), read
 
 For room-wide lighting, ambient audio, or environmental effects, read the
 [environment pass](references/environment-pass.md). Geometry/interiors belong
-to `rodex-world`; read-only composition findings belong to
-`rodex-art`.
+to `rodex-world`, which also sets the baseline lighting style, sky, clouds and
+atmosphere distance before handing them over ([environment baseline](../../../rodex-world/references/environment/guide.md));
+read-only composition findings belong to `rodex-art`.
 
 ## Scripted avatar animation
 

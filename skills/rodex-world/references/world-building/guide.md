@@ -5,10 +5,17 @@ and prop placement should support gameplay and fit the project's device budget.
 
 ## Topic scope
 
-Use `rodex-engineering` for module boundaries, `rodex-art` for lighting,
-audio, or VFX, and `rodex-art` for a finished-scene review. Preserve
-existing meshes, terrain, and models; primitives are a blockout option.
-Planning-only requests produce a blueprint without Studio edits.
+Use `rodex-engineering` for module boundaries and seeded tile assembly,
+`rodex-art` for lighting mood, local lights, post-processing, audio or VFX,
+and `rodex-art` for a finished-scene review. Preserve existing meshes,
+terrain, and models; primitives are a blockout option. Planning-only requests
+produce a blueprint without Studio edits.
+
+Load the topic you need: [layout, scale and collision](../layout/guide.md),
+[terrain](../terrain/guide.md), [environment baseline](../environment/guide.md),
+[streaming-aware layout](../streaming/guide.md),
+[procedural environments](../procedural/guide.md) and
+[acceptance criteria](references/acceptance.md).
 
 ## Workflow
 
@@ -17,9 +24,10 @@ Planning-only requests produce a blueprint without Studio edits.
    [Studio capability contract](../../../rodex/references/studio-capabilities.md).
 2. Create a [room blueprint](references/room-blueprint.md): purpose, identity,
    bounds/pivot, entrances, critical path, interaction IDs, object manifest,
-   collision rules, and project-specific budgets. Omit narrative when it adds
-   no value to the game's genre or loop.
-3. Block out connected traversal first. Leave door openings in wall geometry;
+   collision rules, project-specific budgets and acceptance criteria. Omit
+   narrative when it adds no value to the game's genre or loop.
+3. Measure the character's walk, jump and slope limits, then block out
+   connected traversal first. Leave door openings in wall geometry;
    place required objects within the actual interaction range and avatar reach.
    Validate floor joins, ceiling clearance, spawn safety, and exit access.
 4. Separate functional geometry, gameplay interactables, architectural detail,

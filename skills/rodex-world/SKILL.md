@@ -1,6 +1,6 @@
 ---
 name: rodex-world
-description: Use when building or planning Roblox 3D spaces, including maps, terrain, rooms and interiors, traversal routes, collision geometry, props, level blockouts and environmental storytelling.
+description: Use when building or planning Roblox 3D spaces, including maps, terrain and water, rooms and interiors, traversal routes and scale, collision geometry, props and procedural scattering, streaming-aware layout, the sky and atmosphere baseline, level blockouts and environmental storytelling.
 ---
 
 # Rodex World
@@ -11,10 +11,18 @@ brief; authored blocks can be finished art or a traversal blockout.
 
 ## References
 
-- [World-building workflow](references/world-building/guide.md): spatial planning, traversal and scoped batches.
-- [Room blueprint and manifest](references/world-building/references/room-blueprint.md): collision proxies, slope traversal, moving-door routes and script contracts.
-- [World composition and assets](references/production/world-composition-and-assets.md): focal hierarchy, sourced-asset quarantine/adaptation, player-camera critique and handoff.
-- [Current streaming, ownership and asset facts](../rodex-research/references/current-platform.md), relevant sections only.
+| Task | Read |
+| --- | --- |
+| Spatial planning, traversal, scoped edit batches | [World-building workflow](references/world-building/guide.md) |
+| Area blueprint, collision proxies, slope traversal, moving-door routes, script contracts | [Room blueprint and manifest](references/world-building/references/room-blueprint.md) |
+| Measurable pass/fail criteria for an environment | [Acceptance criteria](references/world-building/references/acceptance.md) |
+| Character metrics, door, corridor and jump sizes, landmarks, sightlines, spawns, `CanCollide`/`CanQuery`/`CanTouch` by role | [Layout, scale and collision](references/layout/guide.md) |
+| Terrain editing and scripting: voxel API, materials and custom slots, water, grass, noise generation in chunks | [Terrain](references/terrain/guide.md) and [`TerrainField`](../../roblox/src/shared/TerrainField.luau) |
+| Lighting style choice and cost, sky, clouds, atmosphere, wind; the baseline handed to art | [Environment baseline](references/environment/guide.md) |
+| Streaming modes, level of detail, instancing, render and collision fidelity, world budgets and what to measure | [Streaming-aware layout](references/streaming/guide.md) |
+| Seeded prop scattering with spacing, exclusion zones and slope limits; placement validation | [Procedural environments](references/procedural/guide.md) and [`ScatterPlanner`](../../roblox/src/shared/ScatterPlanner.luau) |
+| Focal hierarchy, sourced-asset quarantine and adaptation, import specs, player-camera critique | [World composition and assets](references/production/world-composition-and-assets.md) |
+| Current streaming, ownership and asset facts | [Platform map](../rodex-research/references/current-platform.md), relevant sections only |
 
 ## Workflow
 
@@ -22,10 +30,12 @@ brief; authored blocks can be finished art or a traversal blockout.
    streaming and script consumers. Place new models in the matching [Workspace collection](../rodex-engineering/references/architecture/guide.md). Planning/review-only work produces a
    blueprint or findings without edits or changed test state.
 2. Define area purpose/identity, route, bounds, focal and quiet regions,
-   interaction IDs/classes/tags/typed attributes, collision rules and budget
-   basis. Record restoration state and preserved geometry contracts.
-3. Block out connected traversal first. Validate openings, joins, clearance,
-   spawn safety, reach distances and exits with the actual avatar/controller.
+   interaction IDs/classes/tags/typed attributes, collision rules, budget
+   basis and acceptance criteria. Record restoration state and preserved
+   geometry contracts.
+3. Measure the controller, then block out connected traversal first. Validate
+   openings, joins, clearance, spawn safety, reach distances and exits with the
+   actual avatar/controller. Set the environment baseline before review.
 4. Separate functional geometry, interactables, architecture and decoration.
    Dress purposeful clusters; preserve routes and subject visibility. Inspect
    player-camera scale and background competition before adding detail.
@@ -44,8 +54,10 @@ brief; authored blocks can be finished art or a traversal blockout.
 
 ## Boundaries
 
-Engineering owns module structure and NPC behavior. Art owns lighting, effects,
-audio and read-only scene composition review. QA owns gameplay verdicts.
+Engineering owns module structure, seeded tile assembly and NPC behavior. World
+sets the environment baseline (lighting style, sky, clouds, atmosphere distance,
+wind); art owns lighting mood, post-processing, local lights, effects, audio and
+read-only scene composition review. QA owns gameplay verdicts.
 For live operations, discover available Studio tools and scope before editing
 or changing test state.
 
