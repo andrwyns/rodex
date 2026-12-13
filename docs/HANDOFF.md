@@ -108,7 +108,7 @@ an API key exists. The work:
 8. **2.3.0 follow-ups:**
    - run the engine specs through Open Cloud (`qa.py cloud`, needs
      credentials);
-   - reduce the `check_claims.py scan` backlog (51) and lower the CI
+   - reduce the `check_claims.py scan` backlog (33) and lower the CI
      ceiling;
    - add a value-semantics Vector3 to the harness;
    - have someone other than the author write 4–6 more benchmark tasks.
@@ -119,6 +119,6 @@ an API key exists. The work:
 python3 -m unittest discover -s tests
 python3 scripts/qa.py all --strict
 python3 skills/rodexbot-ui/scripts/validate_toolkit.py
-python3 scripts/check_claims.py check && python3 scripts/check_claims.py scan --max 51
+python3 scripts/check_claims.py check && python3 scripts/check_claims.py scan --max 33
 python3 scripts/validate_plugin.py
 ```

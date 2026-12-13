@@ -120,12 +120,14 @@ JSON as a long string:
 
 ```lua
 local HttpService = game:GetService("HttpService")
-local StyleKit = require(game.ReplicatedStorage.Shared.StyleKit)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
+local StyleKit = require(ReplicatedStorage.Shared.StyleKit)
 local spec = HttpService:JSONDecode([==[ { ...spec JSON... } ]==])
-local old = game.StarterGui:FindFirstChild(spec.root.name)
+local old = StarterGui:FindFirstChild(spec.root.name)
 if old then old:Destroy() end
 local kit = StyleKit.new({ tokens = spec.tokens, styles = spec.styles })
-local gui, warnings = kit:build(spec.root, game.StarterGui)
+local gui, warnings = kit:build(spec.root, StarterGui)
 return { built = gui:GetFullName(), warnings = warnings }
 ```
 

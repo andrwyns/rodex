@@ -3123,8 +3123,8 @@
 			"claim": "Kids and Select evaluation completes at 100 unique plays by highly engaged age-checked users within 60 days.",
 			"locations": [
 				{
-					"file": "skills/rodex-research/references/current-platform.md",
-					"anchor": "Evaluation completes at 100 unique plays by highly engaged age-checked users"
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "after 100 unique plays by highly engaged age-checked users within a 60-day window"
 				}
 			],
 			"sources": [
@@ -3144,8 +3144,8 @@
 			"claim": "Current discovery docs list play-through rate, first-play bounce rate and qualified play sessions; qPTR was removed in June 2026.",
 			"locations": [
 				{
-					"file": "skills/rodex-research/references/current-platform.md",
-					"anchor": "Qualified play sessions per user remain a separate signal"
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "Qualified play sessions remain a separate signal."
 				}
 			],
 			"sources": [
@@ -3175,8 +3175,8 @@
 			"claim": "Impression drops typically follow drops in play-through rate, play days and playtime per user, and rises in first-play bounce.",
 			"locations": [
 				{
-					"file": "skills/rodex-research/references/current-platform.md",
-					"anchor": "When impressions drop, check play-through rate"
+					"file": "skills/rodex-design/references/growth/references/discovery-launch.md",
+					"anchor": "PTR, bounce bands, then play days and playtime across Day 1, Day 2–7 and Day 8–28 (Docs)"
 				}
 			],
 			"sources": [
@@ -3848,6 +3848,426 @@
 			],
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "receipt-handler-migration",
+			"area": "MarketplaceService",
+			"claim": "BindReceiptHandler and ProcessReceipt can coexist during migration because unmatched developer-product receipts fall through to ProcessReceipt; bound handlers return Enum.ReceiptDecision while ProcessReceipt returns Enum.ProductPurchaseDecision. GetProductInfoAsync supersedes GetProductInfo.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "The checked API reference lists `BindReceiptHandler`, while the developer-product guide uses `ProcessReceipt`. A matching bound handler takes precedence and unmatched developer-product receipts fall through to `ProcessReceipt`, so the two can coexist during an incremental migration. Bound handlers return `Enum.ReceiptDecision`; `ProcessReceipt` returns `Enum.ProductPurchaseDecision`. Never return one contract's value from the other. Verify transaction type, available API and callback in the target engine. `GetProductInfoAsync` is the current replacement for deprecated `GetProductInfo`; check error handling/signature."
+				},
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "[MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService),"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#BindReceiptHandler",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "This lets you adopt `BindReceiptHandler` incrementally without removing an existing `ProcessReceipt` callback."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#BindReceiptHandler",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "must return an `Enum.ReceiptDecision` value"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#ProcessReceipt",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "The `ProcessReceipt` callback returns a `Enum.ProductPurchaseDecision`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#GetProductInfo",
+					"docs_source": "content/en-us/reference/engine/classes/MarketplaceService.yaml",
+					"quote": "This method has been superseded by `Class.MarketplaceService.GetProductInfoAsync|GetProductInfoAsync()`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-access-and-write-modes",
+			"area": "DataStore",
+			"claim": "Data stores are server-only; SetAsync can cause inconsistency when two servers set the same key, UpdateAsync handles multi-server writes, and the Data Stores Manager and Open Cloud reach data outside the game.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "- Server-only access through `DataStoreService`."
+				},
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "- `UpdateAsync` for merge-style updates when multiple servers may touch the same key."
+				},
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "- `SetAsync` only when you intentionally want a direct overwrite."
+				},
+				{
+					"file": "skills/rodex-engineering/references/datastore/guide.md",
+					"anchor": "- Data Stores Manager and Open Cloud when you need to inspect or manage data outside the game."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores",
+					"docs_source": "content/en-us/cloud-services/data-stores/index.md",
+					"quote": "Attempting client-side access in a `Class.LocalScript` causes an error."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores",
+					"docs_source": "content/en-us/cloud-services/data-stores/index.md",
+					"quote": "Can cause data inconsistency if two servers try to set the same key at the same time"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores",
+					"docs_source": "content/en-us/cloud-services/data-stores/index.md",
+					"quote": "Use update to handle multi-server attempts."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/data-stores-manager",
+					"docs_source": "content/en-us/cloud-services/data-stores/data-stores-manager.md",
+					"quote": "you can browse and monitor your data stores, their key entries, and their storage usage directly on the Creator Hub"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores",
+					"docs_source": "content/en-us/cloud-services/data-stores/index.md",
+					"quote": "access them outside of Studio or Roblox servers, you can use [Open Cloud APIs for data stores]"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-open-cloud-shared-budget",
+			"area": "DataStore",
+			"claim": "Game servers and Open Cloud share the experience-level data store request budget; experience, server and per-key limits are separate.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/community-techniques.md",
+					"anchor": "DataStore experience budgets and external Open Cloud maintenance can compete; per-experience, per-server, per-key and ordered-store limits are different."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "Game server and Open Cloud **share** a budget; Open Cloud traffic can be throttled by in-experience usage (and vice versa)."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "Experience-level limits scale with total concurrent users across the experience, while server-level limits are configurable"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits",
+					"docs_source": "content/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+					"quote": "Each limit applies to every single key across all servers in an experience"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "remote-event-function-direction",
+			"area": "Remotes",
+			"claim": "RemoteEvent is asynchronous one-way communication; RemoteFunction is two-way and the invoker yields until the recipient responds.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "- Choose `RemoteEvent` for fire-and-forget signals."
+				},
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "- Choose `RemoteFunction` only when the client truly needs a return value."
+				},
+				{
+					"file": "skills/rodex-art/references/polish/guide.md",
+					"anchor": "[RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent) for one-way server/client confirmation."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteEvent.yaml",
+					"quote": "facilitates asynchronous, one-way communication across the client-server boundary. Scripts firing a `Class.RemoteEvent` do not yield."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction",
+					"docs_source": "content/en-us/reference/engine/classes/RemoteFunction.yaml",
+					"quote": "Scripts invoking a `Class.RemoteFunction` yield until they receive a response from the recipient."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "remotes-attack-surface",
+			"area": "Security",
+			"claim": "Any client-triggered server action, most commonly remotes, is an abuse vector, and every client payload must be validated on the server.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/engineer/references/engineering-reference.md",
+					"anchor": "Treat every RemoteEvent and RemoteFunction as a public API exposed to an adversarial client."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "Any time a client can trigger an action on the server, there is potential for abuse."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "Every piece of data sent from a client must be validated by the server before it's used."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "proximityprompt-event-trust",
+			"area": "Security",
+			"claim": "Only ProximityPrompt.Triggered has a server-side distance check; exploiters can fire other prompt events from any distance, while Enabled is false, and with a manipulated HoldDuration.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/networking/guide.md",
+					"anchor": "Only `Triggered` has a server-side distance check; an exploiter can send other prompt events such as `PromptButtonHoldBegan` and `TriggerEnded` from any distance, even while `Enabled` is false on the server, and can shorten `HoldDuration` (Docs)."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary#securing-client-triggered-instances",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "Only the `Triggered` event has a server-side distance check."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary#securing-client-triggered-instances",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "An exploiter can fire any event even if `Enabled` is false on the server."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary#securing-client-triggered-instances",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "The client can manipulate the `HoldDuration` to perform interactions unnaturally quickly."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "streaming-instance-absence",
+			"area": "Streaming",
+			"claim": "With streaming, a client may not have an instance streamed in and may never receive it; WaitForChild can yield indefinitely.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/engineer/references/engineering-reference.md",
+					"anchor": "StreamingEnabled means clients may lack descendants temporarily or permanently."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "this can yield indefinitely if the instance never streams in"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "During gameplay, a client may remove regions of `Class.BasePart|BaseParts` from the player's `Class.Workspace`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "docs-events-path",
+			"area": "Docs navigation",
+			"claim": "Creator Docs pages for remote, bindable and deferred events live under content/en-us/scripting/events/.",
+			"locations": [
+				{
+					"file": "skills/rodex-research/references/docs/references/development-map.md",
+					"anchor": "- Signals, RemoteEvents/RemoteFunctions, BindableEvents/BindableFunctions, and deferred signal behavior: `content/en-us/scripting/events/`."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/remote",
+					"docs_source": "content/en-us/scripting/events/remote.md",
+					"quote": "title: Remote events and callbacks"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/bindable",
+					"docs_source": "content/en-us/scripting/events/bindable.md",
+					"quote": "title: Bindable events and callbacks"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/events/deferred",
+					"docs_source": "content/en-us/scripting/events/deferred.md",
+					"quote": "title: Deferred engine events"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-paid-random-items",
+			"area": "Policy",
+			"claim": "Paid random items, including those bought with Robux-purchased currency, must disclose all outcomes and numerical odds before purchase, odds-changing paid items must be explained, and players with ArePaidRandomItemsRestricted need an approved treatment; GetPolicyInfoForPlayerAsync must be wrapped in pcall.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/monetization/guide.md",
+					"anchor": "must show every possible outcome and its numerical odds before purchase"
+				},
+				{
+					"file": "skills/rodex-design/references/monetization/guide.md",
+					"anchor": "read `ArePaidRandomItemsRestricted` from `PolicyService:GetPolicyInfoForPlayerAsync()`, wrapped in `pcall`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+					"docs_source": "content/en-us/production/monetization/paid-random-items.md",
+					"quote": "you must indicate all possible outcomes and the actual numerical odds of what they may receive"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+					"docs_source": "content/en-us/production/monetization/paid-random-items.md",
+					"quote": "This includes random items purchased with paid in-game currency."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+					"docs_source": "content/en-us/production/monetization/paid-random-items.md",
+					"quote": "Paid items that augment the odds of other random outcomes must also be explained before purchase."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/paid-random-items",
+					"docs_source": "content/en-us/production/monetization/paid-random-items.md",
+					"quote": "For ineligible users defined by the API, creators must apply one of these treatments:"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/PolicyService#GetPolicyInfoForPlayerAsync",
+					"docs_source": "content/en-us/reference/engine/classes/PolicyService.yaml",
+					"quote": "Like any async call, this method needs to be wrapped in `Global.LuaGlobals.pcall()` and error-handled properly."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-createhumanoidmodel-async",
+			"area": "Animation",
+			"claim": "Players:CreateHumanoidModelFromDescription is deprecated and superseded by CreateHumanoidModelFromDescriptionAsync.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r6-animation.md",
+					"anchor": "That method is now deprecated; use `Players:CreateHumanoidModelFromDescriptionAsync` with the same arguments"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Players#CreateHumanoidModelFromDescription",
+					"docs_source": "content/en-us/reference/engine/classes/Players.yaml",
+					"quote": "This method has been superseded by `Class.Players:CreateHumanoidModelFromDescriptionAsync()|CreateHumanoidModelFromDescriptionAsync()`, which should be used in new work."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "datastore-no-cross-key-atomicity",
+			"area": "DataStore",
+			"claim": "Data store writes are atomic per key, not across keys; data that must change together belongs in one key.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/workspace-patterns.md",
+					"anchor": "Never claim an ordinary per-key UpdateAsync commits both profiles atomically."
+				},
+				{
+					"file": "skills/rodex-research/references/current-platform.md",
+					"anchor": "Atomic per-key transforms are not multi-key transactions."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/data-stores/best-practices.md",
+					"quote": "These writes aren't atomic across keys"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/data-stores/best-practices.md",
+					"quote": "Keep data that must change atomically in the same key."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "npc-path-status-success",
+			"area": "NPC",
+			"claim": "The documented pathfinding pattern wraps ComputeAsync in pcall and follows waypoints only when the path status is Success.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/references/behavior-contract.md",
+					"anchor": "2. Compute through the documented `PathfindingService` interface. Handle exceptions and require `Enum.PathStatus.Success` before following waypoints."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "if not success or path.Status ~= Enum.PathStatus.Success then"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/pathfinding",
+					"docs_source": "content/en-us/characters/pathfinding.md",
+					"quote": "path:ComputeAsync(character.PrimaryPart.Position, DESTINATION)"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "qa-cloud-check-scopes",
+			"area": "Open Cloud",
+			"claim": "The cloud check saves a place version through the Place Publishing endpoint (scope universe-places:write) and runs Luau through luau-execution-session-tasks (scope universe.place.luau-execution-session:write).",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/automation/executable-qa.md",
+					"anchor": "| `cloud` | Open Cloud Luau execution on a saved place version | Engine behavior of the engine specs. Needs `ROBLOX_API_KEY` (place publishing and luau-execution scopes), universe and place IDs, and a test experience | Client input, devices, multi-client play |"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+					"docs_source": "content/en-us/reference/cloud/universes-api/v1.json",
+					"quote": "\"roblox-api-key\": [\"universe-places:write\"]"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud/reference/LuauExecutionSessionTask",
+					"docs_source": "content/en-us/reference/cloud/cloud.docs.json",
+					"quote": "\"scopes\": [\"universe.place.luau-execution-session:write\"]"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main f1ece7c, 2026-12-13)",
 			"status": "verified"
 		}
 	]

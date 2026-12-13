@@ -26,7 +26,9 @@ card.Size = UDim2.fromScale(1, 1)
 card.BackgroundColor3 = Color3.fromRGB(21, 39, 43)
 card.BorderSizePixel = 0
 card.Parent = button
-Instance.new("UICorner", card).CornerRadius = UDim.new(0, 14)
+local cardCorner = Instance.new("UICorner")
+cardCorner.CornerRadius = UDim.new(0, 14)
+cardCorner.Parent = card
 
 local halo, tintHalo = effects.createItemGlow()
 halo.Position = UDim2.fromScale(0.5, 0.38)
