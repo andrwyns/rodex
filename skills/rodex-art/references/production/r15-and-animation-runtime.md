@@ -12,7 +12,7 @@ Labels: unlabelled facts come from the Creator Docs source (commit f1ece7c, 2026
 | --- | --- | --- |
 | Avatar identity | Players keep their Marketplace avatar; every body sold there has at least a standard R15 rig. | A shared blocky look is the art direction. |
 | Motion | Elbows, knees, spine and feet; emotes, mocap and IK. | Rigid-limb readability, the [R6 library](r6-clip-library.md) and Rodex R6 tooling. |
-| Business | **R15 Only** is one qualifier for the U.S. 18+ DevEx rate, and its animations need elbow and knee bends; R6 packs on an R15 rig do not qualify. | — |
+| Business | The U.S. 18+ DevEx rate excludes any game where a player can spawn into or swap to an R6 avatar during active playtime, so platform-avatar games need **R15 Only**; its animations need elbow and knee bends, and R6 packs on an R15 rig do not qualify. | — |
 | Existing game | A conversion budget exists ([official conversion guide](https://create.roblox.com/docs/characters/r6-only-to-r15-only)). | Heavy R6-name scripting, ragdolls and hitboxes would all need rework. |
 
 New games default to **R15 Only** in Avatar Settings (options: R6 Only, R15 Only, R15 and R6). With **R15 and R6**, branch on `Humanoid.RigType` and keep the two paths separately testable. The avatar setting governs players, not NPCs: R6 NPCs keep working beside R15 players. `Workspace.AvatarUnificationMode` lets R15 avatars join an R6 experience through invisible R6-named adapter parts welded to the R15 parts.

@@ -86,7 +86,7 @@ can leave the viewport while the objective and its route should remain active.
 
 On phones the default controls occupy a portion of the bottom-left and bottom-right corners of the screen, so keep information and custom buttons out of those zones (Docs). Thumb reach differs by size: a button placed 40% below the screen's top edge is reachable on a phone but almost unreachable on a tablet (Docs). Place frequent actions relative to the jump button and show context actions only when they apply, for example through a proximity prompt.
 
-- Roblox documents no minimum touch-target size. Record a project minimum hit size at the smallest supported viewport and check every `GuiButton` against it; 44 × 44 px is a starting value to tune on a physical phone (Unverified). Enlarge the button's hit area rather than its art when the visual must stay small.
+- The engine enforces no minimum touch-target size. Roblox's UI design curriculum points to the WCAG recommendation of a touch zone at least 9×9 mm on mobile devices (Docs). Record a project minimum hit size at the smallest supported viewport and check every `GuiButton` against it; 44 × 44 px is a starting value to tune on a physical phone (Unverified). Enlarge the button's hit area rather than its art when the visual must stay small.
 - Separate destructive actions from frequent ones, and keep a close button reachable without leaving the thumb zone on phones.
 - While the on-screen keyboard is up, keep the focused `TextBox` and its confirm control above it; `UserInputService.OnScreenKeyboardVisible`, `OnScreenKeyboardPosition` and `OnScreenKeyboardSize` describe it (Docs).
 

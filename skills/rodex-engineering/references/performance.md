@@ -18,7 +18,7 @@ Divide the frame before building. Roblox documents 16.67 ms per frame at 60 FPS 
 
 ## Instance streaming
 
-Streaming is the main lever for client memory and join time on large maps (Docs). `StreamingEnabled` is on by default for new places and cannot be set from a script (Docs). The streaming properties are non-scriptable Workspace settings (Docs):
+Streaming is the main lever for client memory and join time on large maps (Docs). This section owns client code under streaming; model structure, level of detail and world budgets live in world's [streaming-aware layout](../../rodex-world/references/streaming/guide.md). `StreamingEnabled` is on by default for new places and cannot be set from a script (Docs). The streaming properties are non-scriptable Workspace settings (Docs):
 
 | Property | Recommendation (Docs) | Effect |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ The client renders; the server does not (Docs). Reduce draw calls first, then tr
 - Prefer one uploaded MeshPart duplicated across a scene over many separately made unions (Unverified: the docs describe instancing for shared MeshParts and do not compare unions).
 - Decals, textures and particles batch poorly; property changes on `ParticleEmitter` can hurt performance dramatically (Docs). Do not animate emitter properties every frame.
 - `RenderFidelity` defaults to Automatic, which lowers mesh detail at 250 and 500 studs from the camera (Docs). Avoid `Precise` on many meshes.
-- Shadows switch off entirely at graphics quality levels below 4 (Docs). Disable `CastShadow` on small, distant or moving parts and `Shadows` on lights that do not need them; `CastShadow` changes can leave shadow artifacts (Docs). Use fewer lights with limited range.
+- Shadows switch off entirely at graphics quality levels below 4 (Docs). Disable `Shadows` on lights that do not need them. `CastShadow` is not designed for performance and Roblox recommends leaving it on in most situations, because turning it off can leave shadow artifacts (Docs); turn it off on small, distant or moving parts only where a capture shows shadow cost, as in world's [lighting cost table](../../rodex-world/references/environment/guide.md#what-lighting-costs). Use fewer lights with limited range.
 - Keep transparency at 0 or 1 where possible; layered partial transparency overdraws (Docs). Particle size costs fill-rate (Docs).
 - Texture memory follows pixel count: a 1024×1024 texture uses four times a 512×512 one; most images need at most 512×512, minor ones under 256×256 (Docs).
 - Particles: one emitter creates up to 400 particles per second, 100 on mobile (Docs). A steady stream holds about `Rate × average Lifetime` particles, so halve either to halve the count. Prefer `Emit` bursts with short lifetimes; scale them with `VFXKit.play(..., { density = tier })`.

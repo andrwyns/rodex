@@ -39,7 +39,7 @@ Starting values. Tune every one from recorded legitimate play:
 | Option | Start | Basis |
 | --- | --- | --- |
 | `walkSpeed` | 16 | The default character walk speed is 16 studs/s (Docs). Pass `maxSpeed` per sample for sprint and buffs. |
-| `jumpHeight` | 7.2 | The default `CharacterJumpHeight` is 7.2 studs (Docs). Raise it for games that change jumping. |
+| `jumpHeight` | 7.2 | The default `CharacterJumpHeight` is 7.2 studs, but `CharacterUseJumpPower` defaults to true, so a default character jumps with `CharacterJumpPower` 50 instead (Docs). 7.2 sits above the roughly 6.4-stud apex estimated from `JumpPower` 50 (Unverified), so it is a permissive start; pass the apex measured as in the [layout guide](../../rodex-world/references/layout/guide.md#measure-the-controller-first). Raise it for games that change jumping. |
 | `gravity` | 196.2 | The default `Workspace.Gravity` is 196.2 studs/s² (Docs). Pass the game's value if it changes gravity. |
 | `speedTolerance`, `burstSeconds`, `positionSlack` | 0.15, 1.5, 2 | Unverified. A catch-up of more than about 1.5 s of movement overflows. |
 | `verticalSlack`, `airSlack` | 3 studs, 0.5 s | Unverified. Hovering is corrected within 2 s in the specs. |

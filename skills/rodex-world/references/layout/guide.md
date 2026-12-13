@@ -18,7 +18,7 @@ Read the place's real values before sizing anything; games often change them. Th
 | NPC path agent | `AgentRadius` 2, `AgentHeight` 5, `AgentCanJump` true | Spaces lower than `AgentHeight` are non-traversable (Docs) |
 | Avatar body size | Roblox body validation allows a total of 1–8 studs wide, 4–10 long and 0.5–4 deep | Applies to Normal, Slender and Classic scales; the experience's avatar settings decide what actually spawns (Docs) |
 | R15 height | `(0.5 * RootPart.Size.Y) + HipHeight` | (Docs) |
-| R6 height | `LeftLeg.Size.Y + (0.5 * RootPart.Size.Y) + HipHeight` | The classic R6 rig is about 5 studs tall and 4 wide at the arms (Unverified; measure your StarterCharacter) |
+| R6 height | `LeftLeg.Size.Y + (0.5 * RootPart.Size.Y) + HipHeight` | Avatar Settings puts classic-style avatars at around 5 studs tall and humanoid proportions at 6 to 6.5 (Docs); the R6 rig's 4-stud arm span is Unverified, so measure your StarterCharacter |
 
 Derived jump estimate: if `JumpPower` acts as the initial upward speed, 50 under 196.2 gravity rises about 6.4 studs and stays airborne about 0.51 s, covering about 8 studs flat at walk speed (Unverified). Roblox's greybox tutorial instead calls the default jump height 5 studs, and `JumpHeight` defaults to 7.2. Treat all three as hypotheses: measure apex height and longest flat gap with the real character, camera and input on each target device, then design from the measurement.
 

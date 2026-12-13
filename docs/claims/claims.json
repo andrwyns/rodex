@@ -4153,7 +4153,7 @@
 		{
 			"id": "art-audio-emitter-attenuation",
 			"area": "Audio",
-			"claim": "An AudioEmitter is positioned by an Attachment, Camera or PVInstance parent and is silent otherwise; DistanceAttenuationMode defaults to Custom, DistanceAttenuationBounds to [4, 10000]; custom curves take up to 400 points; GetAudibilityFor returns 0 to 1 including distance and angle.",
+			"claim": "An AudioEmitter is positioned by an Attachment, Camera or PVInstance parent and is silent otherwise; DistanceAttenuationMode defaults to Custom, DistanceAttenuationBounds to [4, 10000] and the bounds apply only to preset modes; custom curves take up to 400 points (inverse rolloff when none is set); GetAudibilityFor returns 0 to 1 including distance and angle.",
 			"locations": [
 				{
 					"file": "skills/rodex-art/references/production/game-audio.md",
@@ -4162,6 +4162,10 @@
 				{
 					"file": "skills/rodex-art/references/production/game-audio.md",
 					"anchor": "the mode defaults to `Custom` and the bounds to `[4, 10000]` studs"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "The bounds apply only when the mode is a preset other than `Custom`"
 				}
 			],
 			"sources": [
@@ -4189,10 +4193,20 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
 					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
 					"quote": "The resulting volume, ranging from `0` to `1`, accounts for distance and angle attenuation"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "This property is only used when `Class.AudioEmitter.DistanceAttenuationMode|DistanceAttenuationMode` is set to a preset other than `Enum.DistanceAttenuationMode.Custom`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "use, or uses an inverse rolloff curve if none is provided."
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -5341,6 +5355,32 @@
 			"status": "verified"
 		},
 		{
+			"id": "ui-touch-target-size",
+			"area": "UI",
+			"claim": "Roblox's UI design curriculum cites the WCAG Touch Target Size and Spacing recommendation of a touch zone of at least 9x9 mm for interactive UI on mobile devices; no engine minimum is enforced.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Roblox's UI design curriculum points to the WCAG recommendation of a touch zone at least 9×9 mm on mobile devices"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/tutorials/curriculums/user-interface-design/choose-an-art-style",
+					"docs_source": "content/en-us/tutorials/curriculums/user-interface-design/choose-an-art-style.md",
+					"quote": "recommendation to create a touch zone for interactive UI elements that's at least 9x9 mm on mobile devices"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/test-on-hardware",
+					"docs_source": "content/en-us/performance-optimization/test-on-hardware.md",
+					"quote": "Interactive elements are large enough to tap reliably on varying screen sizes."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
+			"status": "verified"
+		},
+		{
 			"id": "ui-localization-player-emulator",
 			"area": "Localization",
 			"claim": "Studio's Player Emulator offers Locale, Pseudolocalize and Elongate for translated text; Creator Docs say Spanish averages 30% longer than English and German more; AutoLocalize can be disabled for text that must not be translated.",
@@ -5481,10 +5521,15 @@
 					"url": "https://create.roblox.com/docs/ui/size-modifiers",
 					"docs_source": "content/en-us/ui/size-modifiers.md",
 					"quote": "the constraint will **override** the layout and control the object's size."
+				},
+				{
+					"url": "https://create.roblox.com/docs/ui/size-modifiers",
+					"docs_source": "content/en-us/ui/size-modifiers.md",
+					"quote": "When a UI object is under control of both a layout structure such as `Class.UIListLayout` and a `Class.UIAspectRatioConstraint`, the constraint will **override** the layout and control the object's size."
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs f1ece7cb (raw creator-docs main, 2026-12-13)",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -5895,11 +5940,15 @@
 		{
 			"id": "r15-loadanimation-new-track",
 			"area": "Animation",
-			"claim": "Animator:LoadAnimation always creates a new AnimationTrack and needs the Animator in the Workspace; GetTrackByAnimationId returns an existing track or nil.",
+			"claim": "Animator:LoadAnimation always creates a new AnimationTrack and needs the Animator in the Workspace; GetTrackByAnimationId returns an existing track or nil. Humanoid:LoadAnimation and AnimationController:LoadAnimation are deprecated in favor of Animator:LoadAnimation.",
 			"locations": [
 				{
 					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
 					"anchor": "Each `LoadAnimation` call creates a **new** track"
+				},
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`Humanoid:LoadAnimation` and `AnimationController:LoadAnimation` are deprecated"
 				}
 			],
 			"sources": [
@@ -5917,10 +5966,20 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#GetTrackByAnimationId",
 					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
 					"quote": "If no matching track exists, it returns `nil`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "This function is deprecated in favor of using `Class.Animator:LoadAnimation()` directly"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationController#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationController.yaml",
+					"quote": "This function is deprecated in favor of using `Class.Animator:LoadAnimation()` directly"
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -6157,13 +6216,72 @@
 			"status": "verified"
 		},
 		{
+			"id": "r15-superseded-apis",
+			"area": "Animation",
+			"claim": "AnimationTrack.KeyframeReached is superseded by GetMarkerReachedSignal, and Humanoid:ApplyDescription is deprecated in favor of ApplyDescriptionAsync.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`KeyframeReached` is superseded"
+				},
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "(`ApplyDescription` is deprecated)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#KeyframeReached",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "This event has been superseded by the `Class.AnimationTrack:GetMarkerReachedSignal()` method."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#ApplyDescription",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "This method has been superseded by `Class.Humanoid:ApplyDescriptionAsync()|ApplyDescriptionAsync()`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
+			"status": "verified"
+		},
+		{
+			"id": "r15-avatar-heights",
+			"area": "Avatar",
+			"claim": "Avatar Settings guidance puts classic-style avatars at about 5 studs tall and more humanoid proportions at about 6 to 6.5 studs.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Classic avatars are about 5 studs tall; humanoid proportions about 6 to 6.5"
+				},
+				{
+					"file": "skills/rodex-world/references/layout/guide.md",
+					"anchor": "Avatar Settings puts classic-style avatars at around 5 studs tall and humanoid proportions at 6 to 6.5 (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/avatar-settings",
+					"docs_source": "content/en-us/studio/avatar-settings.md",
+					"quote": "For reference, classic style avatars are around 5 studs tall. More humanoid style proportions are around 6 to 6.5 studs."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
+			"status": "verified"
+		},
+		{
 			"id": "r15-default-and-devex",
 			"area": "Animation",
-			"claim": "New games default to R15 only; the U.S. 18+ DevEx rate requires R15 Only and animations with elbow and knee bends, which R6 packs on R15 rigs do not meet.",
+			"claim": "New games default to R15 only; the U.S. 18+ DevEx rate excludes games where a player can spawn into or swap to an R6 avatar during active playtime and requires animations with elbow and knee bends, which R6 packs on R15 rigs do not meet.",
 			"locations": [
 				{
 					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
 					"anchor": "New games default to **R15 Only** in Avatar Settings"
+				},
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "The U.S. 18+ DevEx rate excludes any game where a player can spawn into or swap to an R6 avatar during active playtime"
 				}
 			],
 			"sources": [
@@ -6176,10 +6294,41 @@
 					"url": "https://create.roblox.com/docs/characters/r6-only-to-r15-only#rebuild-or-convert-animations",
 					"docs_source": "content/en-us/characters/r6-only-to-r15-only.md",
 					"quote": "animations require elbow and knee bends; R6 animation packs on an R15 rig do not qualify."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/monetization/18-plus-devex-rate#player-characters",
+					"docs_source": "content/en-us/production/monetization/18-plus-devex-rate.md",
+					"quote": "If a player can spawn into or swap to a R6 avatar at any point during active playtime, your game is **not eligible** for the U.S. 18+ DevEx rate."
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
+			"status": "verified"
+		},
+		{
+			"id": "r15-avatar-unification-adapter",
+			"area": "Avatar",
+			"claim": "Workspace.AvatarUnificationMode Enabled lets R15 avatars join R6 experiences through invisible adapter parts with R6-compatible names welded to the R15 parts; it is only relevant when the experience's avatar type is R6.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`Workspace.AvatarUnificationMode` lets R15 avatars join an R6 experience through invisible R6-named adapter parts welded to the R15 parts"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#AvatarUnificationMode",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "R15 characters receive invisible adapter parts with R6-compatible names welded to their corresponding R15 parts"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#AvatarUnificationMode",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "Only relevant when the experience's avatar type is set to R6."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -7159,7 +7308,7 @@
 		{
 			"id": "perf-shadows",
 			"area": "Rendering",
-			"claim": "Shadows degrade with graphics quality and are disabled below quality level 4; CastShadow is not designed for performance and disabling it can cause artifacts, but selective use helps complex scenes.",
+			"claim": "Shadows degrade with graphics quality and are disabled below quality level 4; CastShadow is not designed for performance, disabling it can cause artifacts and Roblox recommends leaving it on in most situations, though selective use on small or distant parts helps complex scenes.",
 			"locations": [
 				{
 					"file": "skills/rodex-engineering/references/performance.md",
@@ -7167,7 +7316,7 @@
 				},
 				{
 					"file": "skills/rodex-engineering/references/performance.md",
-					"anchor": "`CastShadow` changes can leave shadow artifacts (Docs)"
+					"anchor": "`CastShadow` is not designed for performance and Roblox recommends leaving it on in most situations, because turning it off can leave shadow artifacts (Docs)"
 				}
 			],
 			"sources": [
@@ -7180,10 +7329,20 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
 					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
 					"quote": "This property is not designed for performance enhancement"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#CastShadow",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "we recommend leaving it enabled on all parts in most situations"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "small parts where shadows are unlikely to be visible"
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -8772,7 +8931,7 @@
 		{
 			"id": "world-streaming-debug",
 			"area": "Performance",
-			"claim": "Network Stats (Shift+F3 live) has a Streaming panel; Render Stats opens with Shift+F2.",
+			"claim": "Network Stats opens with Shift+F3 in a live game and Shift+Ctrl+F3 (Shift+Cmd+F3) in a Studio playtest and has a Streaming panel; Render Stats opens with Shift+F2.",
 			"locations": [
 				{
 					"file": "skills/rodex-world/references/streaming/guide.md",
@@ -8781,6 +8940,10 @@
 				{
 					"file": "skills/rodex-world/references/streaming/guide.md",
 					"anchor": "Render Stats (Shift+F2 in the client)"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "in a Studio playtest the network overlay opens with Shift+Ctrl+F3 (Shift+⌘+F3 on Mac)"
 				}
 			],
 			"sources": [
@@ -8798,10 +8961,15 @@
 					"url": "https://create.roblox.com/docs/performance-optimization/improve",
 					"docs_source": "content/en-us/performance-optimization/improve.md",
 					"quote": "You can view **Render Stats** in the client by pressing <kbd>Shift</kbd><kbd>F2</kbd>."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "When playtesting in Studio, press <kbd>Shift</kbd><kbd>Ctrl</kbd><kbd>F3</kbd> (Windows) or <kbd>Shift</kbd><kbd>⌘</kbd><kbd>F3</kbd> (Mac)."
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
@@ -8982,7 +9150,7 @@
 		{
 			"id": "eng-movement-defaults",
 			"area": "Security",
-			"claim": "Default character WalkSpeed is 16 studs/s, default JumpHeight 7.2 studs, default Workspace.Gravity 196.2 studs/s².",
+			"claim": "Default character WalkSpeed is 16 studs/s and default Workspace.Gravity 196.2 studs/s²; CharacterJumpHeight defaults to 7.2 studs but CharacterUseJumpPower defaults to true, so default characters jump with CharacterJumpPower 50 instead.",
 			"locations": [
 				{
 					"file": "skills/rodex-engineering/references/movement-validation.md",
@@ -8990,11 +9158,15 @@
 				},
 				{
 					"file": "skills/rodex-engineering/references/movement-validation.md",
-					"anchor": "The default `CharacterJumpHeight` is 7.2 studs (Docs)"
+					"anchor": "The default `CharacterJumpHeight` is 7.2 studs"
 				},
 				{
 					"file": "skills/rodex-engineering/references/movement-validation.md",
 					"anchor": "The default `Workspace.Gravity` is 196.2 studs/s² (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "but `CharacterUseJumpPower` defaults to true, so a default character jumps with `CharacterJumpPower` 50 instead"
 				}
 			],
 			"sources": [
@@ -9012,10 +9184,20 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#Gravity",
 					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
 					"quote": "by default is set to 196.2 studs/second<sup>2</sup>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#UseJumpPower",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "which defaults to true."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#JumpPower",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "`Class.StarterPlayer.CharacterJumpPower` which defaults to 50"
 				}
 			],
 			"last_verified": "2026-12-13",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"verified_by": "Re-checked in context against Roblox Creator Docs f1ece7cb (creator-docs main, 2026-12-13): quote, surrounding text and every anchor",
 			"status": "verified"
 		},
 		{
