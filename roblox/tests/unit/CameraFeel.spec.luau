@@ -235,6 +235,55 @@ describe("CameraFeel", function()
 		expect(table.concat(scales, ",")).toBe("0.1,1,0,1,0,1,0.2,1")
 	end)
 
+	it("starts a fresh hit-stop chain once the previous stop has ended, even before the next frame", function()
+		local now = 0
+		local scales = {}
+		local world, feel = rig({
+			maxHitStop = 0.12,
+			clock = function()
+				return now
+			end,
+			onTimeScale = function(scale)
+				table.insert(scales, scale)
+			end,
+		})
+		feel:hitStop(0.05, 0)
+		world:step(1, 0.02)
+		now = 0.06
+		feel:hitStop(0.1, 0.5)
+		expect(feel:timeScale()).toBe(0.5)
+		now = 0.13
+		world:step(1, 0.02)
+		expect(feel:timeScale()).toBe(0.5)
+		now = 0.16
+		world:step(1, 0.02)
+		expect(feel:timeScale()).toBe(1)
+		expect(table.concat(scales, ",")).toBe("0,0.5,1")
+	end)
+
+	it("keeps a stiff or heavily damped FOV spring finite and settles it without overshoot", function()
+		local cases = {
+			{ fovFrequency = 80, fovDamping = 4 },
+			{ fovFrequency = 40, fovDamping = 12 },
+			{ fovFrequency = 600, fovDamping = 1 },
+		}
+		for _, case in cases do
+			local world, feel, camera = rig(case)
+			feel:kickFov(8)
+			local lowest, highest = math.huge, -math.huge
+			for _ = 1, 600 do
+				world:step(1, 1 / 60)
+				local fov = camera.FieldOfView
+				expect(fov == fov).toBe(true)
+				lowest, highest = math.min(lowest, fov), math.max(highest, fov)
+			end
+			expect(lowest).toBeGreaterThanOrEqual(70)
+			expect(highest).toBeLessThanOrEqual(78)
+			expect(feel:fovOffset()).toBe(0)
+			expect(camera.FieldOfView).toBe(70)
+		end
+	end)
+
 	it("scales animation tracks from their own speed and restores them", function()
 		local world, _, _, _, CameraFeel = rig()
 		local function track(speed)
@@ -308,10 +357,16 @@ describe("HitFeedback", function()
 		expect(HitFeedback.indicatorAngle(turned, Vector3.new(-10, 0, 0))).toBeCloseTo(0, 4)
 		local pitched = CFrame.new(0, 10, 0) * CFrame.Angles(math.rad(-60), 0, 0)
 		expect(HitFeedback.indicatorAngle(pitched, Vector3.new(5, 0, 0))).toBeCloseTo(90, 4)
-		local topDown = CFrame.lookAt(Vector3.new(0, 50, 0), Vector3.zero, Vector3.new(0, 0, -1))
+		local topDown = CFrame.fromMatrix(Vector3.new(0, 50, 0), Vector3.xAxis, -Vector3.zAxis, Vector3.yAxis)
+		expect(topDown.LookVector:FuzzyEq(-Vector3.yAxis, 1e-6)).toBe(true)
 		expect(HitFeedback.indicatorAngle(topDown, Vector3.new(0, 0, -10))).toBeCloseTo(0, 3)
 		expect(HitFeedback.indicatorAngle(topDown, Vector3.new(10, 0, 0))).toBeCloseTo(90, 3)
 		expect(HitFeedback.indicatorAngle(view, Vector3.new(0, 30, 0))).toBeNil()
+		local upward = CFrame.Angles(math.rad(90), 0, 0)
+		local nearlyUpward = CFrame.Angles(math.rad(89.9), 0, 0)
+		expect(HitFeedback.indicatorAngle(nearlyUpward, Vector3.new(0, 0, -10))).toBeCloseTo(0, 3)
+		expect(HitFeedback.indicatorAngle(upward, Vector3.new(0, 0, -10))).toBeCloseTo(0, 3)
+		expect(HitFeedback.indicatorAngle(upward, Vector3.new(10, 0, 0))).toBeCloseTo(90, 3)
 	end)
 
 	it("pops then fades a hit marker, without the pop under reduced motion", function()

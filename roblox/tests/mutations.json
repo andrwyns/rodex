@@ -1230,8 +1230,8 @@
 			"file": "src/server/NpcBrain.luau",
 			"filter": "NpcBrain",
 			"name": "npc alert spreads alerted knowledge as new sightings",
-			"find": "if memory == nil or not memory.visible then\n\t\t\t\ttable.insert(self._sightings",
-			"replace": "if true then\n\t\t\t\ttable.insert(self._sightings"
+			"find": "if memory == nil or not memory.visible then\n\t\t\t\tdropSighting(self, id)\n\t\t\t\ttable.insert(self._sightings",
+			"replace": "if true then\n\t\t\t\tdropSighting(self, id)\n\t\t\t\ttable.insert(self._sightings"
 		},
 		{
 			"file": "src/server/NpcBrain.luau",
@@ -1349,8 +1349,8 @@
 			"file": "src/shared/HitFeedback.luau",
 			"filter": "HitFeedback",
 			"name": "top-down camera uses the wrong screen-up axis",
-			"find": "forward = flat(view.UpVector)",
-			"replace": "forward = flat(view.RightVector)"
+			"find": "else view.UpVector)",
+			"replace": "else view.RightVector)"
 		},
 		{
 			"file": "src/shared/HitFeedback.luau",
@@ -1419,8 +1419,8 @@
 			"file": "src/client/ProjectileVisuals.luau",
 			"filter": "ProjectileVisuals",
 			"name": "confirmed impacts beyond the frame budget are lost",
-			"find": "\ttable.clear(queued)\nend",
-			"replace": "\ttable.clear(queued)\n\ttable.clear(confirmed)\nend"
+			"find": "\t\t\tself._dropped += 1\n\t\tend\n\tend\nend",
+			"replace": "\t\t\tself._dropped += 1\n\t\tend\n\tend\n\ttable.clear(confirmed)\nend"
 		},
 		{
 			"file": "src/client/ProjectileVisuals.luau",
@@ -1652,6 +1652,76 @@
 			"name": "harness analytics accepts a non-player",
 			"find": "if instances.typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "a hit-stop after the last one ended joins the old chain until the next frame",
+			"find": "local fresh = self._timeScale >= 1 or now >= self._stopUntil",
+			"replace": "local fresh = self._timeScale >= 1"
+		},
+		{
+			"file": "src/shared/CameraFeel.luau",
+			"filter": "CameraFeel",
+			"name": "FOV spring integrated explicitly and diverges when stiff or heavily damped",
+			"find": "self._fovVelocity = (self._fovVelocity - stiffness * self._fov * h) / (1 + (damping + stiffness * h) * h)",
+			"replace": "self._fovVelocity += (-stiffness * self._fov - damping * self._fovVelocity) * h"
+		},
+		{
+			"file": "src/shared/HitFeedback.luau",
+			"filter": "HitFeedback",
+			"name": "damage indicator flips for a camera looking straight up",
+			"find": "forward = flat(if view.LookVector.Y > 0 then -view.UpVector else view.UpVector)",
+			"replace": "forward = flat(view.UpVector)"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "npc sightings pile up for the same target until taken",
+			"find": "if memory == nil or not memory.visible then\n\t\t\t\tdropSighting(self, id)\n",
+			"replace": "if memory == nil or not memory.visible then\n"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "npc sightings of forgotten targets are kept until taken",
+			"find": "function NpcBrain.forget(self: NpcBrain, id: any)\n\tdropSighting(self, id)\n",
+			"replace": "function NpcBrain.forget(self: NpcBrain, id: any)\n"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "activeTrade reports an expired request",
+			"find": "return if self:_busy(player) then self._byPlayer[player] else nil",
+			"replace": "return self._byPlayer[player]"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "get returns an expired request",
+			"find": "return if trade and not self:_expired(trade) then snapshot(trade) else nil",
+			"replace": "return if trade then snapshot(trade) else nil"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "predicted impacts stay queued when onImpact throws",
+			"find": "\tlocal queued = self._predictedQueue\n\tself._predictedQueue = {}\n\tfor _, impact in queued do\n\t\tif budget > 0 and showImpact(self, impact, now) then\n\t\t\tbudget -= 1\n\t\telse\n\t\t\tself._dropped += 1\n\t\tend\n\tend\nend",
+			"replace": "\tlocal queued = self._predictedQueue\n\tfor _, impact in queued do\n\t\tif budget > 0 and showImpact(self, impact, now) then\n\t\t\tbudget -= 1\n\t\telse\n\t\t\tself._dropped += 1\n\t\tend\n\tend\n\ttable.clear(queued)\nend"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "enqueue keeps a ticket whose players left while it was written",
+			"find": "\tif self._tickets[ticket.id] ~= ticket then\n\t\tself:_finish(ticket)\n\t\treturn nil, \"player unavailable\"\n\tend\n",
+			"replace": ""
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "enqueue keeps members who left while the ticket was written",
+			"find": "\tif ticket.members ~= members then\n",
+			"replace": "\tif false then\n"
 		}
 	]
 }

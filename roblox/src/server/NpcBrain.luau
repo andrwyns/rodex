@@ -175,6 +175,15 @@ local function resolve(config: Config): Resolved
 	}
 end
 
+local function dropSighting(self: NpcBrain, id: any)
+	local sightings = self._sightings
+	for index = #sightings, 1, -1 do
+		if sightings[index].id == id then
+			table.remove(sightings, index)
+		end
+	end
+end
+
 local function choose(self: NpcBrain): State
 	return self:_choose()
 end
@@ -299,6 +308,7 @@ function NpcBrain.takeSightings(self: NpcBrain): { Candidate }
 end
 
 function NpcBrain.forget(self: NpcBrain, id: any)
+	dropSighting(self, id)
 	self._memory[id] = nil
 	self._threat[id] = nil
 	if self.target == id then
@@ -347,6 +357,7 @@ function NpcBrain._perceive(self: NpcBrain, now: number, dt: number, candidates:
 		local memory = self._memory[id]
 		if self:_sees(candidate, engagedState and id == self.target) then
 			if memory == nil or not memory.visible then
+				dropSighting(self, id)
 				table.insert(self._sightings, { id = id, position = candidate.position })
 			end
 			if memory then

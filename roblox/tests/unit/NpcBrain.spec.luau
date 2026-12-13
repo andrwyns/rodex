@@ -161,6 +161,22 @@ describe("NpcBrain", function()
 			end).toThrow("radius must be a finite")
 		end)
 
+		it("keeps at most one pending sighting per remembered target when nobody takes them", function()
+			local brain = brainWith({ sightRange = 40 })
+			local now = 0
+			for index = 1, 100 do
+				local id = "p" .. index
+				brain:tick(now, body(Vector3.zero), { seen(id, Vector3.new(0, 0, -20)) })
+				brain:tick(now + 0.2, body(Vector3.zero), { seen(id, Vector3.new(0, 0, -70)) })
+				brain:tick(now + 0.4, body(Vector3.zero), { seen(id, Vector3.new(0, 0, -25)) })
+				now += 0.6
+			end
+			local pending = brain:takeSightings()
+			expect(#pending).toBe(1)
+			expect(pending[1].id).toBe("p100")
+			expect(pending[1].position).toBe(Vector3.new(0, 0, -25))
+		end)
+
 		it("forgets targets that are no longer candidates", function()
 			local brain = brainWith({})
 			brain:tick(0, body(Vector3.zero), { seen("a", Vector3.new(0, 0, -20)) })

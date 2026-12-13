@@ -277,6 +277,20 @@ function Matchmaker.enqueue(
 		self:_forget(ticket)
 		return nil, "memory store unavailable"
 	end
+	if self._tickets[ticket.id] ~= ticket then
+		self:_finish(ticket)
+		return nil, "player unavailable"
+	end
+	if ticket.members ~= members then
+		attempt(self:_tries(), function()
+			map:UpdateAsync(ticket.id, function(old: any, sortKey: any)
+				if type(old) ~= "table" or old.status ~= "waiting" then
+					return nil, nil
+				end
+				return waitingValue(ticket), sortKey
+			end, self._options.ticketTtl or 30)
+		end)
+	end
 	return ticket.id, nil
 end
 

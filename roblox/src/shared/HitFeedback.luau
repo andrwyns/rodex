@@ -8,7 +8,7 @@ end
 function HitFeedback.indicatorAngle(view: CFrame, source: Vector3): number?
 	local forward = flat(view.LookVector)
 	if forward.Magnitude < 1e-4 then
-		forward = flat(view.UpVector)
+		forward = flat(if view.LookVector.Y > 0 then -view.UpVector else view.UpVector)
 	end
 	local offset = flat(source - view.Position)
 	if offset.Magnitude < 1e-4 then
