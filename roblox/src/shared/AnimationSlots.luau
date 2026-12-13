@@ -19,6 +19,7 @@ export type Options = {
 type Slot = {
 	track: AnimationTrack?,
 	connections: { RBXScriptConnection },
+	markers: { RBXScriptConnection },
 }
 
 local DEFAULT_FADE = 0.1
@@ -47,11 +48,35 @@ local function fadeOf(value: number?, fallback: number): number
 	return fade
 end
 
-local function release(slot: Slot)
-	for _, connection in slot.connections do
+local function disconnect(connections: { RBXScriptConnection })
+	for _, connection in connections do
 		connection:Disconnect()
 	end
-	table.clear(slot.connections)
+	table.clear(connections)
+end
+
+local function release(slot: Slot)
+	disconnect(slot.connections)
+	disconnect(slot.markers)
+end
+
+local function configure(slot: Slot, track: AnimationTrack, options: PlayOptions?)
+	if options == nil then
+		return
+	end
+	if options.priority ~= nil then
+		track.Priority = options.priority
+	end
+	if options.looped ~= nil then
+		track.Looped = options.looped
+	end
+	if options.markers then
+		disconnect(slot.markers)
+		for name, handler in options.markers do
+			local connection: RBXScriptConnection = track:GetMarkerReachedSignal(name):Connect(handler)
+			table.insert(slot.markers, connection)
+		end
+	end
 end
 
 function AnimationSlots.new(animator: Animator, options: Options?): AnimationSlots
@@ -93,13 +118,14 @@ function AnimationSlots.play(
 	local track = self:track(slotName, animation)
 	local slot = self._slots[slotName]
 	if slot == nil then
-		slot = { track = nil, connections = {} }
+		slot = { track = nil, connections = {}, markers = {} }
 		self._slots[slotName] = slot
 	end
 	local restart = options ~= nil and options.restart == true
 	if slot.track == track and track.IsPlaying and not restart then
 		track:AdjustWeight(weight, fadeTime)
 		track:AdjustSpeed(speed)
+		configure(slot, track, options)
 		return track
 	end
 	release(slot)
@@ -108,26 +134,14 @@ function AnimationSlots.play(
 		previous:Stop(fadeTime)
 	end
 	slot.track = track
-	local connections = slot.connections
-	if options and options.priority ~= nil then
-		track.Priority = options.priority
-	end
-	if options and options.looped ~= nil then
-		track.Looped = options.looped
-	end
-	if options and options.markers then
-		for name, handler in options.markers do
-			local connection: RBXScriptConnection = track:GetMarkerReachedSignal(name):Connect(handler)
-			table.insert(connections, connection)
-		end
-	end
+	configure(slot, track, options)
 	local stopped: RBXScriptConnection = track.Stopped:Connect(function()
 		if slot.track == track and not track.IsPlaying then
 			release(slot)
 			slot.track = nil
 		end
 	end)
-	table.insert(connections, stopped)
+	table.insert(slot.connections, stopped)
 	track:Play(fadeTime, weight, speed)
 	return track
 end

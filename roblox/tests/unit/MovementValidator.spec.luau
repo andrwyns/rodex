@@ -279,6 +279,44 @@ describe("MovementValidator", function()
 		expect(validator:scoreOf("newcomer")).toBe(0)
 	end)
 
+	it("treats non-finite speed inputs as zero so they cannot disable later checks", function()
+		local _, validator = setup()
+		local inputs = {
+			{ grounded = true, carrySpeed = 0 / 0 },
+			{ grounded = true, maxSpeed = 0 / 0 },
+			{ grounded = true, carrySpeed = -math.huge },
+		}
+		for index, context in inputs do
+			local key = "poisoned" .. index
+			local state = start(validator, key)
+			run(validator, key, state, Vector3.zero, 0.2, 10, context)
+			local hack = run(validator, key, state, Vector3.new(200, 0, 0), 2, 10)
+			expect(count(hack, "ok")).toBeLessThan(#hack)
+		end
+		local granted = start(validator, "badgrant")
+		validator:grant("badgrant", granted.time, { duration = 0.2, speed = 0 / 0 })
+		run(validator, "badgrant", granted, Vector3.zero, 1, 10)
+		local afterGrant = run(validator, "badgrant", granted, Vector3.new(200, 0, 0), 2, 10)
+		expect(count(afterGrant, "ok")).toBeLessThan(#afterGrant)
+	end)
+
+	it("caps the carry speed reported by the ground part", function()
+		local _, validator = setup()
+		local conveyor = start(validator, "conveyor")
+		local belt =
+			run(validator, "conveyor", conveyor, Vector3.new(40, 0, 0), 2, 10, { grounded = true, carrySpeed = 40 })
+		expect(count(belt, "ok")).toBe(#belt)
+		local spoofed = start(validator, "spoofed")
+		local flung =
+			run(validator, "spoofed", spoofed, Vector3.new(500, 0, 0), 2, 10, { grounded = true, carrySpeed = 1e6 })
+		expect(count(flung, "ok")).toBeLessThan(#flung)
+		local _, train = setup({ maxCarrySpeed = 600 })
+		local rider = start(train, "rider")
+		local ride = run(train, "rider", rider, Vector3.new(500, 0, 0), 2, 10, { grounded = true, carrySpeed = 500 })
+		expect(count(ride, "ok")).toBe(#ride)
+		expect(validator.maxCarrySpeed).toBe(64)
+	end)
+
 	it("corrects movement through static geometry", function()
 		local world = World.new({ project = "roblox" })
 		local MovementValidator = world:require("ServerScriptService.Server.MovementValidator")

@@ -301,6 +301,7 @@ function TradeService.confirm(self: TradeService, player: Player, tradeId: any):
 		return false, reasonA or reasonB
 	end
 	local finalA, finalB = nextA :: Items, nextB :: Items
+	self:_close(trade, "committed")
 	profileA:update(function(data)
 		data[self._itemsKey] = finalA
 		self:_record(data, trade.id)
@@ -309,7 +310,6 @@ function TradeService.confirm(self: TradeService, player: Player, tradeId: any):
 		data[self._itemsKey] = finalB
 		self:_record(data, trade.id)
 	end)
-	self:_close(trade, "committed")
 	if self._onCommitted then
 		self._onCommitted(snapshot(trade))
 	end

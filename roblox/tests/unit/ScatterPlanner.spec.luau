@@ -134,6 +134,17 @@ describe("ScatterPlanner", function()
 		expect(steepAccepted).toBe(true)
 	end)
 
+	it("rejects zero and NaN ground normals under a slope limit", function()
+		local ScatterPlanner, Random = setup()
+		local function ground(x, z)
+			local normal = if x < 0 then Vector3.zero else Vector3.new(0 / 0, 1, 0)
+			return Vector3.new(x, 0, z), normal
+		end
+		local plan = ScatterPlanner.plan(base(Random, 5, { count = 10, ground = ground, maxSlope = 30 }))
+		expect(#plan.cframes).toBe(0)
+		expect(plan.rejected.slope).toBe(plan.tries)
+	end)
+
 	it("only turns props when randomYaw is set", function()
 		local ScatterPlanner, Random = setup()
 		for _, cframe in ScatterPlanner.plan(base(Random, 9, { count = 10 })).cframes do

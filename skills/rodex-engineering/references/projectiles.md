@@ -33,6 +33,8 @@ The client sends `weaponName, origin, direction, fireTime` once per shot. `Proje
 
 NPCs call `fire` directly with their model as the attacker and share the same rules.
 
+A hit part resolves to the nearest ancestor Model that has a Humanoid, so armour and accessories in nested models damage their character. If `canDamage` or `onHit` throws, only that shot stops and the error goes to `onError` (default `warn`); other shots keep updating.
+
 ## Server time and client catch-up
 
 - Stamp shots with `workspace:GetServerTimeNow()`. On a client it is an estimate of server time that never decreases and runs within 0.6% of the local clock, and it is not secure for timed rewards (Docs). Treat a client `fireTime` as a claim and clamp it.

@@ -27,6 +27,9 @@ export type ObjectPool = typeof(setmetatable(
 		_reset: ((Instance) -> ())?,
 		_idle: { Instance },
 		_state: { [Instance]: State },
+		_leases: { [Instance]: number },
+		_gone: { [Instance]: boolean },
+		_nextLease: number,
 		_total: number,
 		_destroyed: boolean,
 	},
@@ -56,6 +59,9 @@ function ObjectPool.new(options: Options): ObjectPool
 		_reset = options.reset,
 		_idle = table.create(options.capacity),
 		_state = {},
+		_leases = {},
+		_gone = setmetatable({}, { __mode = "k" }) :: any,
+		_nextLease = 0,
 		_total = 0,
 		_destroyed = false,
 	}, ObjectPool)
@@ -82,6 +88,8 @@ end
 local function forget(self: ObjectPool, item: Instance)
 	if self._state[item] ~= nil then
 		self._state[item] = nil
+		self._leases[item] = nil
+		self._gone[item] = true
 		self._total -= 1
 	end
 end
@@ -90,7 +98,23 @@ local function make(self: ObjectPool): Instance
 	local item = self._create()
 	assert(typeof(item) == "Instance", "ObjectPool create must return an Instance")
 	self._total += 1
+	item.Destroying:Connect(function()
+		if self._state[item] == "idle" then
+			local index = table.find(self._idle, item)
+			if index then
+				table.remove(self._idle, index)
+			end
+		end
+		forget(self, item)
+	end)
 	return item
+end
+
+local function activate(self: ObjectPool, item: Instance): (Instance, number)
+	self._nextLease += 1
+	self._state[item] = "active"
+	self._leases[item] = self._nextLease
+	return item, self._nextLease
 end
 
 function ObjectPool.prewarm(self: ObjectPool, count: number): number
@@ -105,35 +129,36 @@ function ObjectPool.prewarm(self: ObjectPool, count: number): number
 	return made
 end
 
-function ObjectPool.acquire(self: ObjectPool): Instance?
+function ObjectPool.acquire(self: ObjectPool): (Instance?, number?)
 	if self._destroyed then
-		return nil
+		return nil, nil
 	end
 	local idle = self._idle
 	while #idle > 0 do
 		local item = table.remove(idle) :: Instance
 		if item.Parent == self._container then
-			self._state[item] = "active"
-			return item
+			return activate(self, item)
 		end
 		forget(self, item)
 	end
 	if self._total >= self._capacity then
-		return nil
+		return nil, nil
 	end
-	local item = make(self)
-	self._state[item] = "active"
-	return item
+	return activate(self, make(self))
 end
 
-function ObjectPool.release(self: ObjectPool, item: Instance): boolean
+function ObjectPool.release(self: ObjectPool, item: Instance, lease: number?): boolean
 	local state = self._state[item]
 	if state == nil then
+		if self._gone[item] then
+			return false
+		end
 		error("ObjectPool:release received an instance this pool does not own", 2)
 	end
-	if state == "idle" then
+	if state == "idle" or (lease ~= nil and lease ~= self._leases[item]) then
 		return false
 	end
+	self._leases[item] = nil
 	if self._destroyed then
 		forget(self, item)
 		item:Destroy()
