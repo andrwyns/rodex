@@ -8,6 +8,7 @@ local PlayerDataStore = require(script.Parent.PlayerDataStore)
 local PurchaseService = require(script.Parent.PurchaseService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local Products = require(script.Parent.Products)
+local Telemetry = require(script.Parent.Telemetry)
 
 local playerData = PlayerDataStore.new({
 	storeName = "PlayerData_v1",
@@ -15,7 +16,11 @@ local playerData = PlayerDataStore.new({
 })
 playerData:start()
 
-PurchaseService.new({ playerData = playerData, products = Products }):start()
+local telemetry = Telemetry.new():start()
+local products, onGranted = telemetry:purchases(Products, {
+	[1001] = { currency = "coins", sku = "Coins100" },
+})
+PurchaseService.new({ playerData = playerData, products = products, onGranted = onGranted }):start()
 
 local folder = Remotes.create()
 local guard = RemoteGuard.new()

@@ -2343,7 +2343,7 @@
 		{
 			"id": "eng-economy-events-limits",
 			"area": "Analytics",
-			"claim": "Economy events are server-only in published games; 10 resource types; transaction types past 20 and item SKUs past 100 are grouped as Other.",
+			"claim": "Economy events are server-only in published games; the event limits table lists 10 resource types while the API reference says 5; transaction types past 20 and item SKUs past 100 are grouped as Other.",
 			"locations": [
 				{
 					"file": "skills/rodex-engineering/references/equipment.md",
@@ -2351,7 +2351,7 @@
 				},
 				{
 					"file": "skills/rodex-engineering/references/equipment.md",
-					"anchor": "An experience can track 10 currency types"
+					"anchor": "The event limits table allows 10 currency types, but the AnalyticsService reference and the Economy page say 5"
 				}
 			],
 			"sources": [
@@ -2369,10 +2369,15 @@
 					"url": "https://create.roblox.com/docs/production/analytics/event-types",
 					"docs_source": "content/en-us/production/analytics/event-types.md",
 					"quote": "Unlimited — After 100, values will be grouped as \"Other\""
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 5 unique currency types per experience."
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -10148,6 +10153,434 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#CanQuery",
 					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
 					"quote": "spatial query functions will never include parts with `CanQuery` of `false`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-server-published",
+			"area": "Analytics",
+			"claim": "AnalyticsService economy, funnel and custom events can only be sent from the server in published games; client and Studio calls are not ingested, and dashboard charts typically take 24 hours, with View Events showing recent events sooner.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Events can only be sent from the server and in published games. Studio and client calls do not reach the dashboards"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Charts typically take 24 hours to appear. Use the **View Events** button"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/custom-events",
+					"docs_source": "content/en-us/production/analytics/custom-events.md",
+					"quote": "Events can only be sent from the server and in published games. Events can't be sent from the client or Studio."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "charts on the respective pages typically take 24 hours to appear"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "A near real-time list of the most recent events displays."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-economy-arguments",
+			"area": "Analytics",
+			"claim": "LogEconomyEvent takes a positive amount for both sources and sinks, an ending balance of at least 0 after the change, a transaction type string (the Name of an AnalyticsEconomyTransactionType item) and an optional item SKU, and should be called after the transaction succeeds.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "An economy amount is always positive, even for a sink. The ending balance is the balance after the change and is never negative."
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Log after the action succeeds. Log a purchase after it is granted, never on the attempt."
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "elseif not isFinite(amount) or amount <= 0 then"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "elseif not isFinite(endingBalance) or endingBalance < 0 then"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "self:_dispatch(\"LogEconomyEvent\", player, flowType, currency, amount, endingBalance, typeName, skuArg, dictionary)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "This value should always be positive."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "This value should always be greater than or equal to `0`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "Keep in mind that the amount (cost) should always be a positive number regardless of whether the event is a source or a sink."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Because this field type is a string, you'll need to pass the `Name` value of the enum."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "after a successful purchase, not when the user attempts a purchase"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-transaction-flows",
+			"area": "Analytics",
+			"claim": "The default economy transaction types are IAP, TimedReward and Onboarding for sources, Shop and Gameplay for either direction, and ContextualPurchase for sinks.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "`IAP`, `TimedReward` and `Onboarding` are rejected on a sink and `ContextualPurchase` on a source"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "local SOURCE_ONLY = { IAP = true, TimedReward = true, Onboarding = true }"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "local SINK_ONLY = { ContextualPurchase = true }"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`IAP` (source) - In-app purchases exchanging Robux for resources"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`TimedReward` (source) - Earn resources on a schedule"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`Onboarding` (source) - Get resources when getting started"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`Shop` (source or sink)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`Gameplay` (source or sink)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "`ContextualPurchase` (sink)"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-cardinality-limits",
+			"area": "Analytics",
+			"claim": "Analytics events accept up to three custom fields under the CustomField01-03 keys with string values and 8,000 unique combinations per experience; 20 transaction types, 100 item SKUs, 10 funnels with steps 1-100 and 100 custom event names per experience; limits reset daily.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "8,000 unique combinations across the three fields per experience"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "| Transaction types | 20 (Docs) |"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "| Item SKUs | 100 (Docs) |"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "| Funnels | 10, steps 1 to 100 (Docs) |"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "| Custom event names | 100 (Docs) |"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Custom field values must be strings, under the keys `CustomField01` to `CustomField03`. Other keys are ignored."
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "fieldCombinations = positiveInteger(config.maxFieldCombinations, 8000, \"maxFieldCombinations\"),"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "eventNames = positiveInteger(config.maxEventNames, 100, \"maxEventNames\"),"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "local MAX_STEP = 100"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogCustomEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 8,000 unique combinations of values across the three custom fields per experience."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/custom-fields",
+					"docs_source": "content/en-us/production/analytics/custom-fields.md",
+					"quote": "The **values** assigned to custom fields must be **strings**."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/custom-fields",
+					"docs_source": "content/en-us/production/analytics/custom-fields.md",
+					"quote": "Anything other than `CustomField01.Name`, `CustomField02.Name`, and `CustomField03.Name` is ignored."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 20 unique types per experience."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 100 unique SKUs per experience."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogFunnelStepEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 10 unique funnels per experience."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogFunnelStepEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to steps 1-100."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/custom-events",
+					"docs_source": "content/en-us/production/analytics/custom-events.md",
+					"quote": "You can add up to 100 custom events to your game."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "Limitations reset daily."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-currency-limit-conflict",
+			"area": "Analytics",
+			"claim": "The AnalyticsService reference and the Economy events page allow 5 currencies per experience, while the event limits table lists 10 resource types; plan for 5.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "5 per the API reference and the Economy page; 10 in the event limits table"
+				},
+				{
+					"file": "skills/rodex-engineering/references/equipment.md",
+					"anchor": "The event limits table allows 10 currency types, but the AnalyticsService reference and the Economy page say 5, so plan for 5"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "currencies = positiveInteger(config.maxCurrencies, 5, \"maxCurrencies\"),"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogEconomyEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Limited to 5 unique currency types per experience."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/economy-events",
+					"docs_source": "content/en-us/production/analytics/economy-events.md",
+					"quote": "You can add up to five currencies of resources"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "Resource types</td> <td>10</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-rate-limit",
+			"area": "Analytics",
+			"claim": "AnalyticsService accepts 120 + (20 * CCU) requests per minute in total, and repeated funnel steps still count toward that limit.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "`120 + (20 * CCU)` per minute"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Repeated funnel steps count once in the funnel but still use the request budget."
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "return 120 + 20 * playerCount"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "Total `Class.AnalyticsService` requests per minute"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/event-types",
+					"docs_source": "content/en-us/production/analytics/event-types.md",
+					"quote": "120 + (20 * CCU)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "Repeated steps are ignored by the funnel, but they're still logged and contribute towards the"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-analytics-funnel-sessions",
+			"area": "Analytics",
+			"claim": "Recurring funnels use funnelSessionId, of which analytics tracks the 10 most recent per player per funnel; skipped steps mark earlier steps complete, and funnel filters and breakdowns use only the first step.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "The 10 most recent session IDs per player per funnel"
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Skipped steps count as completed."
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Funnel filters and custom fields apply only to a player's first step"
+				},
+				{
+					"file": "roblox/src/server/Telemetry.luau",
+					"anchor": "while #current.order > self._limits.sessionsPerFunnel do"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "Analytics only tracks the 10 most recent unique `funnelSessionId` values per user for each funnel."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "If a user reuses a `funnelSessionId` that isn't among their 10 most recent for that funnel, the funnel counts it as a new session."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "If for some reason you skip a step in a funnel, the earlier steps automatically complete."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/analytics/funnel-events",
+					"docs_source": "content/en-us/production/analytics/funnel-events.md",
+					"quote": "To avoid double-counting funnels, filters **only apply to the first step** of the funnel."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnalyticsService#LogFunnelStepEvent",
+					"docs_source": "content/en-us/reference/engine/classes/AnalyticsService.yaml",
+					"quote": "Funnel breakdowns only consider the user and event values from the first step in a funnel session."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "design-experiments-setup",
+			"area": "Analytics",
+			"claim": "In-game experiments A/B test config values for 14 to 60 days with up to two variants and one control; up to three custom metrics can come from custom, economy and funnel events; GetValue on a player snapshot enrolls the player; event code should not change while an experiment runs; games under 1,000 DAU might struggle to get useful data.",
+			"locations": [
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Experiments run for 14 to 60 days, with up to two variants and one control."
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Do not change how the game sends analytics events while an experiment runs."
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "Games with fewer than 1,000 daily active users might struggle to get useful data."
+				},
+				{
+					"file": "skills/rodex-design/references/analytics/instrumentation.md",
+					"anchor": "call `GetValue` only when the player reaches the feature, because that call enrolls the player."
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "Experiments run for between 14 and 60 days."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "You can have up to **two variants** and one control in an experiment."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "You can add up to three custom metrics."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "don't change how your game code sends analytics events while the experiment runs."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "Games with fewer than 1,000 daily active users might struggle to get useful data from experiments."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/experiments",
+					"docs_source": "content/en-us/production/experiments.md",
+					"quote": "Calling `Class.ConfigSnapshot:GetValue()|GetValue()` too early can cause you to enroll players who never interact with the part of the game you're experimenting on."
 				}
 			],
 			"last_verified": "2026-12-13",

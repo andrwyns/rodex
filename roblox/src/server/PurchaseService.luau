@@ -16,6 +16,7 @@ export type Options = {
 	products: { [number]: (data: { [string]: any }, receipt: Receipt) -> () },
 	profileTimeout: number?,
 	historyLimit: number?,
+	onGranted: ((player: Player, receipt: Receipt) -> ())?,
 }
 
 local PurchaseService = {}
@@ -120,7 +121,19 @@ function PurchaseService._process(self: PurchaseService, receipt: Receipt): Enum
 	assert(pending ~= nil, "pending purchase expected")
 	local version = pending.version
 	if profile:isSaved(version) or profile:saveAsync() and profile:isSaved(version) then
+		local first = self._pending[purchaseId] == pending
 		self._pending[purchaseId] = nil
+		local onGranted = self._options.onGranted
+		if first and onGranted then
+			task.spawn(function()
+				local ok, err = pcall(function()
+					onGranted(player, receipt)
+				end)
+				if not ok then
+					warn("[PurchaseService] onGranted failed: " .. tostring(err))
+				end
+			end)
+		end
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end
 	return NotProcessedYet
