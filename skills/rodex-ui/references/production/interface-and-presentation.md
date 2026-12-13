@@ -58,7 +58,7 @@ Anime Bros evidence: UI:60-79 passes a context with guiParent and send; Data:65-
 
 Reserve interaction zones before placing the HUD. Account for device cutouts, core controls, virtual sticks, action clusters, persistent overlays, long names, translated text, and focus navigation.
 
-Use relative layout with deliberate size/text constraints where appropriate. Recompose for a narrow viewport when the original hierarchy no longer fits; a fixed aspect-ratio canvas alone does not prove phone usability. Distinguish touch capability from the user's current input mode.
+Use relative layout with deliberate size/text constraints where appropriate. Recompose for a narrow viewport when the original hierarchy no longer fits; a fixed aspect-ratio canvas alone does not prove phone usability. Distinguish touch capability from the user's current input mode. The [quick decisions](../interface-patterns.md#quick-decisions) table maps each choice to the Studio properties that implement it.
 
 Use semantic actions shared across keyboard, mouse, touch, and gamepad. Make focus visible, preserve Back/confirm behavior, and restore a useful selection when changing screens or input modes. Hover is an enhancement; activation and selection must work without it. Release held input when focus or owner is lost, including touches that slide off a button.
 
