@@ -1,6 +1,6 @@
 # Streaming-aware layout and world budgets
 
-Use this topic to structure a world so instance streaming, level of detail and instancing work for it, and to set and measure part, mesh and collision budgets. Script patterns that tolerate streamed-out instances belong to engineering; profiling verdicts belong to QA's [performance guide](../../../rodex-qa/references/performance/guide.md).
+Use this topic to structure a world so instance streaming, level of detail and instancing work for it, and to set and measure part, mesh and collision budgets. Script patterns that tolerate streamed-out instances belong to engineering's [instance streaming](../../../rodex-engineering/references/performance.md#instance-streaming) section; profiling verdicts belong to QA's [performance guide](../../../rodex-qa/references/performance/guide.md).
 
 Labels: (Docs) Creator Docs, verified 2026-12-13; (Unverified) technique or estimate not confirmed in Studio for this guide.
 

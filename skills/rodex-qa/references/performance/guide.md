@@ -68,7 +68,7 @@ Total server memory is `6.25 GiB + 100 MiB × the largest number of connected pl
 - Script Profiler: records client or server CPU time per function at 1 KHz by default or 10 KHz for short calls; it does not record threads that are waiting (Docs). Native functions show `<native>` (Docs).
 - The Network tool lists web calls such as HttpService and DataStore requests, not replication (Docs).
 
-**Overlays.** Shift+F2 shows render stats including draw calls, Shift+F5 the summary, and Shift+F3 network stats (Docs). Data ping includes time in the replication queues, so data ping well above network ping means the game generates replication data faster than the network or client can take it (Docs). In the network overlay, Shift+1 cycles to the streaming panel (Docs).
+**Overlays.** Shift+F2 shows render stats including draw calls, Shift+F5 the summary, and Shift+F3 network stats; in a Studio playtest the network overlay opens with Shift+Ctrl+F3 (Shift+⌘+F3 on Mac) (Docs). Data ping includes time in the replication queues, so data ping well above network ping means the game generates replication data faster than the network or client can take it (Docs). In the network overlay, Shift+1 cycles to the streaming panel (Docs).
 
 **Load time.** No built-in tool measures the whole join; use a stopwatch, and enable Print Join Size Breakdown in Studio's Network settings to list the largest instances (Docs).
 
