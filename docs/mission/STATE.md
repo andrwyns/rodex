@@ -127,5 +127,6 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 
 ## Next actions
 
+0. After ui-audit and mm-backfill merge: compress `reference-implementations.md` (1,089 words at 3.16.0, 3,467 now) to one-line rows that link to each module's guide section, keeping the Studio-validation table; measure word count before and after.
 1. Cycle 3 (started after 3.19.0): a third independent review over cycle 2 modules (CameraFeel, HitFeedback, Telemetry, ProjectileVisuals, NPC alerts, trade requests); NpcService model reuse through ObjectPool; Matchmaker backfill and >200 ticket sharding; UI HUD/inventory/shop toolkit audit against interface-patterns; a benchmark task for client feel or analytics correctness; regenerate `api-index.json` from a local Studio dump (TeleportOptions came from the 0.750 tracker dump).
 2. Decisions recorded: the equivalent ProjectileVisuals mutant "destroy leaves flying tracers outside the pool" was removed because the hardened ObjectPool frees destroyed items; CameraFeel deliberately ignores QualityGovernor so motion strength does not vary by device.
