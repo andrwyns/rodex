@@ -50,6 +50,25 @@ Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Crea
 
 Sources: [Pathfinding](https://create.roblox.com/docs/characters/pathfinding), [Path](https://create.roblox.com/docs/reference/engine/classes/Path), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid).
 
+## Server decision layer
+
+[NpcBrain](../../../../roblox/src/server/NpcBrain.luau) adds perception, target selection and combat states on top of [NpcService](../../../../roblox/src/server/NpcService.luau). [NpcCrowd](../../../../roblox/src/server/NpcCrowd.luau) adds attack slots, steering and activation. Lune specs cover both; Studio runs do not yet.
+
+- Architecture: the server owns perception, threat, state, slots and damage. `brain:tick(now, body, candidates)` is pure and returns a decision with state, target, `moveTo`, `attack` and reason. `NpcBrain.bind` applies it to an NpcService NPC: `walkTo` for routes, a direct `Humanoid:MoveTo` inside `directRange` while chasing a visible target (reissued when the goal moves or after 4 s, inside the 8 s timeout), `stop` and a server-side turn before an attack, then `CombatHitbox:tryAttack` or an `attack` callback. Clients only animate and play effects. A Humanoid has a significant computation cost; with many NPCs, play their animations from a client-side Animator (Docs).
+- Perception checks range and view cone before the optional `lineOfSight` callback, so raycasts go only to plausible targets. An engaged target stays tracked all around out to `loseRange` (default 1.5 × sight range). `hear` and `addThreat` create memory without sight. Memory of the last seen position expires after `memory`; Search ends at that point or after `searchTime`.
+- Targets score `threat / (1 + distanceWeight × distance)`. A rival replaces the current target only when it scores above `switchRatio` (default 1.3) times the current score. Unseen threat halves every `threatHalfLife`. Key candidates by character model, so a respawn is a new target.
+- Leash: past `leashRange` from home the NPC enters Return, clears its threat and ignores targets until it is within `homeRadius`.
+- Crowd: share one `NpcCrowd.slots(n)` across brains. Only `n` NPCs engage a target; the rest hold a ring at `waitRadius` and circle it. A slot lapses when its holder stops renewing it. Feed `body.neighbors` from `NpcCrowd.grid` for separation offsets instead of scanning every NPC.
+- Tick budget: the server heartbeat is capped at 60 FPS (Docs), so N brains at R Hz average N × R / 60 ticks per frame. A random phase per brain spreads them; the spec allows at most 15 of 60 brains at 5 Hz in any frame (average 5). A late tick does not burst to catch up. Each tick loops over candidates, calls `lineOfSight` at most once per candidate in range and cone, and requests a path only when the goal moves more than `repathDistance` (6 studs), no sooner than `repathInterval` (0.5 s).
+- Streaming: server scripts see every instance regardless of client streaming, while client-side pathfinding sees only streamed-in geometry (Docs), so keep perception, raycasts and pathfinding on the server. `StreamingEnabled` is a place setting that scripts cannot change, and a streamed-out NPC model is parented to nil on that client (Docs); client animation code must rebuild on stream-in.
+- Activation: spawn and tick NPCs only near players (Docs). `NpcCrowd.awake` wakes an NPC inside `wakeRadius` of a player and sleeps it beyond the larger `sleepRadius`, so it does not toggle at the edge. Skip sleeping brains or return their models to a pool.
+- Ownership: NpcService calls `SetNetworkOwner(nil)` so the server simulates the NPC; unanchored parts near a character otherwise tend to become player-owned (Docs). Server ownership moves that physics cost to the server.
+- Failure cases covered by specs: target behind a wall, target outside the cone, target removed from candidates, memory expiry, search timeout, leash while kiting, slot exhaustion, NPC death during a walk. The binding retries an identical unreachable goal no sooner than 2 s after the last request.
+
+Acceptance targets to measure in Studio, not guarantees (Unverified): 100 awake NPCs at 5 Hz with 8 players keep the server heartbeat at 60 FPS, and brain plus binding work stays under 2 ms per frame in the MicroProfiler; a chasing NPC averages at most 2 path requests per second; no more than `n` NPCs damage one player within any slot lease; an NPC kited past `leashRange` reaches home and resumes patrol in every trial.
+
+Sources: [Instance streaming](https://create.roblox.com/docs/workspace/streaming), [Streaming techniques](https://create.roblox.com/docs/workspace/streaming/techniques), [Improve performance](https://create.roblox.com/docs/performance-optimization/improve), [Identify performance issues](https://create.roblox.com/docs/performance-optimization/identify), [Network ownership](https://create.roblox.com/docs/physics/network-ownership).
+
 ## Output and Verification
 
 Return state/ownership contract, exact inspected or proposed module/model
