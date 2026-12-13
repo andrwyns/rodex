@@ -58,6 +58,20 @@ local function checkSortKey(sortKey)
 	end
 end
 
+local function checkBound(bound)
+	if bound == nil then
+		return nil
+	end
+	if type(bound) ~= "table" then
+		error("InvalidRequest: GetRangeAsync bounds must be tables", 0)
+	end
+	if type(bound.key) ~= "string" or bound.sortKey == nil then
+		error("HARNESS_UNSUPPORTED: GetRangeAsync bounds need both key and sortKey in the harness", 2)
+	end
+	checkSortKey(bound.sortKey)
+	return { key = bound.key, sortKey = bound.sortKey }
+end
+
 local function rank(entry)
 	if type(entry.sortKey) == "number" then
 		return 0
@@ -307,9 +321,8 @@ function Backend:sortedMap(world, name)
 	end
 
 	function map:GetRangeAsync(direction, count, exclusiveLowerBound, exclusiveUpperBound)
-		if exclusiveLowerBound ~= nil or exclusiveUpperBound ~= nil then
-			error("HARNESS_UNSUPPORTED: GetRangeAsync bounds are not simulated", 2)
-		end
+		local lower = checkBound(exclusiveLowerBound)
+		local upper = checkBound(exclusiveUpperBound)
 		if type(count) ~= "number" or count < 1 or count > MAX_RANGE then
 			error("InvalidRequest: count must be between 1 and 200", 0)
 		end
@@ -317,7 +330,7 @@ function Backend:sortedMap(world, name)
 		local entries = {}
 		for key in backend:_map(name) do
 			local entry = backend:_live(name, key)
-			if entry then
+			if entry and (lower == nil or before(lower, entry)) and (upper == nil or before(entry, upper)) then
 				table.insert(entries, entry)
 			end
 		end
