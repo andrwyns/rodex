@@ -116,7 +116,7 @@ function ScatterPlanner.plan(options: Options): Plan
 				rejected.ground += 1
 				continue
 			end
-			if cosLimit and (normal == nil or normal.Unit:Dot(UP) < cosLimit) then
+			if cosLimit and (normal == nil or not (normal.Unit:Dot(UP) >= cosLimit)) then
 				rejected.slope += 1
 				continue
 			end

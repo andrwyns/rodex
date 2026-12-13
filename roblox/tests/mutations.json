@@ -628,8 +628,8 @@
 			"file": "src/shared/ObjectPool.luau",
 			"filter": "ObjectPool",
 			"name": "double release pools an item twice",
-			"find": "if state == \"idle\" then\n\t\treturn false",
-			"replace": "if false then\n\t\treturn false"
+			"find": "if state == \"idle\" or (lease ~= nil",
+			"replace": "if false or (lease ~= nil"
 		},
 		{
 			"file": "src/shared/ObjectPool.luau",
@@ -740,8 +740,8 @@
 			"file": "src/shared/ScatterPlanner.luau",
 			"filter": "ScatterPlanner",
 			"name": "slope test inverted",
-			"find": "normal.Unit:Dot(UP) < cosLimit",
-			"replace": "normal.Unit:Dot(UP) > cosLimit"
+			"find": "not (normal.Unit:Dot(UP) >= cosLimit)",
+			"replace": "not (normal.Unit:Dot(UP) <= cosLimit)"
 		},
 		{
 			"file": "src/shared/ScatterPlanner.luau",
@@ -987,6 +987,69 @@
 			"name": "first sample of a new character discards a teleport",
 			"find": "\tif self._characters[player] ~= character then\n\t\tself._characters[player] = character\n\t\tself:reset(player, now, destination.Position)\n\tend\n",
 			"replace": ""
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "stale lease release parks an item that was handed out again",
+			"find": "if state == \"idle\" or (lease ~= nil and lease ~= self._leases[item]) then",
+			"replace": "if state == \"idle\" then"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "item destroyed while in use keeps its capacity slot",
+			"find": "\t\tforget(self, item)\n\tend)\n\treturn item",
+			"replace": "\tend)\n\treturn item"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade closes only after both profile writes",
+			"find": "\tself:_close(trade, \"committed\")\n\tprofileA:update(function(data)\n\t\tdata[self._itemsKey] = finalA\n\t\tself:_record(data, trade.id)\n\tend)\n\tprofileB:update(function(data)\n\t\tdata[self._itemsKey] = finalB\n\t\tself:_record(data, trade.id)\n\tend)\n",
+			"replace": "\tprofileA:update(function(data)\n\t\tdata[self._itemsKey] = finalA\n\t\tself:_record(data, trade.id)\n\tend)\n\tprofileB:update(function(data)\n\t\tdata[self._itemsKey] = finalB\n\t\tself:_record(data, trade.id)\n\tend)\n\tself:_close(trade, \"committed\")\n"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "a throwing hit callback aborts the whole update",
+			"find": "\tif not ok then\n\t\tpcall(self._onError, response, shot)\n\t\treturn \"stop\"\n\tend",
+			"replace": "\tif not ok then\n\t\terror(response, 0)\n\tend"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "hit on a nested model inside a character stops without damage",
+			"find": "\t\tmodel = model:FindFirstAncestorOfClass(\"Model\")",
+			"replace": "\t\tmodel = nil"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "zero or NaN ground normal passes the slope limit",
+			"find": "not (normal.Unit:Dot(UP) >= cosLimit)",
+			"replace": "normal.Unit:Dot(UP) < cosLimit"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "NaN speed input poisons the distance credit",
+			"find": "if value == nil or not finiteNumber(value) then",
+			"replace": "if value == nil then"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "ground part carry speed is not capped",
+			"find": "local carry = math.min(nonNegative(ctx.carrySpeed), self.maxCarrySpeed)",
+			"replace": "local carry = nonNegative(ctx.carrySpeed)"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "adjusting a playing clip ignores priority, looping and markers",
+			"find": "\t\tconfigure(slot, track, options)\n\t\treturn track",
+			"replace": "\t\treturn track"
 		}
 	]
 }

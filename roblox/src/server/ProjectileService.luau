@@ -23,6 +23,7 @@ export type Options = {
 	canDamage: ((attacker: Model, target: Model) -> boolean)?,
 	takeAmmo: ((attacker: Instance, weaponName: string) -> boolean)?,
 	onHit: ((attacker: Instance, target: Model, shot: any) -> ())?,
+	onError: ((err: any, shot: any) -> ())?,
 	replicate: (RemoteEvent | UnreliableRemoteEvent)?,
 }
 
@@ -56,6 +57,7 @@ export type ProjectileService = typeof(setmetatable(
 		_canDamage: (attacker: Model, target: Model) -> boolean,
 		_takeAmmo: ((attacker: Instance, weaponName: string) -> boolean)?,
 		_onHit: ((attacker: Instance, target: Model, shot: any) -> ())?,
+		_onError: (err: any, shot: any) -> (),
 		_replicate: (RemoteEvent | UnreliableRemoteEvent)?,
 		_lastUsed: { [Instance]: { [string]: number } },
 		_connections: { RBXScriptConnection },
@@ -69,6 +71,22 @@ local function characterOf(attacker: Instance): Model?
 		return (attacker :: Player).Character
 	end
 	return if attacker:IsA("Model") then attacker :: Model else nil
+end
+
+local function reportError(err: any, shot: any)
+	warn("[ProjectileService] " .. tostring(shot.weapon) .. " hit callback failed: " .. tostring(err))
+end
+
+local function targetOf(part: Instance): (Model?, Humanoid?)
+	local model = part:FindFirstAncestorOfClass("Model")
+	while model ~= nil do
+		local humanoid = model:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			return model, humanoid
+		end
+		model = model:FindFirstAncestorOfClass("Model")
+	end
+	return nil, nil
 end
 
 local function livingHumanoid(model: Instance?): Humanoid?
@@ -102,6 +120,7 @@ function ProjectileService.new(options: Options): ProjectileService
 		end,
 		_takeAmmo = options.takeAmmo,
 		_onHit = options.onHit,
+		_onError = options.onError or reportError,
 		_replicate = options.replicate,
 		_lastUsed = {},
 		_connections = {},
@@ -110,8 +129,7 @@ function ProjectileService.new(options: Options): ProjectileService
 end
 
 function ProjectileService._respond(self: ProjectileService, shot: Shot, result: RaycastResult): Projectile.HitResponse
-	local model = result.Instance:FindFirstAncestorOfClass("Model")
-	local humanoid = if model then model:FindFirstChildOfClass("Humanoid") else nil
+	local model, humanoid = targetOf(result.Instance)
 	if model == nil or humanoid == nil then
 		return "stop"
 	end
@@ -119,14 +137,21 @@ function ProjectileService._respond(self: ProjectileService, shot: Shot, result:
 		return "pass"
 	end
 	shot.hits[model] = true
-	if not self._canDamage(shot.character, model) then
-		return "pass"
+	local ok, response = pcall(function(): Projectile.HitResponse
+		if not self._canDamage(shot.character, model) then
+			return "pass"
+		end
+		humanoid:TakeDamage(self._weapons[shot.weapon].damage)
+		if self._onHit then
+			self._onHit(shot.attacker, model, shot)
+		end
+		return "pierce"
+	end)
+	if not ok then
+		pcall(self._onError, response, shot)
+		return "stop"
 	end
-	humanoid:TakeDamage(self._weapons[shot.weapon].damage)
-	if self._onHit then
-		self._onHit(shot.attacker, model, shot)
-	end
-	return "pierce"
+	return response
 end
 
 function ProjectileService.fire(

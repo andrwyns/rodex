@@ -21,6 +21,9 @@ local function profile(items)
 		mutate(draft)
 		self.Data = draft
 		self.updates += 1
+		if self.afterWrite then
+			self.afterWrite()
+		end
 		return self.updates
 	end
 	return self
@@ -182,6 +185,29 @@ describe("TradeService", function()
 		expect(select(2, s.service:confirm(s.alice, again))).toBe("data not loaded")
 		expect(s.profiles[s.alice].Data.Items.potion).toBe(5)
 		expect(s.service:activeTrade(s.alice)).toBeNil()
+	end)
+
+	it("refuses a second confirm that arrives while a profile update yields", function()
+		local s = setup({ potion = 5 }, { gem = 3 })
+		local id = agreed(s, { potion = 2 }, { gem = 1 })
+		s.advance(5)
+		local reentrant = {}
+		s.profiles[s.alice].afterWrite = function()
+			s.profiles[s.alice].afterWrite = nil
+			table.insert(reentrant, { s.service:confirm(s.bob, id) })
+		end
+		expect(s.service:confirm(s.alice, id)).toBe(true)
+		expect(#reentrant).toBe(1)
+		expect(reentrant[1][1]).toBe(false)
+		expect(reentrant[1][2]).toBe("no such trade")
+		local a, b = s.profiles[s.alice].Data, s.profiles[s.bob].Data
+		expect(a.Items.potion).toBe(3)
+		expect(a.Items.gem).toBe(1)
+		expect(b.Items.potion).toBe(2)
+		expect(b.Items.gem).toBe(2)
+		expect(#a.TradeHistory).toBe(1)
+		expect(#b.TradeHistory).toBe(1)
+		expect(#s.committed).toBe(1)
 	end)
 
 	it("keeps the trade history bounded", function()

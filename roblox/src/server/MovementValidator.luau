@@ -46,6 +46,7 @@ export type Options = {
 	teleportGrace: number?,
 	grantPadding: number?,
 	vehicleSpeed: number?,
+	maxCarrySpeed: number?,
 	obstructed: ((from: Vector3, to: Vector3) -> boolean)?,
 	clock: (() -> number)?,
 }
@@ -97,6 +98,7 @@ export type MovementValidator = typeof(setmetatable(
 		teleportGrace: number,
 		grantPadding: number,
 		vehicleSpeed: number?,
+		maxCarrySpeed: number,
 		_obstructed: ((from: Vector3, to: Vector3) -> boolean)?,
 		_clock: () -> number,
 		_tracks: { [any]: Track },
@@ -112,6 +114,13 @@ local function finiteNumber(value: number): boolean
 	return value == value and value ~= math.huge and value ~= -math.huge
 end
 
+local function nonNegative(value: number?): number
+	if value == nil or not finiteNumber(value) then
+		return 0
+	end
+	return math.max(value, 0)
+end
+
 local function finite(value: Vector3): boolean
 	return finiteNumber(value.X) and finiteNumber(value.Y) and finiteNumber(value.Z)
 end
@@ -122,8 +131,9 @@ end
 
 function MovementValidator.new(options: Options?): MovementValidator
 	local opts: Options = options or {}
+	local walkSpeed = opts.walkSpeed or 16
 	local self = setmetatable({
-		walkSpeed = opts.walkSpeed or 16,
+		walkSpeed = walkSpeed,
 		jumpHeight = opts.jumpHeight or 7.2,
 		gravity = opts.gravity or 196.2,
 		speedTolerance = opts.speedTolerance or 0.15,
@@ -141,6 +151,7 @@ function MovementValidator.new(options: Options?): MovementValidator
 		teleportGrace = opts.teleportGrace or 1,
 		grantPadding = opts.grantPadding or 0.5,
 		vehicleSpeed = opts.vehicleSpeed,
+		maxCarrySpeed = opts.maxCarrySpeed or walkSpeed * 4,
 		_obstructed = opts.obstructed,
 		_clock = opts.clock or os.clock,
 		_tracks = {},
@@ -148,6 +159,7 @@ function MovementValidator.new(options: Options?): MovementValidator
 		_connections = {},
 	}, MovementValidator)
 	assert(self.walkSpeed >= 0 and self.gravity > 0 and self.jumpHeight >= 0, "invalid movement limits")
+	assert(self.maxCarrySpeed >= 0 and finiteNumber(self.maxCarrySpeed), "maxCarrySpeed must be a finite number >= 0")
 	assert(self.maxSampleScore < self.flagScore, "one sample must not be able to flag")
 	assert(self.correctScore <= self.flagScore, "correctScore must not exceed flagScore")
 	return self
@@ -248,7 +260,7 @@ function MovementValidator.grant(self: MovementValidator, key: any, time: number
 	end
 	table.insert(track.grants, {
 		expires = time + grant.duration + self.grantPadding,
-		speed = math.max(grant.speed or 0, 0),
+		speed = nonNegative(grant.speed),
 		vertical = grant.vertical == true,
 	})
 	if grant.vertical then
@@ -313,8 +325,12 @@ function MovementValidator.observe(
 		return self:_decision(track, "ok", nil)
 	end
 
-	local base = if seated then self.vehicleSpeed :: number else (ctx.maxSpeed or self.walkSpeed)
-	local limit = base * (1 + self.speedTolerance) + extraSpeed + math.max(ctx.carrySpeed or 0, 0)
+	local base = if seated
+		then self.vehicleSpeed :: number
+		elseif ctx.maxSpeed ~= nil then nonNegative(ctx.maxSpeed)
+		else self.walkSpeed
+	local carry = math.min(nonNegative(ctx.carrySpeed), self.maxCarrySpeed)
+	local limit = base * (1 + self.speedTolerance) + extraSpeed + carry
 	local banked = math.min(track.credit, limit * self.burstSeconds)
 	local remaining = banked + limit * elapsed - horizontal(position - track.position)
 	local overflow = math.max(-remaining - self.positionSlack, 0)

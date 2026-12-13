@@ -51,7 +51,7 @@ Starting values. Tune every one from recorded legitimate play:
 
 - Latency spikes, packet bursts and server hitches. Test with the Network Simulator, not only at a zero baseline.
 - Server-applied movement without a matching `teleported` or `grant`: knockback, launch pads, spawn pads, cutscene moves, round teleports.
-- Conveyors and moving platforms. The hookup adds the ground part's `AssemblyLinearVelocity`; a platform moved by tweening an anchored part may report zero (Unverified).
+- Conveyors and moving platforms. The hookup adds the ground part's `AssemblyLinearVelocity`; a platform moved by tweening an anchored part may report zero (Unverified). A client can own an unanchored part it stands on and report any velocity, so `observe` caps `carrySpeed` at `maxCarrySpeed` (default 4 × `walkSpeed`, Unverified). Raise it for faster trains and conveyors. Non-finite speeds count as 0.
 - Seats and vehicles, ladders and trusses, water, ragdolls, standing on another character, and characters pushing each other.
 - Respawn and character replacement: the hookup resets when `player.Character` changes, and keeps the score so dying does not clear it.
 

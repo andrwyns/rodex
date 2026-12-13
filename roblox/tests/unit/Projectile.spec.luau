@@ -355,6 +355,75 @@ describe("ProjectileService", function()
 		expect(svc._lastUsed[player]).toBeNil()
 	end)
 
+	it("isolates a throwing canDamage or onHit to its own shot", function()
+		local errors = {}
+		local world, svc, _, clock, _, fire = service({
+			canDamage = function(_, target)
+				if target.Name == "Bad" then
+					error("canDamage broke")
+				end
+				return true
+			end,
+			onHit = function(_, target)
+				if target.Name == "Cursed" then
+					error("onHit broke")
+				end
+			end,
+			onError = function(err, shot)
+				table.insert(errors, { tostring(err), shot })
+			end,
+		})
+		local bad = dummy(world, "Bad", Vector3.new(0, 3.5, -60))
+		local cursed = dummy(world, "Cursed", Vector3.new(60, 3.5, 0))
+		local good = dummy(world, "Good", Vector3.new(-60, 3.5, 0))
+		local first = fire("Lance", MUZZLE, FORWARD)
+		local second = fire("Lance", Vector3.new(1, 3.5, 0), Vector3.new(1, 0, 0))
+		local third = fire("Lance", Vector3.new(-1, 3.5, 0), Vector3.new(-1, 0, 0))
+		expect(#svc.active).toBe(3)
+		clock.now += 0.5
+		world:call(function()
+			svc:update()
+		end)
+		expect(health(bad)).toBe(100)
+		expect(health(cursed)).toBe(90)
+		expect(health(good)).toBe(90)
+		expect(#errors).toBe(2)
+		expect(errors[1][1]:find("canDamage broke") ~= nil).toBe(true)
+		expect(errors[1][2]).toBe(first)
+		expect(errors[2][1]:find("onHit broke") ~= nil).toBe(true)
+		expect(errors[2][2]).toBe(second)
+		expect(first.projectile.alive).toBe(false)
+		expect(second.projectile.alive).toBe(false)
+		expect(third.projectile.ended).toBe("distance")
+		expect(#svc.active).toBe(0)
+	end)
+
+	it("damages a character hit through a part in a nested model", function()
+		local world, svc, _, clock, _, fire = service()
+		local target = dummy(world, "Knight", Vector3.new(0, 3.5, -30))
+		local armor = world.instances.new("Model")
+		armor.Name = "Armor"
+		box(world, "Plate", Vector3.new(0, 3.5, -29), Vector3.new(2, 2, 0.2), armor)
+		armor.Parent = target
+		local shed = world.instances.new("Model")
+		shed.Name = "Shed"
+		local wall = world.instances.new("Model")
+		wall.Name = "Wall"
+		box(world, "Board", Vector3.new(60, 3.5, 0), Vector3.new(1, 10, 10), wall)
+		wall.Parent = shed
+		shed.Parent = world.workspace
+		local shot = fire("Lance", MUZZLE, FORWARD)
+		local miss = fire("Lance", Vector3.new(1, 3.5, 0), Vector3.new(1, 0, 0))
+		clock.now += 0.5
+		world:call(function()
+			svc:update()
+		end)
+		expect(health(target)).toBe(90)
+		expect(shot.projectile.ended).toBe("distance")
+		expect(miss.projectile.ended).toBe("hit")
+		expect(miss.projectile.position.X).toBeCloseTo(59.5, 3)
+	end)
+
 	it("accepts fire requests through RemoteGuard and replicates the parameters", function()
 		local world, svc, player, clock, _, _, replicate = service()
 		local target = dummy(world, "Target", Vector3.new(0, 3.5, -20))

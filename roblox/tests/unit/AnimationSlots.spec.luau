@@ -123,6 +123,40 @@ describe("AnimationSlots", function()
 		expect(last(track)[1]).toBe("Play")
 	end)
 
+	it("applies new priority, looping and marker handlers when adjusting a playing clip", function()
+		local world, _, _, slots = setup()
+		local hits = {}
+		local function marker(tag)
+			return function(parameter)
+				table.insert(hits, tag .. ":" .. parameter)
+			end
+		end
+		local track = slots:play("Action", anim(1), { markers = { Hit = marker("old") } })
+		slots:play("Action", anim(1), {
+			priority = roblox.Enum.AnimationPriority.Action2,
+			looped = true,
+			markers = { Hit = marker("new"), Step = marker("step") },
+		})
+		expect(track.Priority).toBe(roblox.Enum.AnimationPriority.Action2)
+		expect(track.Looped).toBe(true)
+		track.markers.Hit:Fire("a")
+		track.markers.Step:Fire("b")
+		world:advance(0)
+		expect(#hits).toBe(2)
+		expect(table.find(hits, "new:a") ~= nil).toBe(true)
+		expect(table.find(hits, "step:b") ~= nil).toBe(true)
+		slots:play("Action", anim(1), { weight = 0.5 })
+		track.markers.Hit:Fire("c")
+		world:advance(0)
+		expect(hits[3]).toBe("new:c")
+		track:finish()
+		world:advance(0)
+		expect(slots:current("Action")).toBe(nil)
+		track.markers.Hit:Fire("d")
+		world:advance(0)
+		expect(#hits).toBe(3)
+	end)
+
 	it("connects marker handlers for the current play only", function()
 		local world, _, _, slots = setup()
 		local hits = {}
