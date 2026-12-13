@@ -89,6 +89,9 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | game-feel | Item 26 | branch game-feel | 2026-12-13 | merged |
 | analytics | Item 27 | branch analytics | 2026-12-13 | merged df6ffeb |
 | projectile-visuals | Item 28 | branch projectile-visuals | 2026-12-13 | merged f05b81d |
+| review-cycle2 | Independent review of cycle 2 modules | branch review-cycle2 (base d2ee42a) | 2026-12-13 | running |
+| ui-audit | UI toolkit audit: HUD, shop, inventory, toasts, tooltips, gamepad focus | branch ui-audit (base d2ee42a) | 2026-12-13 | running |
+| mm-backfill | Matchmaker backfill, paging and sharding past 200 tickets | branch mm-backfill (base d2ee42a) | 2026-12-13 | running |
 | matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | merged 30a5caf |
 
 ## Decisions
