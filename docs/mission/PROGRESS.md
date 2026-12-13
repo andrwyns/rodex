@@ -7,7 +7,7 @@ Live summary for the owner. Detailed state, backlog and blockers are in
 
 ### Done
 
-- **3.17.0 release-ready** on the work branch (not published: needs `main`). 10 new modules, 11 new references, 167 new claims (319 total), Lune cases 134 -> 221, mutants 54 -> 122 with none surviving, benchmark task T13, routing cases 40 -> 52. See the [changelog](../../CHANGELOG.md).
+- **3.17.0 release-ready** on the work branch (not published: needs `main`). 10 new modules, 11 new references, 167 new claims (319 total), Lune cases 134 -> 221, mutants 54 -> 122 with none surviving, benchmark task T13, routing cases 40 -> 52. See the [changelog](../../CHANGELOG.md). CI run 49053582006 passed on the release commit.
 - Performance, anti-cheat (MovementValidator, T13), UI accessibility, world (six references, ScatterPlanner, TerrainField), R15 runtime (AnimationSlots) and projectiles (Projectile, ProjectileService) merged.
 - Routing measurement: Haiku subagents route 51/52 cases correctly for both 3.16.0 and 3.17.0 descriptions; the suite is near its ceiling.
 

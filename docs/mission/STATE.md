@@ -99,7 +99,7 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
-| 3.17.0 | 2026-12-13 | see `git log --grep 'Release Rodex 3.17.0'` | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
+| 3.17.0 | 2026-12-13 | 84c7596; GitHub Actions run 49053582006 (workflow_dispatch on the work branch) passed release checks and claims freshness | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
 
