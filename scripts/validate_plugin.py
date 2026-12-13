@@ -206,7 +206,11 @@ def _validate_skill_metadata(
 
 
 def _iter_markdown_files(root: Path) -> Iterable[Path]:
-    yield from sorted(path for path in root.rglob("*.md") if path.is_file())
+    yield from sorted(
+        path
+        for path in root.rglob("*.md")
+        if path.is_file() and not any(part.startswith(".") for part in path.relative_to(root).parts[:-1])
+    )
 
 
 def _without_fenced_code(contents: str) -> str:

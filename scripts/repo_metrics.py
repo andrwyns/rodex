@@ -64,7 +64,7 @@ def count_test_methods(root: Path) -> int:
 
 
 def measure(root: Path) -> dict:
-    markdown = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts)
+    markdown = sorted(p for p in root.rglob("*.md") if not any(part.startswith(".") for part in p.relative_to(root).parts[:-1]))
     skill_markdown = [p for p in markdown if "skills" in p.relative_to(root).parts]
     text_all = {p: p.read_text(encoding="utf-8", errors="replace") for p in markdown}
 

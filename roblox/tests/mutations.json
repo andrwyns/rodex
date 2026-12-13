@@ -441,6 +441,48 @@
 			"name": "allow self trades",
 			"find": "if from == to then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "decibels use the power formula instead of amplitude",
+			"find": "return 10 ^ (decibels / 20)",
+			"replace": "return 10 ^ (decibels / 10)"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "equal-power crossfade swaps the fade curves",
+			"find": "return math.cos(t * math.pi / 2), math.sin(t * math.pi / 2)",
+			"replace": "return math.sin(t * math.pi / 2), math.cos(t * math.pi / 2)"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "crossfade progress is not clamped",
+			"find": "local t = math.clamp(progress, 0, 1)",
+			"replace": "local t = progress"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "music layer ramps from zero instead of its enter point",
+			"find": "gain = (intensity - layer.enter) / (layer.full - layer.enter)",
+			"replace": "gain = intensity / layer.full"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "variation picker forgets history one step early",
+			"find": "while #self._recent > self.avoid do",
+			"replace": "while #self._recent >= self.avoid do"
+		},
+		{
+			"file": "src/shared/AudioMix.luau",
+			"filter": "AudioMix",
+			"name": "variation picker avoid window is not clamped",
+			"find": "avoid = math.min(avoid, count - 1),",
+			"replace": "avoid = avoid,"
 		}
 	]
 }
