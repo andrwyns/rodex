@@ -704,6 +704,215 @@
 				"rodex-world",
 				"rodex-art"
 			]
+		},
+		{
+			"id": "R41",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Let players trade pets with each other without anyone being able to duplicate items.",
+			"primary": [
+				"rodex-engineering"
+			],
+			"allowed": [
+				"rodex-qa",
+				"rodex-design",
+				"rodex-ui"
+			],
+			"forbidden": [
+				"rodex-art",
+				"rodex-world"
+			]
+		},
+		{
+			"id": "R42",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Exploiters are speed-hacking and teleporting across the map. Catch it on the server without kicking laggy players.",
+			"primary": [
+				"rodex-engineering",
+				"rodex-qa"
+			],
+			"allowed": [],
+			"forbidden": [
+				"rodex-design",
+				"rodex-art",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R43",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Our R15 character's run animation overrides the sword swing. Fix the animation priorities.",
+			"primary": [
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R44",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Add background music that crossfades into a combat track when enemies get close.",
+			"primary": [
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R45",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Fast bullets pass through thin walls and clients decide who got hit. Make projectiles server-authoritative.",
+			"primary": [
+				"rodex-engineering"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R46",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Lower particle and light cost automatically on low-end phones without hurting the PC visuals.",
+			"primary": [
+				"rodex-engineering",
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R47",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Generate a procedural forest with seeded tree placement that keeps the walking paths clear.",
+			"primary": [
+				"rodex-world"
+			],
+			"allowed": [
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R48",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Make the HUD readable on a TV with a controller and respect the player's preferred text size.",
+			"primary": [
+				"rodex-ui"
+			],
+			"allowed": [
+				"rodex-qa",
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R49",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Turn on StreamingEnabled for our open world without breaking scripts that expect parts to exist on the client.",
+			"primary": [
+				"rodex-engineering"
+			],
+			"allowed": [
+				"rodex-world",
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-ui",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R50",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Server memory keeps climbing over a six-hour session. Find the leak.",
+			"primary": [
+				"rodex-qa"
+			],
+			"allowed": [
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R51",
+			"kind": "negative",
+			"context": "Node.js web project",
+			"prompt": "Write a Node.js script that resizes images for our website's gallery.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
+			]
+		},
+		{
+			"id": "R52",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Pool the hit-spark effects so combat stops creating new instances on every hit.",
+			"primary": [
+				"rodex-engineering",
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
 		}
 	]
 }

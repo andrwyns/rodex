@@ -132,7 +132,7 @@ reported separately from machine scores, and as a combined score when present.
 
 ## Routing
 
-`benchmark/routing/cases.json` holds 40 requests: positive, negative
+`benchmark/routing/cases.json` holds 52 requests: positive, negative
 (non-Roblox) and ambiguous ones, each with expected, allowed and forbidden
 skills. `routing.py proxy --ref 0004d70 --ref HEAD` compares description sets
 with a BM25 ranker. It is deterministic but lexical: it cannot judge project
