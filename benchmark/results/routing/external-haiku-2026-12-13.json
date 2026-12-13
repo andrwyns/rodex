@@ -1,14 +1,14 @@
 {
   "mode": "external",
-  "label": "haiku subagents, two shared-context batches per ref",
+  "label": "haiku subagents, shared-context batches per ref",
   "refs": {
     "a97b058": {
       "summary": {
-        "cases": 52,
-        "primary_hit_rate": 0.978,
+        "cases": 62,
+        "primary_hit_rate": 0.981,
         "forbidden_load_rate": 0.0,
-        "mean_extra_skills": 0.022,
-        "correct_rate": 0.978,
+        "mean_extra_skills": 0.019,
+        "correct_rate": 0.981,
         "negative_correct_rate": 1.0
       },
       "missing_cases": [],
@@ -733,16 +733,153 @@
             "extra": 0,
             "forbidden": false
           }
+        },
+        {
+          "id": "R53",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering",
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R54",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R55",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R56",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R57",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R58",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R59",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R60",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R61",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R62",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
         }
       ]
     },
     "HEAD": {
       "summary": {
-        "cases": 52,
-        "primary_hit_rate": 0.978,
+        "cases": 62,
+        "primary_hit_rate": 0.981,
         "forbidden_load_rate": 0.0,
-        "mean_extra_skills": 0.022,
-        "correct_rate": 0.978,
+        "mean_extra_skills": 0.019,
+        "correct_rate": 0.981,
         "negative_correct_rate": 1.0
       },
       "missing_cases": [],
@@ -1457,6 +1594,143 @@
           "trial": 0,
           "loaded": [
             "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R53",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering",
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R54",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R55",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R56",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R57",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R58",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R59",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R60",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R61",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R62",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
           ],
           "judgement": {
             "correct": true,

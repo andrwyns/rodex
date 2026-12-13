@@ -60,7 +60,7 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 15 | Verify place publishing: docs now publish through the Assets API (`PATCH /assets/v1/assets/{placeId}`); `scripts/roblox_cloud_test.py` uses the BETA `universes/v1/.../versions` endpoint | todo |
 | 16 | Measure whether `CreateHumanoidModelFromDescriptionAsync` R6 dummies keep the pivot 1.5 studs above the root; update the `r6_bake.py` comment | todo, needs Studio |
 | 17 | Model-judged routing comparison, 3.16.0 vs current descriptions, on all 52 cases | done: both 0.978 (Haiku, shared-context batches); suite near ceiling, needs harder cases |
-| 18 | Harder routing cases: multi-role splits, misleading keywords, near-miss non-Roblox contexts | todo |
+| 18 | Harder routing cases: multi-role splits, misleading keywords, near-miss non-Roblox contexts | done (aaafd5b): 62 cases; Haiku still routes 61/62 for both revisions, so model routing is saturated and further routing work is low value |
 | 19 | NPC brain and crowd slots | active (agent: npc) |
 | 20 | Cross-server matchmaking and teleports | active (agent: matchmaking) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
