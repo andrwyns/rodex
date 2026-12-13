@@ -61,6 +61,12 @@ local function makeRandom()
 	function RandomClass:NextInteger(min: number, max: number)
 		return min + math.floor(self:_next() * (max - min + 1))
 	end
+	function RandomClass:NextUnitVector()
+		local z = self:NextNumber(-1, 1)
+		local angle = self:NextNumber(0, 2 * math.pi)
+		local radius = math.sqrt(1 - z * z)
+		return Vector3.new(radius * math.cos(angle), radius * math.sin(angle), z)
+	end
 	function RandomClass:Clone()
 		return setmetatable({ _state = self._state }, RandomClass)
 	end

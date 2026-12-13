@@ -1,1 +1,1 @@
-{"description": "Adapter over the Rodex reference NpcService.", "copy": {"src/server/NpcService.luau": "roblox/src/server/NpcService.luau"}}
+{"description": "Adapter over the Rodex reference NpcService.", "copy": {"src/server/NpcService.luau": "roblox/src/server/NpcService.luau", "src/shared/ObjectPool.luau": "roblox/src/shared/ObjectPool.luau"}}
