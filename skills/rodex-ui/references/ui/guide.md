@@ -83,6 +83,10 @@ local function setOpen(isOpen: boolean)
 		panel.Visible = isOpen
 		return
 	end
+	if not isOpen and not panel.Visible then
+		panel.Position = openPosition
+		return
+	end
 	if isOpen and not panel.Visible then
 		panel.Position = closedPosition
 	end
@@ -93,6 +97,7 @@ local function setOpen(isOpen: boolean)
 	tween.Completed:Connect(function(state: Enum.PlaybackState)
 		if not isOpen and current == revision and state == Enum.PlaybackState.Completed then
 			panel.Visible = false
+			panel.Position = openPosition
 		end
 	end)
 	activeTween = tween
