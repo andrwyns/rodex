@@ -1013,15 +1013,15 @@
 			"file": "src/server/Matchmaker.luau",
 			"filter": "Matchmaker",
 			"name": "claims kept after an aborted match",
-			"find": "\t\t\tself:_release(tickets, claimed, matchId)",
-			"replace": "\t\t\tlocal _ = claimed"
+			"find": "\tif not complete then\n\t\tself:_release(claimed, matchId, nil)",
+			"replace": "\tif not complete then\n\t\tlocal _ = claimed"
 		},
 		{
 			"file": "src/server/Matchmaker.luau",
 			"filter": "Matchmaker",
 			"name": "lobby teleports before the match is confirmed",
-			"find": "record.status == \"ready\" and record.matchId == ticket.matchId",
-			"replace": "record.matchId == ticket.matchId"
+			"find": "\t\tand record.status == \"ready\"\n\t\tand record.matchId == ticket.matchId",
+			"replace": "\t\tand record.matchId == ticket.matchId"
 		},
 		{
 			"file": "src/server/Matchmaker.luau",
@@ -1078,6 +1078,167 @@
 			"name": "arrivals checked before the match record loads",
 			"find": "\tif not self._loaded then\n\t\ttable.insert(self._waiting",
 			"replace": "\tif false then\n\t\ttable.insert(self._waiting"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "sweep cursor never moves past the head",
+			"find": "\t\tif cursor and precedes(after, cursor) then\n\t\t\tafter = cursor",
+			"replace": "\t\tif false then\n\t\t\tafter = cursor"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "no sweep read beyond the oldest page",
+			"find": "local sweep = self:_range(map, page, after)",
+			"replace": "local sweep = nil"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "merged shard pool not ordered by enqueue time",
+			"find": "\ttable.sort(pool, function(a: Entry, b: Entry): boolean\n\t\treturn precedes(a, b)\n\tend)",
+			"replace": "\tlocal _ = precedes"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "matchesPerTick ignored",
+			"find": "local budget = self._options.matchesPerTick or 20",
+			"replace": "local budget = math.huge"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "claims always written to the first shard",
+			"find": "return entry.map:UpdateAsync(entry.key, function(old: any, sortKey: any)\n\t\t\t\tif type(old) ~= \"table\" or old.status ~= \"waiting\"",
+			"replace": "return self:_ticketMap(entry.value.mode, 1):UpdateAsync(entry.key, function(old: any, sortKey: any)\n\t\t\t\tif type(old) ~= \"table\" or old.status ~= \"waiting\""
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "heartbeat refreshes the first shard instead of the ticket's",
+			"find": "\tlocal map = self:_ticketMap(ticket.mode, ticket.shard)\n\tlocal ok, value = pcall(function()",
+			"replace": "\tlocal map = self:_ticketMap(ticket.mode, 1)\n\tlocal ok, value = pcall(function()"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "shard choice ignores user ID",
+			"find": "return lowest % shards + 1",
+			"replace": "return 1"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "empty range reads not counted as one request unit",
+			"find": "self._stats.rangeUnits += math.max(#items, 1)",
+			"replace": "self._stats.rangeUnits += #items"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "new matches formed before open slots are filled",
+			"find": "local attempts = self:_backfill(modeName, mode, pool, used, budget)",
+			"replace": "local attempts = 0"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "fill ignores the skill window",
+			"find": "(type(slot.skill) ~= \"number\" or math.abs(value.skill - slot.skill) <= tolerance(mode, waited))",
+			"replace": "true"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "fill ignores the region window",
+			"find": "(widened or slot.region == nil or value.region == slot.region)",
+			"replace": "true"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "fill splits a party or overfills slots",
+			"find": "and size + value.size <= slot.open",
+			"replace": "and size < slot.open"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "slot reservation ignores the open count",
+			"find": "type(old.open) ~= \"number\" or old.open < size then",
+			"replace": "type(old.open) ~= \"number\" then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "fill claims tickets before the record lists it",
+			"find": "\tif not written or record == nil then\n\t\tabort({})\n\t\treturn false\n\tend",
+			"replace": "\tif false then\n\t\tabort({})\n\t\treturn false\n\tend"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "lobby teleports before the fill is confirmed",
+			"find": "\t\tand fillReady(record, ticket.fillId)\n",
+			"replace": ""
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "destination admits members of an unconfirmed fill",
+			"find": "\t\t\tand fill.status == \"ready\"\n\t\t\tand type(fill.id) == \"string\"\n\t\t\tand type(fill.members) == \"table\"\n\t\t\tand table.find(fill.members, userId)",
+			"replace": "\t\t\tand type(fill.id) == \"string\"\n\t\t\tand type(fill.members) == \"table\"\n\t\t\tand table.find(fill.members, userId)"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "destination admits anyone while a fill is ready",
+			"find": "\t\t\tand type(fill.members) == \"table\"\n\t\t\tand table.find(fill.members, userId)\n",
+			"replace": "\t\t\tand type(fill.members) == \"table\"\n"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "refresh reopens slots promised to in-flight fills",
+			"find": "\t\t\t\t\t\t\tinflight += pending",
+			"replace": "\t\t\t\t\t\t\tinflight += 0"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "unanswered fills hold slots forever",
+			"find": "\tif now - seen >= (self._options.arrivalTimeout or 60) then\n\t\treturn 0",
+			"replace": "\tif false then\n\t\treturn 0"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "open slots kept alive for the record lifetime",
+			"find": "\t\tend, slotTtl)\n\tend)\n\tif not saved or value == nil then",
+			"replace": "\t\tend, options.recordTtl or 300)\n\tend)\n\tif not saved or value == nil then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "failed fill keeps the reserved slots",
+			"find": "\t\t\t\t\t\told.open += size",
+			"replace": "\t\t\t\t\t\told.open += 0"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "failed fill keeps its record entry",
+			"find": "\t\t\t\t\t\ttable.remove(old.fills, index)\n\t\t\t\t\t\treturn old, nil",
+			"replace": "\t\t\t\t\t\treturn old, nil"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "failed fill keeps its claims",
+			"find": "\t\tself:_release(claimed, matchId, fillId)",
+			"replace": "\t\tlocal _ = claimed"
 		},
 		{
 			"file": "tests/harness/Classes.luau",

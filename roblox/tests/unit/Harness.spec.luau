@@ -186,6 +186,47 @@ describe("Harness", function()
 		end).toThrow("HARNESS_UNSUPPORTED")
 	end)
 
+	it("pages sorted map ranges with exclusive key and sort key bounds", function()
+		local world = World.new()
+		local map = world:call(function()
+			return world.game:GetService("MemoryStoreService"):GetSortedMap("Paged")
+		end)
+		world:call(function()
+			map:SetAsync("b", 1, 60, 5)
+			map:SetAsync("a", 2, 60, 5)
+			map:SetAsync("c", 3, 60, 7)
+			map:SetAsync("d", 4, 60, 9)
+		end)
+		local function keys(items)
+			local list = {}
+			for _, item in items do
+				table.insert(list, item.key)
+			end
+			return list
+		end
+		local ascending = roblox.Enum.SortDirection.Ascending
+		local first = world:call(function()
+			return map:GetRangeAsync(ascending, 2)
+		end)
+		expect(keys(first)).toEqual({ "a", "b" })
+		local after = { key = first[2].key, sortKey = first[2].sortKey }
+		local second = world:call(function()
+			return map:GetRangeAsync(ascending, 2, after)
+		end)
+		expect(keys(second)).toEqual({ "c", "d" })
+		expect(keys(world:call(function()
+			return map:GetRangeAsync(ascending, 10, { key = "a", sortKey = 5 }, { key = "d", sortKey = 9 })
+		end))).toEqual({ "b", "c" })
+		expect(keys(world:call(function()
+			return map:GetRangeAsync(roblox.Enum.SortDirection.Descending, 10, nil, { key = "c", sortKey = 7 })
+		end))).toEqual({ "b", "a" })
+		expect(function()
+			world:call(function()
+				map:GetRangeAsync(ascending, 10, { sortKey = 5 })
+			end)
+		end).toThrow("HARNESS_UNSUPPORTED")
+	end)
+
 	it("validates TeleportAsync routing and copies teleport data", function()
 		local world = World.new()
 		local player = world.players.add()

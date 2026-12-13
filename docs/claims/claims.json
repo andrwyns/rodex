@@ -9475,8 +9475,16 @@
 					"anchor": "with a sorted-map `UpdateAsync` that aborts when another holder is present"
 				},
 				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "The matcher reserves the slots with an `UpdateAsync` on the advertisement that aborts when fewer slots remain"
+				},
+				{
 					"file": "roblox/src/server/Matchmaker.luau",
 					"anchor": "if type(old) ~= \"table\" or old.status ~= \"waiting\" or old.size ~= entry.value.size then"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "if type(old) ~= \"table\" or old.matchId ~= matchId or type(old.open) ~= \"number\" or old.open < size then"
 				},
 				{
 					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
@@ -9733,6 +9741,167 @@
 					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#GetJoinData",
 					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
 					"quote": "As this data is transmitted by the client, it can still potentially be abused by an exploiter."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-sortedmap-range-paging",
+			"area": "Rounds",
+			"claim": "MemoryStoreSortedMap:GetRangeAsync takes a sort direction, a count of at most 200 and optional exclusive lower and upper bounds given as tables with a key, a sort key or both; Creator Docs page through a sorted map by passing the last retrieved key and sort key as the next exclusive lower bound.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "optional exclusive lower and upper bounds, each a table with a key, a sort key or both"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "Creator Docs page through a map by passing the last retrieved key and sort key as the exclusive lower bound of the next read"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "return map:GetRangeAsync(Enum.SortDirection.Ascending, count, after)"
+				},
+				{
+					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
+					"anchor": "GetRangeAsync bounds need both key and sortKey in the harness"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap#GetRangeAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml",
+					"quote": "Lower bound, exclusive, for the returned keys. This is provided as a table where one or both of key and sort key can be specified"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap#GetRangeAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml",
+					"quote": "Upper bound, exclusive, for the returned keys."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map",
+					"docs_source": "content/en-us/cloud-services/memory-stores/sorted-map.md",
+					"quote": "The last retrieved key is the exclusive lower bound for the next iteration"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-sortedmap-sharding",
+			"area": "Rounds",
+			"claim": "Creator Docs recommend splitting giant memory store data structures by sharding, route each user to one of a fixed number of sorted maps with modulo arithmetic on the user ID, and call sharding the only solution for sorted maps throttled by request throughput.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "Creator Docs recommend splitting giant data structures by sharding and route each user to one of a fixed number of maps with modulo arithmetic on the user ID"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "A sorted map lives on one partition, and sharding is the only fix for throughput throttling on one"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "return lowest % shards + 1"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "Split giant data structures into multiple smaller ones by"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/memory-stores/best-practices.md",
+					"quote": "use modulo arithmetic to assign each"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/memory-stores/best-practices.md",
+					"quote": "consistently routes the same user to the same map"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/best-practices",
+					"docs_source": "content/en-us/cloud-services/memory-stores/best-practices.md",
+					"quote": "If you need all of your items or are experiencing throttling due to request throughput, the only solution is sharding."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-reuse-reserved-id",
+			"area": "Rounds",
+			"claim": "To send more players to an existing reserved server, reuse the original ReservedServerId rather than the destination's PrivateServerId; PrivateServerId stays constant across a reserved server's instances while JobId changes when the server restarts.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "To send more players to the same reserved server, reuse the original `ReservedServerId`, not the destination server's `PrivateServerId`"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "because `PrivateServerId` stays constant across a reserved server's instances while `JobId` changes when the server restarts"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "self._serverId = serverId"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "To send more players to the same reserved server, reuse the original `ReservedServerId`, not the destination server's `PrivateServerId`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport-private-servers",
+					"docs_source": "content/en-us/projects/teleport-private-servers.md",
+					"quote": "remains constant across all server instances for that reserved server"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport-private-servers",
+					"docs_source": "content/en-us/projects/teleport-private-servers.md",
+					"quote": "`Class.DataModel.JobId` is unique per running instance and changes when the server restarts."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-result-gamefull",
+			"area": "Rounds",
+			"claim": "Enum.TeleportResult.GameFull means the destination game is full, Failure means an unknown failure and Flooded means too many recent teleport requests.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "`GameFull` means the game that this player attempted to teleport to is full"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "if result ~= Enum.TeleportResult.Failure and result ~= Enum.TeleportResult.Flooded then"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/TeleportResult",
+					"docs_source": "content/en-us/reference/engine/enums/TeleportResult.yaml",
+					"quote": "The game that this player attempted to teleport to is full."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/TeleportResult",
+					"docs_source": "content/en-us/reference/engine/enums/TeleportResult.yaml",
+					"quote": "The teleport failed for an unknown reason."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/TeleportResult",
+					"docs_source": "content/en-us/reference/engine/enums/TeleportResult.yaml",
+					"quote": "Too many teleport requests have been made recently."
 				}
 			],
 			"last_verified": "2026-12-13",
