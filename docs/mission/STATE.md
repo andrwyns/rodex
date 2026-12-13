@@ -71,6 +71,7 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 26 | Client game feel: camera shake, FOV kick, hit-stop, reduced motion | active (agent: game-feel) |
 | 27 | Analytics: economy, funnel and custom events with cardinality guards | active (agent: analytics) |
 | 28 | Pooled client projectile visuals with server-authoritative impacts | active (agent: projectile-visuals) |
+| 29 | Consent-based trade requests: pending invitations, expiry, per-pair cooldown, incoming cap (T14 follow-up) | done (cdff934), for the 3.19.0 changelog |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -114,7 +115,7 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
-| 3.18.0 | 2026-12-13 | see git log (Release Rodex 3.18.0) | no: release-ready on the work branch; publishing needs the owner's permission |
+| 3.18.0 | 2026-12-13 | 0d5460e; GitHub Actions run 49055670830 (workflow_dispatch on the work branch) passed | no: release-ready on the work branch; publishing needs the owner's permission |
 | 3.17.0 | 2026-12-13 | 84c7596; GitHub Actions run 49053582006 (workflow_dispatch on the work branch) passed release checks and claims freshness | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
