@@ -28,6 +28,10 @@ Use this topic to make gameplay feel responsive and alive without hiding the rea
 For emitter settings, effect recipes and showing client-built effects to other
 players, read the [VFX recipes](../production/vfx-recipes.md).
 
+For the overall soundscape (audio system choice, mix buses, music, spatial,
+UI and ambience sound, permissions and accessibility), read
+[Game audio](../production/game-audio.md).
+
 For combat sound (cue sheets, outcome-driven triggers, the `AudioPlayer` graph,
 scheduling against the mixer clock, punch layering and mix checks), read
 [Combat audio](../production/combat-audio.md).

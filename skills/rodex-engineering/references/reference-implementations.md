@@ -2,7 +2,7 @@
 
 Use these when a task needs validated remotes, player persistence, developer
 product fulfillment, NPC lifecycle, service startup, cleanup, state machines,
-rounds, inventories or melee hit detection. Each module is complete Luau with
+rounds, inventories, melee hit detection or game audio math. Each module is complete Luau with
 specs under `roblox/tests/unit/`. The specs run in a simulated DataModel
 (`lune run roblox/tests/run`), and `scripts/mutation_check.py` confirms they
 catch seeded defects. The simulation is not the engine. Studio or Open Cloud
@@ -23,6 +23,7 @@ runs are still required before you claim runtime behavior.
 | Stackable items and soft-currency shop | [Inventory](../../../roblox/src/server/Inventory.luau) | Per-item `maxStack`, distinct-slot cap, rejects unknown items and NaN, fractional, negative or oversized amounts. `buy` reads the price from the server catalog and checks stock, stack and balance, then commits with no yield in between; a failed purchase changes nothing. | Per-instance items (durability, rolled stats), Robux receipts (use PurchaseService) |
 | Melee hit detection | [CombatHitbox](../../../roblox/src/server/CombatHitbox.luau) | Moves as data; `GetPartBoundsInBox` in front of the root; each living model is hit once per swing; attacker excluded; `canDamage` hook; per-attacker cooldowns shared by players and NPCs; `begin`/`sample` for long active windows. | Projectiles, blocking and parry, knockback |
 | Bounded lag compensation | [PositionHistory](../../../roblox/src/shared/PositionHistory.luau) with `CombatHitbox:tryClaim` | Keeps a bounded server-time history per character. A client-reported hit is checked against attacker and target positions at the same past time, inside `maxRewind` (default 0.25 s), plus a line-of-sight raycast. Future, stale, NaN, out-of-range and obstructed claims are rejected. | Rewinding live characters, client hit authority |
+| Game audio math | [AudioMix](../../../roblox/src/shared/AudioMix.luau) | Decibel and linear gain conversion, semitones to playback speed, equal-power crossfade gains (clamped, power sums to 1), music layer gains from one intensity value, and a seeded variation picker that never repeats within its avoid window (clamped so a choice always exists). | Audio graph construction, asset loading, voice stealing. See [Game audio](../../rodex-art/references/production/game-audio.md). |
 | Placement | [Studio layout](architecture/guide.md), [bootstrap](../../../roblox/src/server/Main.server.luau) | Server code in ServerScriptService, shared modules in ReplicatedStorage, client code in StarterPlayerScripts. `check_place.luau` enforces this. | Your game's folder conventions |
 
 ## Adapting a module

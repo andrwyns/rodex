@@ -3849,6 +3849,660 @@
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
 			"status": "verified"
+		},
+		{
+			"id": "art-audio-api-status",
+			"area": "Audio",
+			"claim": "The Audio API classes (AudioPlayer, AudioEmitter, AudioListener, AudioDeviceOutput, Wire, AudioFader and the audio effects) carry no Beta or Deprecated tag in the API reference; Sound, SoundGroup and SoundEffect still work but are discouraged for new work.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "None of these classes is tagged Beta or Deprecated in the API reference"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "but Roblox discourages `Sound`, `SoundGroup` and `SoundEffect` for new work"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/audio/objects",
+					"docs_source": "content/en-us/audio/objects.md",
+					"quote": "`Class.Sound`, `Class.SoundGroup`, and `Class.SoundEffect` objects are now discouraged in favor of the more robust functionality of audio objects."
+				},
+				{
+					"url": "https://create.roblox.com/docs/sound/groups",
+					"docs_source": "content/en-us/sound/groups.md",
+					"quote": "`Class.SoundGroup` objects are now discouraged in favor of the more robust functionality of audio objects."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-systems-separate",
+			"area": "Audio",
+			"claim": "Wire connects only the listed Audio API classes (not Sound or SoundGroup); SoundService AmbientReverb, RolloffScale, DopplerScale, VolumetricAudio and ListenerType affect only legacy Sounds; CharacterSoundsUseNewApi picks which system default character sounds use; Toolbox audio inserts as a Sound.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Wire` connects only the audio classes it lists, and `Sound` and `SoundGroup` are not among them"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`SoundService.CharacterSoundsUseNewApi` switches the default character sounds between the two"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "quick Toolbox inserts, which arrive as `Sound` instances"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Wire",
+					"docs_source": "content/en-us/reference/engine/classes/Wire.yaml",
+					"quote": "The following instances may be connected by `Class.Wire|Wires`:"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "instances in the advanced audio system such as `Class.AudioPlayer|AudioPlayers` and `Class.AudioEmitter|AudioEmitters`. See `Class.AudioReverb` for a way to apply reverb in that system."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "Note that this property does not affect the behavior of instances in the advanced audio system"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "Determines which set of instances core scripts will use to create default character sounds."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "Studio inserts it as a new `Class.Sound` instance"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-client-processing",
+			"area": "Audio",
+			"claim": "All Audio API processing is disabled on the server; AudioAnalyzer levels are always 0 there, and disabling SpectrumEnabled dramatically reduces analyzer CPU cost.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "All Audio API processing is disabled on the server to conserve resources"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`PeakLevel` and `RmsLevel` report the last audio buffer and are always 0 on the server"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "it greatly reduces the analyzer's CPU cost"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioAnalyzer.yaml",
+					"quote": "all audio processing is disabled on the server in order to conserve resources"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioAnalyzer.yaml",
+					"quote": "On the server, this property is always `0`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioAnalyzer.yaml",
+					"quote": "the CPU overhead of the `Class.AudioAnalyzer` is dramatically reduced"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-listener-routing",
+			"area": "Audio",
+			"claim": "A listener hears only emitters sharing its AudioInteractionGroup; DefaultListenerLocation Camera or Character creates a listener wired to a new AudioDeviceOutput under SoundService; Character hears from the character position with camera orientation; an AudioDeviceOutput without Player is heard by everyone.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "A listener only hears emitters that share its interaction group"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Camera` and `Character` create their own listener wired straight to a new `AudioDeviceOutput`"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Character` hears from the character's position with the camera's orientation"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "An `AudioDeviceOutput` with no `Player` is heard by everyone"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "If an `Class.AudioEmitter` and an `Class.AudioListener` share an interaction group, then the listener is capable of hearing the emitter."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/objects",
+					"docs_source": "content/en-us/audio/objects.md",
+					"quote": "the engine automatically creates an `Class.AudioDeviceOutput` object under `Class.SoundService` at runtime"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/ListenerLocation",
+					"docs_source": "content/en-us/reference/engine/enums/ListenerLocation.yaml",
+					"quote": "resulting in the world being heard from the position of your character while matching the orientation of your camera."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput",
+					"docs_source": "content/en-us/reference/engine/classes/AudioDeviceOutput.yaml",
+					"quote": "If left unspecified, the streams wired to this `Class.AudioDeviceOutput` are heard by everyone."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-compressor-sidechain",
+			"area": "Audio",
+			"claim": "AudioCompressor has a Sidechain input pin; wires on it drive the threshold so one stream ducks another. The legacy route is a CompressorSoundEffect with SideChain set on the low-priority SoundGroup.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`AudioCompressor` has an extra **Sidechain** input pin"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "The legacy equivalent is a `CompressorSoundEffect` on the low-priority `SoundGroup`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioCompressor",
+					"docs_source": "content/en-us/reference/engine/classes/AudioCompressor.yaml",
+					"quote": "this can be used to duck the volume of one stream in response to another"
+				},
+				{
+					"url": "https://create.roblox.com/docs/sound/groups",
+					"docs_source": "content/en-us/sound/groups.md",
+					"quote": "Select the **Sound** or **SoundGroup** object that you want to prioritize when the compressor applies."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-volume-ranges",
+			"area": "Audio",
+			"claim": "AudioPlayer.Volume and AudioFader.Volume multiply amplitude in the range 0 to 10; Sound.Volume ranges 0 to 10 with default 0.5; SoundGroup.Volume multiplies its Sounds.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`AudioPlayer.Volume` and `AudioFader.Volume` multiply amplitude and range from 0 to 10"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "Volume level which is multiplied onto the output audio stream, controlling how loudly the asset will be played. Ranges from 0 to 10."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioFader",
+					"docs_source": "content/en-us/reference/engine/classes/AudioFader.yaml",
+					"quote": "Volume level which is multiplied onto the input stream. Ranges from 0 to 10."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "Can be set between `0` and `10` and defaults to `0.5`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundGroup",
+					"docs_source": "content/en-us/reference/engine/classes/SoundGroup.yaml",
+					"quote": "The volume multiplier applied to `Class.Sound|Sounds` which belong to the `Class.SoundGroup`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-master-volume-engine-owned",
+			"area": "Audio",
+			"claim": "UserGameSettings.MasterVolume (the client volume, 0 to 1) has RobloxScriptSecurity read and write security, so experience scripts cannot use it.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Roblox's own master volume (`UserGameSettings.MasterVolume`) is not script-accessible"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserGameSettings",
+					"docs_source": "content/en-us/reference/engine/classes/UserGameSettings.yaml",
+					"quote": "representing the volume of the game's client"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-accessibility",
+			"area": "Audio",
+			"claim": "Roblox accessibility guidance: do not convey events only with sound, and provide volume controls for groups of audio such as sound effects, music and speech.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Roblox's accessibility guidance recommends volume controls for different \"groups\" of audio"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Never carry information only by sound"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "Providing users with volume controls for different \"groups\" of audio such as sound effects, music, and speech"
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "anyone who turns their volume off will be confused by in-game events that are **only** conveyed with sound"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-emitter-attenuation",
+			"area": "Audio",
+			"claim": "An AudioEmitter is positioned by an Attachment, Camera or PVInstance parent and is silent otherwise; DistanceAttenuationMode defaults to Custom, DistanceAttenuationBounds to [4, 10000]; custom curves take up to 400 points; GetAudibilityFor returns 0 to 1 including distance and angle.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "emitter plays from its parent's world position when the parent is an `Attachment`, `Camera` or `PVInstance`; under any other parent it is silent"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "the mode defaults to `Custom` and the bounds to `[4, 10000]` studs"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "If the parent is not one of these classes, the `Class.AudioEmitter` is effectively silent."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "Defaults to `Enum.DistanceAttenuationMode.Custom`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "Defaults to a `Datatype.NumberRange` of `[4, 10000]`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "Tables containing up to 400 key-value pairs are supported."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "The resulting volume, ranging from `0` to `1`, accounts for distance and angle attenuation"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-sound-rolloff-legacy",
+			"area": "Audio",
+			"claim": "Sound.RollOffMode defaults to Inverse; low RollOffMaxDistance values make Inverse and Linear sounds cut off abruptly; with VolumetricAudio enabled a Sound in a Part emits from its whole interior.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`RollOffMode` defaults to `Inverse`; with `Inverse` or `Linear`, a low `RollOffMaxDistance` makes sound cut off abruptly"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "With `SoundService.VolumetricAudio` enabled, a Sound in a block, sphere or cylinder part emits from the whole part"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/sound/objects",
+					"docs_source": "content/en-us/sound/objects.md",
+					"quote": "`Inverse` (default)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/sound/objects",
+					"docs_source": "content/en-us/sound/objects.md",
+					"quote": "low `Class.Sound.RollOffMaxDistance|RollOffMaxDistance` values cause audio to abruptly cut off"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "the `Class.Sound` will simulate being emitted from every point in the interior of the `Class.Part`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-acoustic-simulation",
+			"area": "Audio",
+			"claim": "Acoustic simulation (occlusion, diffraction, reverberation) needs AcousticSimulationEnabled on SoundService, the AudioEmitter and the AudioListener.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`AcousticSimulationEnabled` on `SoundService`, the emitter and the listener adds occlusion"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "such as occlusion (being muffled through walls), diffraction (bending around corners), and reverberation (echoing off of walls)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+					"docs_source": "content/en-us/reference/engine/classes/AudioEmitter.yaml",
+					"quote": "must also be `true` for the effects to occur"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audioplayer-music-playback",
+			"area": "Audio",
+			"claim": "AudioPlayer Play(atTime) is sample-accurate against the mixer clock; LoopRegion loops a section; AutoLoad false defers loading to first play; seamless loops need matched end and start points.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Start all stems of a cue together with `AudioPlayer:Play(atTime)`"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Looping` repeats the asset, `LoopRegion` loops a section after an intro"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "with `AutoLoad` false the asset loads on first play"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "for sample-accurate, framerate-independent timing"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "A range, in seconds, denoting a desired loop start and loop end"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+					"docs_source": "content/en-us/reference/engine/classes/AudioPlayer.yaml",
+					"quote": "If `false`, the asset will load upon the first attempt to play."
+				},
+				{
+					"url": "https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-2D-audio",
+					"docs_source": "content/en-us/tutorials/use-case-tutorials/audio/add-2D-audio.md",
+					"quote": "you must match the end and start points of your audio track precisely"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-preload-memory",
+			"area": "Audio",
+			"claim": "Preloading more assets than required is a common load-time mistake; PreloadAsync does not error on failed assets; audio files can be a surprising memory contributor, shown under the Sounds label in PlaceMemory; keep unneeded audio out of ReplicatedStorage.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Roblox lists preloading more assets than required as a common load-time mistake"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`ContentProvider:PreloadAsync` yields until content loads"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Check the **Sounds** memory label under PlaceMemory"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "audio files can be a surprising share of client memory"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "a common mistake is preloading more assets than are actually required"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ContentProvider",
+					"docs_source": "content/en-us/reference/engine/classes/ContentProvider.yaml",
+					"quote": "The method itself will not error"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "**Sounds** - Memory consumed by audio files."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Audio files can be a surprising contributor to memory usage"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Move large models, audio, and other assets that aren't needed immediately to `Class.ServerStorage`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-floor-material",
+			"area": "Audio",
+			"claim": "Humanoid.FloorMaterial works with parts and terrain and reads Air when the humanoid stands on nothing.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Humanoid.FloorMaterial` reports the `Enum.Material` under the humanoid"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "It works with both regular `Class.BasePart|Parts` and `Class.Terrain` voxels."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "the value of this property will be _Air_."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-sound-lifecycle",
+			"area": "Audio",
+			"claim": "Sound.PlayOnRemove plays when the Sound or an ancestor is removed and Played does not fire then; Sound.Ended does not fire on early stop (use Stopped); RespectFilteringEnabled defaults to true so LocalScript Sound playback stays on that client.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`Sound.PlayOnRemove` plays the sound when it or an ancestor is destroyed"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "watch `IsPlaying`, or for Sounds the `Stopped` event"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "`SoundService.RespectFilteringEnabled` defaults to `true`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "will play when it is removed from the experience by parenting the `Class.Sound` or one if its ancestors to `nil`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "This event will **not** fire if the `Class.Sound` is played due to"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+					"docs_source": "content/en-us/reference/engine/classes/Sound.yaml",
+					"quote": "for this use the `Class.Sound.Stopped|Stopped` event"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+					"docs_source": "content/en-us/reference/engine/classes/SoundService.yaml",
+					"quote": "Default is `true`, meaning filtering is enabled."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-upload-limits",
+			"area": "Audio",
+			"claim": "Audio imports: single track in mp3, ogg, wav or flac, under 20 MB and 7 minutes, sample rate at most 48 kHz, mono, stereo, 3.0 or 5.1; 2,000 imports per 30 days when ID verified, 100 otherwise; uploads are classified as sound effects or songs.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "files must be less than 20 MB in size and 7 minutes in duration"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "ID-verified creators can import 2,000 audio assets per 30 days and unverified creators 100"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Roblox auto-classifies uploads as sound effects or songs"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "It's less than 20 MB in size and 7 minutes in duration."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "It's a single track/stream in either `.mp3`, `.ogg`, `.wav` or `.flac` format."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "Its sample rate is less than or equal to 48 kHz."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "Its channels are set to mono or stereo 2.0, 3.0, or 5.1 surround."
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "you can import 2,000 free audio assets per 30 days; if you're unverified, you can import 100 free audio assets per 30 days"
+				},
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "it is automatically classified as a **sound effect** or a **song**"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-audio-privacy",
+			"area": "Audio",
+			"claim": "Imported audio is initially usable only by its owner; restricted assets are inaudible at runtime until granted; game grants are permanent; the Asset Privacy setting does not affect audio.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Imported audio starts private: you are initially the only one who can use it"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "Restricted assets must be explicitly granted before they are audible at runtime, and a game grant cannot be revoked"
+				},
+				{
+					"file": "skills/rodex-art/references/production/game-audio.md",
+					"anchor": "The account Asset Privacy setting does not change audio defaults"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/audio/assets",
+					"docs_source": "content/en-us/audio/assets.md",
+					"quote": "Although you are initially the only one who can view and use private audio assets"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "Restricted assets must be explicitly granted permission before they are visible or audible at runtime."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "**Game grants are permanent.**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "If audio or other asset types are not loading or distributing as expected, Asset Privacy is not the cause."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

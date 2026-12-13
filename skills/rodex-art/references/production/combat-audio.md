@@ -1,6 +1,6 @@
 # Combat audio
 
-Use this guide to design, route and test sound for melee and ability combat: a cue sheet, outcome-driven triggers, the Roblox audio graph and its pitfalls, client scheduling, and a layering recipe for punches. Gameplay authority stays on the server; sound reports outcomes and never decides them. See [Animation, VFX and cinematics](animation-vfx-and-cinematics.md) for the action contract and [Polish](../polish/guide.md) for general feedback rules.
+Use this guide to design, route and test sound for melee and ability combat: a cue sheet, outcome-driven triggers, the Roblox audio graph and its pitfalls, client scheduling, and a layering recipe for punches. Gameplay authority stays on the server; sound reports outcomes and never decides them. See [Animation, VFX and cinematics](animation-vfx-and-cinematics.md) for the action contract, [Game audio](game-audio.md) for the mix buses, music, spatial setup and permissions these cues plug into, and [Polish](../polish/guide.md) for general feedback rules.
 
 Evidence labels: `(Measured)` measured in Roblox Studio; `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced; `(Unverified)` research or a proposed starting value, tune it in Studio before relying on it.
 
