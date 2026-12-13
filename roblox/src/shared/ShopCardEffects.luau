@@ -27,7 +27,9 @@ function ShopCardEffects.createItemGlow()
 		disc.BorderSizePixel = 0
 		disc.Active = false
 		disc.Interactable = false
-		Instance.new("UICorner", disc).CornerRadius = UDim.new(0.5, 0)
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0.5, 0)
+		corner.Parent = disc
 		disc.Parent = halo
 		table.insert(layers, disc)
 	end
