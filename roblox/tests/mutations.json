@@ -1106,6 +1106,139 @@
 			"name": "harness LoadCharacter passes the players API instead of the player",
 			"find": "world.players._spawnCharacter(self)",
 			"replace": "world.players:_spawnCharacter(self)"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "late shots start from zero instead of fast-forwarding",
+			"find": "if not projectile:advanceTo(now - shot.startTime) then",
+			"replace": "if not projectile:advanceTo(0) then"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "long-finished late shots still show an impact",
+			"find": "if projectile.ended == \"hit\" and now - (visual.startTime + projectile.time) <= self._impactLifetime then",
+			"replace": "if projectile.ended == \"hit\" then"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "ended tracer is never returned to the pool",
+			"find": "\t\t\tself._tracers:release(visual.part)\n\t\t\tpredictImpact(self, visual, now)",
+			"replace": "\t\t\tpredictImpact(self, visual, now)"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "replicated shots ignore the quality density",
+			"find": "local limit = if isLocal then self._maxVisuals else scaled(self._maxVisuals, self:density())",
+			"replace": "local limit = self._maxVisuals"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "local shots are culled by the scaled density cap",
+			"find": "local limit = if isLocal then self._maxVisuals else scaled(self._maxVisuals, self:density())",
+			"replace": "local limit = scaled(self._maxVisuals, self:density())"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "no per-frame impact budget",
+			"find": "local budget = scaled(self._impactsPerFrame, self:density())",
+			"replace": "local budget = math.huge"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "impact budget ignores the quality density",
+			"find": "local budget = scaled(self._impactsPerFrame, self:density())",
+			"replace": "local budget = self._impactsPerFrame"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "confirmed impacts beyond the frame budget are lost",
+			"find": "\ttable.clear(queued)\nend",
+			"replace": "\ttable.clear(queued)\n\ttable.clear(confirmed)\nend"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "server confirmation does not end the tracer",
+			"find": "if index and stops then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "cosmetic predicted impact survives a server confirmation",
+			"find": "local shown = nearest(self._impacts, shooter, startTime, self._matchWindow)",
+			"replace": "local shown = nil"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "confirmation needs an exact fire time match",
+			"find": "local best, bestGap = nil, window",
+			"replace": "local best, bestGap = nil, 0"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "shooter's own character blocks its shots",
+			"find": "\t\t\ttable.insert(exclude, character)",
+			"replace": "\t\t\tlocal _ = character"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "tracers moved one property set at a time",
+			"find": "workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)",
+			"replace": "for slot, part in parts do\n\t\t\tpart.CFrame = frames[slot]\n\t\tend"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "tracer trails ahead of the simulated head",
+			"find": "* CFrame.new(0, 0, self._halfLength)",
+			"replace": "* CFrame.new(0, 0, -self._halfLength)"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "destroy leaves flying tracers outside the pool",
+			"find": "for _, visual in self._visuals do\n\t\tvisual.projectile:stop()\n\t\tself._tracers:release(visual.part)",
+			"replace": "for _, visual in self._visuals do\n\t\tvisual.projectile:stop()"
+		},
+		{
+			"file": "src/client/ProjectileVisuals.luau",
+			"filter": "ProjectileVisuals",
+			"name": "destroy keeps the frame connection",
+			"find": "\t\tconnection:Disconnect()\n\t\tself._connection = nil",
+			"replace": "\t\tself._connection = nil"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "harness BulkMoveTo fires every changed event in FireCFrameChanged mode",
+			"find": "local names = if mode == Enum.BulkMoveMode.FireCFrameChanged",
+			"replace": "local names = if false"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "harness BulkMoveTo accepts mismatched arrays",
+			"find": "if #partList ~= #cframeList then",
+			"replace": "if false then"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "harness renders frames on the server too",
+			"find": "local preRender = if self.isServer then nil else self.instances.eventOf(runService, \"PreRender\")\n\tlocal renderStepped = if self.isServer then nil else",
+			"replace": "local preRender = self.instances.eventOf(runService, \"PreRender\")\n\tlocal renderStepped ="
 		}
 	]
 }

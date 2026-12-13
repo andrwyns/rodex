@@ -89,7 +89,7 @@ function World.new(options: any?)
 	self.closeCallbacks = {}
 	self.moduleCache = {}
 	self.loading = {}
-	self.perf = { spatialQueries = 0, partsScanned = 0, raycasts = 0 }
+	self.perf = { spatialQueries = 0, partsScanned = 0, raycasts = 0, bulkMoves = 0, bulkMovedParts = 0 }
 	self.pathfinding = {
 		latency = 0.05,
 		computeCount = 0,
@@ -278,6 +278,50 @@ function World:_installServices()
 					Normal = Vector3.new(0, 1, 0),
 					Material = Enum.Material.Plastic,
 				}
+			end,
+		},
+	}
+
+	behaviors.WorldRoot = {
+		methods = {
+			BulkMoveTo = function(_root, partList, cframeList, eventMode)
+				if type(partList) ~= "table" or type(cframeList) ~= "table" then
+					error("HARNESS: BulkMoveTo expects two arrays", 2)
+				end
+				if #partList ~= #cframeList then
+					error("HARNESS: BulkMoveTo partList and cframeList must have the same length", 2)
+				end
+				local mode = eventMode or Enum.BulkMoveMode.FireAllEvents
+				if typeof(mode) ~= "EnumItem" or mode.EnumType ~= Enum.BulkMoveMode then
+					error("HARNESS: BulkMoveTo eventMode must be an Enum.BulkMoveMode", 2)
+				end
+				for index, part in partList do
+					if not instances.isInstance(part) or not part:IsA("BasePart") then
+						error("HARNESS: BulkMoveTo partList entries must be BaseParts", 2)
+					end
+					if typeof(cframeList[index]) ~= "CFrame" then
+						error("HARNESS: BulkMoveTo cframeList entries must be CFrames", 2)
+					end
+				end
+				world.perf.bulkMoves += 1
+				world.perf.bulkMovedParts += #partList
+				local names = if mode == Enum.BulkMoveMode.FireCFrameChanged
+					then { "CFrame" }
+					else { "CFrame", "Position", "Orientation", "Rotation" }
+				for index, part in partList do
+					local state = stateOf(part)
+					state.props.CFrame = cframeList[index]
+					for _, name in names do
+						local signal = state.propertySignals[name]
+						if signal then
+							signal:Fire()
+						end
+						local changed = state.events.Changed
+						if changed then
+							changed:Fire(name)
+						end
+					end
+				end
 			end,
 		},
 	}
@@ -1227,9 +1271,15 @@ function World:step(frames: number?, dt: number?)
 	local runService = self.game:GetService("RunService")
 	local heartbeat = self.instances.eventOf(runService, "Heartbeat")
 	local stepped = self.instances.eventOf(runService, "Stepped")
+	local preRender = if self.isServer then nil else self.instances.eventOf(runService, "PreRender")
+	local renderStepped = if self.isServer then nil else self.instances.eventOf(runService, "RenderStepped")
 	local delta = dt or 1 / 60
 	for _ = 1, frames or 1 do
 		self.scheduler:advance(delta)
+		if preRender and renderStepped then
+			preRender:Fire(delta)
+			renderStepped:Fire(delta)
+		end
 		stepped:Fire(self.scheduler.now, delta)
 		heartbeat:Fire(delta)
 	end
