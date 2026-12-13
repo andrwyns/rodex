@@ -7,6 +7,7 @@ Live summary for the owner. Detailed state, backlog and blockers are in
 
 ### Done
 
+- **3.19.0 release-ready** (not published). Camera and hit feel (`CameraFeel`, `HitFeedback`, reduced-motion aware), analytics instrumentation (`Telemetry`, purchase hook), pooled client projectile visuals, NPC group alerts, consent-based trade requests. 340 Lune cases, 236 mutants killed, 357 claims. Docs conflict found: AnalyticsService currency limit is 5 in two pages and 10 in a third.
 - **3.18.0 release-ready** (not published: needs `main`). Matchmaking (`Matchmaker`), T14 trade-duplication benchmark, hardening of 9 reviewer findings, two harness bugs fixed (`CFrame.lookAt`, `Player:Kick`), Open Cloud publish route check. 294 Lune cases, 168 mutants killed, 337 claims.
 - Earlier in the same release: NPC brain and crowd attack slots (`NpcBrain`, `NpcCrowd`) merged. An independent code review found and fixed 3 real defects (a projectile kept damaging targets after `onHit` stopped it; a scatter prop at `-0` failed to block neighbours; a teleport right after spawn was undone by the movement validator). A fact-check re-read all 171 new claims against Creator Docs and corrected 6 overstated passages (for example `DistanceAttenuationBounds` is ignored in the default `Custom` rolloff mode, and default characters jump with `JumpPower` 50, not `JumpHeight`). The Lune harness now corrects a Lune 0.10.5 bug where `CFrame.lookAt` faces the wrong way on Z. 327 claims, 141 mutants killed, 0 survived.
 - **3.17.0 release-ready** on the work branch (not published: needs `main`). 10 new modules, 11 new references, 167 new claims (319 total), Lune cases 134 -> 221, mutants 54 -> 122 with none surviving, benchmark task T13, routing cases 40 -> 52. See the [changelog](../../CHANGELOG.md). CI run 49053582006 passed on the release commit.
@@ -36,8 +37,8 @@ Live summary for the owner. Detailed state, backlog and blockers are in
 
 ### Active
 
-Client game feel (camera shake, FOV kick, hit-stop, reduced motion); analytics
-and economy instrumentation; pooled client projectile visuals.
+Cycle 3: independent review of cycle 2 modules, then NPC model pooling,
+matchmaking backfill and a UI toolkit audit.
 
 ### Research sources
 

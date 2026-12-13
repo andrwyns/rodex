@@ -68,10 +68,11 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 23 | Harden reviewer's open items: ObjectPool stale release, TradeService reentrant confirm, ProjectileService callback isolation and nested-model targets, ScatterPlanner zero normal, MovementValidator NaN and carry clamp, AnimationSlots adjust options | done (73b91bc; CombatHitbox nested targets be66509) |
 | 24 | T14 trade-duplication benchmark task | done (27ba739) |
 | 25 | Harness `Player:Kick`/`LoadCharacter` colon-call bug | done (6d23591) |
-| 26 | Client game feel: camera shake, FOV kick, hit-stop, reduced motion | active (agent: game-feel) |
-| 27 | Analytics: economy, funnel and custom events with cardinality guards | active (agent: analytics) |
-| 28 | Pooled client projectile visuals with server-authoritative impacts | active (agent: projectile-visuals) |
-| 29 | Consent-based trade requests: pending invitations, expiry, per-pair cooldown, incoming cap (T14 follow-up) | done (cdff934), for the 3.19.0 changelog |
+| 26 | Client game feel: camera shake, FOV kick, hit-stop, reduced motion | done (merge before f05b81d) |
+| 27 | Analytics: economy, funnel and custom events with cardinality guards | done (df6ffeb) |
+| 28 | Pooled client projectile visuals with server-authoritative impacts | done (f05b81d) |
+| 29 | Consent-based trade requests: pending invitations, expiry, per-pair cooldown, incoming cap (T14 follow-up) | done (cdff934) |
+| 30 | NPC group alerts; Grid radius guard (infinite radius looped forever) | done (7cf659f) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -85,9 +86,9 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | review-claims | Fact-check of 171 cycle 1 claims | worktree branch (base 84c7596) | 2026-12-13 | merged 2941373 |
 | bench-t14 | T14 trade duplication benchmark | worktree branch | 2026-12-13 | merged 27ba739 |
 | harden | Item 23 | worktree branch (base 81cfa49) | 2026-12-13 | merged 73b91bc |
-| game-feel | Item 26 | branch game-feel (base be66509) | 2026-12-13 | running |
-| analytics | Item 27 | branch analytics (base be66509) | 2026-12-13 | running |
-| projectile-visuals | Item 28 | branch projectile-visuals (base be66509) | 2026-12-13 | running |
+| game-feel | Item 26 | branch game-feel | 2026-12-13 | merged |
+| analytics | Item 27 | branch analytics | 2026-12-13 | merged df6ffeb |
+| projectile-visuals | Item 28 | branch projectile-visuals | 2026-12-13 | merged f05b81d |
 | matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | merged 30a5caf |
 
 ## Decisions
@@ -115,10 +116,11 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
+| 3.19.0 | 2026-12-13 | see Release Rodex 3.19.0 commit; CI dispatched on the work branch | no: needs the owner's permission |
 | 3.18.0 | 2026-12-13 | 0d5460e; GitHub Actions run 49055670830 (workflow_dispatch on the work branch) passed | no: release-ready on the work branch; publishing needs the owner's permission |
 | 3.17.0 | 2026-12-13 | 84c7596; GitHub Actions run 49053582006 (workflow_dispatch on the work branch) passed release checks and claims freshness | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
 
-1. Merge game-feel, analytics and projectile-visuals as they report; cut 3.19.0.
-2. Cycle 3 candidates: NpcService model reuse through ObjectPool; NPC group alerts; Matchmaker backfill and >200 ticket sharding; rate limit for trade requests (T14 follow-up); UI HUD/inventory/shop toolkit audit against interface-patterns; a third independent review over cycle 2 modules; regenerate `api-index.json` from a local Studio dump (TeleportOptions came from the 0.750 tracker dump).
+1. Cycle 3 (started after 3.19.0): a third independent review over cycle 2 modules (CameraFeel, HitFeedback, Telemetry, ProjectileVisuals, NPC alerts, trade requests); NpcService model reuse through ObjectPool; Matchmaker backfill and >200 ticket sharding; UI HUD/inventory/shop toolkit audit against interface-patterns; a benchmark task for client feel or analytics correctness; regenerate `api-index.json` from a local Studio dump (TeleportOptions came from the 0.750 tracker dump).
+2. Decisions recorded: the equivalent ProjectileVisuals mutant "destroy leaves flying tracers outside the pool" was removed because the hardened ObjectPool frees destroyed items; CameraFeel deliberately ignores QualityGovernor so motion strength does not vary by device.
