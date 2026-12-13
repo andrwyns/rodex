@@ -854,6 +854,111 @@
 			"name": "noclip check skipped",
 			"find": "if obstructed and obstructed(track.position, position) then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "no target switch hysteresis",
+			"find": "and bestScore <= currentScore * config.switchRatio",
+			"replace": "and false"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "perception ignores the field of view",
+			"find": "self._look:Dot(offset / distance) < config.cosHalfFov",
+			"replace": "false"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "line of sight callback ignored",
+			"find": "return lineOfSight == nil or lineOfSight(self._position, candidate.position, candidate.id)",
+			"replace": "return true"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "no leash to home",
+			"find": "if homeDistance > config.leashRange then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "attack ignores cooldown",
+			"find": "if now - self._lastAttack >= config.attackCooldown then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "last-seen memory never decays",
+			"find": "if not present[id] or now - memory.time > config.memory then",
+			"replace": "if not present[id] then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "threat never decays out of sight",
+			"find": "self._threat[id] *= decay",
+			"replace": "self._threat[id] *= 1"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "search never times out",
+			"find": "if state == \"Search\" and self._machine.elapsed >= config.searchTime then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "engaged target dropped at sight range",
+			"find": "if distance > (if engaged then config.loseRange else config.sightRange) then",
+			"replace": "if distance > config.sightRange then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "no per-NPC tick jitter",
+			"find": "else random:NextNumber()",
+			"replace": "else 0"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "attack slots not consulted",
+			"find": "elseif not slots:request(target, self._holder, self._now) then",
+			"replace": "elseif false then"
+		},
+		{
+			"file": "src/server/NpcCrowd.luau",
+			"filter": "NpcCrowd",
+			"name": "no attack slot limit",
+			"find": "if self:count(target, now) < self.maxPerTarget then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/server/NpcCrowd.luau",
+			"filter": "NpcCrowd",
+			"name": "attack slot lease never expires",
+			"find": "if held == nil or held.expires < now then",
+			"replace": "if held == nil then"
+		},
+		{
+			"file": "src/server/NpcCrowd.luau",
+			"filter": "NpcCrowd",
+			"name": "separation ignores its radius",
+			"find": "if distance < radius then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/server/NpcCrowd.luau",
+			"filter": "NpcCrowd",
+			"name": "no wake/sleep hysteresis",
+			"find": "local radius = if wasAwake then sleepRadius else wakeRadius",
+			"replace": "local radius = wakeRadius"
 		}
 	]
 }

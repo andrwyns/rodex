@@ -9059,6 +9059,128 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-npc-streaming-server-view",
+			"area": "Streaming",
+			"claim": "Server scripts see every instance regardless of client streaming; client-side pathfinding sees only streamed-in geometry; StreamingEnabled cannot be set by scripts; streamed-out instances are parented to nil on the client.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "server scripts see every instance regardless of client streaming"
+				},
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "`StreamingEnabled` is a place setting that scripts cannot change"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "scripts see all instances at all times"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "geometry on the client and it may route through obstacles that exist on the server"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "This property cannot be set in a script."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "When an instance streams out, it is parented to `nil`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-npc-humanoid-cost",
+			"area": "Performance",
+			"claim": "Humanoids carry a significant computation cost; games with many NPCs should play NPC animations on the client and spawn NPCs only when users are nearby.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "A Humanoid has a significant computation cost"
+				},
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "spawn and tick NPCs only near players (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "comes with a significant computation cost"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Play NPC animations on the client"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Only spawn NPCs when users are nearby"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-npc-server-heartbeat-cap",
+			"area": "Performance",
+			"claim": "Server heartbeat is capped at 60 FPS, which bounds how many NPC decision ticks land in each server frame.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "the server heartbeat is capped at 60 FPS (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Server heartbeat is capped at 60 FPS for all games"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-npc-server-network-owner",
+			"area": "Physics",
+			"claim": "SetNetworkOwner(nil) makes the server the owner; unanchored parts near a player character are otherwise more likely to become player-owned.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "NpcService calls `SetNetworkOwner(nil)` so the server simulates the NPC"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#SetNetworkOwner",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "When playerInstance is `nil`, the server will be the owner instead of a"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "parts close to a player's character are more likely to become player-owned"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }
