@@ -32,3 +32,4 @@ Use this topic for metric-driven game improvement.
 - Explain what a good or bad move in that metric probably means.
 - Keep the advice tied to one next decision.
 - Name the actual dashboard or verified API. AnalyticsService ingestion requires documented server/published context; Studio tests alone do not establish that events reached production analytics.
+- For event design, limits, the Telemetry module and a measurement plan template, read [Instrumentation](instrumentation.md).

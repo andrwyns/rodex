@@ -17,6 +17,7 @@ prototype. Combine related product decisions without loading every topic.
 | Original identity, artistic brief, memorable player moment | [Creative direction](references/production/creative-direction.md) |
 | Demand, packaging, discovery, growth, production | [Growth](references/growth/guide.md) and its selective reference index; current RFY signals and Kids and Select eligibility in [discovery and launch](references/growth/references/discovery-launch.md) |
 | KPI, cohort, funnel, experiment | [Analytics](references/analytics/guide.md) |
+| Economy, funnel and custom event instrumentation, measurement plan, A/B comparison | [Instrumentation](references/analytics/instrumentation.md) |
 | Pass, product, subscription, pricing, economy caps and sinks | [Monetization](references/monetization/guide.md) |
 | Events, cadence, tuning, monitoring, rollback | [Live operations](references/liveops/guide.md) |
 | Emotional onboarding, meaningful social play, patch/content triage | [Workspace product findings](../../docs/research/workspace-findings.md#product-and-live-operations-additions) |

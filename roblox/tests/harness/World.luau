@@ -500,6 +500,82 @@ function World:_installServices()
 	}
 	behaviors.MarketplaceService.methods.GetProductInfo = behaviors.MarketplaceService.methods.GetProductInfoAsync
 
+	local function logAnalytics(service, kind, player, fields)
+		if not world.isServer then
+			error(instances.UNSUPPORTED .. ": AnalyticsService events from a client are not simulated", 3)
+		end
+		if instances.typeof(player) ~= "Instance" or not player:IsA("Player") then
+			error("AnalyticsService:" .. kind .. " expects a Player as argument 1", 3)
+		end
+		for name, spec in fields do
+			local value = spec[1]
+			local expected = spec[2]
+			local optional = spec[3]
+			if not (optional and value == nil) and instances.typeof(value) ~= expected then
+				error("AnalyticsService:" .. kind .. " expects " .. expected .. " for " .. name, 3)
+			end
+		end
+		local record = { kind = kind, player = player }
+		for name, spec in fields do
+			record[name] = spec[1]
+		end
+		table.insert(stateOf(service).analyticsEvents, record)
+	end
+
+	behaviors.AnalyticsService = {
+		hooks = {
+			init = function(_object, state)
+				state.analyticsEvents = {}
+			end,
+		},
+		methods = {
+			LogEconomyEvent = function(
+				service,
+				player,
+				flowType,
+				currencyType,
+				amount,
+				endingBalance,
+				transactionType,
+				itemSku,
+				customFields
+			)
+				logAnalytics(service, "LogEconomyEvent", player, {
+					flowType = { flowType, "EnumItem" },
+					currencyType = { currencyType, "string" },
+					amount = { amount, "number" },
+					endingBalance = { endingBalance, "number" },
+					transactionType = { transactionType, "string" },
+					itemSku = { itemSku, "string", true },
+					customFields = { customFields, "table", true },
+				})
+			end,
+			LogOnboardingFunnelStepEvent = function(service, player, step, stepName, customFields)
+				logAnalytics(service, "LogOnboardingFunnelStepEvent", player, {
+					step = { step, "number" },
+					stepName = { stepName, "string", true },
+					customFields = { customFields, "table", true },
+				})
+			end,
+			LogFunnelStepEvent = function(service, player, funnelName, funnelSessionId, step, stepName, customFields)
+				logAnalytics(service, "LogFunnelStepEvent", player, {
+					funnelName = { funnelName, "string" },
+					funnelSessionId = { funnelSessionId, "string", true },
+					step = { step, "number" },
+					stepName = { stepName, "string", true },
+					customFields = { customFields, "table", true },
+				})
+			end,
+			LogCustomEvent = function(service, player, eventName, value, customFields)
+				logAnalytics(service, "LogCustomEvent", player, {
+					eventName = { eventName, "string" },
+					value = { value, "number", true },
+					customFields = { customFields, "table", true },
+				})
+			end,
+		},
+	}
+
 	behaviors.PathfindingService = {
 		methods = {
 			CreatePath = function(_service, params)
@@ -1278,6 +1354,10 @@ end
 
 function World:receiptAssignments(): number
 	return self.instances.stateOf(self.game:GetService("MarketplaceService")).receiptAssignments
+end
+
+function World:analyticsEvents(): { any }
+	return self.instances.stateOf(self.game:GetService("AnalyticsService")).analyticsEvents
 end
 
 function World:liveConnections(filter: ((any) -> boolean)?): number

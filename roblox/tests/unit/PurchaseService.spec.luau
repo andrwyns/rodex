@@ -9,7 +9,7 @@ local NotProcessedYet = roblox.Enum.ProductPurchaseDecision.NotProcessedYet
 local STORE = "PlayerData_v1/global"
 local COINS = 1001
 
-local function server(shared, historyLimit)
+local function server(shared, historyLimit, onGranted)
 	local world =
 		World.new({ project = "roblox", scheduler = shared and shared.scheduler, backend = shared and shared.backend })
 	local PlayerDataStore = world:require("ServerScriptService.Server.PlayerDataStore")
@@ -35,6 +35,7 @@ local function server(shared, historyLimit)
 			},
 			profileTimeout = 20,
 			historyLimit = historyLimit,
+			onGranted = onGranted,
 		})
 		service:start()
 		return data, service
@@ -196,5 +197,40 @@ describe("PurchaseService", function()
 		expect(dataB:getProfile(playerB).Data.coins).toBe(100)
 		expect(coinsInStore(serverB, 9)).toBe(100)
 		expect(playerA).never.toBeNil()
+	end)
+
+	it("calls onGranted once per durable grant, never for a failed save or a repeat delivery", function()
+		local granted = {}
+		local world = server(nil, nil, function(player, grantedReceipt)
+			table.insert(granted, { player = player, id = grantedReceipt.PurchaseId })
+			error("hook bug")
+		end)
+		local player = world.players.add({ UserId = 14 })
+		world:settle(5)
+		world.backend:failWhile(function()
+			return true
+		end)
+		expect(world:deliverReceipt(receipt(14, "g-1"))).toBe(NotProcessedYet)
+		expect(#granted).toBe(0)
+		world.backend:clearFaults()
+		expect(world:deliverReceipt(receipt(14, "g-1"))).toBe(Granted)
+		expect(world:deliverReceipt(receipt(14, "g-1"))).toBe(Granted)
+		world.backend.latency = 1
+		local service = world.game:GetService("MarketplaceService")
+		local decisions = {}
+		for index = 1, 2 do
+			world:start(function()
+				decisions[index] = service.ProcessReceipt(receipt(14, "g-2"))
+			end)
+		end
+		world:settle(30)
+		expect(decisions[1]).toBe(Granted)
+		expect(decisions[2]).toBe(Granted)
+		expect(#granted).toBe(2)
+		expect(granted[1].player).toBe(player)
+		expect(granted[1].id).toBe("g-1")
+		expect(granted[2].id).toBe("g-2")
+		expect(world:warningsMatching("onGranted failed")).toBe(2)
+		expect(#world:uncaughtErrors()).toBe(0)
 	end)
 end)

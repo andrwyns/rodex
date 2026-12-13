@@ -1106,6 +1106,167 @@
 			"name": "harness LoadCharacter passes the players API instead of the player",
 			"find": "world.players._spawnCharacter(self)",
 			"replace": "world.players:_spawnCharacter(self)"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "economy accepts a zero amount",
+			"find": "elseif not isFinite(amount) or amount <= 0 then",
+			"replace": "elseif not isFinite(amount) or amount < 0 then"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "economy accepts a negative ending balance",
+			"find": "elseif not isFinite(endingBalance) or endingBalance < 0 then",
+			"replace": "elseif not isFinite(endingBalance) or endingBalance < -1 then"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "source-only transaction type accepted on a sink",
+			"find": "elseif direction == \"sink\" and SOURCE_ONLY[typeName] or direction == \"source\" and SINK_ONLY[typeName] then",
+			"replace": "elseif direction == \"source\" and SINK_ONLY[typeName] then"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "cardinality cap admits one value too many",
+			"find": "return seen[key] or self._seenCounts[set] < (self._limits :: any)[set]",
+			"replace": "return seen[key] or self._seenCounts[set] <= (self._limits :: any)[set]"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "SKU past the cap is sent instead of stripped",
+			"find": "\t\t\tskuArg = nil\n",
+			"replace": "\t\t\tskuArg = sku\n"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "custom fields past the combination cap are still sent",
+			"find": "\tself._counters.fieldsStripped += 1\n\treturn nil",
+			"replace": "\tself._counters.fieldsStripped += 1\n\treturn prepared.dictionary"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "repeated funnel steps are resent",
+			"find": "\tif steps[step] then\n",
+			"replace": "\tif false then\n"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "funnel sessions are remembered without bound",
+			"find": "while #current.order > self._limits.sessionsPerFunnel do",
+			"replace": "while #current.order > math.huge do"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "rate limiter lets a fractional token through",
+			"find": "\tif self._tokens < 1 then",
+			"replace": "\tif self._tokens < 0 then"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "rate limiter refills per second instead of per minute",
+			"find": "elapsed * capacity / 60",
+			"replace": "elapsed * capacity"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "default budget ignores the player count",
+			"find": "return 120 + 20 * playerCount",
+			"replace": "return 120"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "engine failures are not counted",
+			"find": "\t\t\tself._counters.failed += 1\n",
+			"replace": "\n"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "engine call runs in the caller thread",
+			"find": "\ttask.spawn(function()\n\t\tlocal ok, err = pcall(function()\n\t\t\tanalytics[method](analytics, table.unpack(args, 1, args.n))\n\t\tend)\n\t\tif not ok then\n\t\t\tlocal message = method .. \": \" .. tostring(err)\n\t\t\tself._counters.failed += 1\n\t\t\tself._lastFailure = message\n\t\t\tif self._counters.failed == 1 then\n\t\t\t\twarn(\"[Telemetry] \" .. message)\n\t\t\tend\n\t\tend\n\tend)\nend",
+			"replace": "\tlocal run = function()\n\t\tlocal ok, err = pcall(function()\n\t\t\tanalytics[method](analytics, table.unpack(args, 1, args.n))\n\t\tend)\n\t\tif not ok then\n\t\t\tlocal message = method .. \": \" .. tostring(err)\n\t\t\tself._counters.failed += 1\n\t\t\tself._lastFailure = message\n\t\t\tif self._counters.failed == 1 then\n\t\t\t\twarn(\"[Telemetry] \" .. message)\n\t\t\tend\n\t\tend\n\tend\n\trun()\nend"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "privacy guard ignores user ids",
+			"find": "return #userId >= 6 and string.find(value, userId, 1, true) ~= nil",
+			"replace": "return false"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "privacy guard skips custom field values",
+			"find": "\t\tif self:_exposes(player, text) then\n\t\t\treturn nil, \"privacy\"",
+			"replace": "\t\tif false then\n\t\t\treturn nil, \"privacy\""
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "events accepted from a player who left",
+			"find": "\treturn true, player.Parent ~= nil",
+			"replace": "\treturn true, true"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "commit reports a sink as a negative amount",
+			"find": "amount = if flow.flow == \"source\" then delta else -delta",
+			"replace": "amount = delta"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "purchase grant logged with the balance before the grant",
+			"find": "\t\t\t\tending = self._balance(data, spec.currency),",
+			"replace": "\t\t\t\tending = previous,"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "leaving player keeps funnel state",
+			"find": "function Telemetry.playerRemoving(self: Telemetry, player: Player)\n\tself._players[player] = nil\n",
+			"replace": "function Telemetry.playerRemoving(self: Telemetry, player: Player)\n"
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "state recreated during PlayerRemoving is kept",
+			"find": "\ttask.defer(function()\n\t\tself._players[player] = nil\n\tend)\n",
+			"replace": ""
+		},
+		{
+			"file": "src/server/Telemetry.luau",
+			"filter": "Telemetry",
+			"name": "leaving player keeps pending grants",
+			"find": "\t\t\tself._grants[purchaseId] = nil\n\t\tend\n\tend\nend",
+			"replace": "\t\tend\n\tend\nend"
+		},
+		{
+			"file": "src/server/PurchaseService.luau",
+			"filter": "PurchaseService",
+			"name": "onGranted fires for every overlapping delivery",
+			"find": "if first and onGranted then",
+			"replace": "if onGranted then"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "harness analytics accepts a non-player",
+			"find": "if instances.typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") then",
+			"replace": "if false then"
 		}
 	]
 }
