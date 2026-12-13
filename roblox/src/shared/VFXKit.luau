@@ -107,6 +107,8 @@ export type Recipe = {
 
 export type PlayOptions = {
 	reducedFlash: boolean?,
+	density: number?,
+	lights: boolean?,
 }
 
 export type Handle = {
@@ -280,6 +282,9 @@ function VFXKit.play(recipe: Recipe, at: CFrame, parent: Instance, options: Play
 	local ok, problems = VFXKit.validate(recipe)
 	assert(ok, "invalid VFX recipe:\n" .. table.concat(problems, "\n"))
 	local reducedFlash = options ~= nil and options.reducedFlash == true
+	local skipLights = reducedFlash or (options ~= nil and options.lights == false)
+	local density = if options ~= nil and options.density ~= nil then options.density else 1
+	assert(density > 0 and density <= 1, "density must be in (0, 1]")
 	local root = Instance.new("Part")
 	root.Name = recipe.name
 	root.Anchored = true
@@ -292,7 +297,7 @@ function VFXKit.play(recipe: Recipe, at: CFrame, parent: Instance, options: Play
 	local cancelled = false
 	local finish = VFXKit.duration(recipe)
 	for _, layer in recipe.layers do
-		if layer.kind == "Light" and reducedFlash then
+		if layer.kind == "Light" and skipLights then
 			continue
 		end
 		local instance: Instance
@@ -303,6 +308,7 @@ function VFXKit.play(recipe: Recipe, at: CFrame, parent: Instance, options: Play
 			if layer.mode == "Burst" then
 				emitter.Rate = 0
 			end
+			emitter.Rate *= density
 			emitter.Parent = attach(root, layer.name, layer.offset)
 			instance = emitter
 		elseif layer.kind == "Beam" then
@@ -326,7 +332,7 @@ function VFXKit.play(recipe: Recipe, at: CFrame, parent: Instance, options: Play
 				return
 			end
 			if layer.kind == "Emitter" and layer.mode == "Burst" then
-				(instance :: ParticleEmitter):Emit(layer.count :: number)
+				(instance :: ParticleEmitter):Emit(math.max(1, math.round((layer.count :: number) * density)))
 				return
 			end
 			(instance :: any).Enabled = true

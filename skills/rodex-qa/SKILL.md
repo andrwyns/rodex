@@ -14,7 +14,7 @@ observed gameplay, visual review, profiling and release readiness are separate r
 | --- | --- |
 | Observed error, desync, stale Play logs, cloned scripts or latency baselines | [Debugger](references/debugger/guide.md) |
 | Code review, saved-data compatibility, player-text filtering and severity-ordered findings | [Audit](references/audit/guide.md) |
-| Measured frame time, memory, load or server cost | [Performance](references/performance/guide.md) |
+| Frame budgets, MicroProfiler and Developer Console captures, memory leaks, load or server cost | [Performance](references/performance/guide.md) |
 | Repeatable input, device or multi-client control | [Automation](references/automation/guide.md) |
 | Lint, types, Lune specs, place export, mutation and Open Cloud checks | [Executable QA](references/automation/executable-qa.md) |
 | Can a player complete the intended route? Does loading release the controls? | [Playtesting](references/playtesting/guide.md) |

@@ -3076,7 +3076,7 @@
 			"claim": "Assemblies stream in as complete units; moving assemblies with many instances can cause network and CPU spikes.",
 			"locations": [
 				{
-					"file": "skills/rodex-qa/references/performance/guide.md",
+					"file": "skills/rodex-engineering/references/performance.md",
 					"anchor": "Physical assemblies stream in as complete units"
 				}
 			],
@@ -3087,8 +3087,8 @@
 					"quote": "Avoid creating moving assemblies with unnecessarily large numbers of instances"
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -3848,6 +3848,1300 @@
 			],
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-frame-time-table",
+			"area": "Performance",
+			"claim": "One frame is 33.33 ms at 30 FPS, 16.67 ms at 60 FPS, 8.33 ms at 120 FPS and 4.17 ms at 240 FPS; consistent frame times matter for smoothness.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "| 16.67 ms | 60 FPS |"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Roblox documents 16.67 ms per frame at 60 FPS and 33.33 ms at 30 FPS (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "| 16.67 ms | 60 FPS |"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "You need **consistent frame times**."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-client-fps-cap",
+			"area": "Performance",
+			"claim": "The default client frame rate cap is 60 FPS; Windows users can raise it to 240 FPS, and a capped fast device hides frame-time headroom.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "The default client frame rate cap is 60 FPS; Windows users can raise it to 240 (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "a desktop at a 60 FPS cap hides how close it is to the budget (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "The default client frame rate cap is 60 FPS. However, users can raise their frame rate cap up to 240 FPS on Windows."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "if you cap FPS to 60 on the client, you might not notice the difference between a frame time of 4 milliseconds and 16 milliseconds"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-server-heartbeat",
+			"area": "Performance",
+			"claim": "Server heartbeat is capped at 60 FPS; the Developer Console Server Jobs tab shows it as Heartbeat Steps Per Sec.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Server heartbeat is capped at 60 FPS for all games (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Server heartbeat is capped at 60 FPS for all games"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "expand the **Heartbeat** row and check the **Steps Per Sec** value"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-server-memory",
+			"area": "Performance",
+			"claim": "Total server memory is 6.25 GiB plus 100 MiB per peak connected player, does not shrink when players leave, and usage should stay below 50%.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Total server memory is `6.25 GiB + 100 MiB × the largest number of connected players`, and it does not shrink when players leave (Docs)"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Below 50% of the server's total (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "`6.25 GiB + (100 MiB * largest_number_of_connected_players)`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Try to keep server memory usage below 50%."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Servers gain memory when players connect, but **don't** lose it when players disconnect."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-client-crash-rate",
+			"area": "Performance",
+			"claim": "Investigate client crash rates above 2-3% in the Performance Dashboard.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Investigate client crash rates above 2–3% in the Performance Dashboard (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "you should investigate if your crash rates increase above 2-3%"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-profile-on-mobile",
+			"area": "Performance",
+			"claim": "The mobile client is the best place to profile; Studio's Device Emulator is not accurate for memory because Studio runs server and client together, and Studio stats are skewed.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "the docs call the mobile client the best place to profile (Docs)"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "It isn't accurate for memory usage, because Studio runs the server and client together (Docs)"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Studio stats are skewed by the Studio application; read frame rate on the client (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "Generally, the mobile client is the best place to profile your game."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/design",
+					"docs_source": "content/en-us/performance-optimization/design.md",
+					"quote": "isn't accurate for memory usage; when you test a game in Studio, it runs the server and the client"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Performance stats in Studio are skewed by the Studio application"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-microprofiler-colors",
+			"area": "Performance",
+			"claim": "MicroProfiler bars are orange when worker jobs outlast the render thread, blue when rendering takes longest, and red when rendering takes longest and GPU Wait Time exceeds 2.5 ms.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "red means rendering took longest and GPU Wait Time is greater than 2.5 milliseconds (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "Orange bars are frames where the **Jobs Wall Time** exceeds the **Render Wall Time**."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "**GPU Wait Time** is greater than 2.5 milliseconds"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-microprofiler-mobile-server",
+			"area": "Performance",
+			"claim": "On mobile the MicroProfiler is enabled in Settings and viewed from a browser at the shown address (30 frames by default); server captures take at most 60 frames after a delay of up to 4 seconds.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "the web view shows 30 recent frames by default (Docs)"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "at most 60 frames after a delay of up to 4 s (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "By default, the MicroProfiler web UI shows the 30 most recent frames from your mobile device."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/index.md",
+					"quote": "specify the number of frames to capture (maximum 60) and the number of seconds to delay before starting the capture (maximum 4)"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-microprofiler-scopes",
+			"area": "Performance",
+			"claim": "MicroProfiler scopes map to cost areas: RunService events, physicsStepped/worldStep, stepHumanoid/stepAnimation, updateInvalidatedFastClusters (over 4 ms signals avatar invalidation), lighting and shadow scopes, ProcessPackets and Allocate Bandwidth and Run Senders.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "| `updateInvalidatedFastClusters` over 4 ms | Avatar instantiation or modification |"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "| `Allocate Bandwidth and Run Senders` | Outgoing replication on the server |"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "(`ProcessPackets` in the MicroProfiler) (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "lengthy **updateInvalidatedFastClusters** tags (over 4 ms)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Processing for incoming network packets, such as event invocations and property changes"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "<td>Allocate Bandwidth and Run Senders</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-memory-leak-signals",
+			"area": "Performance",
+			"claim": "Growing LuaHeap or InstanceCount and PlaceScriptMemory breakdowns in the Developer Console signal leaks; Luau heap snapshots can be compared and list unparented instances reachable only from scripts.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Leak signals are `LuaHeap` high or growing, a steadily rising `InstanceCount`"
+				},
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "The Unparented Instances view lists instances only scripts still reach (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Watch for `LuaHeap` or `InstanceCount` that keeps growing across repeated rounds (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "**LuaHeap** - High or growing consumption suggests a memory leak."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "**InstanceCount** - Consistently growing numbers of instances"
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/optimization/memory-usage",
+					"docs_source": "content/en-us/studio/optimization/memory-usage.md",
+					"quote": "that don't have a parent in the data model and are only reachable by scripts"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-scriptprofiler",
+			"area": "Performance",
+			"claim": "Script Profiler samples at 1 KHz by default (10 KHz optional), does not record waiting threads, and marks native functions with <native>.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "records client or server CPU time per function at 1 KHz by default or 10 KHz for short calls; it does not record threads that are waiting (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/optimization/scriptprofiler",
+					"docs_source": "content/en-us/studio/optimization/scriptprofiler.md",
+					"quote": "Script Profiler only records function calls that consume CPU resources, so it doesn't record threads that sleep or wait for results."
+				},
+				{
+					"url": "https://create.roblox.com/docs/studio/optimization/scriptprofiler",
+					"docs_source": "content/en-us/studio/optimization/scriptprofiler.md",
+					"quote": "<td>1 KHz</td>"
+				},
+				{
+					"url": "https://create.roblox.com/docs/luau/native-code-gen",
+					"docs_source": "content/en-us/luau/native-code-gen.md",
+					"quote": "functions executing natively display `<native>` next to them"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-devconsole-network-web",
+			"area": "Performance",
+			"claim": "The Developer Console Network tool lists web calls (HttpService and Roblox service requests such as DataStoreService), not replication traffic.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "lists web calls such as HttpService and DataStore requests, not replication (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/developer-console",
+					"docs_source": "content/en-us/studio/developer-console.md",
+					"quote": "The **Network** tool shows the number of web calls that the game has made."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-data-ping",
+			"area": "Performance",
+			"claim": "Shift+F3 shows network stats including data ping, which includes replication queue time; data ping far above network ping indicates replication queueing.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "so data ping well above network ping means the game generates replication data faster than the network or client can take it (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "Data ping for an individual client is visible using <kbd>Shift</kbd><kbd>F3</kbd> to display network debug stats."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "When the server generates replication data faster than the network can send it (or faster than the client can process it), data must wait in replication queues."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-load-time-measure",
+			"area": "Performance",
+			"claim": "No built-in tool measures whole load time; a stopwatch suffices, and Studio's Print Join Size Breakdown lists the largest instances.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "enable Print Join Size Breakdown in Studio's Network settings to list the largest instances (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "There are no built-in tools for checking load times"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/identify",
+					"docs_source": "content/en-us/performance-optimization/identify.md",
+					"quote": "enable **Print Join Size Breakdown** from the **Network** tab of [Studio Settings]"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-settings",
+			"area": "Streaming",
+			"claim": "StreamingEnabled is on by default for new places and not scriptable; recommended settings are StreamingMinRadius 64, StreamingTargetRadius 1024, Opportunistic stream-out, Improved model streaming and PauseOutsideLoadedArea.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`StreamingEnabled` is on by default for new places and cannot be set from a script (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "| `StreamingTargetRadius` | Keep the default of `1024`, larger than the minimum |"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "| `StreamOutBehavior` | `Opportunistic` |"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "enabled by default for new places created in Studio. This property cannot be set in a script."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "All of these properties are **non-scriptable** and must be set on the `Class.Workspace` object in Studio."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Use the default of `1024` to strike a good balance between visibility for players on high"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Use `Enum.StreamOutBehavior.Opportunistic|Opportunistic` to allow the client to aggressively garbage collect content"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-model-modes",
+			"area": "Streaming",
+			"claim": "Atomic models stream initial descendants together (atomicity applies only at initial replication); Persistent models never stream out, arrive before PersistentLoaded and are not meant to circumvent streaming; PersistentPerPlayer is persistent for added players.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Atomicity guarantees apply only during initial replication (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Persistent models are not intended to circumvent streaming (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Persistent for players added with `AddPersistentPlayer`, Atomic for others (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Atomicity guarantees apply only during initial replication."
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "Persistent models are **not** intended to circumvent streaming"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "before the `Class.Workspace.PersistentLoaded` event fires"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-client-patterns",
+			"area": "Streaming",
+			"claim": "Streamed-out instances are parented to nil, not destroyed; signals fire on stream in/out; property reads go stale; client enumerations and spatial queries see only streamed content; touch, prompts and detectors need the part streamed in.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "When an instance streams out, it is parented to `nil` rather than destroyed"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "also fire on stream in/out, indistinguishable from real spawns/removals (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "property reads return the last replicated value which can be arbitrarily stale (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "raycasts and bounds on the client cover only streamed-in content (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "a sound parented to a part stops when the part streams out (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "When an instance streams out, it is parented to `nil`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "also fire on stream in/out, indistinguishable from real spawns/removals"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "return the last replicated value which can be arbitrarily stale"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "return only the streamed"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "do not operate for players whose client doesn't have the associated part/model streamed in"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-client-created",
+			"area": "Streaming",
+			"claim": "Instances created or cloned by client scripts are exempt from streaming out unless parented under a server-created instance.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "are exempted from streaming out unless they are parented under a server-created instance (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "are exempted from streaming out unless they are parented under a server"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-critical-path",
+			"area": "Streaming",
+			"claim": "Waiting on a spatial map instance before the character spawns can hang forever because there is no replication focus yet.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "A loading screen that waits for a map part can hang forever: no character means no replication focus (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "Under streaming this hangs indefinitely"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-request-stream-around",
+			"area": "Streaming",
+			"claim": "RequestStreamAroundAsync is temporary with no guarantee of what streams in, takes an optional timeout (infinite by default), and is abandoned when the client is low on memory.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "The effect of this call will be temporary and there are no guarantees of what will be streamed in (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#RequestStreamAroundAsync",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "The effect of this call will be temporary and there are no guarantees of what will be streamed in around the specified location."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#RequestStreamAroundAsync",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "If you don't specify a value, the timeout is effectively infinite."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#RequestStreamAroundAsync",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "the engine abandons all streaming requests"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-replication-focus-cost",
+			"area": "Streaming",
+			"claim": "Each additional replication focus increases server streaming work; nine moving foci for one player can cost about as much as ten players.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "nine moving foci can cost about as much as ten players (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "a single player with nine dynamically moving foci could generate server networking and streaming processing comparable to ten players moving around the game"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-streaming-test-radius",
+			"area": "Streaming",
+			"claim": "Test streaming with StreamingTargetRadius at its minimum value of 64, full traversal and teleports, and watch for 'attempt to index nil' errors.",
+			"locations": [
+				{
+					"file": "skills/rodex-qa/references/performance/guide.md",
+					"anchor": "Test with `StreamingTargetRadius` set to its minimum value of `64`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "set to its minimum value (`64`)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming/techniques",
+					"docs_source": "content/en-us/workspace/streaming/techniques.md",
+					"quote": "errors of the form `attempt to index nil with ...`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-replication-traffic",
+			"area": "Networking",
+			"claim": "Replicate on change rather than every frame, send only needed data, avoid server-side TweenService (it replicates every frame), let clients create effects, chunk large instance trees and strip animation metadata.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "the tweened property is replicated to each client every frame (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "the purchased item, not the whole inventory (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "load maps in chunks and strip Animation Editor metadata from cloned rigs (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "the tweened property is replicated to each client every frame"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "sending the player's entire inventory when they purchase an item rather than just details of the item purchased"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "**Chunk up complex instance trees**"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-unreliable-buffer-size",
+			"area": "Networking",
+			"claim": "Remote events encode and compress some types such as buffers, so a payload's size is hard to verify before firing; Studio Output reports how far an oversized unreliable payload went over.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Buffers are encoded and compressed in transit, so local byte counts do not prove a payload fits a size limit (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "encode and compress certain object types, such as buffers"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+					"docs_source": "content/en-us/reference/engine/classes/UnreliableRemoteEvent.yaml",
+					"quote": "indicates the number of bytes the event went over"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-connection-player-leaks",
+			"area": "Memory",
+			"claim": "Connected callbacks and their references are never collected while connected; Player and character objects are not destroyed on leave unless PlayerCharacterDestroyBehavior is enabled; tables keyed by players must be cleared.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "The engine never collects a connected callback or anything it references until the connection ends (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Player and character objects are not destroyed automatically when a player leaves (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Clear every table keyed by `Player` or character in `PlayerRemoving`"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "The engine never garbage collects events connected to an instance and any values referenced inside the connected callback."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "After a user leaves a game, the engine doesn't automatically destroy their representative `Class.Player` object and character model"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#PlayerCharacterDestroyBehavior",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "When enabled, the engine automatically calls `Destroy()` on a player's old character when it is replaced"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-destroy-and-pooling",
+			"area": "Memory",
+			"claim": "Destroy disconnects connections and locks Parent so the instance cannot be reused; Parent = nil removes temporarily; the docs recommend pooling frequently respawning NPC models.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Dispose with `Destroy`, which disconnects connections and locks `Parent` (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "the docs recommend pooling NPC models with frequent respawning (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy",
+					"docs_source": "content/en-us/reference/engine/classes/Instance.yaml",
+					"quote": "it cannot be reused because the `Class.Instance.Parent` property is locked"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "**Pool NPC models with frequent respawning**"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-collision-query-flags",
+			"area": "Physics",
+			"claim": "CanQuery takes effect only with CanCollide off; turning off CanTouch and CanCollide gives a small gain; Box collision fidelity has the lowest memory and PreciseConvexDecomposition the highest cost; anchor unsimulated parts.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`CanQuery` only takes effect when `CanCollide` is off (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`Box` has the lowest memory overhead and `PreciseConvexDecomposition` costs the most (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Anchor parts that do not need simulation (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "Note that `Class.BasePart.CanCollide|CanCollide` must be disabled for `CanQuery` to take effect"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "There is a small performance gain on parts that have both `CanTouch` and"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "`Enum.CollisionFidelity.Box|Box` has the lowest memory overhead"
+				},
+				{
+					"url": "https://create.roblox.com/docs/workspace/collisions",
+					"docs_source": "content/en-us/workspace/collisions.md",
+					"quote": "This option has the most expensive performance cost"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-physics-stepping-sleep",
+			"area": "Physics",
+			"claim": "Adaptive physics steps at 60, 120 or 240 Hz by mechanism complexity while fixed mode steps at 240 Hz; sleeping assemblies are not simulated.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Physics steps at either 60 Hz, 120 Hz, or 240 Hz by mechanism complexity, while fixed mode steps everything at 240 Hz (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "A sleeping assembly is not simulated (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "physics steps at either 60 Hz, 120 Hz, or 240 Hz"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "forces all physics assemblies to step at 240 Hz"
+				},
+				{
+					"url": "https://create.roblox.com/docs/physics/sleep-system",
+					"docs_source": "content/en-us/physics/sleep-system.md",
+					"quote": "A **sleeping** assembly is neither moving nor accelerating, and is therefore not simulated."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-humanoid-cost",
+			"area": "Performance",
+			"claim": "Humanoids are costly: disable unused states, use AnimationController for static NPCs and play NPC animations on the client.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Humanoids are expensive: disable unused states, use `AnimationController` for static NPCs and play NPC animations on the client (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "comes with a significant computation cost"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "**Play NPC animations on the client**"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-render-instancing",
+			"area": "Rendering",
+			"claim": "Meshes with the same MeshContent and identical SurfaceAppearance or texture render in one draw call; decals, textures and particles batch poorly and ParticleEmitter property changes can hurt performance dramatically.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Identical meshes instance into one draw call when they share `MeshContent` and texture or `SurfaceAppearance` (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "property changes on `ParticleEmitter` can hurt performance dramatically (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "are handled in a single draw call when"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "property changes to `Class.ParticleEmitter|ParticleEmitters` can have a dramatic impact on performance"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-render-fidelity",
+			"area": "Rendering",
+			"claim": "MeshPart.RenderFidelity defaults to Automatic: highest detail under 250 studs, medium at 250-500 and lowest beyond 500.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`RenderFidelity` defaults to Automatic, which lowers mesh detail at 250 and 500 studs from the camera (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart#RenderFidelity",
+					"docs_source": "content/en-us/reference/engine/classes/MeshPart.yaml",
+					"quote": "The default value is `Enum.RenderFidelity.Automatic|Automatic`, meaning the mesh's detail is based on its distance from the camera"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MeshPart#RenderFidelity",
+					"docs_source": "content/en-us/reference/engine/classes/MeshPart.yaml",
+					"quote": "<td>250-500 studs</td>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-shadows",
+			"area": "Rendering",
+			"claim": "Shadows degrade with graphics quality and are disabled below quality level 4; CastShadow is not designed for performance and disabling it can cause artifacts, but selective use helps complex scenes.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Shadows switch off entirely at graphics quality levels below 4 (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`CastShadow` changes can leave shadow artifacts (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "eventually disabling shadows altogether at quality levels below 4"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "This property is not designed for performance enhancement"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-transparency-textures",
+			"area": "Rendering",
+			"claim": "Avoid partial transparency (overdraw); texture memory scales with pixel count (1024x1024 is four times 512x512) and most images need at most 512x512, minor ones under 256x256.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Keep transparency at 0 or 1 where possible; layered partial transparency overdraws (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "a 1024×1024 texture uses four times a 512×512 one; most images need at most 512×512, minor ones under 256×256 (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/design",
+					"docs_source": "content/en-us/performance-optimization/design.md",
+					"quote": "Avoid transparency values other than 0 (visible) and 1 (invisible)."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "a 1024x1024 pixel texture consumes four times the graphics memory of a 512x512 texture"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "it usually needs at most 512x512 pixels. Most minor images should be smaller than 256x256 pixels."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-particle-rate-cap",
+			"area": "Rendering",
+			"claim": "A single ParticleEmitter creates up to 400 particles per second (100 per second on mobile); particle size costs fill-rate and overlapping particles overdraw.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "one emitter creates up to 400 particles per second, 100 on mobile (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/effects/particle-emitters",
+					"docs_source": "content/en-us/effects/particle-emitters.md",
+					"quote": "A single particle emitter can create up to 400 particles per second (100 per second on mobile)."
+				},
+				{
+					"url": "https://create.roblox.com/docs/effects/particle-emitters",
+					"docs_source": "content/en-us/effects/particle-emitters.md",
+					"quote": "Particle size can impact performance due to fill-rate."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-native-codegen",
+			"area": "Luau",
+			"claim": "Native code generation applies only to server scripts and Android client scripts, costs compile time and memory, and has a total code size limit.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`--!native` compiles scripts to machine code only on servers and Android clients (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/luau/native-code-gen",
+					"docs_source": "content/en-us/luau/native-code-gen.md",
+					"quote": "Native code generation is only supported for server-side scripts and client-side scripts on Android devices."
+				},
+				{
+					"url": "https://create.roblox.com/docs/luau/native-code-gen",
+					"docs_source": "content/en-us/luau/native-code-gen.md",
+					"quote": "There's a limit on the total allowed amount of natively compiled code in a game."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-parallel-actors",
+			"area": "Luau",
+			"claim": "Scripts under one Actor run sequentially; require cannot be called in a desynchronized parallel phase; more actors balance load better.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "scripts in one actor run sequentially (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`require` is not allowed in a parallel phase"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/multithreading",
+					"docs_source": "content/en-us/scripting/multithreading.md",
+					"quote": "Scripts that are part of the same actor always execute sequentially with respect to each other"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/multithreading",
+					"docs_source": "content/en-us/scripting/multithreading.md",
+					"quote": "You can't use `require()` in a desynchronized parallel phase."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-table-create-buffer",
+			"area": "Luau",
+			"claim": "table.create preallocates a table's array portion; a buffer passed through Roblox APIs arrives as a copy and cannot be used from multiple Actors.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Size arrays with `table.create(count)`, which preallocates the array portion (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Sending one through an API delivers a copy, and one buffer cannot be shared across Actors (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/table",
+					"docs_source": "content/en-us/reference/engine/libraries/table.yaml",
+					"quote": "Creates a table with the array portion allocated to the given `number` of elements"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/buffer",
+					"docs_source": "content/en-us/reference/engine/libraries/buffer.yaml",
+					"quote": "the identity of the buffer object is not preserved and the target will receive a copy"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/buffer",
+					"docs_source": "content/en-us/reference/engine/libraries/buffer.yaml",
+					"quote": "the same buffer object cannot be used from multiple `Class.Actor` scripts"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-script-spread-work",
+			"area": "Luau",
+			"claim": "Run code on RunService frame events only when essential and spread expensive work across frames; 100 ms of work every frame limits a game to 10 FPS.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Code that takes 100 ms every frame caps the game at 10 FPS (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/design",
+					"docs_source": "content/en-us/performance-optimization/design.md",
+					"quote": "If a piece of code takes 100 ms to execute and you run it every frame, your game can only run at 10 FPS."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "Break up large or expensive tasks using `Library.task.wait()` to spread the work across multiple frames."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-preload-essentials",
+			"area": "Loading",
+			"claim": "Preload only essential assets, not the whole Workspace; PreloadAsync yields until assets load and does not support SurfaceAppearance; RequestQueueSize is not for loading bars; offer a skip option.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Only preload essential assets, not the entire Workspace (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`PreloadAsync` yields until the listed assets finish and skips `SurfaceAppearance` (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ContentProvider",
+					"docs_source": "content/en-us/reference/engine/classes/ContentProvider.yaml",
+					"quote": "Only preload essential assets, **not** the entire `Class.Workspace`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ContentProvider",
+					"docs_source": "content/en-us/reference/engine/classes/ContentProvider.yaml",
+					"quote": "`Class.SurfaceAppearance` and `Class.MaterialVariant` are not supported by"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ContentProvider",
+					"docs_source": "content/en-us/reference/engine/classes/ContentProvider.yaml",
+					"quote": "Developers are advised not to use RequestQueueSize to create loading bars."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-join-replication",
+			"area": "Loading",
+			"claim": "Before play the client receives ReplicatedFirst, ReplicatedStorage, the initial Workspace and preloaded assets; duplicate uploads load the same content multiple times.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "Before play, the client receives ReplicatedFirst, ReplicatedStorage, the initial Workspace and preloaded assets (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "a duplicate upload with a new ID loads the same content twice (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "the client must receive everything in `Class.ReplicatedFirst` and `Class.ReplicatedStorage`, the initial contents of `Class.Workspace`, and any assets that your scripts preload"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "This can lead to the same content being loaded into memory multiple times."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-engine-quality-scaling",
+			"area": "Performance",
+			"claim": "Roblox scales rendering quality automatically per device; scripts should not change visual effects based on UserGameSettings.SavedQualityLevel.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "the docs advise against changing effects from `UserGameSettings.SavedQualityLevel` (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/design",
+					"docs_source": "content/en-us/performance-optimization/design.md",
+					"quote": "Roblox automatically scales rendering quality to each device's capabilities."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/design",
+					"docs_source": "content/en-us/performance-optimization/design.md",
+					"quote": "Avoid changing visual effects in scripts based on `Class.UserGameSettings.SavedQualityLevel`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "perf-slim-lod",
+			"area": "Rendering",
+			"claim": "With instance streaming, Model.LevelOfDetail set to SLIM renders lightweight meshes for distant models.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/performance.md",
+					"anchor": "`Model.LevelOfDetail` set to SLIM renders lightweight stand-ins under streaming (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "to render [optimized lightweight SLIM meshes]"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		}
 	]
