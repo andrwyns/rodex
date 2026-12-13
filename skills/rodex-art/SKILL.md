@@ -1,6 +1,6 @@
 ---
 name: rodex-art
-description: Use when Roblox work concerns look, sound and feel, including scene composition review, lighting, VFX, particles, audio including combat sound cues, animation including R6 combat techniques, a clip library and mocap retargeting, rigs, cinematics, camera shake or framing, showcase captures and polish.
+description: Use when Roblox work concerns look, sound and feel, including scene composition review, lighting, VFX, particles, audio including combat sound cues, animation including R6 combat techniques, a clip library and mocap retargeting, R15 rigs and animation playback, IK and procedural layers, rigs, cinematics, camera shake or framing, showcase captures and polish.
 ---
 
 # Rodex Art
@@ -23,10 +23,11 @@ should make gameplay readable and satisfy the device budget.
 | R6 walk, run, idle, jump, punch, kick, weapon swing and knock-back, rigid limbs posed about their sockets, held and breathing idles, AUT-style stand poses, floating stand attacks (approved stand punch recipe: leg position, pull-back, reach), Studio or Blender keyframing, blocking key poses, spacing and easing, tucked limbs for implied knees and elbows | [R6 animation](references/production/r6-animation.md) |
 | Video references and per-type lessons for R6 animation; study them before authoring a move and add new ones | [R6 reference library](references/production/r6-reference-library.md) |
 | Approved R6 clips as editable key-pose data: idle, walks, guarded walk and sprint, run and run stop, jump, float, block, combat idle, four dashes, hit reactions, guard break, punches, uppercut, side kick, sword cut and spin slash with grip, a paired clash; starting a new clip from one, mirroring, retiming, extracting more from Blender | [R6 clip library](references/production/r6-clip-library.md) |
+| R15 rig (joints, rig attachments, AnimationConstraint joints, body scale, Rthro, layered clothing), choosing R6 or R15, Animator playback, priorities, blending, markers, replication, default Animate script and avatar animation settings, IKControl and procedural offsets, upload permissions, animation cost and acceptance checks | [R15 and animation runtime](references/production/r15-and-animation-runtime.md) |
 | Turning existing engine clips, motion capture, a single video or an AI-generated reference video into R6 or R15 animation: retarget rules, R6 implied elbows and knees, foot planting and cleanup, weapon clearance | [Mocap and retargeting](references/production/r6-mocap-and-retarget.md) |
 | R6 technique digest: weapons, deaths and ragdoll, grabs and throws, locomotion, emotes, tooling, distilled from a 227-video library plus movement-system and pack-preview follow-ups, with public video links | [R6 technique digest](references/production/r6-technique-digest.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
-| Typed reference code for agents and scripts: R6 joint data and clip specs, VFX recipes, Blender-to-KeyframeSequence export | [`R6Rig`](../../roblox/src/shared/R6Rig.luau), [`R6Clip`](../../roblox/src/shared/R6Clip.luau) and [`VFXKit`](../../roblox/src/shared/VFXKit.luau) types; usage in [R6 animation](references/production/r6-animation.md#authoring-keyframes-with-luau) and [VFX recipes](references/production/vfx-recipes.md#build-from-a-typed-recipe) |
+| Typed reference code for agents and scripts: R6 joint data and clip specs, VFX recipes, Blender-to-KeyframeSequence export, one-track-per-slot playback | [`R6Rig`](../../roblox/src/shared/R6Rig.luau), [`R6Clip`](../../roblox/src/shared/R6Clip.luau), [`VFXKit`](../../roblox/src/shared/VFXKit.luau) and [`AnimationSlots`](../../roblox/src/shared/AnimationSlots.luau) types; usage in [R6 animation](references/production/r6-animation.md#authoring-keyframes-with-luau) and [VFX recipes](references/production/vfx-recipes.md#build-from-a-typed-recipe) |
 
 For current animation, lighting, audio or permission facts, read the relevant
 [platform-map section](../rodex-research/references/current-platform.md).

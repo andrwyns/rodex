@@ -3849,6 +3849,415 @@
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
 			"status": "verified"
+		},
+		{
+			"id": "r15-avatar-joint-upgrade",
+			"area": "Animation",
+			"claim": "With StarterPlayer.AvatarJointUpgrade enabled (default for new experiences), R15 player characters spawn with AnimationConstraint joints instead of Motor6D; IsA(\"Motor6D\") is false and C0/C1/Part0/Part1 are read-only aliases.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "R15 player characters spawn with `AnimationConstraint` joints instead of `Motor6D`s"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationConstraint.yaml",
+					"quote": "player characters spawn with AnimationConstraints instead of Motor6Ds"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationConstraint.yaml",
+					"quote": "`animConstraint:IsA(\"Motor6D\")` returns `false`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationConstraint.yaml",
+					"quote": "aliases for backwards compatibility. They map to"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-joint-names-and-parents",
+			"area": "Animation",
+			"claim": "R15 joints are Root, Waist, Neck and per-side Shoulder, Elbow, Wrist, Hip, Knee, Ankle, each parented to its child part; Neck moves from Torso to Head.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Each joint is parented to its child part (Part1)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/r6-only-to-r15-only#motor6d-joint-changes",
+					"docs_source": "content/en-us/characters/r6-only-to-r15-only.md",
+					"quote": "`Neck` keeps its name and moves from `Torso` to `Head`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/r6-only-to-r15-only#motor6d-joint-changes",
+					"docs_source": "content/en-us/characters/r6-only-to-r15-only.md",
+					"quote": "move from `Torso` to the upper arm and upper leg parts, and the R15 names omit the space"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animation-priority-order",
+			"area": "Animation",
+			"claim": "AnimationPriority runs Action4 (highest) to Core (lowest, value 1000); default and catalog animations play at Core; per joint, evaluation stops once the track weight sum reaches 1.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`Core` has enum value 1000 but is the **lowest**"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/AnimationPriority",
+					"docs_source": "content/en-us/reference/engine/enums/AnimationPriority.yaml",
+					"quote": "Roblox's default character animations, including catalog animation bundles, play at **Core** priority."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/AnimationPriority",
+					"docs_source": "content/en-us/reference/engine/enums/AnimationPriority.yaml",
+					"quote": "When the track weight sum reaches or exceeds 1.0 for a joint, evaluation stops"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/AnimationPriority",
+					"docs_source": "content/en-us/reference/engine/enums/AnimationPriority.yaml",
+					"quote": "Lowest priority, intended for use by Roblox default animations and catalog animation bundles."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animator-replication",
+			"area": "Animation",
+			"claim": "Tracks started on a player's client replicate for that player's character; other models must load and start on the server; a locally created Animator never replicates.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Never: the Animator must be created on the server to replicate"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "animations started on that player's client will be replicated to the server and other clients."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "its animations must be loaded and started on the server to replicate."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "If an `Animator` is created locally, then `Class.AnimationTrack|AnimationTracks` loaded with that `Animator` will not replicate."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-loadanimation-new-track",
+			"area": "Animation",
+			"claim": "Animator:LoadAnimation always creates a new AnimationTrack and needs the Animator in the Workspace; GetTrackByAnimationId returns an existing track or nil.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Each `LoadAnimation` call creates a **new** track"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "Calling `LoadAnimation()` always creates a **new**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "the `Animator` must be in the `Class.Workspace` before making a call to `LoadAnimation()`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#GetTrackByAnimationId",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "If no matching track exists, it returns `nil`."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animationtrack-playback-rules",
+			"area": "Animation",
+			"claim": "AnimationTrack:Play fades weight from 0 to weight (default 1) at speed (default 1); Looped changes apply after the animation finishes; Stop with fadeTime 0 can freeze joints whose MaxVelocity is 0.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`Play(fadeTime, weight, speed)` defaults to 0.1, 1, 1"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#Play",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "the weight of the animation will increase from `0` to the specified `weight` (defaults to `1`)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#Looped",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "If it is changed while playing the result will take effect after the animation finishes."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#Stop",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "as this causes the joints to freeze in place"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-procedural-transform-layering",
+			"area": "Animation",
+			"claim": "The Animator overwrites joint Transform after PreAnimation and before PreSimulation; procedural offsets multiply into Transform, skip frames where Animator.EvaluationThrottled is true, and BindToSimulation requires Workspace.UseFixedSimulation.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Skip the write when `Animator.EvaluationThrottled` is true"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/animation/procedural-animation",
+					"docs_source": "content/en-us/animation/procedural-animation.md",
+					"quote": "Skip setting transforms whenever `EvaluationThrottled` is `true`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint#Transform",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationConstraint.yaml",
+					"quote": "is usually overwritten every frame by the `Class.Animator` after `Class.RunService.PreAnimation` and before `Class.RunService.PreSimulation`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToSimulation",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "This method is only available when `Class.Workspace.UseFixedSimulation` is enabled."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-ikcontrol-defaults",
+			"area": "Animation",
+			"claim": "IKControl SmoothTime defaults to 0.05 and 0 disables smoothing; Weight 0 does not disable the control (use Enabled); Priority defaults to 0 and higher values resolve later.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "| `SmoothTime` | Default 0.05 s critically damped smoothing; 0 disables it. |"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/IKControl#SmoothTime",
+					"docs_source": "content/en-us/reference/engine/classes/IKControl.yaml",
+					"quote": "The default value is 0.05 to provide a very slight smoothing"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/IKControl#Weight",
+					"docs_source": "content/en-us/reference/engine/classes/IKControl.yaml",
+					"quote": "Setting the weight to 0 doesn't disable the IK Control"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/IKControl#Priority",
+					"docs_source": "content/en-us/reference/engine/classes/IKControl.yaml",
+					"quote": "higher-priority controls are resolved later"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-avatar-animation-settings",
+			"area": "Animation",
+			"claim": "Avatar Settings Animation Packs choose Player Choice, Standard R15 or Standard R6, and Custom Clips apply on top of the pack; the Animate script picks among state animations by Weight.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "Avatar Settings > Movement > **Animation Packs**"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/studio/avatar-settings",
+					"docs_source": "content/en-us/studio/avatar-settings.md",
+					"quote": "These overrides are applied **on top of your selection of Animation Pack**."
+				},
+				{
+					"url": "https://create.roblox.com/docs/animation/using#set-animation-weights",
+					"docs_source": "content/en-us/animation/using.md",
+					"quote": "randomly chooses which one to play"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animation-pack-requirements",
+			"area": "Animation",
+			"claim": "Marketplace animation packs must use standard R15 CurveAnimation clips of at most 10 seconds, looping except Jump.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "use `CurveAnimation` clips of at most 10 s each"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/avatar/animation-packs",
+					"docs_source": "content/en-us/avatar/animation-packs.md",
+					"quote": "Each clip must be a `Class.CurveAnimation`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/avatar/animation-packs",
+					"docs_source": "content/en-us/avatar/animation-packs.md",
+					"quote": "Each clip must be 10 seconds or shorter."
+				},
+				{
+					"url": "https://create.roblox.com/docs/avatar/animation-packs",
+					"docs_source": "content/en-us/avatar/animation-packs.md",
+					"quote": "All clips except Jump must loop."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animation-permissions",
+			"area": "Animation",
+			"claim": "Asset Privacy does not change Animation defaults; game grants are permanent; animations for group-owned games should be published with the group as Creator.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "The Asset Privacy setting does not cover Animations"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "these types have their own creation defaults and are not changed by the Asset Privacy setting"
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/assets/privacy",
+					"docs_source": "content/en-us/projects/assets/privacy.md",
+					"quote": "**Game grants are permanent.**"
+				},
+				{
+					"url": "https://create.roblox.com/docs/animation/editor#export-an-animation",
+					"docs_source": "content/en-us/animation/editor.md",
+					"quote": "game, select the group from the **Creator** field."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-animator-throttling-npcs",
+			"area": "Animation",
+			"claim": "Animator.PreferLodEnabled defaults to true and allows LOD throttling of remotely simulated characters; for many NPCs, Roblox suggests creating the Animator on the client.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "`Animator.PreferLodEnabled` (default true)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#PreferLodEnabled",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "When `true` (the default), the engine may reduce animation evaluation frequency for remotely-simulated characters"
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/improve",
+					"docs_source": "content/en-us/performance-optimization/improve.md",
+					"quote": "consider creating the `Class.Animator` on the client and running the animations locally."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-body-scale-values",
+			"area": "Animation",
+			"claim": "R15 Humanoids scale through BodyDepthScale, BodyHeightScale, BodyProportionScale, BodyTypeScale, BodyWidthScale and HeadScale NumberValues while AutomaticScalingEnabled is true; HumanoidDescription scales map to them via ApplyDescriptionAsync.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "R15 rescales through `NumberValue`s inside the Humanoid"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#AutomaticScalingEnabled",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "but only if `AutomaticScalingEnabled` is true."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription#HeightScale",
+					"docs_source": "content/en-us/reference/engine/classes/HumanoidDescription.yaml",
+					"quote": "determines by what factor the height (top-to-bottom distance) of a `Class.Humanoid` is scaled"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
+		},
+		{
+			"id": "r15-default-and-devex",
+			"area": "Animation",
+			"claim": "New games default to R15 only; the U.S. 18+ DevEx rate requires R15 Only and animations with elbow and knee bends, which R6 packs on R15 rigs do not meet.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/r15-and-animation-runtime.md",
+					"anchor": "New games default to **R15 Only** in Avatar Settings"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/characters/r6-only-to-r15-only",
+					"docs_source": "content/en-us/characters/r6-only-to-r15-only.md",
+					"quote": "While new games default to only allowing players with R15 rigs"
+				},
+				{
+					"url": "https://create.roblox.com/docs/characters/r6-only-to-r15-only#rebuild-or-convert-animations",
+					"docs_source": "content/en-us/characters/r6-only-to-r15-only.md",
+					"quote": "animations require elbow and knee bends; R6 animation packs on an R15 rig do not qualify."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs f1ece7c (main, 2026-12-12) on 2026-12-13",
+			"status": "verified"
 		}
 	]
 }
