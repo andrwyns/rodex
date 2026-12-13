@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.17.0 — 2026-12-13
 
 - **Pet models.** New [Pet models](skills/rodex-art/references/production/pet-models.md) reference for collectible pets in animal-collecting games, from a 2026-12-13 study of Catch and Tame, Throw Food For Animals and Snipe For Animals: how to tell voxel stud art, chunky stud boxes and faceted low poly apart, proportions and part recipes for each, eye and tooth recipes, mutations as material-only swaps and size tiers as uniform scale. New [`pet_build.py`](skills/rodex-art/scripts/pet_build.py) builds a voxel horse, a stud capybara and a faceted shark headless in Blender, renders them and a mutation lineup, and exports one FBX per pet; its texture tiles, voxel layout and face culling are unit-tested without Blender. Studio import is not tested yet.
 
