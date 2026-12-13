@@ -505,7 +505,7 @@ To compare stills of a particle effect, emit, wait the exact age you want to see
 - Set a budget for active emitters, particles, beams, lights and sounds per effect and per scene.
 - Prefer `Emit` bursts with short lifetimes over emitters left enabled.
 - Remove or pool clones and clear trails before reuse.
-- Lower density on low quality levels while keeping the silhouette and contact cues.
+- Lower density on low quality levels while keeping the silhouette and contact cues. Drive it from measured frame time with `VFXKit.play` options `density` and `lights`; see [adaptive quality](../../../rodex-engineering/references/performance.md#adaptive-quality).
 - Measure on a representative low-end device. A dense effect that runs well in Studio on a desktop is not evidence of shipping performance.
 - Particle emission drops at low graphics quality. At `QualityLevel` Level01 several aura emitters were nearly invisible while a `Highlight` outline still read (Field note, 2026-12-03). Pair always-on identity particles with a part or `Highlight` layer and preview at the lowest and highest Editor Quality Level.
 - A client displays at most 255 `Highlight` instances at once, and a disabled `Highlight` still takes a slot (Docs). Destroy highlights you no longer need instead of disabling them.

@@ -623,6 +623,97 @@
 			"name": "ignore the priority option",
 			"find": "track.Priority = options.priority",
 			"replace": "local _ = options.priority"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "double release pools an item twice",
+			"find": "if state == \"idle\" then\n\t\treturn false",
+			"replace": "if false then\n\t\treturn false"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "capacity ignored",
+			"find": "if self._total >= self._capacity then\n\t\treturn nil",
+			"replace": "if false then\n\t\treturn nil"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "destroyed idle item handed out",
+			"find": "if item.Parent == self._container then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "reset hook skipped",
+			"find": "pcall(function()\n\t\t\treset(item)\n\t\tend)",
+			"replace": "pcall(function() end)"
+		},
+		{
+			"file": "src/shared/ObjectPool.luau",
+			"filter": "ObjectPool",
+			"name": "item destroyed in use keeps its slot",
+			"find": "if not pcall(park, self, item) then\n\t\tforget(self, item)\n",
+			"replace": "if not pcall(park, self, item) then\n"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "upgrade as fast as downgrade",
+			"find": "self._good >= self._upgradeNeed",
+			"replace": "self._good >= self._downgradeAfter"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "no hysteresis band",
+			"find": "average <= self._upgradeAtOrBelow",
+			"replace": "average <= self._downgradeAbove"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "slow-frame share ignored",
+			"find": " or slowShare > self._maxSlowShare then",
+			"replace": " then"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "downgrade on a single bad window",
+			"find": "self._bad >= self._downgradeAfter",
+			"replace": "self._bad >= 1"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "no backoff after a failed upgrade",
+			"find": "math.min(self._upgradeNeed * 2, self._maxUpgradeAfter)",
+			"replace": "self._upgradeNeed"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "ceiling ignored when upgrading",
+			"find": "self._tier < self._ceiling then",
+			"replace": "self._tier < self._tiers then"
+		},
+		{
+			"file": "src/shared/QualityGovernor.luau",
+			"filter": "QualityGovernor",
+			"name": "pauses counted as frames",
+			"find": "if frameTime > self._maxSample then\n\t\tclearWindow(self)\n\t\treturn self._tier\n\tend\n",
+			"replace": ""
+		},
+		{
+			"file": "src/shared/VFXKit.luau",
+			"filter": "VFXKit",
+			"name": "burst count ignores density",
+			"find": "math.max(1, math.round((layer.count :: number) * density))",
+			"replace": "layer.count :: number"
 		}
 	]
 }
