@@ -9733,6 +9733,297 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "art-bindtorenderstep-order",
+			"area": "Camera",
+			"claim": "RunService:BindToRenderStep binds to PreRender, can only be called on the client, runs lower priorities sooner and ties in random order; default camera controls run at 200 and the priority must be the enum's Value.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "`BindToRenderStep` binds a function to `PreRender`. It can only be called on the client, lower priorities run sooner, and two bindings with the same priority run in random order (Docs)"
+				},
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "The default camera controls run at priority 200, and you must pass `Enum.RenderPriority.Camera.Value`, not the enum item (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "Enum.RenderPriority.Camera.Value - 1"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "Enum.RenderPriority.Camera.Value + 1"
+				},
+				{
+					"file": "roblox/tests/harness/World.luau",
+					"anchor": "use Enum.RenderPriority.X.Value"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "binds the function to `Class.RunService.PreRender`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "`BindToRenderStep()` can only be called on the client."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "The lower this number, the sooner the custom function will be called."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "If two bindings have the same priority, the engine will randomly pick one to run first."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "Camera Controls: `200`"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "will not work if just the enum is used on its own."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-renderstep-budget",
+			"area": "Performance",
+			"claim": "Rendering waits for render-step code to finish, and the task scheduler guidance reserves the render step for work such as camera movement.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "All rendering waits until render-step code finishes. The task scheduler guidance reserves the render step for work such as camera movement (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#BindToRenderStep",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "All rendering updates will wait until the code in the render step finishes."
+				},
+				{
+					"url": "https://create.roblox.com/docs/performance-optimization/microprofiler/task-scheduler",
+					"docs_source": "content/en-us/performance-optimization/microprofiler/task-scheduler.md",
+					"quote": "Only tasks that must be done after input but before rendering should be done in such a way, like camera movement."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-camera-cframe-default-scripts",
+			"area": "Camera",
+			"claim": "The default camera scripts also set Camera.CFrame and stop moving the camera when CameraType is Scriptable; VR head rotation is not reflected in Camera.CFrame.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "The default camera scripts also set `Camera.CFrame`; with `CameraType` set to `Scriptable` they stop moving the camera (Docs)"
+				},
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "where head rotation is not reflected in `Camera.CFrame` and `Camera:GetRenderCFrame()` gives the rendered frame (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera#CFrame",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "the default camera scripts also set it"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera#CameraType",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "The default camera scripts will not move or update the camera if `CameraType` is set to `Enum.CameraType.Scriptable`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera#CFrame",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "such as the rotation of the head when using VR devices, are not reflected in this property"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-camera-fieldofview-range",
+			"area": "Camera",
+			"claim": "Camera.FieldOfView is clamped between 1 and 120 degrees, defaults to 70, and very low or high values can disorient players.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "`FieldOfView` is clamped between 1 and 120 degrees and defaults to 70. Very low or very high values can disorient players (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "math.clamp(baseFov + self._fov * self._intensity, 1, 120)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera#FieldOfView",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "This property is clamped between `1` and `120` degrees and defaults at `70`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Camera#FieldOfView",
+					"docs_source": "content/en-us/reference/engine/classes/Camera.yaml",
+					"quote": "Very low or very high fields of view are not recommended as they can be disorientating to players."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-reduced-motion-camera",
+			"area": "Accessibility",
+			"claim": "GuiService.ReducedMotionEnabled is a read-only flag mapped to the Reduce Motion toggle in the Roblox and in-experience Settings menus, meaning the player wants motion effects and animations reduced or removed; the accessibility guide frames it around UI tweens.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "`GuiService.ReducedMotionEnabled` maps to the **Reduce Motion** toggle in the Roblox and in-experience Settings menus. It means the player wants motion effects and animations reduced or removed (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "return GuiService.ReducedMotionEnabled"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "toggle available from the Roblox and in‑experience **Settings** menus."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled",
+					"docs_source": "content/en-us/reference/engine/classes/GuiService.yaml",
+					"quote": "they want motion effects and animations to be reduced or completely removed."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/accessibility#reduced-motion",
+					"docs_source": "content/en-us/production/publishing/accessibility.md",
+					"quote": "The **Reduce&nbsp;Motion** toggle maps to the `Class.GuiService.ReducedMotionEnabled` property."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-camera-shake-noise",
+			"area": "Luau",
+			"claim": "math.noise returns 0 at all-integer coordinates, repeats every 256 units and can leave -1..1, so shake noise uses fractional seeds, a wrapped phase and a clamp.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "`math.noise` returns 0 when every coordinate is an integer, repeats every 256 units and can leave −1..1 (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "math.clamp(math.noise(self._seeds[index], self._phase), -1, 1)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "random:NextNumber(0, 255) + 0.5"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "If `x`, `y`, and `z` are all integers, the return value will be `0`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "The noise repeats with a period of `256` on each axis"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/math",
+					"docs_source": "content/en-us/reference/engine/libraries/math.yaml",
+					"quote": "use `Library.math.clamp(noise, -1, 1)`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-os-clock-elapsed",
+			"area": "Luau",
+			"claim": "os.clock returns elapsed seconds since an arbitrary baseline with sub-microsecond precision, suitable for measuring durations.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "Time comes from `os.clock`, which counts elapsed seconds from an arbitrary baseline (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "local clock = config.clock or os.clock"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/libraries/os#clock",
+					"docs_source": "content/en-us/reference/engine/libraries/os.yaml",
+					"quote": "Returns elapsed time in seconds since an arbitrary baseline with sub-microsecond precision."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "art-hitstop-track-speed",
+			"area": "Animation",
+			"claim": "AnimationTrack:AdjustSpeed(0) pauses a track, Animator:GetPlayingAnimationTracks includes fading tracks, and animations a player's client starts on their own character replicate to the server and other clients.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "`AdjustSpeed(0)` pauses a track (Docs). `Animator:GetPlayingAnimationTracks()` also returns tracks that are still fading out (Docs)"
+				},
+				{
+					"file": "skills/rodex-art/references/production/camera-and-hit-feel.md",
+					"anchor": "Animations that a player's client starts on their own character replicate to the server and other clients (Docs)"
+				},
+				{
+					"file": "roblox/src/shared/CameraFeel.luau",
+					"anchor": "track:AdjustSpeed(speed * scale)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#AdjustSpeed",
+					"docs_source": "content/en-us/reference/engine/classes/AnimationTrack.yaml",
+					"quote": "plays the animation forward, a negative one plays it backwards, and `0` pauses it."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#GetPlayingAnimationTracks",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "This includes tracks that are fading out"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Animator#LoadAnimation",
+					"docs_source": "content/en-us/reference/engine/classes/Animator.yaml",
+					"quote": "animations started on that player's client will be replicated to the server and other clients."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

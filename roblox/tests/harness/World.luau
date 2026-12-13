@@ -530,12 +530,15 @@ function World:_installServices()
 			IsEdit = function()
 				return false
 			end,
-			BindToRenderStep = function(service, name, _priority, fn)
+			BindToRenderStep = function(service, name, priority, fn)
 				if world.isServer then
 					error("BindToRenderStep can only be used from the client", 2)
 				end
+				if type(name) ~= "string" or type(priority) ~= "number" or type(fn) ~= "function" then
+					error("BindToRenderStep expects (string, number, function); use Enum.RenderPriority.X.Value", 2)
+				end
 				stateOf(service).renderSteps = stateOf(service).renderSteps or {}
-				stateOf(service).renderSteps[name] = fn
+				stateOf(service).renderSteps[name] = { priority = priority, fn = fn }
 			end,
 			UnbindFromRenderStep = function(service, name)
 				local steps = stateOf(service).renderSteps
@@ -1223,6 +1226,21 @@ function World:settle(maxSeconds: number?)
 	end, maxSeconds or 120)
 end
 
+function World:renderSteps(): { { name: string, priority: number } }
+	local steps = self.instances.stateOf(self.game:GetService("RunService")).renderSteps or {}
+	local ordered = {}
+	for name, binding in steps do
+		table.insert(ordered, { name = name, priority = binding.priority, fn = binding.fn })
+	end
+	table.sort(ordered, function(a, b)
+		if a.priority ~= b.priority then
+			return a.priority < b.priority
+		end
+		return a.name < b.name
+	end)
+	return ordered
+end
+
 function World:step(frames: number?, dt: number?)
 	local runService = self.game:GetService("RunService")
 	local heartbeat = self.instances.eventOf(runService, "Heartbeat")
@@ -1230,6 +1248,15 @@ function World:step(frames: number?, dt: number?)
 	local delta = dt or 1 / 60
 	for _ = 1, frames or 1 do
 		self.scheduler:advance(delta)
+		for _, binding in self:renderSteps() do
+			local current = self.instances.stateOf(runService).renderSteps[binding.name]
+			if current and current.fn == binding.fn then
+				local ok, err = pcall(binding.fn, delta)
+				if not ok then
+					table.insert(self.scheduler.errors, "render step " .. binding.name .. ": " .. tostring(err))
+				end
+			end
+		end
 		stepped:Fire(self.scheduler.now, delta)
 		heartbeat:Fire(delta)
 	end
