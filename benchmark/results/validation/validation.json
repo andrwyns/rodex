@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T02:07:21+00:00",
-  "git_commit": "f45e7d77c1f2c516174e092391a052a1abc34d23",
+  "generated": "2026-12-13T03:04:41+00:00",
+  "git_commit": "fcd3a7ba3b8b34baa9eec51d2c380c890d5d78db",
   "tools": {
     "lune": "lune 0.10.5",
     "selene": "selene 0.31.0",
@@ -300,10 +300,10 @@
     {
       "task": "T09-round-state-sync",
       "reference": 1.0,
-      "reference_seconds": 0.2,
+      "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.05,
-      "naive_seconds": 0.2,
+      "naive_seconds": 0.3,
       "naive_failed": [
         "C1",
         "C2",
@@ -370,10 +370,10 @@
     {
       "task": "T11-proximity-performance",
       "reference": 1.0,
-      "reference_seconds": 8.2,
+      "reference_seconds": 8.3,
       "reference_failed": [],
       "naive": 0.8333,
-      "naive_seconds": 15.6,
+      "naive_seconds": 16.2,
       "naive_failed": [
         "C4",
         "M2"
@@ -397,7 +397,7 @@
     {
       "task": "T12-integration-release",
       "reference": 1.0,
-      "reference_seconds": 0.2,
+      "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.375,
       "naive_seconds": 0.2,
@@ -485,6 +485,40 @@
         "C7",
         "C8",
         "C9",
+        "A1",
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "task": "T15-camera-shake",
+      "reference": 1.0,
+      "reference_seconds": 0.3,
+      "reference_failed": [],
+      "naive": 0.4889,
+      "naive_seconds": 0.3,
+      "naive_failed": [
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "M2"
+      ],
+      "empty": 0.0,
+      "empty_seconds": 0.1,
+      "empty_failed": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "P1",
         "A1",
         "M1",
         "M2"
