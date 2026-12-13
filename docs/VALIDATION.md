@@ -41,7 +41,7 @@ python3 scripts/qa.py doctor
 python3 scripts/validate_plugin.py
 python3 -m unittest discover -s tests -v
 python3 scripts/check_claims.py check
-python3 scripts/check_claims.py scan --max 51
+python3 scripts/check_claims.py scan --max 33
 python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
 python3 scripts/qa.py all --strict
 lune run scripts/gen_stylekit_types --check

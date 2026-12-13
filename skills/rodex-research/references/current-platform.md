@@ -54,10 +54,14 @@ Receipts require durable idempotency and ownership-safe grant/history changes
 before acknowledgment. StandardRead and StandardWrite each default to 60 requests per minute per server plus 40 per player. Other request types have different rates. Read the remaining budget for the specific request type at runtime and account for separate experience-wide limits. [DataStore limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits)
 
 The checked API reference lists `BindReceiptHandler`,
-while the developer-product guide uses `ProcessReceipt`. Verify transaction
-type, available API, callback and decision enum in the target engine; never mix
-the contracts or migrate mechanically. `GetProductInfoAsync` is the current
-replacement for deprecated `GetProductInfo`; check error handling/signature.
+while the developer-product guide uses `ProcessReceipt`. A matching bound
+handler takes precedence and unmatched developer-product receipts fall through
+to `ProcessReceipt`, so the two can coexist during an incremental migration.
+Bound handlers return `Enum.ReceiptDecision`; `ProcessReceipt` returns
+`Enum.ProductPurchaseDecision`. Never return one contract's value from the other.
+Verify transaction type, available API and callback in the target engine.
+`GetProductInfoAsync` is the current replacement for deprecated `GetProductInfo`;
+check error handling/signature.
 [Player data](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing),
 [limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits),
 [MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService),
@@ -141,11 +145,9 @@ Roblox still describes InputActionLabel as a non-publishable Studio beta. Keep a
 
 ## Discovery, audience and roadmap
 
-Labels: (Docs) Creator Docs, verified 2026-12-05; (Unverified) Roblox announcement or roadmap target, not a release.
+Labels: (Unverified) Roblox announcement or roadmap target, not a release.
 
-- **Kids and Select.** Evaluation completes at 100 unique plays by highly engaged age-checked users within a 60-day window. Recheck the page before a timed launch. (Docs) Older guidance said 500, then 250 from August 19, 2026; both are superseded (Unverified, DevForum). [Kids and Select](https://create.roblox.com/docs/production/publishing/kids-and-select) · [August change](https://devforum.roblox.com/t/4820164)
-- **Discovery signals.** Roblox announced the removal of qPTR on June 15, 2026, replacing it with play-through rate and first-play bounce rate. Qualified play sessions per user remain a separate signal. Treat qPTR advice and older six-signal charts as historical. (Unverified, DevForum; the current Discovery page no longer lists qPTR) [Discovery](https://create.roblox.com/docs/discovery) · [June announcement](https://devforum.roblox.com/t/4684575)
-- **Diagnosis order.** When impressions drop, check play-through rate, play days per user, playtime per user and first-play bounce first, across D1, D2–D7 and D8–D28; then co-play days, qualified sessions and spend. (Docs)
+Current Recommended for You signals, the qPTR removal, impression-drop diagnosis and Kids and Select eligibility are maintained in the design role's [discovery and launch](../../rodex-design/references/growth/references/discovery-launch.md) reference. Recheck the [Discovery](https://create.roblox.com/docs/discovery) and [Kids and Select](https://create.roblox.com/docs/production/publishing/kids-and-select) pages before a timed launch.
 
 **Roadmap, dated September 18, 2026.** Plan against these targets; do not depend on them. Confirm the build, beta setting, docs and release announcement before adoption. (Unverified)
 

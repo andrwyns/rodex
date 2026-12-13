@@ -41,7 +41,7 @@ jobs:
       - run: python3 scripts/validate_plugin.py
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check_claims.py check
-      - run: python3 scripts/check_claims.py scan --max 51
+      - run: python3 scripts/check_claims.py scan --max 33
       - run: python3 benchmark/harness/routing.py proxy --ref 0004d70 --ref HEAD
       - run: python3 scripts/qa.py doctor
       - run: python3 scripts/qa.py all --strict
