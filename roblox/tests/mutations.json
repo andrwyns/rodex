@@ -418,8 +418,8 @@
 			"file": "src/server/TradeService.luau",
 			"filter": "TradeService",
 			"name": "leave the trade open when a player leaves",
-			"find": "\t\tif trade then\n\t\t\tself:_close(trade, \"cancelled\")",
-			"replace": "\t\tif trade and false then\n\t\t\tself:_close(trade, \"cancelled\")"
+			"find": "\tif id then\n\t\tlocal trade = self._trades[id]\n\t\tif trade then\n",
+			"replace": "\tif id then\n\t\tlocal trade = self._trades[id]\n\t\tif trade and false then\n"
 		},
 		{
 			"file": "src/server/TradeService.luau",
@@ -1176,6 +1176,55 @@
 			"name": "hitbox query stops at the first ancestor model",
 			"find": "local model = characterModel(part)",
 			"replace": "local model = part:FindFirstAncestorOfClass(\"Model\")"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade request accepted by anyone",
+			"find": "if trade.players[2] ~= player then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade request binds the recipient before consent",
+			"find": "\tself._byPlayer[from] = id\n\tlocal incoming",
+			"replace": "\tself._byPlayer[from] = id\n\tself._byPlayer[to] = id\n\tlocal incoming"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade request ignores the repeat cooldown",
+			"find": "if blockedUntil and self._clock() < blockedUntil then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade request ignores the incoming cap",
+			"find": "if self:_sweep(to) >= self._maxIncoming then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade requests never expire",
+			"find": "if trade.state == \"pending\" and self._clock() >= trade.expiresAt then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "accepting a request leaves other requesters bound",
+			"find": "self:_close(other, \"declined\")",
+			"replace": "local _ = other"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "leaving keeps incoming trade requests",
+			"find": "for _, incomingId in idsOf(self._incoming[player]) do",
+			"replace": "for _, incomingId in {} do"
 		}
 	]
 }

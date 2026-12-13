@@ -22,6 +22,9 @@ export type Options = {
 	historyLimit: number?,
 	maxLines: number?,
 	confirmDelay: number?,
+	requestTimeout: number?,
+	requestCooldown: number?,
+	maxIncoming: number?,
 	isTradeable: ((itemId: string) -> boolean)?,
 	clock: (() -> number)?,
 	onCommitted: ((trade: Snapshot) -> ())?,
@@ -43,6 +46,7 @@ type Trade = {
 	accepted: { boolean },
 	revision: number,
 	acceptedAt: number?,
+	expiresAt: number,
 	state: string,
 }
 
@@ -58,11 +62,16 @@ export type TradeService = typeof(setmetatable(
 		_historyLimit: number,
 		_maxLines: number,
 		_confirmDelay: number,
+		_requestTimeout: number,
+		_requestCooldown: number,
+		_maxIncoming: number,
 		_isTradeable: (itemId: string) -> boolean,
 		_clock: () -> number,
 		_onCommitted: ((trade: Snapshot) -> ())?,
 		_trades: { [string]: Trade },
 		_byPlayer: { [Player]: string },
+		_incoming: { [Player]: { [string]: boolean } },
+		_cooldowns: { [Player]: { [Player]: number } },
 		_nextId: number,
 	},
 	TradeService
@@ -81,13 +90,28 @@ function TradeService.new(options: Options): TradeService
 		_historyLimit = options.historyLimit or 20,
 		_maxLines = options.maxLines or 8,
 		_confirmDelay = options.confirmDelay or 3,
+		_requestTimeout = options.requestTimeout or 30,
+		_requestCooldown = options.requestCooldown or 10,
+		_maxIncoming = options.maxIncoming or 3,
 		_isTradeable = options.isTradeable or allowAll,
 		_clock = options.clock or os.clock,
 		_onCommitted = options.onCommitted,
 		_trades = {},
 		_byPlayer = {},
+		_incoming = {},
+		_cooldowns = {},
 		_nextId = 0,
 	}, TradeService)
+end
+
+local function idsOf(set: { [string]: boolean }?): { string }
+	local ids = {}
+	if set then
+		for id in set do
+			table.insert(ids, id)
+		end
+	end
+	return ids
 end
 
 local function snapshot(trade: Trade): Snapshot
@@ -144,12 +168,44 @@ function TradeService._reset(_self: TradeService, trade: Trade)
 	trade.acceptedAt = nil
 end
 
+function TradeService._expired(self: TradeService, trade: Trade): boolean
+	if trade.state == "pending" and self._clock() >= trade.expiresAt then
+		self:_close(trade, "expired")
+		return true
+	end
+	return false
+end
+
+function TradeService._sweep(self: TradeService, player: Player): number
+	local count = 0
+	for _, id in idsOf(self._incoming[player]) do
+		local trade = self._trades[id]
+		if trade and not self:_expired(trade) then
+			count += 1
+		end
+	end
+	return count
+end
+
+function TradeService._busy(self: TradeService, player: Player): boolean
+	local id = self._byPlayer[player]
+	local trade = if id then self._trades[id] else nil
+	return trade ~= nil and not self:_expired(trade)
+end
+
 function TradeService.request(self: TradeService, from: Player, to: Player): (string?, string?)
 	if from == to then
 		return nil, "cannot trade with yourself"
 	end
-	if self._byPlayer[from] or self._byPlayer[to] then
+	if self:_busy(from) or self:_busy(to) then
 		return nil, "already trading"
+	end
+	local blockedUntil = self._cooldowns[from] and self._cooldowns[from][to]
+	if blockedUntil and self._clock() < blockedUntil then
+		return nil, "request cooldown"
+	end
+	if self:_sweep(to) >= self._maxIncoming then
+		return nil, "too many requests"
 	end
 	if self:_items(from) == nil or self:_items(to) == nil then
 		return nil, "data not loaded"
@@ -163,11 +219,43 @@ function TradeService.request(self: TradeService, from: Player, to: Player): (st
 		accepted = { false, false },
 		revision = 1,
 		acceptedAt = nil,
-		state = "open",
+		expiresAt = self._clock() + self._requestTimeout,
+		state = "pending",
 	}
 	self._byPlayer[from] = id
-	self._byPlayer[to] = id
+	local incoming = self._incoming[to] or {}
+	incoming[id] = true
+	self._incoming[to] = incoming
 	return id, nil
+end
+
+function TradeService.acceptRequest(self: TradeService, player: Player, tradeId: any): (boolean, string?)
+	local trade = if type(tradeId) == "string" then self._trades[tradeId] else nil
+	if trade == nil or trade.state ~= "pending" or self:_expired(trade) then
+		return false, "no such request"
+	end
+	if trade.players[2] ~= player then
+		return false, "not the recipient"
+	end
+	if self:_busy(player) then
+		return false, "already trading"
+	end
+	if self:_items(trade.players[1]) == nil or self:_items(player) == nil then
+		return false, "data not loaded"
+	end
+	local incoming = self._incoming[player]
+	if incoming then
+		incoming[trade.id] = nil
+		for _, id in idsOf(incoming) do
+			local other = self._trades[id]
+			if other then
+				self:_close(other, "declined")
+			end
+		end
+	end
+	trade.state = "open"
+	self._byPlayer[player] = trade.id
+	return true, nil
 end
 
 function TradeService._validOffer(self: TradeService, items: Items, offer: any): (Items?, string?)
@@ -251,12 +339,27 @@ function TradeService._apply(self: TradeService, items: Items, give: Items, rece
 end
 
 function TradeService._close(self: TradeService, trade: Trade, state: string)
+	local wasPending = trade.state == "pending"
 	trade.state = state
 	self._trades[trade.id] = nil
 	for _, player in trade.players do
 		if self._byPlayer[player] == trade.id then
 			self._byPlayer[player] = nil
 		end
+	end
+	local recipient = trade.players[2]
+	local incoming = self._incoming[recipient]
+	if incoming then
+		incoming[trade.id] = nil
+		if next(incoming) == nil then
+			self._incoming[recipient] = nil
+		end
+	end
+	if wasPending and state ~= "declined" then
+		local from = trade.players[1]
+		local cooldowns = self._cooldowns[from] or {}
+		cooldowns[recipient] = self._clock() + self._requestCooldown
+		self._cooldowns[from] = cooldowns
 	end
 end
 
@@ -317,6 +420,14 @@ function TradeService.confirm(self: TradeService, player: Player, tradeId: any):
 end
 
 function TradeService.cancel(self: TradeService, player: Player, tradeId: any): (boolean, string?)
+	local pending = if type(tradeId) == "string" then self._trades[tradeId] else nil
+	if pending and pending.state == "pending" then
+		if self:_side(pending, player) == nil then
+			return false, "not a participant"
+		end
+		self:_close(pending, "cancelled")
+		return true, nil
+	end
 	local trade, _, reason = self:_open(player, tradeId)
 	if trade == nil then
 		return false, reason
@@ -332,6 +443,17 @@ function TradeService.playerRemoving(self: TradeService, player: Player)
 		if trade then
 			self:_close(trade, "cancelled")
 		end
+	end
+	for _, incomingId in idsOf(self._incoming[player]) do
+		local trade = self._trades[incomingId]
+		if trade then
+			self:_close(trade, "cancelled")
+		end
+	end
+	self._incoming[player] = nil
+	self._cooldowns[player] = nil
+	for _, cooldowns in self._cooldowns do
+		cooldowns[player] = nil
 	end
 end
 
