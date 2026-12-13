@@ -8803,6 +8803,262 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-movement-character-ownership",
+			"area": "Security",
+			"claim": "A client owns its character's physics and can teleport it, fly, change its speed and bypass obstacles.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "With that ownership it can teleport, fly, change its speed, bypass obstacles and alter collision (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Manipulate their movement and state, such as flying or changing their speed."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Bypass physical obstacles and alter their collision."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/security-tactics",
+					"docs_source": "content/en-us/scripting/security/security-tactics.md",
+					"quote": "Take network ownership of their character and any unanchored parts"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-walkspeed-exploit",
+			"area": "Security",
+			"claim": "Exploiters can set their Humanoid WalkSpeed to any value.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Exploiters can set their Humanoid WalkSpeed to any value (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Exploiters can set their Humanoid WalkSpeed to any value."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-nan-fling",
+			"area": "Security",
+			"claim": "An owning client can replicate Inf or NaN CFrame components and extreme velocities, used to fling other characters.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "An owning client can replicate Inf or NaN CFrame components and extreme velocities"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "including replicating `Inf` or `NaN` components in"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "This is often used to fling other player characters and nearby parts."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-client-events",
+			"area": "Security",
+			"claim": "Clients can fire remotes at any frequency with arbitrary arguments and trigger Touched and prompt activations at any range.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Clients can fire every remote at any rate with any arguments, and can trigger Touched and prompt activations at any range (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/security-tactics",
+					"docs_source": "content/en-us/scripting/security/security-tactics.md",
+					"quote": "Fire or invoke RemoteEvents and RemoteFunctions at any frequency with arbitrary arguments"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/security-tactics",
+					"docs_source": "content/en-us/scripting/security/security-tactics.md",
+					"quote": "Trigger client-initiated events such as Touched events or ProximityPrompt activations at any range or frequency"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-server-authority-competitive",
+			"area": "Security",
+			"claim": "Under Server Authority clients send inputs and never report their own position; Creator Docs suggest it for competitive games.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Creator Docs suggest it for competitive games such as shooters, racing, sports and combat (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/security-tactics",
+					"docs_source": "content/en-us/scripting/security/security-tactics.md",
+					"quote": "so a client can never report its own position or state"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/security-tactics",
+					"docs_source": "content/en-us/scripting/security/security-tactics.md",
+					"quote": "Consider the server authority model for competitive games such as shooters, racing, sports, and combat."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-validation-guidance",
+			"area": "Security",
+			"claim": "Creator Docs recommend averaging over time for latency, leaky bucket accumulators, XZ projection and explicit teleport exemptions, and warn that basic heuristics flag innocent players.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "use leaky bucket accumulators for bursts, project onto the XZ plane for ground movement"
+				},
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Basic heuristics flag innocent players with unstable connections (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Position updates are subject to internet latency, requiring averaging over time."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "leaky bucket-style accumulators work well for handling burst movements while preventing sustained violations"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "projecting movement onto specific planes (e.g., XZ for ground-based movement)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Games with legitimate teleportation mechanics need explicit exemption systems."
+				},
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/network-ownership",
+					"docs_source": "content/en-us/scripting/security/network-ownership.md",
+					"quote": "Basic heuristics can flag innocent players with unstable connections"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-defaults",
+			"area": "Security",
+			"claim": "Default character WalkSpeed is 16 studs/s, default JumpHeight 7.2 studs, default Workspace.Gravity 196.2 studs/s².",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "The default character walk speed is 16 studs/s (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "The default `CharacterJumpHeight` is 7.2 studs (Docs)"
+				},
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "The default `Workspace.Gravity` is 196.2 studs/s² (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#WalkSpeed",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "`Class.StarterPlayer.CharacterWalkSpeed` (`16`)"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#JumpHeight",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "`Class.StarterPlayer.CharacterJumpHeight` which defaults to 7.2."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Workspace#Gravity",
+					"docs_source": "content/en-us/reference/engine/classes/Workspace.yaml",
+					"quote": "by default is set to 196.2 studs/second<sup>2</sup>"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-static-geometry",
+			"area": "Security",
+			"claim": "Creator Docs advise checking only static geometry for client-reported shot obstruction because of latency.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Creator Docs make the same static-geometry recommendation for hit validation"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/scripting/security/client-server-boundary",
+					"docs_source": "content/en-us/scripting/security/client-server-boundary.md",
+					"quote": "this should only check static geometry to avoid valid shots being rejected due to latency"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-movement-unverifiable-physics",
+			"area": "Security",
+			"claim": "Roblox cannot verify physics calculations for parts a client owns.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/movement-validation.md",
+					"anchor": "Whether physics simulated by the owning client was honest (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/physics/network-ownership",
+					"docs_source": "content/en-us/physics/network-ownership.md",
+					"quote": "Roblox cannot verify physics calculations when a client has ownership"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

@@ -59,7 +59,7 @@ harness uses to reject misspelled Roblox members.
 
 ## Benchmark
 
-`benchmark/tasks/` holds 12 tasks. Each has a prompt, constraints, a starting
+`benchmark/tasks/` holds 13 tasks. Each has a prompt, constraints, a starting
 fixture, hidden Lune specs, scoring criteria, and stored reference and naive
 solutions used only to validate the checks. Scoring weights are in
 `benchmark/rubric.json`: functional 30%, security 25%, reliability 15%,
@@ -97,11 +97,11 @@ The report gives per-task means and standard deviations, the paired
 difference per task, a bootstrap 95% interval over tasks, an exact sign-flip
 test, category differences, criteria that regressed, duration and cost. It
 reports "insufficient data" below 6 paired tasks or 2 trials per cell. With
-12 tasks, only large and consistent effects will be distinguishable.
+13 tasks, only large and consistent effects will be distinguishable.
 
 ### Blinded human review
 
-Six tasks include human criteria (readability, release notes, architecture).
+Every task includes a human criterion (readability, release notes, architecture).
 
 ```sh
 python3 benchmark/harness/run_benchmark.py blind-prepare --results <dir> --out review/
@@ -117,7 +117,7 @@ reported separately from machine scores, and as a combined score when present.
 
 - **Author overlap.** The tasks, checks and plugin were written in the same
   effort. Tasks cover the plugin's strongest areas, so results may overstate
-  general benefit. Add tasks written by someone else.
+  general benefit. T13 was written alongside the movement validation guidance it exercises. Add tasks written by someone else.
 - **Near-solutions in the treatment.** The plugin contains reference modules
   that solve problems similar to tasks T01, T03, T05 and T06 (behind different
   APIs). A treatment advantage on those tasks partly measures access to working
@@ -128,7 +128,7 @@ reported separately from machine scores, and as a combined score when present.
   Unsimulated members are reported as `HARNESS_UNSUPPORTED` and excluded from
   scores. Review failures before attributing them to the agent.
 - **Nondeterminism and cost.** Use at least 3 trials per cell. A full Claude run
-  is 72 agent sessions (12 tasks × 2 conditions × 3 trials).
+  is 78 agent sessions (13 tasks × 2 conditions × 3 trials).
 
 ## Routing
 

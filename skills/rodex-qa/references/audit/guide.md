@@ -45,6 +45,16 @@ Labels: (Docs) Creator Docs, verified 2026-12-05; (Field note) seen in a real pr
 
 Sources: [Text filtering](https://create.roblox.com/docs/ui/text-filtering), [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult), [ProximityPrompt](https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt), [Third-party vulnerabilities](https://create.roblox.com/docs/scripting/security/third-party-vulnerabilities).
 
+## Movement and remote abuse
+
+Use the engineering [movement validation guide](../../../rodex-engineering/references/movement-validation.md) for the trust model, false-positive sources and acceptance criteria. In a review, check:
+
+- Every server decision that reads a player's character position or velocity, such as rewards, checkpoints, range checks or hit validation. These values come from the client. Find what limits the damage of a teleport or speed hack on each path.
+- Remotes that move a character. A handler that moves the character to a client-supplied position, or by a client-supplied distance or speed, is a teleport or speed hack. The server should choose distance and cooldown, validate and flatten the direction, stop at static geometry and not start a cooldown on a rejected request.
+- The movement check, if any. It should tolerate latency bursts, decay its score, exempt server teleports, knockback, seats and respawn explicitly, correct before it flags, and never kick on one sample.
+- Punishment paths. A kick or ban reachable from one movement sample is a high-severity finding even when no exploit is shown.
+- Evidence. Lune specs show the check's logic. Report legitimate-route runs with latency on two clients as a separate result, or mark them `INCOMPLETE`.
+
 ## Output
 
 - Lead with findings by severity.

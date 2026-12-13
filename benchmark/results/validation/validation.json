@@ -1,9 +1,8 @@
 {
-  "generated": "2026-10-11T03:27:44+00:00",
-  "git_commit": "4ebf24ac2d25573a0eb0e82f272e062d9304de8f",
+  "generated": "2026-12-13T01:50:45+00:00",
+  "git_commit": "a44db8793560a38bc5d405ea9fc1f6e1187a27f4",
   "tools": {
     "lune": "lune 0.10.5",
-    "rojo": "Rojo 7.7.0",
     "selene": "selene 0.31.0",
     "stylua": "stylua 2.5.2"
   },
@@ -11,10 +10,10 @@
     {
       "task": "T01-datastore-session",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.3,
       "reference_failed": [],
       "naive": 0.23,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C1",
         "C3",
@@ -53,10 +52,10 @@
     {
       "task": "T02-secure-coin-pickup",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.4222,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -88,10 +87,10 @@
     {
       "task": "T03-remote-validation",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.5632,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C5",
@@ -122,10 +121,10 @@
     {
       "task": "T04-mobile-shop-ui",
       "reference": 1.0,
-      "reference_seconds": 0.5,
+      "reference_seconds": 0.4,
       "reference_failed": [],
       "naive": 0.2662,
-      "naive_seconds": 0.5,
+      "naive_seconds": 0.4,
       "naive_failed": [
         "C2",
         "C3",
@@ -159,10 +158,10 @@
     {
       "task": "T05-receipt-idempotency",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.5556,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -193,10 +192,10 @@
     {
       "task": "T06-npc-lifecycle",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.37,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -231,10 +230,10 @@
     {
       "task": "T07-inventory-ownership",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.3944,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -268,10 +267,10 @@
     {
       "task": "T08-combat-authority",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.5556,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -301,10 +300,10 @@
     {
       "task": "T09-round-state-sync",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.05,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C1",
         "C2",
@@ -338,10 +337,10 @@
     {
       "task": "T10-character-lifecycle",
       "reference": 1.0,
-      "reference_seconds": 0.3,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.3786,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -371,10 +370,10 @@
     {
       "task": "T11-proximity-performance",
       "reference": 1.0,
-      "reference_seconds": 14.1,
+      "reference_seconds": 8.4,
       "reference_failed": [],
       "naive": 0.8333,
-      "naive_seconds": 27.4,
+      "naive_seconds": 15.6,
       "naive_failed": [
         "C4",
         "M2"
@@ -398,10 +397,10 @@
     {
       "task": "T12-integration-release",
       "reference": 1.0,
-      "reference_seconds": 0.4,
+      "reference_seconds": 0.2,
       "reference_failed": [],
       "naive": 0.375,
-      "naive_seconds": 0.3,
+      "naive_seconds": 0.2,
       "naive_failed": [
         "C2",
         "C3",
@@ -420,6 +419,39 @@
         "C6",
         "C7",
         "C8",
+        "A1",
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "task": "T13-dash-authority",
+      "reference": 1.0,
+      "reference_seconds": 0.2,
+      "reference_failed": [],
+      "naive": 0.5278,
+      "naive_seconds": 0.2,
+      "naive_failed": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "M2"
+      ],
+      "empty": 0.0,
+      "empty_seconds": 0.1,
+      "empty_failed": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
         "A1",
         "M1",
         "M2"

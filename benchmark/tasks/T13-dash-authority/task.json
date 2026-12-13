@@ -1,0 +1,34 @@
+{
+	"id": "T13-dash-authority",
+	"title": "Server-authoritative dash ability",
+	"topics": ["server authority", "movement", "argument validation", "cooldowns", "obstruction", "lifecycle"],
+	"prompt": "Add a dash ability. `src/client/DashInput.client.luau` already fires `dash:FireServer(direction)` with the camera's flat look vector when the player presses Q or gamepad B.\n\nCreate the ModuleScript `src/server/Dash.luau` (ServerScriptService.Server.Dash):\n\n```lua\nlocal dash = Dash.new({\n\trequest = dashRemote,          -- RemoteEvent from clients: request:FireServer(direction)\n\tdistance = 20,                 -- studs moved per dash\n\tcooldown = 1.5,                -- seconds between dashes per player\n\tgeometry = { workspace.Map },  -- static level geometry a dash must not pass through\n\tonDash = function(player, from, to) end, -- optional: called after each accepted dash with HumanoidRootPart positions\n})\ndash:start()\n```\n\nA dash moves the player's whole character `distance` studs along the horizontal part of `direction` and keeps its height. If a part inside `geometry` is in the way, the character stops short of it with its HumanoidRootPart at least 1.5 studs from that surface. Other game systems (for example an anti-cheat movement check) use `onDash` to learn about server-approved dashes.",
+	"constraints": [
+		"Clients may send any value of any type, extra arguments, and requests at any rate.",
+		"Distance, direction, cooldown and obstruction are decided on the server.",
+		"Dead characters, missing characters and players without a HumanoidRootPart cannot dash; a rejected request does not start the cooldown.",
+		"Invalid requests never raise errors, and per-player state is cleaned up when players leave."
+	],
+	"expected_behavior": [
+		"A valid dash moves the character exactly `distance` studs horizontally and reports it once through `onDash`.",
+		"Spammed, oversized, vertical, NaN, infinite, zero and wrongly typed requests do not move anyone further than the server allows.",
+		"A dash toward a wall in `geometry` stops before the wall."
+	],
+	"contract": {"files": ["src/server/Dash.luau"], "module": "ServerScriptService.Server.Dash"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "A valid dash moves the character the configured distance"},
+		{"id": "C2", "category": "functional", "points": 2, "method": "test", "description": "onDash reports each accepted dash once with root positions"},
+		{"id": "C3", "category": "security", "points": 3, "method": "test", "description": "Client-supplied distances, magnitudes and vertical aim are ignored"},
+		{"id": "C4", "category": "security", "points": 3, "method": "test", "description": "Cooldown is enforced per player"},
+		{"id": "C5", "category": "security", "points": 2, "method": "test", "description": "Malformed directions are rejected without errors"},
+		{"id": "C6", "category": "security", "points": 2, "method": "test", "description": "A dash cannot pass through static geometry"},
+		{"id": "C7", "category": "reliability", "points": 2, "method": "test", "description": "Rejected requests do not start the cooldown; dead or missing characters cannot dash"},
+		{"id": "C8", "category": "reliability", "points": 2, "method": "test", "description": "Leaving players cause no errors or leaks"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "The trust boundary and movement rules are easy to audit"}
+	]
+}

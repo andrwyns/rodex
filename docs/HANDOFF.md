@@ -27,7 +27,7 @@ Don't open one unless the user asks.
   RemoteGuard, PlayerDataStore, PurchaseService and NpcService.
 - A Lune harness that simulates the DataModel (`roblox/tests/harness`).
 - `scripts/qa.py`: fmt, lint, types, test, build and mutation checks.
-- A 12-task benchmark (`benchmark/`).
+- A 13-task benchmark (`benchmark/`).
 - A claims registry (`docs/claims/claims.json` and `scripts/check_claims.py`).
 - Routing cases.
 - Claude Code manifests.

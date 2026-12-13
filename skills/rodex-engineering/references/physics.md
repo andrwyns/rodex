@@ -46,7 +46,7 @@ character:PivotTo(destination * root.CFrame:ToObjectSpace(character:GetPivot()))
 
 - Guard directions before building a CFrame from them. A zero-length joint direction produced NaN CFrames and all 13 parts vanished with no console error (Field note). Check the length and fall back to the parent rotation.
 - A bone's inherited `WorldCFrame` returns the un-transformed position (Docs). Read `TransformedWorldCFrame` for the animated pose.
-- Server-authorized teleports, knockback and launch pads are legitimate fast movement. Movement validation must allow them; see [actions and game feel](production/actions-and-game-feel.md#latency-policy).
+- Server-authorized teleports, knockback and launch pads are legitimate fast movement. Movement validation must allow them; see [movement validation](movement-validation.md).
 
 ## Test checklist
 

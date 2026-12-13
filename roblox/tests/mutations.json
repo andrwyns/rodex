@@ -791,6 +791,69 @@
 			"name": "voxel limit not enforced on columns",
 			"find": "assert(columnVoxels * columnVoxels * height <= TerrainField.MAX_VOXELS, \"chunk would exceed the voxel limit\")",
 			"replace": "assert(true, \"chunk would exceed the voxel limit\")"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "violation score never decays",
+			"find": "track.score = math.max(track.score - self.decayPerSecond * elapsed, 0)",
+			"replace": "track.score = math.max(track.score, 0)"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "server grants ignored",
+			"find": "extraSpeed += active.speed",
+			"replace": "extraSpeed += 0"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "one sample can flag (no per-sample cap)",
+			"find": "track.score += math.min(amount, self.maxSampleScore)",
+			"replace": "track.score += amount"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "vertical movement ignored",
+			"find": "\t\tif excess > overflow then",
+			"replace": "\t\tif false then"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "no grace for server teleports",
+			"find": "if time <= track.pendingUntil and (position - pending).Magnitude > self.snapDistance then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "seated characters not exempt",
+			"find": "if ctx.exempt or (seated and self.vehicleSpeed == nil) then",
+			"replace": "if ctx.exempt then"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "respawn keeps the old reference position",
+			"find": "\t\tposition = position,\n\t\tcredit = 0,",
+			"replace": "\t\tposition = if previous then previous.position else position,\n\t\tcredit = 0,"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "no latency burst allowance",
+			"find": "local banked = math.min(track.credit, limit * self.burstSeconds)",
+			"replace": "local banked = math.min(track.credit, 0)"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "noclip check skipped",
+			"find": "if obstructed and obstructed(track.position, position) then",
+			"replace": "if false then"
 		}
 	]
 }
