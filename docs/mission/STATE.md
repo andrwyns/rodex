@@ -61,8 +61,12 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 16 | Measure whether `CreateHumanoidModelFromDescriptionAsync` R6 dummies keep the pivot 1.5 studs above the root; update the `r6_bake.py` comment | todo, needs Studio |
 | 17 | Model-judged routing comparison, 3.16.0 vs current descriptions, on all 52 cases | done: both 0.978 (Haiku, shared-context batches); suite near ceiling, needs harder cases |
 | 18 | Harder routing cases: multi-role splits, misleading keywords, near-miss non-Roblox contexts | done (aaafd5b): 62 cases; Haiku still routes 61/62 for both revisions, so model routing is saturated and further routing work is low value |
-| 19 | NPC brain and crowd slots | active (agent: npc) |
+| 19 | NPC brain and crowd slots | done (0d0428a) |
 | 20 | Cross-server matchmaking and teleports | active (agent: matchmaking) |
+| 21 | Second review: module code review (3 defects fixed: Projectile stop in onHit, ScatterPlanner -0 cells, MovementValidator early teleport) and claims fact-check (171 claims re-read in context, 6 corrections, 4 new claims) | done (81cfa49, 2941373) |
+| 22 | Lune 0.10.5 `CFrame.lookAt` and two-argument `CFrame.new` negate the look Z component and return NaN looking straight up; harness now injects a corrected shim | done (9c63aeb) |
+| 23 | Harden reviewer's open items: ObjectPool stale release, TradeService reentrant confirm, ProjectileService callback isolation and nested-model targets, ScatterPlanner zero normal, MovementValidator NaN and carry clamp, AnimationSlots adjust options | active (agent: harden) |
+| 24 | T14 trade-duplication benchmark task | active (agent: bench-t14) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -71,7 +75,11 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 
 | Agent | Scope | Branch / worktree | Started | Result |
 | --- | --- | --- | --- | --- |
-| npc | NPC brain: perception, aggro hysteresis, leash, attack slots | worktree branch (base a97b058) | 2026-12-13 | running |
+| npc | NPC brain: perception, aggro hysteresis, leash, attack slots | worktree branch (base a97b058) | 2026-12-13 | merged 0d0428a |
+| review-modules | Code review of cycle 1 modules | worktree branch (base 84c7596) | 2026-12-13 | merged 81cfa49 |
+| review-claims | Fact-check of 171 cycle 1 claims | worktree branch (base 84c7596) | 2026-12-13 | merged 2941373 |
+| bench-t14 | T14 trade duplication benchmark | worktree branch | 2026-12-13 | running |
+| harden | Item 23 | worktree branch (base 81cfa49) | 2026-12-13 | running |
 | matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | running |
 
 ## Decisions
@@ -103,6 +111,6 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 
 ## Next actions
 
-1. Merge the NPC and matchmaking branches (both based on a97b058, expect conflicts in claims, mutations, reference-implementations and the router).
+1. Merge matchmaking (base a97b058; expect conflicts in claims, mutations, reference-implementations and the router), bench-t14 (regenerate benchmark validation results) and harden.
 2. Cut 3.18.0 when they pass every gate.
-3. Cycle 2 candidates: harder routing cases; a second independent review over the cycle 1 additions (new modules and references); T14 trade-duplication benchmark task; client visual helpers for projectiles using ObjectPool; NpcService model reuse through ObjectPool; design-role economy and retention instrumentation.
+3. Cycle 2 candidates: client visual helpers for projectiles using ObjectPool; NpcService model reuse through ObjectPool; design-role economy and retention instrumentation.

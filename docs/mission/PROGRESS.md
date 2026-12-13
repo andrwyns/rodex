@@ -7,6 +7,7 @@ Live summary for the owner. Detailed state, backlog and blockers are in
 
 ### Done
 
+- **Post-3.17.0 (unreleased)**: NPC brain and crowd attack slots (`NpcBrain`, `NpcCrowd`) merged. An independent code review found and fixed 3 real defects (a projectile kept damaging targets after `onHit` stopped it; a scatter prop at `-0` failed to block neighbours; a teleport right after spawn was undone by the movement validator). A fact-check re-read all 171 new claims against Creator Docs and corrected 6 overstated passages (for example `DistanceAttenuationBounds` is ignored in the default `Custom` rolloff mode, and default characters jump with `JumpPower` 50, not `JumpHeight`). The Lune harness now corrects a Lune 0.10.5 bug where `CFrame.lookAt` faces the wrong way on Z. 327 claims, 141 mutants killed, 0 survived.
 - **3.17.0 release-ready** on the work branch (not published: needs `main`). 10 new modules, 11 new references, 167 new claims (319 total), Lune cases 134 -> 221, mutants 54 -> 122 with none surviving, benchmark task T13, routing cases 40 -> 52. See the [changelog](../../CHANGELOG.md). CI run 49053582006 passed on the release commit.
 - Performance, anti-cheat (MovementValidator, T13), UI accessibility, world (six references, ScatterPlanner, TerrainField), R15 runtime (AnimationSlots) and projectiles (Projectile, ProjectileService) merged.
 - Routing measurement: Haiku subagents route 51/52 cases correctly for both 3.16.0 and 3.17.0 descriptions; the suite is near its ceiling.
@@ -34,8 +35,9 @@ Live summary for the owner. Detailed state, backlog and blockers are in
 
 ### Active
 
-Two workstreams: NPC combat AI (perception, aggro, leash, attack slots) and
-cross-server matchmaking with teleports.
+Cross-server matchmaking with teleports; T14 trade-duplication benchmark task;
+hardening of the reviewer's open module findings (pool double release,
+reentrant trade confirm, projectile callback isolation, NaN movement inputs).
 
 ### Research sources
 
