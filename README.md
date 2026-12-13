@@ -66,6 +66,7 @@ To use the [reference scripts](roblox/src/), create the folders and script insta
 - **Equipment** – [select an owned cosmetic and restore it after respawn](skills/rodex-engineering/references/equipment.md), including when an old character callback arrives late.
 - **NPCs** – spawning, pathfinding, cancellation and cleanup.
 - **Combat hits** – box hitboxes that hit each target once, cooldowns shared by players and NPCs, and bounded lag compensation that checks a client-reported hit against where both characters were at that moment.
+- **Movement checks** – server-side speed, teleport, flight and noclip detection that tolerates latency, server teleports, knockback, seats and respawn, and corrects before it flags.
 - **Rounds, items and startup** – a round loop with a server-time countdown, a stack-limited inventory with soft-currency purchases, ordered service startup, a cleanup owner and a state machine.
 
 Each module has tests that run without Studio (`python3 scripts/qa.py test`),
@@ -101,7 +102,7 @@ and shows where the preview fonts differ. Details are in
 
 ## Does Rodex make agents better?
 
-That is measured, not assumed. The [benchmark](benchmark/) gives an agent 12
+That is measured, not assumed. The [benchmark](benchmark/) gives an agent 13
 realistic Roblox tasks with and without Rodex. Hidden tests then score
 functionality, security, reliability, architecture, performance and
 maintainability. The tests have been checked to tell good solutions from flawed
