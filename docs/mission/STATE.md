@@ -91,9 +91,9 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | analytics | Item 27 | branch analytics | 2026-12-13 | merged df6ffeb |
 | projectile-visuals | Item 28 | branch projectile-visuals | 2026-12-13 | merged f05b81d |
 | review-cycle2 | Independent review of cycle 2 modules | branch review-cycle2 (base d2ee42a) | 2026-12-13 | merged: 7 defects fixed (CameraFeel hit-stop chain and FOV spring divergence, HitFeedback straight-up flip, unbounded NpcBrain sightings, expired trade requests still reported, ProjectileVisuals stranded impact part, Matchmaker enqueue race) |
-| bench-t15 | Benchmark T15 client camera shake (drift, reduced motion, cleanup) | branch bench-t15 | 2026-12-13 | running |
-| ui-audit | UI toolkit audit: HUD, shop, inventory, toasts, tooltips, gamepad focus | branch ui-audit (base d2ee42a) | 2026-12-13 | running |
-| mm-backfill | Matchmaker backfill, paging and sharding past 200 tickets | branch mm-backfill (base d2ee42a) | 2026-12-13 | running |
+| bench-t15 | Benchmark T15 client camera shake (drift, reduced motion, cleanup) | branch bench-t15 | 2026-12-13 | merged fcd3a7b; also fixed T06 manifest broken by 0b7971e |
+| ui-audit | UI toolkit audit: HUD, shop, inventory, toasts, tooltips, gamepad focus | branch ui-audit (base d2ee42a) | 2026-12-13 | merged d1111b6 (7 modules) |
+| mm-backfill | Matchmaker backfill, paging and sharding past 200 tickets | branch mm-backfill | 2026-12-13 | merged c3c52fe |
 | matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | merged 30a5caf |
 
 ## Decisions
@@ -121,12 +121,13 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
+| 3.20.0 | 2026-12-13 | see Release Rodex 3.20.0 commit; CI dispatched | no: needs the owner's permission |
 | 3.19.0 | 2026-12-13 | d2ee42a; GitHub Actions run 49057555217 (workflow_dispatch on the work branch) passed | no: needs the owner's permission |
 | 3.18.0 | 2026-12-13 | 0d5460e; GitHub Actions run 49055670830 (workflow_dispatch on the work branch) passed | no: release-ready on the work branch; publishing needs the owner's permission |
 | 3.17.0 | 2026-12-13 | 84c7596; GitHub Actions run 49053582006 (workflow_dispatch on the work branch) passed release checks and claims freshness | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
 
-0. After ui-audit and mm-backfill merge: compress `reference-implementations.md` (1,089 words at 3.16.0, 3,467 now) to one-line rows that link to each module's guide section, keeping the Studio-validation table; measure word count before and after.
-1. Cycle 3 (started after 3.19.0): a third independent review over cycle 2 modules (CameraFeel, HitFeedback, Telemetry, ProjectileVisuals, NPC alerts, trade requests); NpcService model reuse through ObjectPool; Matchmaker backfill and >200 ticket sharding; UI HUD/inventory/shop toolkit audit against interface-patterns; a benchmark task for client feel or analytics correctness; regenerate `api-index.json` from a local Studio dump (TeleportOptions came from the 0.750 tracker dump).
-2. Decisions recorded: the equivalent ProjectileVisuals mutant "destroy leaves flying tracers outside the pool" was removed because the hardened ObjectPool frees destroyed items; CameraFeel deliberately ignores QualityGovernor so motion strength does not vary by device.
+1. Cycle 4 candidates: an independent review of cycle 3 additions (UI logic modules, Matchmaker backfill and sharding, NpcService reuse); a benchmark task for a server-driven shop purchase flow (client must not assume success); wire `PurchaseFlow` and `NumberFormat` into the T04 reference only if scores stay valid; region detection for Matchmaker; regenerate `api-index.json` from a local Studio dump.
+2. Lesson recorded: run `run_benchmark.py validate` after any change to a module that benchmark reference manifests copy (0b7971e broke T06 until fcd3a7b).
+3. Decisions recorded: the equivalent ProjectileVisuals mutant was removed; CameraFeel ignores QualityGovernor so motion strength does not vary by device; reference-implementations.md is an index, details live in module-guarantees.md.
