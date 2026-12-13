@@ -15,12 +15,25 @@ Live summary for the owner. Detailed state, backlog and blockers are in
   writes both profiles without yielding. 8 Lune specs, 9 new mutants, 63 of 63
   mutants killed. Not yet checked in Studio or against live DataStores.
 
+- Game audio (193ef87): one canonical [game audio guide](../../skills/rodex-art/references/production/game-audio.md)
+  covering the Audio API versus legacy Sounds, a client bus graph, ducking,
+  spatial settings, adaptive music, footsteps, cleanup, upload limits and
+  privacy; `AudioMix` module (6 mutants); 17 claims checked against Creator Docs.
+- Accuracy review: receipt-handler migration corrected, ProximityPrompt event
+  trust (only `Triggered` is distance-checked on the server), paid random item
+  policy added, deprecated `CreateHumanoidModelFromDescription` replaced,
+  duplicated discovery guidance consolidated, 13 claims. Claims scan backlog
+  51 -> 33 and the CI ceiling lowered to match.
+- Routing: 12 new gold cases (52 total) and an external scoring mode for
+  replies collected without an agent CLI.
+- Validators now skip hidden directories so agent worktrees cannot break them.
+
 ### Active
 
-Eight parallel workstreams in isolated worktrees: performance (reference,
+Six parallel workstreams in isolated worktrees: performance (reference,
 `ObjectPool`, `QualityGovernor`), anti-cheat (`MovementValidator`, benchmark
-task T13), UI accessibility and responsive layout, world and terrain, game
-audio, R15 animation runtime, projectiles, and an independent accuracy review.
+task T13), UI accessibility and responsive layout, world and terrain, R15 animation
+runtime, and projectiles.
 
 ### Research sources
 
