@@ -1,6 +1,6 @@
 # Projectiles
 
-The server owns every shot: it validates the request, simulates the path, and applies hits and damage. Clients draw a cosmetic copy from the same parameters. [Projectile](../../../roblox/src/shared/Projectile.luau) is the shared stepped-raycast simulation and [ProjectileService](../../../roblox/src/server/ProjectileService.luau) is the server owner. Both are tested in the Lune simulation only; see [reference implementations](reference-implementations.md#studio-validation-still-required) for the Studio checks that remain.
+The server owns every shot: it validates the request, simulates the path, and applies hits and damage. Clients draw a cosmetic copy from the same parameters. [Projectile](../../../roblox/src/shared/Projectile.luau) is the shared stepped-raycast simulation, [ProjectileService](../../../roblox/src/server/ProjectileService.luau) is the server owner and [ProjectileVisuals](../../../roblox/src/client/ProjectileVisuals.luau) draws the client copies. All three are tested in the Lune simulation only; see [reference implementations](reference-implementations.md#studio-validation-still-required) for the Studio checks that remain.
 
 Evidence labels: `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced; `(Unverified)` a proposed starting value, tune it in Studio before relying on it.
 
@@ -19,7 +19,7 @@ Evidence labels: `(Docs)` stated by Creator Docs; `(Field note)` observed in a r
 - Step size still matters for moving targets and arcs. At 300 studs/s a 1/60 s step moves 5 studs per sample, and a target can cross the line between samples. Shorten `step` for fast shots against fast targets; it costs one raycast per step per shot.
 - `maxDistance` clips the final chord, so nothing past it is hit. `lifetime` ends the shot at that age. `ended` reports `hit`, `distance`, `lifetime` or `stopped`.
 - `onHit(result, projectile)` returns `"stop"`, `"pierce"` (the default, counted against `pierce`) or `"pass"` (free, for glass or allies). The projectile excludes each pierced or passed part with `RaycastParams.ExcludeInstances`; exclusions take priority over inclusions (Docs), so an include-list filter keeps working. The params object belongs to one shot.
-- No parts on the server: a shot is a table and raycasts. Clients draw tracers and impacts. Pool those visuals with the `ObjectPool` module instead of creating and destroying a part per shot (Unverified).
+- No parts on the server: a shot is a table and raycasts. Clients draw tracers and impacts from pooled parts; see [client visuals](#client-visuals).
 
 ## Fire request validation
 
@@ -38,27 +38,62 @@ A hit part resolves to the nearest ancestor Model that has a Humanoid, so armour
 ## Server time and client catch-up
 
 - Stamp shots with `workspace:GetServerTimeNow()`. On a client it is an estimate of server time that never decreases and runs within 0.6% of the local clock, and it is not secure for timed rewards (Docs). Treat a client `fireTime` as a claim and clamp it.
-- Replicate each accepted shot once as `shooter, weaponName, origin, direction, startTime`. Each client builds `Projectile.new` from the shared weapon config and calls `advanceTo(workspace:GetServerTimeNow() - startTime)` every frame. A late receiver fast-forwards through the skipped flight, raycasting it, so the tracer appears mid-flight and still stops at a wall it would already have hit.
+- Replicate each accepted shot once as `shooter, weaponName, origin, direction, startTime`. Each client builds `Projectile.new` from the shared weapon config and calls `advanceTo(workspace:GetServerTimeNow() - startTime)` every frame; ProjectileVisuals does this for every shot. A late receiver fast-forwards through the skipped flight, raycasting it, so the tracer appears mid-flight and still stops at a wall it would already have hit.
 - The shooter's client draws its own predicted copy at once and ignores its replicated shot.
 - Client raycasts are cosmetic. A client may not have streamed in distant parts, so a raycast there can miss (Docs). Show confirmed hits (hit markers, damage numbers) from a separate server event.
 
+## Client visuals
+
+`ProjectileVisuals` renders the local player's predicted shots and every replicated shot from the same `Projectile` simulation, so a tracer follows the path the server raycasts.
+
 ```lua
-local projectile = Projectile.new({
-	config = Weapons[weaponName].projectile,
-	origin = origin,
-	direction = direction,
-	onHit = showImpact,
+local visuals = ProjectileVisuals.new({
+	governor = governor,
+	density = { 0.25, 0.5, 1 },
+	maxVisuals = 64,
+	onImpact = playImpactEffect,
 })
-local connection
-connection = RunService.RenderStepped:Connect(function()
-	local alive = projectile:advanceTo(workspace:GetServerTimeNow() - startTime)
-	tracer.Position = projectile.position
-	if not alive then
-		connection:Disconnect()
-		releaseTracer(tracer)
+visuals:start()
+
+local function fire(origin, direction)
+	local startTime = workspace:GetServerTimeNow()
+	fireRemote:FireServer("Rifle", origin, direction, startTime)
+	visuals:spawn({
+		shooter = Players.LocalPlayer,
+		config = Weapons.Rifle.projectile,
+		origin = origin,
+		direction = direction,
+		startTime = startTime,
+		isLocal = true,
+	})
+end
+
+replicateRemote.OnClientEvent:Connect(function(shooter, weaponName, origin, direction, startTime)
+	if shooter ~= Players.LocalPlayer then
+		visuals:spawn({
+			shooter = shooter,
+			config = Weapons[weaponName].projectile,
+			origin = origin,
+			direction = direction,
+			startTime = startTime,
+		})
 	end
 end)
+
+hitRemote.OnClientEvent:Connect(function(shooter, startTime, position)
+	visuals:confirm(shooter, startTime, position)
+end)
 ```
+
+- Late shots: `spawn` fast-forwards by `GetServerTimeNow() - startTime` before the first frame, raycasting the skipped flight. A copy that already ended shows only its impact, and only when it landed less than `impactLifetime` ago.
+- One loop: `start` connects a single `RunService.PreRender` handler for all shots. `PreRender` supersedes `RenderStepped` for new work (Docs), and the engine cannot start rendering the frame until code in it has finished (Docs), so the handler only advances shots and moves parts.
+- Bulk moves: every live tracer moves in one `workspace:BulkMoveTo(parts, cframes, Enum.BulkMoveMode.FireCFrameChanged)` call per frame. It skips the cost of a separate property set per part, and `FireCFrameChanged` fires only the `CFrame` changed event (Docs). The docs reserve it for code where part movement is a bottleneck (Docs); compare it with plain `CFrame` sets in the MicroProfiler at your shot count (Unverified).
+- Pooling and caps: tracers and impacts come from two ObjectPools sized by `maxVisuals` (default 64) and `maxImpacts` (default 32); both defaults are Unverified. A tracer returns to its pool in the frame its copy ends, an impact after `impactLifetime`. `impactsPerFrame` (default 8) caps impact spawns per frame: predicted impacts over the budget are dropped, confirmed ones wait for the next frame.
+- Quality: pass a QualityGovernor and one `density` value per tier. Replicated shots above `maxVisuals * density` live tracers are culled, and the impact budget scales the same way. The local player's own shots keep the full `maxVisuals` cap so firing always draws.
+- Container: live parts sit in a Folder the client creates under `parent` (Workspace by default); idle parts park in each pool's unparented folder. Instances created by client scripts are exempted from streaming out unless they are parented under a server-created instance (Docs), so never pass a server-made model as `parent`. Pooled parts are anchored with `CanCollide`, `CanQuery`, `CanTouch` and `CastShadow` off; with `CanCollide` disabled, spatial queries never include a part whose `CanQuery` is false (Docs). Each shot also excludes the container and the shooter's character from its raycasts.
+- Server authority: client hits are cosmetic. `onHit` (default `"stop"`) shapes the local copy; `onImpact(part, position, normal, confirmed)` decorates impact parts, for example with VFXKit. When the server reports a hit, `confirm(shooter, startTime, position, normal, ended)` ends the matching tracer at once, removes that shot's predicted impact and shows a confirmed impact at the server's point. `ended = false` marks a pierce and the tracer keeps flying. ProjectileService calls its `onHit(attacker, target, shot)` hook at the hit, with `shot.projectile.position` on the target, so forward `attacker, shot.startTime` and that position. Walls need no event: the client copy stops on the same static geometry.
+- Matching: `confirm` picks the shooter's copy with the nearest `startTime` within `matchWindow` (default 0.5 s, Unverified). Replicated copies match exactly; the shooter's own copy uses its unclamped `fireTime`, which the server may have moved by up to `maxRewind`.
+- `destroy` disconnects the loop, stops every copy, returns all parts to their pools, then destroys both pools and the container.
 
 ## Lag compensation
 
@@ -85,8 +120,13 @@ end)
 | Old or future `fireTime` | Clamped to `[now - maxRewind, now]`. |
 | Late client copy | Appears mid-flight and stops at the same wall within chord error. |
 | Server parts | No BasePart created per shot. |
-| Studio, two clients with Network Simulator latency and streaming on | Client impacts match server impacts on static geometry; record the misses against moving targets before tuning `maxRewind`. |
+| Client copy at another frame rate | The tracer head matches the server's closed-form position every frame; the impact matches within chord error. |
+| Replicated shot that already landed | No tracer; an impact only when it landed within `impactLifetime`. |
+| Server-confirmed hit | The tracer ends at once, the predicted impact is removed and a confirmed impact appears at the server's point. |
+| Hundreds of shots | One `PreRender` connection, one `BulkMoveTo` per frame, pooled parts within `maxVisuals` and `maxImpacts`, nothing left after the shots end or `destroy`. |
+| Low quality tier | Replicated tracers and impacts per frame drop with `density`; local shots still draw. |
+| Studio, two clients with Network Simulator latency and streaming on | Client tracers end and impacts appear where the server's do on static geometry; record the misses against moving targets before tuning `maxRewind`. |
 
-`roblox/tests/unit/Projectile.spec.luau` covers the first eight rows in the simulated DataModel, whose Raycast tests axis-aligned boxes only. The last row needs Studio.
+`roblox/tests/unit/Projectile.spec.luau` covers the first eight rows and `roblox/tests/unit/ProjectileVisuals.spec.luau` the visual rows, both in the simulated DataModel, whose Raycast tests axis-aligned boxes only and ignores `CanQuery`. The last row needs Studio.
 
-Sources: [WorldRoot:Raycast](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [RaycastParams](https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams), [Raycasting](https://create.roblox.com/docs/workspace/raycasting), [Workspace:GetServerTimeNow](https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow).
+Sources: [WorldRoot:Raycast](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [RaycastParams](https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams), [Raycasting](https://create.roblox.com/docs/workspace/raycasting), [Workspace:GetServerTimeNow](https://create.roblox.com/docs/reference/engine/classes/Workspace#GetServerTimeNow), [RunService.PreRender](https://create.roblox.com/docs/reference/engine/classes/RunService#PreRender), [WorldRoot:BulkMoveTo](https://create.roblox.com/docs/reference/engine/classes/WorldRoot#BulkMoveTo), [BulkMoveMode](https://create.roblox.com/docs/reference/engine/enums/BulkMoveMode), [Instance streaming](https://create.roblox.com/docs/workspace/streaming), [BasePart.CanQuery](https://create.roblox.com/docs/reference/engine/classes/BasePart#CanQuery).

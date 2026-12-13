@@ -10024,6 +10024,135 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-visuals-prerender",
+			"area": "Rendering",
+			"claim": "RunService.PreRender supersedes RenderStepped for new work, and the engine cannot start rendering a frame until code in PreRender has finished.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "`PreRender` supersedes `RenderStepped` for new work (Docs), and the engine cannot start rendering the frame until code in it has finished (Docs)"
+				},
+				{
+					"file": "roblox/src/client/ProjectileVisuals.luau",
+					"anchor": "self._connection = RunService.PreRender:Connect(function()"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#RenderStepped",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "This event has been superseded by `Class.RunService.PreRender|PreRender` which should be used for new work."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/RunService#PreRender",
+					"docs_source": "content/en-us/reference/engine/classes/RunService.yaml",
+					"quote": "the engine cannot start to render the frame until code running in this event has finished executing."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-visuals-bulkmoveto",
+			"area": "Rendering",
+			"claim": "WorldRoot:BulkMoveTo moves an array of parts to an array of CFrames of the same length without a separate property set per part; Enum.BulkMoveMode.FireCFrameChanged fires only the CFrame changed event; the docs advise it only when part movement is a bottleneck.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "It skips the cost of a separate property set per part, and `FireCFrameChanged` fires only the `CFrame` changed event (Docs). The docs reserve it for code where part movement is a bottleneck (Docs)"
+				},
+				{
+					"file": "roblox/src/client/ProjectileVisuals.luau",
+					"anchor": "workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)"
+				},
+				{
+					"file": "roblox/tests/harness/World.luau",
+					"anchor": "BulkMoveTo partList and cframeList must have the same length"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot#BulkMoveTo",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "This provides a very fast way to move large numbers of parts, as you don't have to pay the cost of separate property sets for each individual part."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot#BulkMoveTo",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "The arrays must contain the same number of entries."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/WorldRoot#BulkMoveTo",
+					"docs_source": "content/en-us/reference/engine/classes/WorldRoot.yaml",
+					"quote": "Note that you should only use this function if you're sure that part movement is a bottleneck in your code."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/enums/BulkMoveMode",
+					"docs_source": "content/en-us/reference/engine/enums/BulkMoveMode.yaml",
+					"quote": "Only the `Class.BasePart.CFrame|CFrame` property changed event fires for each moved part"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-visuals-client-container",
+			"area": "Streaming",
+			"claim": "Instances created or cloned by client scripts are exempt from streaming out unless parented under a server-created instance, so pooled client visuals belong in a client-created container.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "Instances created by client scripts are exempted from streaming out unless they are parented under a server-created instance (Docs)"
+				},
+				{
+					"file": "roblox/src/client/ProjectileVisuals.luau",
+					"anchor": "container.Name = \"ProjectileVisuals\""
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/workspace/streaming",
+					"docs_source": "content/en-us/workspace/streaming/index.md",
+					"quote": "are exempted from streaming out unless they are parented under a server"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-projectile-visuals-canquery",
+			"area": "Collision",
+			"claim": "With CanCollide disabled, spatial queries such as Raycast never include a part whose CanQuery is false, so pooled tracer and impact parts do not block raycasts.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/projectiles.md",
+					"anchor": "with `CanCollide` disabled, spatial queries never include a part whose `CanQuery` is false (Docs)"
+				},
+				{
+					"file": "roblox/src/client/ProjectileVisuals.luau",
+					"anchor": "part.CanQuery = false"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#CanQuery",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "`Class.BasePart.CanCollide|CanCollide` must be disabled for `CanQuery` to take effect"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#CanQuery",
+					"docs_source": "content/en-us/reference/engine/classes/BasePart.yaml",
+					"quote": "spatial query functions will never include parts with `CanQuery` of `false`"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
 		}
 	]
 }

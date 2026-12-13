@@ -273,4 +273,63 @@ describe("Harness", function()
 		expect(type(Validate.string)).toBe("function")
 		expect(roblox.Vector3.new(3, 4, 0).Magnitude).toBe(5)
 	end)
+
+	it("moves parts with BulkMoveTo and fires only CFrame changes in FireCFrameChanged mode", function()
+		local world = World.new()
+		local env = world.env
+		local first, second = world.instances.new("Part"), world.instances.new("Part")
+		first.Parent, second.Parent = world.workspace, world.workspace
+		local changed = {}
+		first.Changed:Connect(function(name)
+			table.insert(changed, name)
+		end)
+		local positionSignals = 0
+		first:GetPropertyChangedSignal("Position"):Connect(function()
+			positionSignals += 1
+		end)
+		world.workspace:BulkMoveTo(
+			{ first, second },
+			{ env.CFrame.new(1, 2, 3), env.CFrame.new(4, 5, 6) },
+			env.Enum.BulkMoveMode.FireCFrameChanged
+		)
+		expect(first.Position).toEqual(env.Vector3.new(1, 2, 3))
+		expect(second.Position).toEqual(env.Vector3.new(4, 5, 6))
+		expect(table.concat(changed, ",")).toBe("CFrame")
+		expect(positionSignals).toBe(0)
+		world.workspace:BulkMoveTo({ first }, { env.CFrame.new(0, 1, 0) })
+		expect(table.concat(changed, ",")).toBe("CFrame,CFrame,Position,Orientation,Rotation")
+		expect(positionSignals).toBe(1)
+		expect(world.perf.bulkMoves).toBe(2)
+		expect(world.perf.bulkMovedParts).toBe(3)
+		expect(function()
+			world.workspace:BulkMoveTo({ first, second }, { env.CFrame.new() })
+		end).toThrow("same length")
+		expect(function()
+			world.workspace:BulkMoveTo({ world.instances.new("Folder") }, { env.CFrame.new() })
+		end).toThrow("BaseParts")
+	end)
+
+	it("fires PreRender and RenderStepped before Heartbeat on a client and never on a server", function()
+		local client = World.new({ isClient = true })
+		local order = {}
+		local runService = client.game:GetService("RunService")
+		runService.Heartbeat:Connect(function()
+			table.insert(order, "Heartbeat")
+		end)
+		runService.PreRender:Connect(function(delta)
+			table.insert(order, "PreRender" .. string.format("%.3f", delta))
+		end)
+		runService.RenderStepped:Connect(function()
+			table.insert(order, "RenderStepped")
+		end)
+		client:step(1, 0.025)
+		expect(table.concat(order, ",")).toBe("PreRender0.025,RenderStepped,Heartbeat")
+		local server = World.new()
+		local rendered = 0
+		server.game:GetService("RunService").PreRender:Connect(function()
+			rendered += 1
+		end)
+		server:step(3)
+		expect(rendered).toBe(0)
+	end)
 end)
