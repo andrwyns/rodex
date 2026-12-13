@@ -53,6 +53,9 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 7 | Audio: Audio API (AudioPlayer, emitters, listeners, wires), mixing, ambience, music | active (agent: audio) |
 | 8 | Independent review: outdated APIs, duplicated guidance, unsupported claims across skills | active (agent: review) |
 | 9 | Scan backlog: reduce `check_claims.py scan` candidates below 51 and lower the CI ceiling | active (agent: review) |
+| 11 | R15 rig, Animator runtime, IKControl, animation permissions | active (agent: r15) |
+| 12 | Server-authoritative projectiles (CombatHitbox gap) | active (agent: projectile) |
+| 13 | TradeService: revisioned trades with non-yielding commit | done (668098c) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -66,6 +69,8 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | ui | Backlog 5: responsive, safe areas, gamepad, accessibility | worktree branch | 2026-12-13 | running |
 | world | Backlog 6: terrain, atmosphere, streaming-aware composition | worktree branch | 2026-12-13 | running |
 | audio | Backlog 7: game audio reference | worktree branch | 2026-12-13 | running |
+| r15 | Backlog 11: R15 rig and animation runtime reference | worktree branch | 2026-12-13 | running |
+| projectile | Backlog 12: server-authoritative Projectile module and reference | worktree branch | 2026-12-13 | running |
 | review | Backlog 8–9: outdated APIs, duplicates, claims scan backlog | worktree branch | 2026-12-13 | running |
 
 ## Decisions
@@ -80,7 +85,10 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 - Videos on the owner's computer: no computer folder is attached
   (`list_computer_folders` returned none on 2026-12-13).
 - YouTube, DevForum and create.roblox.com: refused by the network policy.
-  Creator Docs content is read from the GitHub mirror instead.
+  Creator Docs content is read from the GitHub mirror instead. Reading those
+  hosts through a server-side fetch agent was refused on 2026-12-13 as a
+  network-policy bypass; do not retry it. Web search result summaries are
+  usable for discovery only, never as a cited source.
 - Release publication: needs permission to push to `main`.
 - `qa.py cloud`, live routing and agent benchmarks: need credentials and
   agent CLIs that are not configured here.
