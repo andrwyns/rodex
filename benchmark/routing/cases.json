@@ -913,6 +913,181 @@
 				"rodex-world",
 				"rodex-ui"
 			]
+		},
+		{
+			"id": "R53",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "The shop screen's buy button lets exploiters get items free by firing the purchase remote with a price of 0.",
+			"primary": [
+				"rodex-engineering",
+				"rodex-qa"
+			],
+			"allowed": [
+				"rodex-ui"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R54",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "The sword trail effect tanks frame rate on phones. Profile it before anyone changes the effect.",
+			"primary": [
+				"rodex-qa"
+			],
+			"allowed": [
+				"rodex-art",
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R55",
+			"kind": "negative",
+			"context": "Godot game project (GDScript)",
+			"prompt": "Write a GDScript checkpoint system like the ones in Roblox obbies.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodex",
+				"rodex-research",
+				"rodex-design",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
+			]
+		},
+		{
+			"id": "R56",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Players in Brazil say the menu text is cut off in Portuguese.",
+			"primary": [
+				"rodex-ui"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R57",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Is the MemoryStore sorted map size limit still per experience, and how does the quota scale with concurrent users?",
+			"primary": [
+				"rodex-research"
+			],
+			"allowed": [
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R58",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Day-2 retention dropped after the update. Figure out why and what to change in the first session.",
+			"primary": [
+				"rodex-design"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-world",
+				"rodex-art"
+			]
+		},
+		{
+			"id": "R59",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Make footsteps and ambience echo in the big dungeon hall and sound muffled behind closed doors.",
+			"primary": [
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-world",
+				"rodex-engineering"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R60",
+			"kind": "positive",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Our knockback ability flings players across the map and then the anti-cheat snaps them back.",
+			"primary": [
+				"rodex-engineering"
+			],
+			"allowed": [
+				"rodex-qa"
+			],
+			"forbidden": [
+				"rodex-design",
+				"rodex-world",
+				"rodex-ui"
+			]
+		},
+		{
+			"id": "R61",
+			"kind": "negative",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Translate this patch-notes paragraph into French.",
+			"primary": [],
+			"allowed": [],
+			"forbidden": [
+				"rodex",
+				"rodex-research",
+				"rodex-engineering",
+				"rodex-world",
+				"rodex-ui",
+				"rodex-art",
+				"rodex-qa"
+			]
+		},
+		{
+			"id": "R62",
+			"kind": "ambiguous",
+			"context": "Roblox experience repository (Studio and Luau)",
+			"prompt": "Set the art direction, map layout and HUD style for our new anime fighting game.",
+			"primary": [
+				"rodex",
+				"rodex-art"
+			],
+			"allowed": [
+				"rodex-world",
+				"rodex-ui",
+				"rodex-design"
+			],
+			"forbidden": [
+				"rodex-qa",
+				"rodex-research"
+			]
 		}
 	]
 }
