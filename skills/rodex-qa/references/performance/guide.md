@@ -38,7 +38,7 @@ Total server memory is `6.25 GiB + 100 MiB × the largest number of connected pl
 
 - Establish at least one low-end Android phone or tablet as the baseline; the docs call the mobile client the best place to profile (Docs). Add a console/controller target and a desktop target for input, resolution and graphics coverage.
 - Track frame time, memory, load time, server heartbeat, network/remote rate and sustained thermal behavior.
-- Use Device Emulator for aspect ratio, touch, controller, portrait/landscape and streaming behavior. It isn't accurate for memory usage, because Studio runs the server and client together (Docs); confirm memory and thermals on real devices.
+- Use the Device Simulator (a Studio beta) for aspect ratio, touch, controller, portrait/landscape and streaming behavior. It isn't accurate for memory usage, because Studio runs the server and client together (Docs); confirm memory and thermals on real devices.
 - When judging frame rate on a device, set Graphics Mode to manual at maximum quality to remove the effect of the frame rate manager (Docs).
 
 ## Read the tools

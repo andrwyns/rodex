@@ -193,7 +193,7 @@ For polish guidance, return:
 - Test player and NPC animation replication with `Test > Server & Clients`, respawn, join/leave, and missing or delayed `Animator` instances.
 - For custom rigs, compare a known-good animation, inspect deformation at each joint, then retest after rig or weight changes.
 - Run the applicable server/client test setup; confirm contact/reward feedback follows authoritative outcomes while attempt cues follow the declared action timeline. Record the actual client count and covered network cases.
-- Run Device Emulator for narrow portrait, notch, landscape, touch, and controller-supported flows.
+- Run the Device Simulator (a Studio beta; see [UI device checks](../../../rodex-ui/references/interface-patterns.md)) for narrow portrait, notch, landscape, touch, and controller-supported flows.
 - Confirm invalid or fake client damage/reward arguments cannot create a gameplay result or a trusted effect.
 - Confirm missing/destroyed anchors, missing templates, respawn, streaming, and rapid repeated hits fail safely without errors.
 - Check particle count, concurrent effect count, audio stacking, client frame time, memory, and remote frequency on a representative low-end device.

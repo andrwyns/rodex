@@ -105,7 +105,7 @@ gameplay outcome. Preserve valid Sound code; modern audio can use AudioPlayer
 and Wire. Check rights, moderation and experience access separately from
 collaborator permission; asset classes have different privacy rules. Inspect
 imported models for scripts. Use current LightingStyle and project goals rather
-than old fixed Technology presets. Measure actual scene/device results.
+than the deprecated `Lighting.Technology` presets (see the [environment baseline](../../rodex-world/references/environment/guide.md)). Measure actual scene/device results.
 [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator),
 [audio](https://create.roblox.com/docs/audio/assets),
 [privacy](https://create.roblox.com/docs/projects/assets/privacy),
