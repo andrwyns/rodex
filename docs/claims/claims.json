@@ -406,7 +406,7 @@
 			],
 			"sources": [
 				{
-					"url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+					"url": "https://create.roblox.com/docs/cloud/reference/features/places",
 					"docs_source": "content/en-us/reference/cloud/universes-api/v1.json",
 					"quote": "Saved`: the place file should be saved, but not published"
 				}
@@ -9362,6 +9362,37 @@
 			],
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "open-cloud-assets-place-publishing",
+			"area": "Open Cloud",
+			"claim": "The place publishing guide publishes a place with PATCH /assets/v1/assets/{placeId}; published must be true to publish, otherwise the upload is saved as an unpublished version under universe-places:write, and the result arrives through an operation whose response carries revisionId. The Assets API reference still says Update Asset only replaces Model content.",
+			"locations": [
+				{
+					"file": "scripts/roblox_cloud_test.py",
+					"anchor": "With --publish-api assets: PATCH /assets/v1/assets/{place} with"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+					"docs_source": "content/en-us/cloud/guides/usage-place-publishing.md",
+					"quote": "A save-only request, where `published` is `false`, needs **universe-places:write** instead of **universe:publish**."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud/guides/usage-place-publishing",
+					"docs_source": "content/en-us/cloud/guides/usage-place-publishing.md",
+					"quote": "`revisionId` is the new version number"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud/reference/features/assets",
+					"docs_source": "content/en-us/reference/cloud/assets/v1.json",
+					"quote": "Currently can only update the content body for **Models**."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Read in Roblox/creator-docs main on 2026-12-13; not exercised against a live experience",
 			"status": "verified"
 		}
 	]

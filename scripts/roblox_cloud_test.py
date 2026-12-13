@@ -7,6 +7,12 @@ Roblox/creator-docs OpenAPI sources):
   2. POST /universes/v1/{universe}/places/{place}/versions?versionType=Saved
      (Place Publishing API, scope universe-places:write) -> versionNumber.
      "Saved" stores the version without publishing it to players.
+     With --publish-api assets: PATCH /assets/v1/assets/{place} with
+     published=false, then poll GET /assets/v1/operations/{id} -> revisionId.
+     Checked 2026-12-13: the place publishing guide now documents only the
+     Assets API route, while the universes endpoint is still in the BETA
+     OpenAPI reference and the Assets API reference still says Update Asset
+     only replaces Model content, so the default stays on universes.
   3. POST /cloud/v2/universes/{universe}/places/{place}/versions/{version}/
      luau-execution-session-tasks with roblox/tests/cloud_entry.luau
      (scope universe.place.luau-execution-session:write)
@@ -33,6 +39,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -84,6 +91,37 @@ class LuauExecutionClient:
         if "versionNumber" not in result:
             raise CloudError(f"unexpected publish response: {result}")
         return int(result["versionNumber"])
+
+    def publish_saved_asset_version(self, place_file: Path, max_seconds: float = 300, interval: float = 3) -> int:
+        boundary = f"rodex-{uuid.uuid4().hex}"
+        request = json.dumps({"assetId": int(self.place_id), "assetType": "Place", "published": False})
+        content_type = "application/xml" if place_file.suffix.lower() == ".rbxlx" else "application/octet-stream"
+        body = b"".join([
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"request\"\r\n\r\n{request}\r\n".encode("utf-8"),
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"fileContent\"; filename=\"{place_file.name}\"\r\n"
+            f"Content-Type: {content_type}\r\n\r\n".encode("utf-8"),
+            place_file.read_bytes(),
+            f"\r\n--{boundary}--\r\n".encode("utf-8"),
+        ])
+        operation = self._call("PATCH", f"{API}/assets/v1/assets/{self.place_id}", body,
+                               f"multipart/form-data; boundary={boundary}")
+        path = operation.get("path")
+        if not isinstance(path, str) or not path.startswith("operations/"):
+            raise CloudError(f"unexpected publish response: {operation}")
+        waited = 0.0
+        while not operation.get("done"):
+            if waited >= max_seconds:
+                raise CloudError(f"{path} did not finish within {max_seconds}s")
+            self._sleep(interval)
+            waited += interval
+            operation = self._call("GET", f"{API}/assets/v1/{path}")
+        if "error" in operation:
+            error = operation["error"] or {}
+            raise CloudError(f"publish failed: {error.get('code')} {error.get('message')}")
+        revision = (operation.get("response") or {}).get("revisionId")
+        if revision is None or not str(revision).isdigit():
+            raise CloudError(f"unexpected publish result: {operation}")
+        return int(revision)
 
     def create_task(self, version: int, script: str, timeout: str = "300s") -> Dict[str, Any]:
         url = (f"{API}/cloud/v2/universes/{self.universe_id}/places/{self.place_id}"
@@ -140,6 +178,8 @@ def main(argv: Optional[list] = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="build the place and print the planned requests")
     parser.add_argument("--place-file", help="use an existing .rbxl instead of building")
     parser.add_argument("--timeout", default="300s", help="task timeout (Open Cloud duration, default 300s)")
+    parser.add_argument("--publish-api", choices=("universes", "assets"), default="universes",
+                        help="endpoint that saves the test place version (default universes)")
     args = parser.parse_args(argv)
 
     script = (ROOT / "roblox" / "tests" / "cloud_entry.luau").read_text(encoding="utf-8")
@@ -153,7 +193,10 @@ def main(argv: Optional[list] = None) -> int:
                 return 2
         if args.dry_run:
             print(f"place file: {place.stat().st_size} bytes")
-            print("POST /universes/v1/{universe}/places/{place}/versions?versionType=Saved")
+            if args.publish_api == "assets":
+                print("PATCH /assets/v1/assets/{place} (published=false); GET /assets/v1/operations/{id} until done")
+            else:
+                print("POST /universes/v1/{universe}/places/{place}/versions?versionType=Saved")
             print("POST /cloud/v2/universes/{universe}/places/{place}/versions/{version}/luau-execution-session-tasks"
                   f"  (script: {len(script)} chars, timeout {args.timeout})")
             print("GET  /cloud/v2/{task.path} until COMPLETE/FAILED; GET {task.path}/logs")
@@ -165,7 +208,10 @@ def main(argv: Optional[list] = None) -> int:
             return 2
         client = LuauExecutionClient(os.environ["ROBLOX_API_KEY"], os.environ["ROBLOX_UNIVERSE_ID"], os.environ["ROBLOX_PLACE_ID"])
         try:
-            version = client.publish_saved_version(place)
+            if args.publish_api == "assets":
+                version = client.publish_saved_asset_version(place)
+            else:
+                version = client.publish_saved_version(place)
             print(f"saved place version {version}")
             task = client.wait_for_task(client.create_task(version, script, args.timeout))
             for message in client.logs(task):

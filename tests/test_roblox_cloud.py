@@ -40,6 +40,35 @@ class CloudClientTests(unittest.TestCase):
         self.assertEqual(request["headers"]["Content-Type"], "application/octet-stream")
         self.assertEqual(request["headers"]["x-api-key"], "secret-key")
 
+    def test_assets_publish_saves_unpublished_and_polls_the_operation(self):
+        client, transport = self.client([
+            (200, {"path": "operations/abc"}),
+            (200, {"path": "operations/abc", "done": False}),
+            (200, {"path": "operations/abc", "done": True,
+                   "response": {"path": "assets/222", "revisionId": "9", "isPublished": False}}),
+        ])
+        with tempfile.NamedTemporaryFile(suffix=".rbxl") as handle:
+            handle.write(b"<roblox!binary")
+            handle.flush()
+            self.assertEqual(client.publish_saved_asset_version(Path(handle.name)), 9)
+        first = transport.requests[0]
+        self.assertEqual(first["method"], "PATCH")
+        self.assertTrue(first["url"].endswith("/assets/v1/assets/222"))
+        self.assertTrue(first["headers"]["Content-Type"].startswith("multipart/form-data; boundary="))
+        self.assertIn(b'"published": false', first["body"])
+        self.assertIn(b'"assetType": "Place"', first["body"])
+        self.assertIn(b"<roblox!binary", first["body"])
+        self.assertTrue(transport.requests[2]["url"].endswith("/assets/v1/operations/abc"))
+
+    def test_assets_publish_reports_operation_errors(self):
+        client, _ = self.client([
+            (200, {"path": "operations/abc"}),
+            (200, {"path": "operations/abc", "done": True, "error": {"code": 3, "message": "bad place"}}),
+        ])
+        with tempfile.NamedTemporaryFile(suffix=".rbxl") as handle:
+            with self.assertRaisesRegex(CloudError, "bad place"):
+                client.publish_saved_asset_version(Path(handle.name))
+
     def test_task_lifecycle_polls_until_complete(self):
         path = "universes/111/places/222/versions/7/luau-execution-sessions/s/tasks/t"
         client, transport = self.client([
