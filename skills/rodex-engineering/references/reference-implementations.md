@@ -2,7 +2,7 @@
 
 Use these when a task needs validated remotes, player persistence, developer
 product fulfillment, NPC lifecycle, service startup, cleanup, state machines,
-rounds, inventories or melee hit detection. Each module is complete Luau with
+rounds, inventories, player trades or melee hit detection. Each module is complete Luau with
 specs under `roblox/tests/unit/`. The specs run in a simulated DataModel
 (`lune run roblox/tests/run`), and `scripts/mutation_check.py` confirms they
 catch seeded defects. The simulation is not the engine. Studio or Open Cloud
@@ -21,6 +21,7 @@ runs are still required before you claim runtime behavior.
 | Startup order | [ServiceLoader](../../../roblox/src/shared/ServiceLoader.luau) | `Init` in `Priority` order (ties by name), then `Start` in its own thread. A failed require or `Init` stops startup and names the module; no `Start` runs after a failed `Init`. | Dependency graphs, hot reload |
 | Round loop | [RoundService](../../../roblox/src/server/RoundService.luau) | Waiting, Intermission, Playing, Results. Participants are fixed at round start; late joiners, ineligible (unloaded) and leaving players are excluded. Ends on last standing, empty round or timeout with an explicit timeout reward policy. Publishes `RoundId`, `RoundEndsAt` (server time) and `RoundState` as attributes so clients count down locally. Callback errors are logged and do not stall the loop. | Map loading, teleports, matchmaking across servers |
 | Stackable items and soft-currency shop | [Inventory](../../../roblox/src/server/Inventory.luau) | Per-item `maxStack`, distinct-slot cap, rejects unknown items and NaN, fractional, negative or oversized amounts. `buy` reads the price from the server catalog and checks stock, stack and balance, then commits with no yield in between; a failed purchase changes nothing. | Per-instance items (durability, rolled stats), Robux receipts (use PurchaseService) |
+| Player-to-player trades | [TradeService](../../../roblox/src/server/TradeService.luau) over Inventory and PlayerDataStore profiles | One open trade per player; offers are validated for type, whole counts, a line cap, a tradeable filter and ownership. Any offer change bumps the revision and clears both acceptances, and `accept` must name the current revision. `confirm` waits for a confirm delay after both accept, then re-checks both inventories, computes both results and writes both profiles with no yield in between, recording the trade id in a bounded `TradeHistory` on each side. A failure changes neither profile. Leaving or a released profile cancels the trade. | Durable two-key atomicity: the profiles still save separately, so a crash between the two saves can leave half a trade. The shared trade id lets an audit find it. Cross-server trades, escrow, trade remotes and UI. |
 | Melee hit detection | [CombatHitbox](../../../roblox/src/server/CombatHitbox.luau) | Moves as data; `GetPartBoundsInBox` in front of the root; each living model is hit once per swing; attacker excluded; `canDamage` hook; per-attacker cooldowns shared by players and NPCs; `begin`/`sample` for long active windows. | Projectiles, blocking and parry, knockback |
 | Bounded lag compensation | [PositionHistory](../../../roblox/src/shared/PositionHistory.luau) with `CombatHitbox:tryClaim` | Keeps a bounded server-time history per character. A client-reported hit is checked against attacker and target positions at the same past time, inside `maxRewind` (default 0.25 s), plus a line-of-sight raycast. Future, stale, NaN, out-of-range and obstructed claims are rejected. | Rewinding live characters, client hit authority |
 | Placement | [Studio layout](architecture/guide.md), [bootstrap](../../../roblox/src/server/Main.server.luau) | Server code in ServerScriptService, shared modules in ReplicatedStorage, client code in StarterPlayerScripts. `check_place.luau` enforces this. | Your game's folder conventions |
@@ -48,6 +49,7 @@ or with the engine specs (`python3 scripts/qa.py cloud`, which needs Open Cloud 
 | RoundService | Attribute replication order and client countdown against `GetServerTimeNow` under latency; respawn and map cleanup between rounds. |
 | Cleanup | `task.cancel` on threads parked in engine yields (`WaitForChild`, `Async` calls). |
 | ServiceLoader | Real `require` caching and error text from a failing ModuleScript. |
+| TradeService | Save both profiles right after `onCommitted` and confirm both writes in a test universe; kill the server between the two saves and check that `TradeHistory` exposes the half-applied trade. Drive `request`, `setOffer`, `accept` and `confirm` through RemoteGuard with rate limits. |
 | PlayerDataStore | Nested reconcile on records saved by an older release, with live DataStores in a test universe. |
 
 The engine spec (`roblox/tests/engine/Engine.spec.luau`) covers Cleanup with real

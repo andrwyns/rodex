@@ -151,6 +151,8 @@ Revalidate both inventories/capacity at acceptance. If two profiles/keys are inv
 use the project's supported durable transaction or explicit recoverable transfer
 state machine. Design pending reservation, failure, reconnect and reconciliation.
 Never claim an ordinary per-key UpdateAsync commits both profiles atomically.
+The tested [TradeService](reference-implementations.md) implements the same-server part
+of this contract.
 
 For world-dependent paid value, preserve durable purchase intent independent of
 an ephemeral Instance and define a disclosed fallback when that target expires.

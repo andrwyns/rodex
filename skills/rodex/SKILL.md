@@ -14,7 +14,7 @@ project and requested outcome before assigning ownership.
 | --- | --- |
 | Current API, limit, policy, beta/deprecation or tool facts | `skills/rodex-research` |
 | Concept, loop, progression, pricing, metrics, live events | `skills/rodex-design` |
-| Explorer and Workspace organization, service placement, shared modules, setup, architecture, Luau, remotes, saves, inventory, equipment, receipts, hitboxes and lag compensation, physics, rounds and matchmaking, NPC and camera/input code | `skills/rodex-engineering` |
+| Explorer and Workspace organization, service placement, shared modules, setup, architecture, Luau, remotes, saves, inventory, trades, equipment, receipts, hitboxes and lag compensation, physics, rounds and matchmaking, NPC and camera/input code | `skills/rodex-engineering` |
 | Maps, terrain, rooms, interiors, routes, collision and props | `skills/rodex-world` |
 | HUD, inventory screens, shop screens, modals, layouts, touch/gamepad navigation | `skills/rodex-ui` |
 | Scene review, lighting, VFX, combat audio, animation (including R6 techniques, an R6 clip library and mocap retargeting), cinematics, camera shake/framing | `skills/rodex-art` |

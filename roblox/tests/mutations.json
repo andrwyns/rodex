@@ -378,6 +378,69 @@
 			"name": "arrays merged with template entries",
 			"find": "type(default) == \"table\" and next(default) ~= nil and #default == 0 then",
 			"replace": "type(default) == \"table\" and next(default) ~= nil then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "accept a stale revision",
+			"find": "if revision ~= trade.revision then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "keep acceptances after an offer changes",
+			"find": "\ttrade.accepted[1] = false\n\ttrade.accepted[2] = false\n",
+			"replace": ""
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "commit without the confirm delay",
+			"find": "if self._clock() - trade.acceptedAt < self._confirmDelay then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trust ownership checked when the offer was made",
+			"find": "local ok, reason = self._inventory:remove(result, itemId, amount)",
+			"replace": "result[itemId] = (result[itemId] or 0) - amount\n\t\tlocal ok, reason = true, nil"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "commit when only one side can apply",
+			"find": "if nextA == nil or nextB == nil then",
+			"replace": "if nextA == nil and nextB == nil then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "leave the trade open when a player leaves",
+			"find": "\t\tif trade then\n\t\t\tself:_close(trade, \"cancelled\")",
+			"replace": "\t\tif trade and false then\n\t\t\tself:_close(trade, \"cancelled\")"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "ignore the line cap",
+			"find": "if lines > self._maxLines then",
+			"replace": "if lines > math.huge then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "trade untradeable items",
+			"find": "if not self._isTradeable(itemId) then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/server/TradeService.luau",
+			"filter": "TradeService",
+			"name": "allow self trades",
+			"find": "if from == to then",
+			"replace": "if false then"
 		}
 	]
 }

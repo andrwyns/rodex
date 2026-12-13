@@ -1,0 +1,197 @@
+--!nocheck
+local Test = require("@harness/Test")
+local World = require("@harness/World")
+local describe, it, expect = Test.describe, Test.it, Test.expect
+
+local world = World.new({ project = "roblox" })
+local Inventory = world:require("ServerScriptService.Server.Inventory")
+local TradeService = world:require("ServerScriptService.Server.TradeService")
+
+local function profile(items)
+	local self = { Data = { Items = items }, active = true, updates = 0 }
+	function self:isActive()
+		return self.active
+	end
+	function self:update(mutate)
+		if not self.active then
+			return nil
+		end
+		local draft = table.clone(self.Data)
+		draft.Items = table.clone(self.Data.Items)
+		mutate(draft)
+		self.Data = draft
+		self.updates += 1
+		return self.updates
+	end
+	return self
+end
+
+local function setup(itemsA, itemsB, extra)
+	local now = 0
+	local alice, bob, carol = { Name = "alice" }, { Name = "bob" }, { Name = "carol" }
+	local profiles = {
+		[alice] = profile(itemsA or { sword = 1, potion = 5 }),
+		[bob] = profile(itemsB or { gem = 3 }),
+		[carol] = profile({ potion = 1 }),
+	}
+	local committed = {}
+	local options = {
+		inventory = Inventory.new({
+			definitions = { sword = { maxStack = 1 }, potion = { maxStack = 10 }, gem = {}, crown = {} },
+		}),
+		getProfile = function(player)
+			return profiles[player]
+		end,
+		confirmDelay = 3,
+		clock = function()
+			return now
+		end,
+		isTradeable = function(itemId)
+			return itemId ~= "crown"
+		end,
+		onCommitted = function(trade)
+			table.insert(committed, trade)
+		end,
+	}
+	for key, value in extra or {} do
+		options[key] = value
+	end
+	local service = TradeService.new(options)
+	return {
+		service = service,
+		alice = alice,
+		bob = bob,
+		carol = carol,
+		profiles = profiles,
+		committed = committed,
+		advance = function(seconds)
+			now += seconds
+		end,
+	}
+end
+
+local function agreed(s, offerA, offerB)
+	local id = s.service:request(s.alice, s.bob)
+	expect(s.service:setOffer(s.alice, id, offerA)).toBe(true)
+	expect(s.service:setOffer(s.bob, id, offerB)).toBe(true)
+	local revision = s.service:get(id).revision
+	expect(s.service:accept(s.alice, id, revision)).toBe(true)
+	expect(s.service:accept(s.bob, id, revision)).toBe(true)
+	return id
+end
+
+describe("TradeService", function()
+	it("swaps both offers in one commit after the confirm delay", function()
+		local s = setup()
+		local id = agreed(s, { sword = 1, potion = 2 }, { gem = 2 })
+		expect(select(2, s.service:confirm(s.alice, id))).toBe("confirm too early")
+		s.advance(3)
+		expect(s.service:confirm(s.bob, id)).toBe(true)
+		local a, b = s.profiles[s.alice].Data, s.profiles[s.bob].Data
+		expect(a.Items.sword).toBeNil()
+		expect(a.Items.potion).toBe(3)
+		expect(a.Items.gem).toBe(2)
+		expect(b.Items.sword).toBe(1)
+		expect(b.Items.potion).toBe(2)
+		expect(b.Items.gem).toBe(1)
+		expect(a.TradeHistory[1]).toBe(id)
+		expect(b.TradeHistory[1]).toBe(id)
+		expect(#s.committed).toBe(1)
+		expect(s.service:get(id)).toBeNil()
+		expect(s.service:activeTrade(s.alice)).toBeNil()
+		expect(select(2, s.service:confirm(s.alice, id))).toBe("no such trade")
+	end)
+
+	it("clears both acceptances when either offer changes", function()
+		local s = setup()
+		local id = agreed(s, { potion = 1 }, { gem = 1 })
+		local old = s.service:get(id).revision
+		expect(s.service:setOffer(s.bob, id, { gem = 0 + 1 })).toBe(true)
+		local trade = s.service:get(id)
+		expect(trade.accepted[1]).toBe(false)
+		expect(trade.accepted[2]).toBe(false)
+		s.advance(10)
+		expect(select(2, s.service:confirm(s.alice, id))).toBe("not accepted")
+		expect(select(2, s.service:accept(s.alice, id, old))).toBe("offer changed")
+	end)
+
+	it("re-checks ownership at commit so items spent elsewhere cannot be duplicated", function()
+		local s = setup()
+		local id = agreed(s, { potion = 5 }, { gem = 3 })
+		s.profiles[s.alice].Data.Items.potion = 2
+		s.advance(5)
+		local ok, reason = s.service:confirm(s.alice, id)
+		expect(ok).toBe(false)
+		expect(reason).toBe("not enough")
+		expect(s.profiles[s.bob].Data.Items.gem).toBe(3)
+		expect(s.profiles[s.bob].Data.Items.potion).toBeNil()
+		expect(s.profiles[s.alice].updates).toBe(0)
+		expect(s.profiles[s.bob].updates).toBe(0)
+		expect(s.service:get(id).accepted[1]).toBe(false)
+	end)
+
+	it("changes neither side when the receiver cannot hold the items", function()
+		local s = setup({ sword = 1 }, { sword = 1, gem = 1 })
+		local id = agreed(s, { sword = 1 }, { gem = 1 })
+		s.advance(5)
+		expect(select(2, s.service:confirm(s.alice, id))).toBe("stack full")
+		expect(s.profiles[s.alice].Data.Items.sword).toBe(1)
+		expect(s.profiles[s.bob].Data.Items.gem).toBe(1)
+	end)
+
+	it("rejects malformed, oversized, unowned and untradeable offers", function()
+		local s = setup({ potion = 5, crown = 1 }, nil, { maxLines = 2 })
+		local id = s.service:request(s.alice, s.bob)
+		for _, amount in { 0, -1, 1.5, 0 / 0, math.huge, "1" } do
+			expect(select(2, s.service:setOffer(s.alice, id, { potion = amount }))).toBe("invalid amount")
+		end
+		expect(select(2, s.service:setOffer(s.alice, id, "potion"))).toBe("invalid offer")
+		expect(select(2, s.service:setOffer(s.alice, id, { [1] = 1 }))).toBe("invalid offer")
+		expect(select(2, s.service:setOffer(s.alice, id, { potion = 6 }))).toBe("not enough potion")
+		expect(select(2, s.service:setOffer(s.alice, id, { crown = 1 }))).toBe("untradeable item")
+		expect(select(2, s.service:setOffer(s.alice, id, { potion = 1, sword = 1, gem = 1 }))).toBe("too many items")
+		expect(#(function()
+			local lines = {}
+			for itemId in s.service:get(id).offers[1] do
+				table.insert(lines, itemId)
+			end
+			return lines
+		end)()).toBe(0)
+	end)
+
+	it("limits each player to one trade and rejects outsiders and self trades", function()
+		local s = setup()
+		expect(select(2, s.service:request(s.alice, s.alice))).toBe("cannot trade with yourself")
+		local id = s.service:request(s.alice, s.bob)
+		expect(select(2, s.service:request(s.carol, s.bob))).toBe("already trading")
+		expect(select(2, s.service:setOffer(s.carol, id, { potion = 1 }))).toBe("not a participant")
+		expect(select(2, s.service:accept(s.carol, id, 1))).toBe("not a participant")
+		expect(select(2, s.service:confirm(s.carol, id))).toBe("not a participant")
+		expect(select(2, s.service:setOffer(s.alice, 42, {}))).toBe("invalid trade")
+	end)
+
+	it("cancels when a player leaves or their data is released", function()
+		local s = setup()
+		local id = s.service:request(s.alice, s.bob)
+		s.service:playerRemoving(s.bob)
+		expect(s.service:get(id)).toBeNil()
+		expect(s.service:activeTrade(s.alice)).toBeNil()
+		local again = agreed(s, { potion = 1 }, { gem = 1 })
+		s.profiles[s.bob].active = false
+		s.advance(5)
+		expect(select(2, s.service:confirm(s.alice, again))).toBe("data not loaded")
+		expect(s.profiles[s.alice].Data.Items.potion).toBe(5)
+		expect(s.service:activeTrade(s.alice)).toBeNil()
+	end)
+
+	it("keeps the trade history bounded", function()
+		local s = setup({ potion = 10 }, { gem = 10 }, { historyLimit = 2, confirmDelay = 0 })
+		for _ = 1, 3 do
+			local id = agreed(s, { potion = 1 }, { gem = 1 })
+			expect(s.service:confirm(s.alice, id)).toBe(true)
+		end
+		local history = s.profiles[s.alice].Data.TradeHistory
+		expect(#history).toBe(2)
+		expect(history[2]).toBe("trade-3")
+	end)
+end)
