@@ -1936,6 +1936,10 @@
 				{
 					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
 					"anchor": "`TeleportAsync` can be called only from server scripts"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "the first teleport with a new ID creates the server and later ones join it"
 				}
 			],
 			"sources": [
@@ -1955,8 +1959,8 @@
 					"quote": "you can only call `Class.TeleportService:TeleportAsync()|TeleportAsync()` from server scripts"
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -1970,6 +1974,10 @@
 				},
 				{
 					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
+					"anchor": "Teleport data is visible to the client and unencrypted"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
 					"anchor": "Teleport data is visible to the client and unencrypted"
 				}
 			],
@@ -1985,8 +1993,8 @@
 					"quote": "the data is visible to the client and unencrypted"
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -2001,6 +2009,10 @@
 				{
 					"file": "skills/rodex-engineering/references/rounds-and-generation.md",
 					"anchor": "the allowed range is 0 to 3,888,000 seconds"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "the memory quota is 64 KB + 1.2 KB per user and the request quota is 1000 + 120 per concurrent user per minute"
 				}
 			],
 			"sources": [
@@ -2020,8 +2032,8 @@
 					"quote": "The field 'expiration' time must be between 0 and 3,888,000."
 				}
 			],
-			"last_verified": "2026-12-05",
-			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		},
 		{
@@ -3848,6 +3860,333 @@
 			],
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-queue-read-remove",
+			"area": "Rounds",
+			"claim": "MemoryStoreQueue:ReadAsync hides read items for the invisibility timeout (30 seconds by default); RemoveAsync takes the ID returned by ReadAsync, has no effect after the timeout, and unremoved items become visible again. Creator Docs suggest queues for skill-based matchmaking.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "`MemoryStoreQueue:RemoveAsync()` removes the items of one `ReadAsync` call by its read ID, and a call after the invisibility timeout has no effect"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "Unprocessed items reappear after that timeout, 30 seconds by default"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "[MemoryStoreQueue](https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue#RemoveAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreQueue.yaml",
+					"quote": "This method uses the identifier returned by `Class.MemoryStoreQueue:ReadAsync()` to identify the items to remove. If called after the invisibility timeout has expired, the call has no effect."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue#ReadAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreQueue.yaml",
+					"quote": "makes them invisible to other ReadAsync calls for the period of the invisibility timeout"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/queue",
+					"docs_source": "content/en-us/cloud-services/memory-stores/queue.md",
+					"quote": "Invisibility timeout is 30 seconds by default"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/queue",
+					"docs_source": "content/en-us/cloud-services/memory-stores/queue.md",
+					"quote": "the items become visible for processing again"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "Save user information, such as skill level, in a shared **queue** among servers"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-sortedmap-update",
+			"area": "Rounds",
+			"claim": "MemoryStoreSortedMap:UpdateAsync saves only if the key did not change since it was read; otherwise it reruns the transform with the latest value and sort key, and a nil return cancels the update.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "A changed key reruns the transform with the latest value and returning `nil` cancels the write"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "with a sorted-map `UpdateAsync` that aborts when another holder is present"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "if type(old) ~= \"table\" or old.status ~= \"waiting\" or old.size ~= entry.value.size then"
+				},
+				{
+					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
+					"anchor": "newValue, newSortKey = transform(deepCopy(entry and entry.value), entry and entry.sortKey)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap#UpdateAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml",
+					"quote": "If the value or sort key did change, the transform function is invoked again with the most recent item value and sort key."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap#UpdateAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml",
+					"quote": "If the function returns `nil`, the update is canceled."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-sortedmap-limits",
+			"area": "Rounds",
+			"claim": "Sorted map keys and sort keys are limited to 128 characters and values to 32 KB; GetRangeAsync returns at most 200 items; numeric sort keys sort before string sort keys, which sort before items with no sort key.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "sorted maps have a key size limit of 128 characters, a value size limit of 32 KB, and a sort key size limit of 128 characters"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "Sorted maps order numeric sort keys first, followed by string sort keys, followed by items with no sort key"
+				},
+				{
+					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
+					"anchor": "ItemValueSizeTooLarge: Value size exceeds limit (32 KB)."
+				},
+				{
+					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
+					"anchor": "local MAX_RANGE = 200"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map",
+					"docs_source": "content/en-us/cloud-services/memory-stores/sorted-map.md",
+					"quote": "sorted maps have a key size limit of 128 characters, a value size limit of 32 KB, and a sort key size limit of 128 characters."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map",
+					"docs_source": "content/en-us/cloud-services/memory-stores/sorted-map.md",
+					"quote": "numeric sort keys sort first, followed by string sort keys, followed by items with no sort key"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap#GetRangeAsync",
+					"docs_source": "content/en-us/reference/engine/classes/MemoryStoreSortedMap.yaml",
+					"quote": "the maximum allowed value for this parameter is 200."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-memorystore-units-partition",
+			"area": "Rounds",
+			"claim": "GetRangeAsync consumes one request unit per returned item (one for an empty result); each sorted map or queue lives on a single partition, where throttling can begin around 30,000 request units per minute, an estimate Roblox may change.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "Range reads consume units based on the number of returned items"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "where throttling can begin around 30,000 request units per minute"
+				},
+				{
+					"file": "roblox/tests/harness/MemoryStoreBackend.luau",
+					"anchor": "backend:_charge(#result)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "Consumes units based on the number of returned items. For example, if this method returns 10 items, the call counts as 10 request units. If it returns an empty response, it counts as one request unit."
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "each reside on a single partition, so every request to one of these data structures counts toward the same partition limit"
+				},
+				{
+					"url": "https://create.roblox.com/docs/cloud-services/memory-stores",
+					"docs_source": "content/en-us/cloud-services/memory-stores/index.md",
+					"quote": "You can currently expect throttling to begin at roughly **30,000 request units per minute** for a single partition"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-private-server-id",
+			"area": "Rounds",
+			"claim": "On a reserved server, DataModel.PrivateServerId matches the ReservedServerId used to create it and stays constant across that server's instances.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "which equals the `ReservedServerId` in production"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "local serverId = options.serverId or game.PrivateServerId"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport-private-servers",
+					"docs_source": "content/en-us/projects/teleport-private-servers.md",
+					"quote": "`Class.DataModel.PrivateServerId` matches the `ReservedServerId` you supplied and remains constant across all server instances for that reserved server."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-studio-ids",
+			"area": "Studio testing",
+			"claim": "In Studio Test mode PrivateServerId and JobId are always empty; in Team Test, ReservedServerId and PrivateServerId can differ, though they match in production.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "because `JobId` is empty in Studio Test mode"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "These values can differ in Team Test, though they match in production"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "In **Test** mode, both are always empty, even for private servers."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport",
+					"docs_source": "content/en-us/projects/teleport.md",
+					"quote": "These values can differ in Team Test, though they match in production."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-group-limit-server-ids",
+			"area": "Rounds",
+			"claim": "One TeleportAsync call teleports at most 50 players; reserved server IDs should be generated on the server so clients cannot predict or control them.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "A group teleport is limited to 50 players per call"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "to prevent clients from predicting or controlling reserved server IDs"
+				},
+				{
+					"file": "roblox/tests/harness/World.luau",
+					"anchor": "HARNESS: TeleportAsync accepts at most 50 players"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TeleportService#TeleportAsync",
+					"docs_source": "content/en-us/reference/engine/classes/TeleportService.yaml",
+					"quote": "No more than 50 players can be teleported with a single `Class.TeleportService:TeleportAsync()` call."
+				},
+				{
+					"url": "https://create.roblox.com/docs/projects/teleport-private-servers",
+					"docs_source": "content/en-us/projects/teleport-private-servers.md",
+					"quote": "to prevent clients from predicting or controlling reserved server IDs"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-initfailed-retry",
+			"area": "Rounds",
+			"claim": "TeleportInitFailed fires once per player when a group teleport fails, and its TeleportOptions argument is a new object that retries to the exact same destination.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "`TeleportInitFailed` fires once per player for a failed group teleport"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "self:_retry(ticket, player, options, delay, \"teleport init failed\")"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TeleportService#TeleportInitFailed",
+					"docs_source": "content/en-us/reference/engine/classes/TeleportService.yaml",
+					"quote": "If a group teleport fails, the event will fire once per player."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/TeleportService#TeleportInitFailed",
+					"docs_source": "content/en-us/reference/engine/classes/TeleportService.yaml",
+					"quote": "It is a new object populated with the necessary parameters to retry the teleport and send the player to the exact same destination."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "eng-teleport-joindata-trust",
+			"area": "Security",
+			"claim": "Player:GetJoinData teleport data is guaranteed to come from a Roblox server within 48 hours and to have been sent with that player, but it is transmitted by the client and can still be abused by an exploiter.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "That data is guaranteed to have been sent by a Roblox server in the past 48 hours with that player"
+				},
+				{
+					"file": "skills/rodex-engineering/references/matchmaking.md",
+					"anchor": "it can still potentially be abused by an exploiter"
+				},
+				{
+					"file": "roblox/src/server/Matchmaker.luau",
+					"anchor": "if not table.find(record.members, player.UserId) then"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#GetJoinData",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "It's guaranteed to have been sent by a Roblox server in the past 48 hours."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#GetJoinData",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "It's guaranteed to have been sent with this `Class.Player`."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Player#GetJoinData",
+					"docs_source": "content/en-us/reference/engine/classes/Player.yaml",
+					"quote": "As this data is transmitted by the client, it can still potentially be abused by an exploiter."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
 		}
 	]

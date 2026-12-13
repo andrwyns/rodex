@@ -10,12 +10,14 @@ local Signal = require("./Signal")
 local InstanceModule = require("./Instance")
 local Classes = require("./Classes")
 local Backend = require("./DataStoreBackend")
+local MemoryStoreBackend = require("./MemoryStoreBackend")
 
 local Vector3, CFrame, Vector2, Enum = roblox.Vector3, roblox.CFrame, roblox.Vector2, roblox.Enum
 
 local World = {}
 World.__index = World
 World.Backend = Backend
+World.MemoryStoreBackend = MemoryStoreBackend
 World.Scheduler = Scheduler
 
 local EPOCH = 1760000000
@@ -50,6 +52,9 @@ function World.new(options: any?)
 	local self = setmetatable({}, World)
 	self.scheduler = options.scheduler or Scheduler.new()
 	self.backend = options.backend or Backend.new(self.scheduler)
+	self.memoryStore = options.memoryStore or MemoryStoreBackend.new(self.scheduler)
+	self.privateServerId = options.privateServerId or ""
+	self.teleport = { latency = 0.1, departDelay = 1, requests = {}, handler = nil }
 	self.jobId = options.jobId or string.format("job-%04d", jobCounter)
 	self.isServer = options.isClient ~= true
 	self.isStudio = options.isStudio == true
@@ -142,7 +147,7 @@ function World:_installServices()
 				state.props.JobId = world.jobId
 				state.props.PlaceId = 1000
 				state.props.GameId = 2000
-				state.props.PrivateServerId = ""
+				state.props.PrivateServerId = world.privateServerId
 			end,
 		},
 	}
@@ -303,6 +308,132 @@ function World:_installServices()
 			end,
 			GetRequestBudgetForRequestType = function(_service, _requestType)
 				return 60 + 40 * #world.game:GetService("Players"):GetPlayers()
+			end,
+		},
+	}
+
+	behaviors.MemoryStoreService = {
+		methods = {
+			GetSortedMap = function(_service, name)
+				if not world.isServer then
+					error("InvalidClientAccess: MemoryStoreService must be called from server.", 2)
+				end
+				return world.memoryStore:sortedMap(world, name)
+			end,
+		},
+	}
+
+	behaviors.TeleportOptions = {
+		hooks = {
+			init = function(_object, state)
+				state.props.ReservedServerId = ""
+				state.props.VipServerId = ""
+				state.props.ServerInstanceId = ""
+				state.props.ReservedServerAccessCode = ""
+				state.props.ShouldReserveServer = false
+				state.props.ForcePublicServer = false
+				state.teleportData = nil
+			end,
+		},
+		methods = {
+			SetTeleportData = function(options, data)
+				stateOf(options).teleportData = Classes.sanitizeForNetwork(instances, data)
+			end,
+			GetTeleportData = function(options)
+				return Classes.sanitizeForNetwork(instances, stateOf(options).teleportData)
+			end,
+		},
+	}
+
+	behaviors.TeleportService = {
+		methods = {
+			TeleportAsync = function(service, placeId, players, options)
+				if not world.isServer then
+					error("TeleportAsync called from Client", 2)
+				end
+				if type(placeId) ~= "number" or placeId < 0 then
+					error("Invalid placeId", 2)
+				end
+				if type(players) ~= "table" or #players == 0 then
+					error("Players empty", 2)
+				end
+				for _, player in players do
+					if not instances.isInstance(player) or stateOf(player).className ~= "Player" then
+						error("List of players instances is incorrect", 2)
+					end
+				end
+				if #players > 50 then
+					error("HARNESS: TeleportAsync accepts at most 50 players", 2)
+				end
+				local reservedServerId = ""
+				local data = nil
+				if options ~= nil then
+					if not instances.isInstance(options) or stateOf(options).className ~= "TeleportOptions" then
+						error("TeleportOptions not of correct type", 2)
+					end
+					local props = stateOf(options).props
+					local routes = 0
+					for _, field in
+						{ "ReservedServerId", "VipServerId", "ServerInstanceId", "ReservedServerAccessCode" }
+					do
+						if props[field] ~= "" then
+							routes += 1
+						end
+					end
+					if props.ShouldReserveServer then
+						routes += 1
+					end
+					if routes > 1 then
+						error("Incompatible Parameters", 2)
+					end
+					reservedServerId = props.ReservedServerId
+					data = stateOf(options).teleportData
+				end
+				world.scheduler.task.wait(world.teleport.latency)
+				local request = {
+					placeId = placeId,
+					players = table.clone(players),
+					reservedServerId = reservedServerId,
+					teleportData = Classes.sanitizeForNetwork(instances, data),
+					server = world.jobId,
+				}
+				table.insert(world.teleport.requests, request)
+				local handler = world.teleport.handler
+				local outcome, detail = "ok", nil
+				if handler then
+					outcome, detail = handler(request)
+				end
+				if outcome == "error" then
+					error(detail or "HTTP 500 (injected teleport error)", 2)
+				end
+				for _, player in players do
+					local result = if type(outcome) == "table" then outcome[player.UserId] or "ok" else outcome
+					world.scheduler.task.delay(world.teleport.departDelay, function()
+						if player.Parent ~= world.game:GetService("Players") then
+							return
+						end
+						if result == "ok" then
+							world.players._removePlayer(player)
+						elseif result ~= "stall" then
+							local retry = instances.new("TeleportOptions")
+							stateOf(retry).props.ReservedServerId = reservedServerId
+							stateOf(retry).teleportData = Classes.sanitizeForNetwork(instances, data)
+							eventOf(service, "TeleportInitFailed"):Fire(
+								player,
+								result,
+								"Teleport failed (injected)",
+								placeId,
+								retry
+							)
+						end
+					end)
+				end
+				if reservedServerId ~= "" then
+					local result = instances.new("TeleportAsyncResult")
+					stateOf(result).props.PrivateServerId = reservedServerId
+					return result
+				end
+				return nil
 			end,
 		},
 	}
@@ -627,6 +758,7 @@ function World:_playersApi()
 		props.DisplayName = player.Name
 		props.AccountAge = spec.AccountAge or 365
 		instances.stateOf(player).groupRanks = spec.groupRanks or {}
+		instances.stateOf(player).joinData = spec.joinData or {}
 		player.Parent = playersService
 		instances.eventOf(playersService, "PlayerAdded"):Fire(player)
 		if spec.character ~= false and (spec.character or playersService.CharacterAutoLoads) then

@@ -26,6 +26,7 @@ Read only the topics the task needs, in dependency order.
 | Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
 | Assemblies, constraints, network ownership, teleports and pivots | [Physics](references/physics.md) |
 | Round state, matchmaking, teleports, seeded generation | [Rounds and generation](references/rounds-and-generation.md) |
+| Cross-server queues, matcher leases, reserved-server hand-off, arrival checks | [Matchmaking](references/matchmaking.md) |
 | ECS, session wrappers, streaming and native/parallel tradeoffs | [Community techniques](references/community-techniques.md) |
 | Persistent world entities, offline/modifier clocks, stock epochs, recoverable transfers | [Workspace patterns](references/workspace-patterns.md) |
 | Tested modules: validated remotes, session-locked saves, receipts, NPCs | [Reference implementations](references/reference-implementations.md) |

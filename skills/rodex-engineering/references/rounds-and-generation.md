@@ -24,6 +24,7 @@ Run lobby and match in one server first. Use a separate match place only when ma
 - Cross-lobby queues fit memory store queues or sorted maps: the memory quota is 64 KB + 1.2 KB per user and the request quota is 1000 + 120 per concurrent user per minute, both game-wide (Docs). Let one server at a time form matches by claiming entries atomically.
 - Give every memory store entry the shortest workable expiration; the allowed range is 0 to 3,888,000 seconds, which is 45 days (Docs). Short expirations stop crashed servers from leaving ghost entries.
 - MessagingService messages are capped at 1 kB, usually arrive within 1-2 seconds, and delivery is best effort (Docs). Never use a message as the only record of anything important.
+- [Matchmaking](matchmaking.md) describes the tested queue, matcher lease, teleport hand-off and arrival checks built on these facts, with failure modes and acceptance criteria.
 
 Check current quotas through [rodex-research](../../rodex-research/references/current-platform.md) before building on them.
 

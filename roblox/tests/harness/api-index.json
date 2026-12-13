@@ -3556,6 +3556,28 @@
    "service": true,
    "superclass": "Instance"
   },
+  "TeleportOptions": {
+   "callbacks": {},
+   "events": {},
+   "functions": {
+    "GetTeleportData": [],
+    "SetTeleportData": []
+   },
+   "properties": {
+    "ForcePublicServer": [],
+    "ReservedServerAccessCode": [
+     "Deprecated"
+    ],
+    "ReservedServerId": [],
+    "ServerInstanceId": [],
+    "ShouldReserveServer": [
+     "Deprecated"
+    ],
+    "VipServerId": []
+   },
+   "service": false,
+   "superclass": "Instance"
+  },
   "TeleportService": {
    "callbacks": {},
    "events": {
