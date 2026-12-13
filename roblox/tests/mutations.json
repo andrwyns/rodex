@@ -1092,6 +1092,20 @@
 			"name": "arrivals checked before the match record loads",
 			"find": "\tif not self._loaded then\n\t\ttable.insert(self._waiting",
 			"replace": "\tif false then\n\t\ttable.insert(self._waiting"
+		},
+		{
+			"file": "tests/harness/Classes.luau",
+			"filter": "Harness",
+			"name": "harness Kick passes the players API instead of the player",
+			"find": "world.players._removePlayer(self)",
+			"replace": "world.players:_removePlayer(self)"
+		},
+		{
+			"file": "tests/harness/Classes.luau",
+			"filter": "Harness",
+			"name": "harness LoadCharacter passes the players API instead of the player",
+			"find": "world.players._spawnCharacter(self)",
+			"replace": "world.players:_spawnCharacter(self)"
 		}
 	]
 }

@@ -5,6 +5,28 @@ local roblox = require("@lune/roblox")
 local describe, it, expect = Test.describe, Test.it, Test.expect
 
 describe("Harness", function()
+	it("removes a kicked player and respawns on LoadCharacter", function()
+		local world = World.new()
+		local player = world.players.add({ Name = "Kicked" })
+		local removing = 0
+		world.env.game:GetService("Players").PlayerRemoving:Connect(function(leaving)
+			if leaving == player then
+				removing += 1
+			end
+		end)
+		local first = player.Character
+		world:call(function()
+			player:LoadCharacter()
+		end)
+		expect(player.Character ~= nil and player.Character ~= first).toBe(true)
+		world:call(function()
+			player:Kick("bye")
+		end)
+		expect(removing).toBe(1)
+		expect(player.Parent).toBe(nil)
+		expect(world.players.kickMessage(player)).toBe("bye")
+	end)
+
 	it("builds look-at frames that face the target", function()
 		local world = World.new()
 		local CF, V3 = world.env.CFrame, world.env.Vector3

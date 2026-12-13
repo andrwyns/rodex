@@ -349,10 +349,10 @@ function Classes.install(world, instances)
 			Kick = function(self, message)
 				local state = stateOf(self)
 				state.kicked = message or ""
-				world.players:_removePlayer(self)
+				world.players._removePlayer(self)
 			end,
 			LoadCharacter = function(self)
-				world.players:_spawnCharacter(self)
+				world.players._spawnCharacter(self)
 			end,
 			GetRankInGroup = function(self, groupId)
 				return stateOf(self).groupRanks[groupId] or 0
