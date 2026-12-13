@@ -39,7 +39,7 @@ Sources: [right rail buttons with badges](https://www.youtube.com/watch?v=upS5Sh
 
 - Rows of icon (about 48 px) and number at bottom-left, or long pills with the icon overlapping the left end (Unverified).
 - Each currency keeps one signature colour and icon everywhere: HUD, world signs and shop prices (Unverified).
-- Abbreviate large values to at most four significant characters plus a suffix (K, M, B, T, Qa, Qi, Sx) (Unverified). Abbreviation is display only; the server keeps exact integers (see the [economy rules](../../rodex-design/references/monetization/guide.md#economy-balance-rules)).
+- Abbreviate large values to at most four significant characters plus a suffix (K, M, B, T, Qa, Qi, Sx) (Unverified). Abbreviation is display only; the server keeps exact integers (see the [economy rules](../../rodex-design/references/monetization/guide.md#economy-balance-rules)). [NumberFormat](ui-logic-modules.md#currency-hud) truncates instead of rounding, so a value never reads higher than it is.
 - Floating `+gain` text above the stack rises and fades to show income. Per-second rates on items make income legible (Unverified).
 
 Sources: [stacked currency and event timers](https://www.youtube.com/watch?v=SCXzX61JIdI&t=320s), [pill currencies and race-to-first bar](https://www.youtube.com/watch?v=L8bfPugtsnE&t=391s).

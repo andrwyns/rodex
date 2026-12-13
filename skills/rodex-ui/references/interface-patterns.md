@@ -57,7 +57,7 @@ A `UISizeConstraint` or `UIAspectRatioConstraint` on a child of a list or grid l
 
 Pick layouts from available space and the input in use, not a device label. `GuiService.ViewportDisplaySize` reports Small (most phones and tablets), Medium (laptops and monitors) or Large (TVs) and can change during play; listen for the change and reflow (Docs). `UserInputService.PreferredInput` tracks the primary input and changes when a gamepad or keyboard is used; `TouchEnabled` only reports touch capability (Docs). Reduce columns, stack panels or move secondary actions into a menu before text or touch targets become too small; uniform `UIScale` shrinkage does not fix density.
 
-Author breakpoints in the Style Editor where the project uses UI styling. A `StyleQuery` condition evaluates the parent's `AbsoluteSize`: `MaxSize` is true below a size, `MinSize` at or above it, and `AspectRatioRange` tests width ÷ height; `PreferredInput`, `PreferredTextSize`, `ReducedMotionEnabled` and `ViewportDisplaySize` conditions match player state (Docs). Rules under `@QueryName` apply while that query is active. Built-in selectors (`@ViewportDisplaySizeSmall|Medium|Large`, `@PreferredInputGamepad|KeyboardAndMouse|Touch`, `@PreferredTextSizeMedium|Large|Larger|Largest`, `@ReducedMotionEnabledTrue|False`) need no `StyleQuery` instance (Docs). Only one StyleSheet applies to a tree, so extend the project's existing sheet. Without styling, a LocalScript can compare the container's `AbsoluteSize` on change and switch between authored layout variants.
+Author breakpoints in the Style Editor where the project uses UI styling. A `StyleQuery` condition evaluates the parent's `AbsoluteSize`: `MaxSize` is true below a size, `MinSize` at or above it, and `AspectRatioRange` tests width ÷ height; `PreferredInput`, `PreferredTextSize`, `ReducedMotionEnabled` and `ViewportDisplaySize` conditions match player state (Docs). Rules under `@QueryName` apply while that query is active. Built-in selectors (`@ViewportDisplaySizeSmall|Medium|Large`, `@PreferredInputGamepad|KeyboardAndMouse|Touch`, `@PreferredTextSizeMedium|Large|Larger|Largest`, `@ReducedMotionEnabledTrue|False`) need no `StyleQuery` instance (Docs). Only one StyleSheet applies to a tree, so extend the project's existing sheet. Without styling, a LocalScript can compare the container's `AbsoluteSize` on change and switch between authored layout variants; [`ScreenPlacement.breakpoint`](ui-logic-modules.md#toasts-tooltips-and-focus) adds hysteresis so a reflow that changes the width cannot flicker between them.
 
 Name each breakpoint by the container width it needs, record it in the screen contract, and test one step either side of it. Use display class for spacing and text scale; use measured size for column counts and stacking.
 
@@ -86,7 +86,7 @@ can leave the viewport while the objective and its route should remain active.
 
 On phones the default controls occupy a portion of the bottom-left and bottom-right corners of the screen, so keep information and custom buttons out of those zones (Docs). Thumb reach differs by size: a button placed 40% below the screen's top edge is reachable on a phone but almost unreachable on a tablet (Docs). Place frequent actions relative to the jump button and show context actions only when they apply, for example through a proximity prompt.
 
-- The engine enforces no minimum touch-target size. Roblox's UI design curriculum points to the WCAG recommendation of a touch zone at least 9×9 mm on mobile devices (Docs). Record a project minimum hit size at the smallest supported viewport and check every `GuiButton` against it; 44 × 44 px is a starting value to tune on a physical phone (Unverified). Enlarge the button's hit area rather than its art when the visual must stay small.
+- The engine enforces no minimum touch-target size. Roblox's UI design curriculum points to the WCAG recommendation of a touch zone at least 9×9 mm on mobile devices (Docs). Record a project minimum hit size at the smallest supported viewport and check every `GuiButton` against it; 44 × 44 px is a starting value to tune on a physical phone (Unverified). Enlarge the button's hit area rather than its art when the visual must stay small. Keep tooltips and popovers inside the core-safe area with [`ScreenPlacement`](ui-logic-modules.md#toasts-tooltips-and-focus).
 - Separate destructive actions from frequent ones, and keep a close button reachable without leaving the thumb zone on phones.
 - While the on-screen keyboard is up, keep the focused `TextBox` and its confirm control above it; `UserInputService.OnScreenKeyboardVisible`, `OnScreenKeyboardPosition` and `OnScreenKeyboardSize` describe it (Docs).
 
@@ -170,6 +170,8 @@ return setOpen
 
 For hints, `InputActionLabel` shows the right key or glyph for an `InputAction` and updates on device switch or rebinding, but it is still a beta (Docs). Ship a fallback: an `InputBinding.DisplayImage`, `InputAction.PreferredBinding` to pick the binding for the current device, `UserInputService:GetImageForKeyCode` for gamepad glyphs (Xbox, PlayStation and Windows only) and `GetStringForKeyCode` for the key on the player's keyboard layout (Docs). While a menu is open, enable an `InputContext` with a higher `Priority` and `Sink` on so lower-priority gameplay bindings for the same inputs do not fire (Docs).
 
+For panels whose controls are cloned or reflowed at runtime, [`FocusMap.apply`](ui-logic-modules.md#toasts-tooltips-and-focus) writes the `NextSelection*` links from measured positions and clears stale ones; [`InputHints.bind`](ui-logic-modules.md#toasts-tooltips-and-focus) shows the authored hint variant for the current input family.
+
 Sources: [gamepad input](https://create.roblox.com/docs/input/gamepad), [input type detection](https://create.roblox.com/docs/input#input-type-detection), [Input Action System](https://create.roblox.com/docs/input/input-action-system), [GuiObject](https://create.roblox.com/docs/reference/engine/classes/GuiObject), [GuiBase2d](https://create.roblox.com/docs/reference/engine/classes/GuiBase2d), [GuiButton](https://create.roblox.com/docs/reference/engine/classes/GuiButton).
 
 ## Large inventory: stable model, bounded view
@@ -195,6 +197,7 @@ scroll to its row on movement, and assign `GuiService.SelectedObject` only after
 the destination cell exists. When filtering removes it, choose a visible
 fallback. A recycled cell's instance identity is not the selected item identity.
 Pagination is a simpler valid alternative if virtualization makes focus fragile.
+[`VirtualGrid`](ui-logic-modules.md#inventory-grid) implements this window math and a pooled binding.
 Use [scrolling frames](https://create.roblox.com/docs/ui/scrolling-frames),
 [UIGridLayout](https://create.roblox.com/docs/reference/engine/classes/UIGridLayout)
 and [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService).
@@ -222,6 +225,8 @@ own success. A timeout leaves the outcome unknown: reconcile authoritative state
 before retrying a mutation. The server validates ownership, state and frequency before mutation.
 For purchases, prompt closure is presentation evidence; durable documented
 server fulfillment establishes the grant. Do not optimistically grant inventory.
+[`PurchaseFlow`](ui-logic-modules.md#shop-purchase) tracks these states on the client, and
+[`ToastQueue`](ui-logic-modules.md#toasts-tooltips-and-focus) bounds and merges the notifications that report them.
 
 ## Localization and accessibility
 
