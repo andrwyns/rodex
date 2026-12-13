@@ -1,0 +1,1471 @@
+{
+  "mode": "external",
+  "label": "haiku subagents, two shared-context batches per ref",
+  "refs": {
+    "a97b058": {
+      "summary": {
+        "cases": 52,
+        "primary_hit_rate": 0.978,
+        "forbidden_load_rate": 0.0,
+        "mean_extra_skills": 0.022,
+        "correct_rate": 0.978,
+        "negative_correct_rate": 1.0
+      },
+      "missing_cases": [],
+      "results": [
+        {
+          "id": "R01",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R02",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R03",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R04",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R05",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R06",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R07",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R08",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R09",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R10",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R11",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R12",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R13",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R14",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R15",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R16",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R17",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R18",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R19",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R20",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R21",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R22",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R23",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R24",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R25",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R26",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R27",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R28",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa",
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R29",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R30",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R31",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R32",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R33",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R34",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R35",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R36",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R37",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": false,
+            "primary_hit": false,
+            "extra": 1,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R38",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R39",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa",
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R40",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-design",
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R41",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R42",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering",
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R43",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R44",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R45",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R46",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-art",
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R47",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R48",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R49",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R50",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R51",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R52",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        }
+      ]
+    },
+    "HEAD": {
+      "summary": {
+        "cases": 52,
+        "primary_hit_rate": 0.978,
+        "forbidden_load_rate": 0.0,
+        "mean_extra_skills": 0.022,
+        "correct_rate": 0.978,
+        "negative_correct_rate": 1.0
+      },
+      "missing_cases": [],
+      "results": [
+        {
+          "id": "R01",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R02",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R03",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R04",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R05",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R06",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R07",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R08",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R09",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R10",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R11",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R12",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R13",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R14",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R15",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R16",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R17",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R18",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R19",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R20",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-research"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R21",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R22",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R23",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R24",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R25",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R26",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R27",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R28",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R29",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-design"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R30",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R31",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R32",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R33",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R34",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R35",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R36",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R37",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex"
+          ],
+          "judgement": {
+            "correct": false,
+            "primary_hit": false,
+            "extra": 1,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R38",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R39",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa",
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R40",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R41",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R42",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R43",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R44",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R45",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R46",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering",
+            "rodex-art"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R47",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-world"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R48",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-ui"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R49",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R50",
+          "kind": "positive",
+          "trial": 0,
+          "loaded": [
+            "rodex-qa"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R51",
+          "kind": "negative",
+          "trial": 0,
+          "loaded": [],
+          "judgement": {
+            "correct": true,
+            "primary_hit": null,
+            "extra": 0,
+            "forbidden": false
+          }
+        },
+        {
+          "id": "R52",
+          "kind": "ambiguous",
+          "trial": 0,
+          "loaded": [
+            "rodex-engineering"
+          ],
+          "judgement": {
+            "correct": true,
+            "primary_hit": true,
+            "extra": 0,
+            "forbidden": false
+          }
+        }
+      ]
+    }
+  }
+}

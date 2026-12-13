@@ -44,22 +44,25 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 
 | # | Item | Status |
 | --- | --- | --- |
-| 1 | Performance engineering reference (budgets, streaming, replication, memory, rendering, profiling) sourced from creator-docs | active (agent: perf) |
-| 2 | `ObjectPool` and `QualityGovernor` Luau modules with specs and mutants | active (agent: perf) |
-| 3 | `MovementValidator` server module, specs, mutants, exploit-resistant movement reference | active (agent: anticheat) |
-| 4 | Adversarial benchmark task for movement / remote abuse | active (agent: anticheat) |
-| 5 | UI: responsive layout, safe areas, gamepad focus, text size, reduced motion, accessibility audit | active (agent: ui) |
-| 6 | World: terrain, lighting and atmosphere, streaming-aware composition | active (agent: world) |
+| 1 | Performance engineering reference (budgets, streaming, replication, memory, rendering, profiling) sourced from creator-docs | done (merged) |
+| 2 | `ObjectPool` and `QualityGovernor` Luau modules with specs and mutants | done (merged) |
+| 3 | `MovementValidator` server module, specs, mutants, exploit-resistant movement reference | done (merged) |
+| 4 | Adversarial benchmark task for movement / remote abuse | done (merged) |
+| 5 | UI: responsive layout, safe areas, gamepad focus, text size, reduced motion, accessibility audit | done (merged) |
+| 6 | World: terrain, lighting and atmosphere, streaming-aware composition | done (merged) |
 | 7 | Audio: Audio API (AudioPlayer, emitters, listeners, wires), mixing, ambience, music | done (193ef87: game-audio.md, AudioMix, 17 claims) |
 | 8 | Independent review: outdated APIs, duplicated guidance, unsupported claims across skills | done (merge after 193ef87: 6 corrections, 13 claims) |
 | 9 | Scan backlog: reduce `check_claims.py scan` candidates below 51 and lower the CI ceiling | done (51 -> 33, CI ceiling 33) |
-| 11 | R15 rig, Animator runtime, IKControl, animation permissions | active (agent: r15) |
-| 12 | Server-authoritative projectiles (CombatHitbox gap) | active (agent: projectile) |
+| 11 | R15 rig, Animator runtime, IKControl, animation permissions | done (merged) |
+| 12 | Server-authoritative projectiles (CombatHitbox gap) | done (merged) |
 | 13 | TradeService: revisioned trades with non-yielding commit | done (668098c) |
 | 14 | Routing harness external mode and 12 new routing cases (52 total) | done (2da1ec4, 66b01fb) |
 | 15 | Verify place publishing: docs now publish through the Assets API (`PATCH /assets/v1/assets/{placeId}`); `scripts/roblox_cloud_test.py` uses the BETA `universes/v1/.../versions` endpoint | todo |
 | 16 | Measure whether `CreateHumanoidModelFromDescriptionAsync` R6 dummies keep the pivot 1.5 studs above the root; update the `r6_bake.py` comment | todo, needs Studio |
-| 17 | Model-judged routing comparison, 3.16.0 vs current descriptions, on all 52 cases | todo, after merges |
+| 17 | Model-judged routing comparison, 3.16.0 vs current descriptions, on all 52 cases | done: both 0.978 (Haiku, shared-context batches); suite near ceiling, needs harder cases |
+| 18 | Harder routing cases: multi-role splits, misleading keywords, near-miss non-Roblox contexts | todo |
+| 19 | NPC brain and crowd slots | active (agent: npc) |
+| 20 | Cross-server matchmaking and teleports | active (agent: matchmaking) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -68,12 +71,8 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 
 | Agent | Scope | Branch / worktree | Started | Result |
 | --- | --- | --- | --- | --- |
-| perf | Backlog 1–2: performance reference, ObjectPool, QualityGovernor | worktree branch | 2026-12-13 | running |
-| anticheat | Backlog 3–4: MovementValidator, movement reference, T13 task | worktree branch | 2026-12-13 | running |
-| ui | Backlog 5: responsive, safe areas, gamepad, accessibility | worktree branch | 2026-12-13 | running |
-| world | Backlog 6: terrain, atmosphere, streaming-aware composition | worktree branch | 2026-12-13 | running |
-| r15 | Backlog 11: R15 rig and animation runtime reference | worktree branch | 2026-12-13 | running |
-| projectile | Backlog 12: server-authoritative Projectile module and reference | worktree branch | 2026-12-13 | running |
+| npc | NPC brain: perception, aggro hysteresis, leash, attack slots | worktree branch (base a97b058) | 2026-12-13 | running |
+| matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | running |
 
 ## Decisions
 
@@ -100,9 +99,10 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
+| 3.17.0 | 2026-12-13 | see `git log --grep 'Release Rodex 3.17.0'` | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
 
-1. Review and merge cycle 1 agent results; run the full gate after each merge.
-2. Cut 3.17.0 on the work branch once merged work passes every gate.
-3. Start cycle 2 from the remaining backlog and the review agent's findings.
+1. Merge the NPC and matchmaking branches (both based on a97b058, expect conflicts in claims, mutations, reference-implementations and the router).
+2. Cut 3.18.0 when they pass every gate.
+3. Cycle 2 candidates: harder routing cases; a second independent review over the cycle 1 additions (new modules and references); T14 trade-duplication benchmark task; client visual helpers for projectiles using ObjectPool; NpcService model reuse through ObjectPool; design-role economy and retention instrumentation.
