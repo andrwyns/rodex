@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T01:50:45+00:00",
-  "git_commit": "a44db8793560a38bc5d405ea9fc1f6e1187a27f4",
+  "generated": "2026-12-13T02:07:21+00:00",
+  "git_commit": "f45e7d77c1f2c516174e092391a052a1abc34d23",
   "tools": {
     "lune": "lune 0.10.5",
     "selene": "selene 0.31.0",
@@ -370,7 +370,7 @@
     {
       "task": "T11-proximity-performance",
       "reference": 1.0,
-      "reference_seconds": 8.4,
+      "reference_seconds": 8.2,
       "reference_failed": [],
       "naive": 0.8333,
       "naive_seconds": 15.6,
@@ -426,6 +426,39 @@
     },
     {
       "task": "T13-dash-authority",
+      "reference": 1.0,
+      "reference_seconds": 0.2,
+      "reference_failed": [],
+      "naive": 0.5278,
+      "naive_seconds": 0.2,
+      "naive_failed": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "M2"
+      ],
+      "empty": 0.0,
+      "empty_seconds": 0.1,
+      "empty_failed": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "A1",
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "task": "T14-trade-duplication",
       "reference": 1.0,
       "reference_seconds": 0.2,
       "reference_failed": [],

@@ -1,6 +1,6 @@
 # Benchmark check validation
 
-Generated 2026-12-13T01:50:45+00:00 at commit `a44db87935`. Machine scores (0-1) of stored solutions; this shows the hidden checks discriminate, not that any agent is good.
+Generated 2026-12-13T02:07:21+00:00 at commit `f45e7d77c1`. Machine scores (0-1) of stored solutions; this shows the hidden checks discriminate, not that any agent is good.
 
 | Task | Reference | Naive | Unchanged fixture | Naive fails |
 |---|---:|---:|---:|---|
@@ -17,6 +17,7 @@ Generated 2026-12-13T01:50:45+00:00 at commit `a44db87935`. Machine scores (0-1)
 | T11-proximity-performance | 1.0 | 0.8333 | 0.0 | C4, M2 |
 | T12-integration-release | 1.0 | 0.375 | 0.2083 | C2, C3, C4, C5, C7, C8 |
 | T13-dash-authority | 1.0 | 0.5278 | 0.0 | C3, C4, C5, C6, C7, C8, M2 |
+| T14-trade-duplication | 1.0 | 0.5278 | 0.0 | C3, C4, C5, C6, C7, C8, M2 |
 
 Problems: none
 

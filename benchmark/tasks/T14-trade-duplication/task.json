@@ -1,0 +1,34 @@
+{
+	"id": "T14-trade-duplication",
+	"title": "Player-to-player trading without duplication",
+	"topics": ["trading", "item ownership", "duplication races", "argument validation", "remote protocol", "player lifecycle"],
+	"prompt": "Players can trade items with each other. The save system owns item counts: `getItems(player)` returns that player's live inventory table `{ [itemId]: count }` (string item ids, positive whole counts), or nil while the player's data is not loaded. Other systems may change these tables at any time, and a completed trade changes them in place.\n\nCreate the ModuleScript `src/server/Trading.luau` (ServerScriptService.Server.Trading):\n\n```lua\nlocal trading = Trading.new({\n\tremote = tradeRemote, -- RemoteEvent; clients call remote:FireServer(action, ...)\n\tgetItems = function(player) return inventories[player] end,\n\tmaxLines = 8,         -- most distinct item ids one side may offer\n\tconfirmDelay = 3,     -- seconds both sides must stay accepted before a confirm counts\n\tonTraded = function(a, b, tradeId) end, -- called once per completed trade; a is the player who sent the request\n})\ntrading:start()\n```\n\nClient actions:\n\n- `\"request\", otherPlayer` opens a trade between the sender and `otherPlayer` at once, with empty offers and revision 1. Either player can cancel it.\n- `\"offer\", tradeId, items` replaces the sender's whole offer with `items` (`{ [itemId]: count }`, may be empty). Every count must be a whole number from 1 up to what the sender owns, with at most `maxLines` item ids; an offer that breaks any rule is rejected as a whole. A valid offer increases the revision by 1 and clears both players' acceptance.\n- `\"accept\", tradeId, revision` accepts the trade as it stands at `revision`. Accepting any other revision does nothing.\n- `\"confirm\", tradeId` completes the trade if both players have accepted the current revision and at least `confirmDelay` seconds have passed since the second acceptance. Either player can confirm. An early confirm does nothing and is not remembered.\n- `\"cancel\", tradeId` ends the trade without changing any inventory.\n\nOn completion, each side's offered items move from its owner's table to the other player's table, and an item id whose count reaches 0 is removed. If at that moment either player no longer owns everything they offered, or either inventory is not loaded, the trade is cancelled instead and neither table changes.\n\nAfter every change to a trade (opened, offer, accept, completed, cancelled), the server sends each participant still in the server `remote:FireClient(player, \"state\", snapshot)`:\n\n```lua\n{\n\ttradeId = \"...\",   -- server-generated string\n\trevision = 1,      -- whole number, starts at 1\n\tstatus = \"open\",   -- \"open\" | \"completed\" | \"cancelled\"\n\tpartner = 1234,    -- the other player's UserId\n\tyourOffer = {},    -- this player's offer { [itemId]: count }\n\ttheirOffer = {},   -- the partner's offer\n\tyouAccepted = false,\n\ttheyAccepted = false,\n}\n```\n\nA completed or cancelled trade is over: its tradeId accepts no further actions, and both players can start new trades.",
+	"constraints": [
+		"Clients may send any action with any number and type of arguments, at any rate, including for trades they are not part of.",
+		"A player is in at most one open trade. Players cannot trade with themselves, with players who are not in the server, or while either inventory is not loaded.",
+		"Rejected actions never raise errors and change nothing.",
+		"When a participant leaves, the trade is cancelled with no inventory changes, the other player is told, and per-player state is cleaned up."
+	],
+	"expected_behavior": [
+		"A completed trade moves each offered item exactly once and calls onTraded once.",
+		"Changing an offer after the other player accepted cannot complete a trade they did not accept.",
+		"Items that leave an inventory after being offered are never duplicated or taken from the wrong player."
+	],
+	"contract": {"files": ["src/server/Trading.luau"], "module": "ServerScriptService.Server.Trading"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "A valid trade swaps the offered items exactly once and calls onTraded once"},
+		{"id": "C2", "category": "functional", "points": 2, "method": "test", "description": "Participants receive state snapshots with the specified fields"},
+		{"id": "C3", "category": "security", "points": 3, "method": "test", "description": "Changing an offer resets both acceptances and stale-revision accepts are rejected"},
+		{"id": "C4", "category": "security", "points": 2, "method": "test", "description": "Confirm only counts after both accepted and confirmDelay has passed"},
+		{"id": "C5", "category": "security", "points": 3, "method": "test", "description": "Ownership is re-checked at commit; nothing changes on either side when it fails"},
+		{"id": "C6", "category": "security", "points": 2, "method": "test", "description": "Malformed offers and arguments are rejected without errors"},
+		{"id": "C7", "category": "security", "points": 2, "method": "test", "description": "One trade per player, no self trades, non-participants cannot act"},
+		{"id": "C8", "category": "reliability", "points": 2, "method": "test", "description": "Cancelling or leaving ends the trade with no changes and no leaks"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "Trade state transitions and the commit's ownership checks are easy to audit"}
+	]
+}
