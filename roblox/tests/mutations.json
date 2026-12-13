@@ -1652,6 +1652,27 @@
 			"name": "harness analytics accepts a non-player",
 			"find": "if instances.typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "despawn destroys a pooled model instead of reusing it",
+			"find": "self:_release(false)\n\tpool:release(self.Model)",
+			"replace": "self:_release(true)"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "despawn pools the model of a dead NPC",
+			"find": "if self.dead or self._destroyed or pool == nil",
+			"replace": "if self._destroyed or pool == nil"
+		},
+		{
+			"file": "src/server/NpcService.luau",
+			"filter": "NpcService",
+			"name": "reused NPC keeps the previous health",
+			"find": "humanoid.Health = humanoid.MaxHealth",
+			"replace": "humanoid.Health = humanoid.Health"
 		}
 	]
 }

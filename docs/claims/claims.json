@@ -10586,6 +10586,27 @@
 			"last_verified": "2026-12-13",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
 			"status": "verified"
+		},
+		{
+			"id": "eng-npc-dead-joints",
+			"area": "NPCs",
+			"claim": "A Humanoid's joints break in the Dead state by default (BreakJointsOnDeath defaults to true), so a dead NPC's model is not a safe pooling candidate.",
+			"locations": [
+				{
+					"file": "skills/rodex-engineering/references/npc/guide.md",
+					"anchor": "because a Humanoid's joints break in the Dead state by default (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid#BreakJointsOnDeath",
+					"docs_source": "content/en-us/reference/engine/classes/Humanoid.yaml",
+					"quote": "`Enum.HumanoidStateType.Dead` state. Defaults to true."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Read in Roblox/creator-docs main on 2026-12-13",
+			"status": "verified"
 		}
 	]
 }

@@ -1,6 +1,9 @@
 --!strict
 
 local PathfindingService = game:GetService("PathfindingService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ObjectPool = require(ReplicatedStorage.Shared.ObjectPool)
 
 export type Options = {
 	template: Model,
@@ -9,6 +12,7 @@ export type Options = {
 	despawnDelay: number?,
 	maxPathFailures: number?,
 	agentParams: { [string]: any }?,
+	reuseModels: boolean?,
 	onDied: ((npc: Npc) -> ())?,
 }
 
@@ -40,6 +44,7 @@ export type NpcService = typeof(setmetatable(
 		_options: Options,
 		_npcs: { [Npc]: true },
 		_count: number,
+		_pool: ObjectPool.ObjectPool?,
 	},
 	NpcService
 ))
@@ -47,7 +52,26 @@ export type NpcService = typeof(setmetatable(
 function NpcService.new(options: Options): NpcService
 	assert(typeof(options.template) == "Instance" and options.template:IsA("Model"), "template must be a Model")
 	assert(options.template:FindFirstChildOfClass("Humanoid"), "template needs a Humanoid")
-	return setmetatable({ _options = options, _npcs = {}, _count = 0 }, NpcService)
+	local pool = nil
+	if options.reuseModels then
+		pool = ObjectPool.new({
+			template = options.template,
+			capacity = options.maxNpcs or 20,
+			reset = function(item: Instance)
+				local humanoid = item:FindFirstChildOfClass("Humanoid")
+				if humanoid then
+					humanoid.Health = humanoid.MaxHealth
+				end
+				for _, part in item:GetDescendants() do
+					if part:IsA("BasePart") then
+						part.AssemblyLinearVelocity = Vector3.zero
+						part.AssemblyAngularVelocity = Vector3.zero
+					end
+				end
+			end,
+		})
+	end
+	return setmetatable({ _options = options, _npcs = {}, _count = 0, _pool = pool }, NpcService)
 end
 
 function NpcService.count(self: NpcService): number
@@ -58,7 +82,15 @@ function NpcService.spawn(self: NpcService, at: CFrame): Npc?
 	if self._count >= (self._options.maxNpcs or 20) then
 		return nil
 	end
-	local model = self._options.template:Clone()
+	local pool = self._pool
+	local model = (if pool then pool:acquire() else nil) :: Model?
+	if model == nil then
+		if pool then
+			return nil
+		end
+		model = self._options.template:Clone()
+	end
+	assert(model, "template clone failed")
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	local root = (model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart) :: BasePart
 	assert(root, "template needs a HumanoidRootPart or PrimaryPart")
@@ -246,10 +278,24 @@ function Npc.walkTo(self: Npc, goal: Vector3): boolean
 	return result
 end
 
+function Npc.despawn(self: Npc)
+	local pool = self._service._pool
+	if self.dead or self._destroyed or pool == nil or not pool:owns(self.Model) then
+		self:destroy()
+		return
+	end
+	self:_release(false)
+	pool:release(self.Model)
+end
+
 function Npc.destroy(self: Npc)
 	if self._destroyed then
 		return
 	end
+	self:_release(true)
+end
+
+function Npc._release(self: Npc, destroyModel: boolean)
 	self._destroyed = true
 	self:stop()
 	for _, connection in self._connections do
@@ -260,7 +306,7 @@ function Npc.destroy(self: Npc)
 		self._path:Destroy()
 		self._path = nil
 	end
-	if self.Model.Parent ~= nil then
+	if destroyModel then
 		self.Model:Destroy()
 	end
 	local service = self._service
