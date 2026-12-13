@@ -1,6 +1,6 @@
 # Projectiles
 
-The server owns every shot: it validates the request, simulates the path, and applies hits and damage. Clients draw a cosmetic copy from the same parameters. [Projectile](../../../roblox/src/shared/Projectile.luau) is the shared stepped-raycast simulation, [ProjectileService](../../../roblox/src/server/ProjectileService.luau) is the server owner and [ProjectileVisuals](../../../roblox/src/client/ProjectileVisuals.luau) draws the client copies. All three are tested in the Lune simulation only; see [reference implementations](reference-implementations.md#studio-validation-still-required) for the Studio checks that remain.
+The server owns every shot: it validates the request, simulates the path, and applies hits and damage. Clients draw a cosmetic copy from the same parameters. [Projectile](../../../roblox/src/shared/Projectile.luau) is the shared stepped-raycast simulation, [ProjectileService](../../../roblox/src/server/ProjectileService.luau) is the server owner and [ProjectileVisuals](../../../roblox/src/client/ProjectileVisuals.luau) draws the client copies. All three are tested in the Lune simulation only; see [reference implementations](module-guarantees.md#studio-validation-still-required) for the Studio checks that remain.
 
 Evidence labels: `(Docs)` stated by Creator Docs; `(Field note)` observed in a real project, not reproduced; `(Unverified)` a proposed starting value, tune it in Studio before relying on it.
 

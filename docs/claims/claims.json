@@ -7696,7 +7696,7 @@
 					"anchor": "reject a region larger than 4,194,304 voxels"
 				},
 				{
-					"file": "skills/rodex-engineering/references/reference-implementations.md",
+					"file": "skills/rodex-engineering/references/module-guarantees.md",
 					"anchor": "stay under the 4,194,304-voxel limit"
 				},
 				{
