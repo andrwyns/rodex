@@ -5,6 +5,22 @@ local roblox = require("@lune/roblox")
 local describe, it, expect = Test.describe, Test.it, Test.expect
 
 describe("Harness", function()
+	it("builds look-at frames that face the target", function()
+		local world = World.new()
+		local CF, V3 = world.env.CFrame, world.env.Vector3
+		local function near(a, b)
+			return (a - b).Magnitude < 1e-4
+		end
+		expect(near(CF.lookAt(V3.zero, V3.new(0, 0, -5)).LookVector, V3.new(0, 0, -1))).toBe(true)
+		expect(near(CF.lookAt(V3.zero, V3.new(3, 0, -3)).LookVector, V3.new(1, 0, -1).Unit)).toBe(true)
+		expect(near(CF.new(V3.new(1, 2, 3), V3.new(1, 2, 10)).LookVector, V3.new(0, 0, 1))).toBe(true)
+		expect(near(CF.lookAt(V3.zero, V3.new(4, 0, 0)).RightVector, V3.new(0, 0, 1))).toBe(true)
+		local up = CF.lookAt(V3.zero, V3.new(0, 9, 0))
+		expect(near(up.LookVector, V3.new(0, 1, 0))).toBe(true)
+		expect(up.RightVector.Magnitude).toBeCloseTo(1, 4)
+		expect(near(CF.new(1, 2, 3).Position, V3.new(1, 2, 3))).toBe(true)
+	end)
+
 	it("advances virtual time only through the scheduler", function()
 		local world = World.new()
 		local elapsed = world:call(function()

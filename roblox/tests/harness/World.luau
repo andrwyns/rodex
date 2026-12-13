@@ -13,6 +13,27 @@ local Backend = require("./DataStoreBackend")
 
 local Vector3, CFrame, Vector2, Enum = roblox.Vector3, roblox.CFrame, roblox.Vector2, roblox.Enum
 
+local function lookAtFrame(position, target, up)
+	local look = (target - position).Unit
+	local right = look:Cross(up or Vector3.yAxis)
+	if right.Magnitude < 1e-6 then
+		right = look:Cross(Vector3.zAxis)
+	end
+	right = right.Unit
+	return CFrame.fromMatrix(position, right, right:Cross(look), -look)
+end
+
+local CFrameShim = setmetatable({
+	lookAt = lookAtFrame,
+	new = function(...)
+		local first, second = ...
+		if select("#", ...) == 2 and typeof(first) == "Vector3" and typeof(second) == "Vector3" then
+			return lookAtFrame(first, second)
+		end
+		return CFrame.new(...)
+	end,
+}, { __index = CFrame })
+
 local World = {}
 World.__index = World
 World.Backend = Backend
@@ -729,7 +750,7 @@ function World:_buildEnvironment()
 	env.typeof = instances.typeof
 	env.Vector3 = roblox.Vector3
 	env.Vector2 = roblox.Vector2
-	env.CFrame = roblox.CFrame
+	env.CFrame = CFrameShim
 	env.Color3 = roblox.Color3
 	env.UDim = roblox.UDim
 	env.UDim2 = roblox.UDim2

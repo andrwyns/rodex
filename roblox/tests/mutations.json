@@ -959,6 +959,13 @@
 			"name": "no wake/sleep hysteresis",
 			"find": "local radius = if wasAwake then sleepRadius else wakeRadius",
 			"replace": "local radius = wakeRadius"
+		},
+		{
+			"file": "tests/harness/World.luau",
+			"filter": "Harness",
+			"name": "harness lookAt keeps Lune's flipped back vector",
+			"find": "right:Cross(look), -look)",
+			"replace": "right:Cross(look), look)"
 		}
 	]
 }
