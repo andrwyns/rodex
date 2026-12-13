@@ -350,6 +350,19 @@ describe("Harness", function()
 		end).toThrow("BaseParts")
 	end)
 
+	it("returns seeded unit vectors from Random:NextUnitVector", function()
+		local world = World.new()
+		local first, second = world.env.Random.new(7), world.env.Random.new(7)
+		local sum = roblox.Vector3.zero
+		for _ = 1, 200 do
+			local vector = first:NextUnitVector()
+			expect(math.abs(vector.Magnitude - 1)).toBeLessThan(1e-5)
+			expect(vector).toEqual(second:NextUnitVector())
+			sum += vector
+		end
+		expect((sum / 200).Magnitude).toBeLessThan(0.2)
+	end)
+
 	it("fires PreRender and RenderStepped before Heartbeat on a client and never on a server", function()
 		local client = World.new({ isClient = true })
 		local order = {}

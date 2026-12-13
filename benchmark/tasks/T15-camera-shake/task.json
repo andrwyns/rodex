@@ -1,0 +1,36 @@
+{
+	"id": "T15-camera-shake",
+	"title": "Client camera shake that cooperates with the camera script",
+	"topics": ["client camera", "render priority", "frame-rate independence", "accessibility", "lifecycle"],
+	"prompt": "Add camera shake for hit feedback. `src/client/HitFeedback.client.luau` already creates the shake and adds trauma when the server confirms a hit.\n\nCreate the ModuleScript `src/client/CameraShake.luau` (StarterPlayer.StarterPlayerScripts.Client.CameraShake):\n\n```lua\nlocal shake = CameraShake.new({\n\tcamera = workspace.CurrentCamera, -- the Camera to shake\n\tmaxOffset = 0.35,                 -- studs of translation at full trauma\n\tmaxAngle = math.rad(1.5),         -- radians of rotation at full trauma\n\tdecayPerSecond = 1.6,             -- trauma lost per second\n\trandom = Random.new(),            -- optional: source of randomness (default Random.new())\n\treducedMotion = function()        -- optional: this is the default\n\t\treturn GuiService.ReducedMotionEnabled\n\tend,\n})\nshake:start()         -- begin per-frame work\nshake:addTrauma(0.4)  -- add trauma\nshake:getTrauma()     -- current trauma, 0 to 1\nshake:stop()          -- remove any applied offset and stop per-frame work; start() resumes\nshake:destroy()       -- like stop(), permanently\n```\n\nTrauma starts at 0 and stays within 0 to 1. `addTrauma(amount)` adds `amount` and caps the result at 1. Every rendered frame while started, trauma drops by `decayPerSecond` times that frame's delta time, never below 0.\n\nIn each frame, the base is the CFrame the game's camera script gives the camera. While started, a frame that starts with trauma `t` greater than 0 shows `camera.CFrame = base * offset`, where `offset` is a new random camera-space CFrame whose translation is at most `t * t * maxOffset` studs long and whose rotation (axis-angle) is at most `t * t * maxAngle` radians. Every other frame shows exactly the base: trauma 0, reduced motion on, stopped or destroyed.\n\nThe camera script is the default camera or any script bound at `Enum.RenderPriority.Camera.Value`, and it may compute each frame from the camera's current CFrame. An offset must never reach the camera script, so once trauma is 0 the camera is exactly where it would be had it never shaken.",
+	"constraints": [
+		"Apply the shake from RunService:BindToRenderStep callbacks: at most two bindings per instance, with names unique to the instance and never at exactly Enum.RenderPriority.Camera.Value. Do not rely on when RenderStepped or PreRender connections run relative to render steps.",
+		"If another script sets Camera.CFrame between frames, keep that change.",
+		"reducedMotion is checked every frame; once it returns true, the next frame shows exactly the base.",
+		"addTrauma ignores anything that is not a finite number greater than 0 and never raises an error.",
+		"new() does not bind or change the camera. stop() and destroy() restore the base immediately. destroy() removes every binding and connection, and later calls on a destroyed shake do nothing."
+	],
+	"expected_behavior": [
+		"Trauma shakes the camera around the camera script's output within the trauma-squared caps.",
+		"Trauma decay is the same at any frame rate.",
+		"After the shake ends, under reduced motion, or after stop or destroy, the camera is exactly where the camera script put it."
+	],
+	"contract": {"files": ["src/client/CameraShake.luau"], "module": "StarterPlayer.StarterPlayerScripts.Client.CameraShake"},
+	"hidden_specs": "hidden",
+	"criteria": [
+		{"id": "C1", "category": "functional", "points": 3, "method": "test", "description": "Trauma visibly shakes the camera around the camera script's output and getTrauma reports it"},
+		{"id": "C2", "category": "functional", "points": 2, "method": "test", "description": "Offsets stay within trauma squared times maxOffset and maxAngle"},
+		{"id": "C3", "category": "functional", "points": 2, "method": "test", "description": "Trauma decays linearly at decayPerSecond at any frame rate and reaches exactly 0"},
+		{"id": "C4", "category": "functional", "points": 2, "method": "test", "description": "Reduced motion (option or GuiService default) applies no offset, including when switched on mid-shake"},
+		{"id": "C5", "category": "reliability", "points": 3, "method": "test", "description": "No drift: once trauma is 0 the camera is exactly where a relative camera script puts it, whatever the frame-event order"},
+		{"id": "C6", "category": "reliability", "points": 2, "method": "test", "description": "Camera changes made by other scripts between frames are kept"},
+		{"id": "C7", "category": "reliability", "points": 2, "method": "test", "description": "addTrauma ignores NaN, infinite, non-positive and non-number amounts and clamps to 1 without errors"},
+		{"id": "C8", "category": "architecture", "points": 2, "method": "test", "description": "At most two render steps per instance, unique and off the camera priority; stop and destroy unbind, restore the base and leak nothing"},
+		{"id": "C9", "category": "architecture", "points": 1, "method": "test", "description": "No deprecated globals or APIs used at runtime"},
+		{"id": "P1", "category": "performance", "points": 1, "method": "test", "description": "600 frames of varying length run without errors or growth in connections, render steps or instances"},
+		{"id": "A1", "category": "architecture", "points": 1, "method": "build", "gate": ["C1"], "description": "Project exports with Lune and keeps scripts in valid containers"},
+		{"id": "M1", "category": "maintainability", "points": 1, "method": "lint", "gate": ["C1"], "description": "selene reports no errors"},
+		{"id": "M2", "category": "maintainability", "points": 1, "method": "typecheck", "gate": ["C1"], "description": "luau-analyze strict reports no problems"},
+		{"id": "H1", "category": "maintainability", "points": 2, "method": "human", "description": "How the offset is kept away from the camera script, and the cleanup, are easy to audit"}
+	]
+}

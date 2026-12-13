@@ -59,7 +59,7 @@ harness uses to reject misspelled Roblox members.
 
 ## Benchmark
 
-`benchmark/tasks/` holds 14 tasks. Each has a prompt, constraints, a starting
+`benchmark/tasks/` holds 15 tasks. Each has a prompt, constraints, a starting
 fixture, hidden Lune specs, scoring criteria, and stored reference and naive
 solutions used only to validate the checks. Scoring weights are in
 `benchmark/rubric.json`: functional 30%, security 25%, reliability 15%,
@@ -97,7 +97,7 @@ The report gives per-task means and standard deviations, the paired
 difference per task, a bootstrap 95% interval over tasks, an exact sign-flip
 test, category differences, criteria that regressed, duration and cost. It
 reports "insufficient data" below 6 paired tasks or 2 trials per cell. With
-14 tasks, only large and consistent effects will be distinguishable.
+15 tasks, only large and consistent effects will be distinguishable.
 
 ### Blinded human review
 
@@ -117,18 +117,23 @@ reported separately from machine scores, and as a combined score when present.
 
 - **Author overlap.** The tasks, checks and plugin were written in the same
   effort. Tasks cover the plugin's strongest areas, so results may overstate
-  general benefit. T13 was written alongside the movement validation guidance it exercises. T14 was written without reading the trade guidance or `TradeService`, but its contract was suggested by the same effort and shares their vocabulary (revision, confirm delay, line cap). Add tasks written by someone else.
+  general benefit. T13 was written alongside the movement validation guidance it exercises. T14 was written without reading the trade guidance or `TradeService`, but its contract was suggested by the same effort and shares their vocabulary (revision, confirm delay, line cap). T15 was written without reading `CameraFeel` or the camera and hit feel guidance, but the same effort wrote them, so its trauma vocabulary may match theirs. Add tasks written by someone else.
 - **Near-solutions in the treatment.** The plugin contains reference modules
-  that solve problems similar to tasks T01, T03, T05, T06 and T14 (behind
-  different APIs). A treatment advantage on those tasks partly measures access to working
+  that solve problems similar to tasks T01, T03, T05, T06, T14 and T15 (behind
+  different APIs; for T15 it is `CameraFeel`). A treatment advantage on those tasks partly measures access to working
   code. Report those tasks separately from the others.
 - **Simulation fidelity.** The Lune harness approximates the engine. Known gaps:
   `Vector3` table keys compare by identity in Lune but by value in Roblox;
   signals fire immediately; text, physics and animation are not simulated.
+  T15 drives client frames itself and reads the camera after the render steps
+  and before `Stepped`. Its camera script is a stand-in bound at the Camera
+  priority, not the default PlayerModule camera. The drift check runs with
+  `PreRender` and `RenderStepped` firing both before and after the render-step
+  bindings, because the task tells agents not to rely on that order.
   Unsimulated members are reported as `HARNESS_UNSUPPORTED` and excluded from
   scores. Review failures before attributing them to the agent.
 - **Nondeterminism and cost.** Use at least 3 trials per cell. A full Claude run
-  is 84 agent sessions (14 tasks × 2 conditions × 3 trials).
+  is 90 agent sessions (15 tasks × 2 conditions × 3 trials).
 
 ## Routing
 
