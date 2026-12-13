@@ -36,6 +36,7 @@ ENGINE_TYPES = [
     "PathWaypoint", "ModuleScript", "Script", "LocalScript", "ColorSequence", "NumberSequence",
     "ColorSequenceKeypoint", "NumberSequenceKeypoint", "Font", "Rect",
     "NumberRange", "Motor6D", "Pose", "Keyframe", "KeyframeSequence", "KeyframeMarker", "AnimationTrack",
+    "Animator", "Animation",
     "ParticleEmitter", "Beam", "PointLight",
 ]
 PRELUDE = " ".join(f"type {name} = any;" for name in ENGINE_TYPES) + "\n"

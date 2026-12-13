@@ -574,6 +574,55 @@
 			"name": "ammo spent on rejected shots",
 			"find": "\tlocal weapon = self._weapons[weaponName]\n\tif weapon == nil then",
 			"replace": "\tif self._takeAmmo then\n\t\tself._takeAmmo(attacker, weaponName)\n\tend\n\tlocal weapon = self._weapons[weaponName]\n\tif weapon == nil then"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "load a new track on every play",
+			"find": "if track == nil then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "keep the previous slot track playing",
+			"find": "previous:Stop(fadeTime)",
+			"replace": "previous:AdjustWeight(1, fadeTime)"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "restart a track that is already playing",
+			"find": "if slot.track == track and track.IsPlaying and not restart then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "leave marker handlers connected after a replay",
+			"find": "\t\tconnection:Disconnect()\n",
+			"replace": "\t\tlocal _ = connection\n"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "clear the slot on a Stopped that arrives while the track plays again",
+			"find": "if slot.track == track and not track.IsPlaying then",
+			"replace": "if slot.track == track then"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "accept a negative fade time",
+			"find": "finite(fade) and fade >= 0",
+			"replace": "finite(fade)"
+		},
+		{
+			"file": "src/shared/AnimationSlots.luau",
+			"filter": "AnimationSlots",
+			"name": "ignore the priority option",
+			"find": "track.Priority = options.priority",
+			"replace": "local _ = options.priority"
 		}
 	]
 }

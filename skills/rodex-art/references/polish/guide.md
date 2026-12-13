@@ -81,7 +81,7 @@ end)
 
 Run one tween per property at a time. When two tweens animate the same property, Roblox cancels the earlier one; a tween with a `DelayTime` cancelled an earlier fade as soon as it was played, during its delay. Start the second tween later with `task.delay` instead.
 
-For R6 walk and run cycles, including how to pose rigid limbs without opening the sockets, follow [R6 animation](../production/r6-animation.md).
+For R6 walk and run cycles, including how to pose rigid limbs without opening the sockets, follow [R6 animation](../production/r6-animation.md). For R15 rigs, priorities and blending, replication, the default Animate script, IK and procedural offsets, follow [R15 and animation runtime](../production/r15-and-animation-runtime.md).
 
 If the same joint bends incorrectly in every clip, inspect the rig before retuning animation timing: verify rig type, bone or `Motor6D` hierarchy, joint orientation, rest pose, attachment alignment, skinning weights, and scale. If only one clip fails, inspect its imported keyframes and source rig. Test a known-good animation in Animation Editor and Avatar Setup before changing scripts. Use Adaptive Animation when custom body proportions need retargeting.
 
