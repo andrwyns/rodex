@@ -57,16 +57,20 @@ Priority order. Status: todo, active (with owner), done (with commit), blocked.
 | 12 | Server-authoritative projectiles (CombatHitbox gap) | done (merged) |
 | 13 | TradeService: revisioned trades with non-yielding commit | done (668098c) |
 | 14 | Routing harness external mode and 12 new routing cases (52 total) | done (2da1ec4, 66b01fb) |
-| 15 | Verify place publishing: docs now publish through the Assets API (`PATCH /assets/v1/assets/{placeId}`); `scripts/roblox_cloud_test.py` uses the BETA `universes/v1/.../versions` endpoint | todo |
+| 15 | Verify place publishing endpoint | done (a503324): guide documents only the Assets API, reference still limits Update Asset to Models; universes stays default, `--publish-api assets` added; neither run live |
 | 16 | Measure whether `CreateHumanoidModelFromDescriptionAsync` R6 dummies keep the pivot 1.5 studs above the root; update the `r6_bake.py` comment | todo, needs Studio |
 | 17 | Model-judged routing comparison, 3.16.0 vs current descriptions, on all 52 cases | done: both 0.978 (Haiku, shared-context batches); suite near ceiling, needs harder cases |
 | 18 | Harder routing cases: multi-role splits, misleading keywords, near-miss non-Roblox contexts | done (aaafd5b): 62 cases; Haiku still routes 61/62 for both revisions, so model routing is saturated and further routing work is low value |
 | 19 | NPC brain and crowd slots | done (0d0428a) |
-| 20 | Cross-server matchmaking and teleports | active (agent: matchmaking) |
+| 20 | Cross-server matchmaking and teleports | done (30a5caf) |
 | 21 | Second review: module code review (3 defects fixed: Projectile stop in onHit, ScatterPlanner -0 cells, MovementValidator early teleport) and claims fact-check (171 claims re-read in context, 6 corrections, 4 new claims) | done (81cfa49, 2941373) |
 | 22 | Lune 0.10.5 `CFrame.lookAt` and two-argument `CFrame.new` negate the look Z component and return NaN looking straight up; harness now injects a corrected shim | done (9c63aeb) |
-| 23 | Harden reviewer's open items: ObjectPool stale release, TradeService reentrant confirm, ProjectileService callback isolation and nested-model targets, ScatterPlanner zero normal, MovementValidator NaN and carry clamp, AnimationSlots adjust options | active (agent: harden) |
-| 24 | T14 trade-duplication benchmark task | active (agent: bench-t14) |
+| 23 | Harden reviewer's open items: ObjectPool stale release, TradeService reentrant confirm, ProjectileService callback isolation and nested-model targets, ScatterPlanner zero normal, MovementValidator NaN and carry clamp, AnimationSlots adjust options | done (73b91bc; CombatHitbox nested targets be66509) |
+| 24 | T14 trade-duplication benchmark task | done (27ba739) |
+| 25 | Harness `Player:Kick`/`LoadCharacter` colon-call bug | done (6d23591) |
+| 26 | Client game feel: camera shake, FOV kick, hit-stop, reduced motion | active (agent: game-feel) |
+| 27 | Analytics: economy, funnel and custom events with cardinality guards | active (agent: analytics) |
+| 28 | Pooled client projectile visuals with server-authoritative impacts | active (agent: projectile-visuals) |
 | 10 | Live routing and agent benchmark runs (`routing.py live`, `run_benchmark.py run`) | todo, needs agent CLIs and credentials |
 
 ## Agent assignments
@@ -78,9 +82,12 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | npc | NPC brain: perception, aggro hysteresis, leash, attack slots | worktree branch (base a97b058) | 2026-12-13 | merged 0d0428a |
 | review-modules | Code review of cycle 1 modules | worktree branch (base 84c7596) | 2026-12-13 | merged 81cfa49 |
 | review-claims | Fact-check of 171 cycle 1 claims | worktree branch (base 84c7596) | 2026-12-13 | merged 2941373 |
-| bench-t14 | T14 trade duplication benchmark | worktree branch | 2026-12-13 | running |
-| harden | Item 23 | worktree branch (base 81cfa49) | 2026-12-13 | running |
-| matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | running |
+| bench-t14 | T14 trade duplication benchmark | worktree branch | 2026-12-13 | merged 27ba739 |
+| harden | Item 23 | worktree branch (base 81cfa49) | 2026-12-13 | merged 73b91bc |
+| game-feel | Item 26 | branch game-feel (base be66509) | 2026-12-13 | running |
+| analytics | Item 27 | branch analytics (base be66509) | 2026-12-13 | running |
+| projectile-visuals | Item 28 | branch projectile-visuals (base be66509) | 2026-12-13 | running |
+| matchmaking | MemoryStore matchmaker, reserved servers, teleport hand-off | worktree branch (base a97b058) | 2026-12-13 | merged 30a5caf |
 
 ## Decisions
 
@@ -107,10 +114,10 @@ Recorded when an agent starts; cleared when its work is merged or abandoned.
 | Version | Date | Commit | Published |
 | --- | --- | --- | --- |
 | 3.16.0 | 2026-12-12 | a97b058 | yes (before this mission) |
+| 3.18.0 | 2026-12-13 | see git log (Release Rodex 3.18.0) | no: release-ready on the work branch; publishing needs the owner's permission |
 | 3.17.0 | 2026-12-13 | 84c7596; GitHub Actions run 49053582006 (workflow_dispatch on the work branch) passed release checks and claims freshness | no: release-ready on the work branch; publishing needs a merge to `main` and tag `v3.17.0`, which require the owner's permission |
 
 ## Next actions
 
-1. Merge matchmaking (base a97b058; expect conflicts in claims, mutations, reference-implementations and the router), bench-t14 (regenerate benchmark validation results) and harden.
-2. Cut 3.18.0 when they pass every gate.
-3. Cycle 2 candidates: client visual helpers for projectiles using ObjectPool; NpcService model reuse through ObjectPool; design-role economy and retention instrumentation.
+1. Merge game-feel, analytics and projectile-visuals as they report; cut 3.19.0.
+2. Cycle 3 candidates: NpcService model reuse through ObjectPool; NPC group alerts; Matchmaker backfill and >200 ticket sharding; rate limit for trade requests (T14 follow-up); UI HUD/inventory/shop toolkit audit against interface-patterns; a third independent review over cycle 2 modules; regenerate `api-index.json` from a local Studio dump (TeleportOptions came from the 0.750 tracker dump).
