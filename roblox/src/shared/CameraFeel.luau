@@ -102,10 +102,11 @@ local function stepSpring(self: CameraFeel, dt: number)
 	end
 	local omega = self._fovFrequency
 	local damping = 2 * self._fovDamping * omega
+	local stiffness = omega * omega
 	local remaining = dt
 	while remaining > 0 do
 		local h = math.min(remaining, SPRING_STEP)
-		self._fovVelocity += (-omega * omega * self._fov - damping * self._fovVelocity) * h
+		self._fovVelocity = (self._fovVelocity - stiffness * self._fov * h) / (1 + (damping + stiffness * h) * h)
 		self._fov += self._fovVelocity * h
 		remaining -= h
 	end
@@ -251,12 +252,13 @@ function CameraFeel.hitStop(self: CameraFeel, duration: number, scale: number?)
 		return
 	end
 	local now = self._clock()
-	if self._timeScale >= 1 then
+	local fresh = self._timeScale >= 1 or now >= self._stopUntil
+	if fresh then
 		self._stopStart = now
 		self._stopUntil = now
 	end
 	self._stopUntil = math.min(math.max(self._stopUntil, now + duration), self._stopStart + self._maxHitStop)
-	setTimeScale(self, math.min(self._timeScale, speed))
+	setTimeScale(self, if fresh then speed else math.min(self._timeScale, speed))
 end
 
 function CameraFeel.setIntensity(self: CameraFeel, intensity: number)

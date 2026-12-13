@@ -459,11 +459,11 @@ end
 
 function TradeService.get(self: TradeService, tradeId: string): Snapshot?
 	local trade = self._trades[tradeId]
-	return if trade then snapshot(trade) else nil
+	return if trade and not self:_expired(trade) then snapshot(trade) else nil
 end
 
 function TradeService.activeTrade(self: TradeService, player: Player): string?
-	return self._byPlayer[player]
+	return if self:_busy(player) then self._byPlayer[player] else nil
 end
 
 return TradeService

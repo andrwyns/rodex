@@ -242,6 +242,38 @@ describe("ProjectileVisuals", function()
 		expect(visuals:stats().droppedImpacts).toBe(0)
 	end)
 
+	it("never shows a predicted impact twice or strands its part when onImpact throws", function()
+		local world, Visuals, _, _, shooter = setup()
+		wallAt(world, 10)
+		local calls = 0
+		local visuals = Visuals.new({
+			maxImpacts = 8,
+			impactLifetime = 0.2,
+			onImpact = function()
+				calls += 1
+				if calls == 1 then
+					error("effect failed")
+				end
+			end,
+		})
+		local now = world:now()
+		for index = 1, 2 do
+			visuals:spawn(shot(world, shooter, { origin = Vector3.new(0, index, 0), startTime = now - 0.15 }))
+		end
+		expect(visuals:stats().pending).toBe(2)
+		expect(pcall(function()
+			visuals:update()
+		end)).toBe(false)
+		visuals:update()
+		expect(calls <= 2).toBe(true)
+		world:step(30)
+		visuals:update()
+		local stats = visuals:stats()
+		expect(stats.impacts).toBe(0)
+		expect(stats.impactPool.active).toBe(0)
+		expect(#visuals.container:GetChildren()).toBe(0)
+	end)
+
 	it("scales replicated density and impact budget with the quality tier, keeping local shots", function()
 		local world, Visuals, _, QualityGovernor, shooter = setup()
 		local governor = world:call(function()

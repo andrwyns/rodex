@@ -441,6 +441,7 @@ function ProjectileVisuals.update(self: ProjectileVisuals, at: number?)
 		budget -= 1
 	end
 	local queued = self._predictedQueue
+	self._predictedQueue = {}
 	for _, impact in queued do
 		if budget > 0 and showImpact(self, impact, now) then
 			budget -= 1
@@ -448,7 +449,6 @@ function ProjectileVisuals.update(self: ProjectileVisuals, at: number?)
 			self._dropped += 1
 		end
 	end
-	table.clear(queued)
 end
 
 function ProjectileVisuals.start(self: ProjectileVisuals)
