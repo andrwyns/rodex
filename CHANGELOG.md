@@ -2,6 +2,10 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
+## Unreleased
+
+- **Pet models.** New [Pet models](skills/rodex-art/references/production/pet-models.md) reference for collectible pets in animal-collecting games, from a 2026-12-13 study of Catch and Tame, Throw Food For Animals and Snipe For Animals: how to tell voxel stud art, chunky stud boxes and faceted low poly apart, proportions and part recipes for each, eye and tooth recipes, mutations as material-only swaps and size tiers as uniform scale. New [`pet_build.py`](skills/rodex-art/scripts/pet_build.py) builds a voxel horse, a stud capybara and a faceted shark headless in Blender, renders them and a mutation lineup, and exports one FBX per pet; its texture tiles, voxel layout and face culling are unit-tested without Blender. Studio import is not tested yet.
+
 ## 3.16.0 — 2026-12-12
 
 - **Ten more clips in the R6 clip library.** The [catalog](skills/rodex-art/references/production/r6-clips/catalog.md) now holds 29 clips. The new ones are a guarded walk, a guarded sprint, a run-to-stop, a left punch, a right uppercut, a right side kick, an overhead sword cut, a spinning sword slash, and a paired clash (ClashA and ClashB, one animation placed facing itself). The sword clips document the weapon grip (`C0 = CFrame.new(0, -1.25, 0)` on the Right Arm). ClashA, ClashB and the sword clips were fitted to 2° and 0.035 studs per joint so every part stays within 3.3° and 0.074 studs in world space.
