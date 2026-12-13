@@ -987,6 +987,111 @@
 			"name": "first sample of a new character discards a teleport",
 			"find": "\tif self._characters[player] ~= character then\n\t\tself._characters[player] = character\n\t\tself:reset(player, now, destination.Position)\n\tend\n",
 			"replace": ""
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "two matchers both form a match: lease ignores a live holder",
+			"find": "\t\t\tif type(old) == \"table\" and old.holder ~= holder then",
+			"replace": "\t\t\tif false then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "claim takes a ticket another match already claimed",
+			"find": "if type(old) ~= \"table\" or old.status ~= \"waiting\" or old.size ~= entry.value.size then",
+			"replace": "if type(old) ~= \"table\" or old.size ~= entry.value.size then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "skill window never widens",
+			"find": "return math.min(skill.base + skill.perSecond * math.max(waited, 0), skill.max)",
+			"replace": "return skill.base"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "regions never widen",
+			"find": "local anyRegion = mode.regionAfter ~= nil and waited >= mode.regionAfter",
+			"replace": "local anyRegion = false"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "tickets claimed before the match record is written",
+			"find": "\tif not reserved then\n\t\treturn false\n\tend",
+			"replace": "\tif false then\n\t\treturn false\n\tend"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "claims kept after an aborted match",
+			"find": "\t\t\tself:_release(tickets, claimed, matchId)",
+			"replace": "\t\t\tlocal _ = claimed"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "lobby teleports before the match is confirmed",
+			"find": "record.status == \"ready\" and record.matchId == ticket.matchId",
+			"replace": "record.matchId == ticket.matchId"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "no requeue after TeleportInitFailed retries",
+			"find": "\t\t\tself:_requeue(ticket, reason)",
+			"replace": "\t\t\tlocal _ = reason"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "no requeue after TeleportAsync errors",
+			"find": "\tself:_requeue(ticket, \"teleport error\")",
+			"replace": "\tlocal _ = ticket"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "players who never leave are not re-sent",
+			"find": "if sentAt and now - sentAt >= timeout then",
+			"replace": "if false and sentAt then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "requeue loses the original place in line",
+			"find": "map:UpdateAsync(ticket.id, function()\n\t\t\treturn waitingValue(ticket), ticket.enqueuedAt",
+			"replace": "map:UpdateAsync(ticket.id, function()\n\t\t\treturn waitingValue(ticket), os.time()"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "heartbeat does not refresh tickets",
+			"find": "\t\t\tif old ~= nil then\n\t\t\t\treturn old, sortKey",
+			"replace": "\t\t\tif old ~= nil then\n\t\t\t\treturn nil, nil"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "admission trusts teleport data",
+			"find": "if not table.find(record.members, player.UserId) then",
+			"replace": "if not table.find(record.members, player.UserId) and hint ~= record.matchId then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "starts below minPlayers at the arrival timeout",
+			"find": "if arrived > 0 and arrived >= (options.minPlayers or #record.members) then",
+			"replace": "if arrived > 0 then"
+		},
+		{
+			"file": "src/server/Matchmaker.luau",
+			"filter": "Matchmaker",
+			"name": "arrivals checked before the match record loads",
+			"find": "\tif not self._loaded then\n\t\ttable.insert(self._waiting",
+			"replace": "\tif false then\n\t\ttable.insert(self._waiting"
 		}
 	]
 }

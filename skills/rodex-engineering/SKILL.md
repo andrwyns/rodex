@@ -29,6 +29,7 @@ Read only the topics the task needs, in dependency order.
 | Assemblies, constraints, network ownership, teleports and pivots | [Physics](references/physics.md) |
 | Round state, matchmaking, teleports, seeded generation | [Rounds and generation](references/rounds-and-generation.md) |
 | Frame budgets, streaming, replication cost, leaks, pooling, physics and rendering cost, native/parallel Luau, adaptive quality | [Performance engineering](references/performance.md) |
+| Cross-server queues, matcher leases, reserved-server hand-off, arrival checks | [Matchmaking](references/matchmaking.md) |
 | ECS, session wrappers and other community framework tradeoffs | [Community techniques](references/community-techniques.md) |
 | Persistent world entities, offline/modifier clocks, stock epochs, recoverable transfers | [Workspace patterns](references/workspace-patterns.md) |
 | Tested modules: validated remotes, session-locked saves, receipts, NPCs, object pools, adaptive quality, movement checks | [Reference implementations](references/reference-implementations.md) |

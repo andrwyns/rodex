@@ -36,7 +36,7 @@ UIConstraint UIFlexItem UIGradient Attachment Animator Animation AnimationTrack 
 ProximityPrompt ClickDetector Accessory Tool BackpackItem Backpack SpawnLocation Highlight ObjectValue
 IntValue NumberValue StringValue BoolValue ValueBase Configuration MessagingService TextChatService
 TextService PolicyService LocalizationService BadgeService Debris PhysicsService Lighting TeleportService
-MemoryStoreService
+MemoryStoreService TeleportOptions
 """.split()
 
 

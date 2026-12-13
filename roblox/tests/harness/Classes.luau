@@ -363,6 +363,9 @@ function Classes.install(world, instances)
 			GetNetworkPing = function()
 				return 0.05
 			end,
+			GetJoinData = function(self)
+				return Classes.sanitizeForNetwork(instances, stateOf(self).joinData or {})
+			end,
 		},
 	}
 
