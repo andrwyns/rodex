@@ -483,6 +483,97 @@
 			"name": "variation picker avoid window is not clamped",
 			"find": "avoid = math.min(avoid, count - 1),",
 			"replace": "avoid = avoid,"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "projectile ignores gravity",
+			"find": "return self.origin + self.velocity * time + self.gravity * (0.5 * time * time)",
+			"replace": "return self.origin + self.velocity * time"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "pierce limit ignored",
+			"find": "\t\t\tif self.hits > self._pierce then",
+			"replace": "\t\t\tif false then"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "segment not clipped at maxDistance",
+			"find": "\tif length >= remaining then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "tunnelling: ray shorter than the step",
+			"find": "local result = self._cast(origin, direction, self.params)",
+			"replace": "local result = self._cast(origin, direction.Unit, self.params)"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "lifetime ignored",
+			"find": "local target = math.min(elapsed, self._lifetime)",
+			"replace": "local target = elapsed"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "origin not checked against the character",
+			"find": "\tif (origin - root.Position).Magnitude > self._originTolerance then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "origin obstruction not checked",
+			"find": "\tif workspace:Raycast(root.Position, origin - root.Position, check) then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "non-unit direction accepted",
+			"find": "\tif math.abs(direction.Magnitude - 1) > UNIT_TOLERANCE then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "no fire cooldown",
+			"find": "\tif last and now - last < weapon.cooldown then",
+			"replace": "\tif false then"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "empty ammo ignored",
+			"find": "\tif self._takeAmmo and not self._takeAmmo(attacker, weaponName) then\n\t\treturn nil, \"no ammo\"\n\tend\n",
+			"replace": "\tif self._takeAmmo and not self._takeAmmo(attacker, weaponName) and false then\n\t\treturn nil, \"no ammo\"\n\tend\n"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "unbounded client fire time",
+			"find": "math.clamp(fireTime, now - self._maxRewind, now)",
+			"replace": "math.min(fireTime, now)"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "one model damaged once per part",
+			"find": "\tif shot.hits[model] or humanoid.Health <= 0 then",
+			"replace": "\tif humanoid.Health <= 0 then"
+		},
+		{
+			"file": "src/server/ProjectileService.luau",
+			"filter": "ProjectileService",
+			"name": "ammo spent on rejected shots",
+			"find": "\tlocal weapon = self._weapons[weaponName]\n\tif weapon == nil then",
+			"replace": "\tif self._takeAmmo then\n\t\tself._takeAmmo(attacker, weaponName)\n\tend\n\tlocal weapon = self._weapons[weaponName]\n\tif weapon == nil then"
 		}
 	]
 }

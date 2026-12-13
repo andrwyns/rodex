@@ -1,6 +1,6 @@
 ---
 name: rodex-engineering
-description: Use when organizing a Roblox Studio Explorer hierarchy, placing Workspace folders, shared ModuleScripts or server assets, or writing Luau for server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, melee hitboxes and lag compensation, physics constraints and network ownership, round loops and matchmaking, NPC pathfinding, camera or input control scripts.
+description: Use when organizing a Roblox Studio Explorer hierarchy, placing Workspace folders, shared ModuleScripts or server assets, or writing Luau for server/client architecture, RemoteEvent validation, DataStore saving and session locks, purchase receipts, inventory ownership and equipment, melee hitboxes and lag compensation, projectiles, physics constraints and network ownership, round loops and matchmaking, NPC pathfinding, camera or input control scripts.
 ---
 
 # Rodex Engineering
@@ -21,6 +21,7 @@ Read only the topics the task needs, in dependency order.
 | Types, modules, controllers, refactoring | [Luau](references/luau-assistant/guide.md) |
 | Remote contracts, authority, prediction | [Networking](references/networking/guide.md) |
 | Timed actions, server hitboxes, latency policy, projectiles, hit-stop/cinematics | [Actions and game feel](references/production/actions-and-game-feel.md) |
+| Hitscan or simulated projectiles, fire validation, client catch-up, projectile bandwidth | [Projectiles](references/projectiles.md) |
 | Loading, saving, migration, session safety | [Data stores](references/datastore/guide.md) |
 | Item ownership, equip slots, loadouts across respawn | [Inventory and equipment](references/equipment.md) |
 | Enemies, companions, perception, navigation | [NPC behavior](references/npc/guide.md) |
