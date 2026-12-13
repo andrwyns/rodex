@@ -146,6 +146,9 @@ function Projectile._segment(self: Projectile, toTime: number)
 		if self._onHit then
 			response = self._onHit(result, self) or "pierce"
 		end
+		if not self.alive then
+			return
+		end
 		if response == "stop" then
 			self:_finish("hit")
 			return

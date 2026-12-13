@@ -301,6 +301,40 @@ describe("MovementValidator", function()
 		expect(count(parallel, "ok")).toBe(#parallel)
 	end)
 
+	it("keeps a teleport made before the first sample of a new character", function()
+		local world = World.new({ project = "roblox" })
+		local floor = world.instances.new("Part")
+		floor.Anchored = true
+		floor.Size = Vector3.new(4000, 1, 4000)
+		floor.Parent = world.workspace
+		local MovementValidator = world:require("ServerScriptService.Server.MovementValidator")
+		local validator = world:call(function()
+			local instance = MovementValidator.new()
+			instance:start({ interval = 0.1 })
+			return instance
+		end)
+		local player = world.players.add({ character = true })
+		local function arrive(destination)
+			local root = player.Character.HumanoidRootPart
+			local spawn = root.Position
+			world:call(function()
+				validator:teleportCharacter(player, CFrame.new(destination))
+			end)
+			for _ = 1, 9 do
+				root.Position = spawn
+				world:step(1)
+			end
+			root.Position = destination
+			world:step(30)
+			return root.Position
+		end
+		expect((arrive(Vector3.new(500, 3, 500)) - Vector3.new(500, 3, 500)).Magnitude).toBeLessThan(0.01)
+		world.players.respawn(player)
+		expect((arrive(Vector3.new(-500, 3, 500)) - Vector3.new(-500, 3, 500)).Magnitude).toBeLessThan(0.01)
+		expect(validator:scoreOf(player)).toBe(0)
+		validator:destroy()
+	end)
+
 	it("samples characters on Heartbeat and corrects, teleports and cleans up", function()
 		local world = World.new({ project = "roblox" })
 		local new = world.instances.new

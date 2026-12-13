@@ -854,6 +854,27 @@
 			"name": "noclip check skipped",
 			"find": "if obstructed and obstructed(track.position, position) then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/Projectile.luau",
+			"filter": "Projectile",
+			"name": "projectile keeps hitting after onHit stops it",
+			"find": "\t\tif not self.alive then\n\t\t\treturn\n\t\tend\n\t\tif response == \"stop\" then",
+			"replace": "\t\tif response == \"stop\" then"
+		},
+		{
+			"file": "src/shared/ScatterPlanner.luau",
+			"filter": "ScatterPlanner",
+			"name": "negative zero cell key misses its neighbours",
+			"find": "return (x + 0) .. \":\" .. (z + 0)",
+			"replace": "return x .. \":\" .. z"
+		},
+		{
+			"file": "src/server/MovementValidator.luau",
+			"filter": "MovementValidator",
+			"name": "first sample of a new character discards a teleport",
+			"find": "\tif self._characters[player] ~= character then\n\t\tself._characters[player] = character\n\t\tself:reset(player, now, destination.Position)\n\tend\n",
+			"replace": ""
 		}
 	]
 }
