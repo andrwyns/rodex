@@ -1225,6 +1225,34 @@
 			"name": "leaving keeps incoming trade requests",
 			"find": "for _, incomingId in idsOf(self._incoming[player]) do",
 			"replace": "for _, incomingId in {} do"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "npc alert spreads alerted knowledge as new sightings",
+			"find": "if memory == nil or not memory.visible then\n\t\t\t\ttable.insert(self._sightings",
+			"replace": "if true then\n\t\t\t\ttable.insert(self._sightings"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "npc alert overrides what the NPC can see",
+			"find": "if memory and (memory.visible or memory.time >= now) then",
+			"replace": "if memory and memory.time > now then"
+		},
+		{
+			"file": "src/server/NpcBrain.luau",
+			"filter": "NpcBrain",
+			"name": "npc binding never forwards sightings",
+			"find": "if options.alert and #sightings > 0 then",
+			"replace": "if options.alert and #sightings > 1 then"
+		},
+		{
+			"file": "src/server/NpcCrowd.luau",
+			"filter": "NpcBrain",
+			"name": "npc broadcast ignores the radius",
+			"find": "for _, id in grid:nearIds(position, radius, from) do",
+			"replace": "for _, id in grid:nearIds(position, radius * 10, from) do"
 		}
 	]
 }

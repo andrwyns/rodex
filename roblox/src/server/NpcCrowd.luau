@@ -176,6 +176,7 @@ function Grid.insert(self: Grid, id: any, position: Vector3)
 end
 
 function Grid.near(self: Grid, position: Vector3, radius: number, exclude: any?): { Vector3 }
+	assert(radius >= 0 and radius < math.huge, "radius must be a finite non-negative number")
 	local lowX, lowZ = self:_cell(position - Vector3.new(radius, 0, radius))
 	local highX, highZ = self:_cell(position + Vector3.new(radius, 0, radius))
 	local found = {}
@@ -190,6 +191,56 @@ function Grid.near(self: Grid, position: Vector3, radius: number, exclude: any?)
 		end
 	end
 	return found
+end
+
+function Grid.nearIds(self: Grid, position: Vector3, radius: number, exclude: any?): { any }
+	assert(radius >= 0 and radius < math.huge, "radius must be a finite non-negative number")
+	local lowX, lowZ = self:_cell(position - Vector3.new(radius, 0, radius))
+	local highX, highZ = self:_cell(position + Vector3.new(radius, 0, radius))
+	local found = {}
+	for x = lowX, highX do
+		for z = lowZ, highZ do
+			local cell: { { id: any, position: Vector3 } } = self._cells[cellKey(x, z)] or {}
+			for _, entry in cell do
+				if entry.id ~= exclude and flat(entry.position - position).Magnitude <= radius then
+					table.insert(found, entry.id)
+				end
+			end
+		end
+	end
+	return found
+end
+
+export type Alertable = {
+	alert: (self: any, id: any, position: Vector3, now: number, threat: number?) -> boolean,
+}
+
+function NpcCrowd.broadcast(
+	grid: Grid,
+	brains: { [any]: Alertable },
+	from: any,
+	position: Vector3,
+	radius: number,
+	sightings: { { id: any, position: Vector3 } },
+	now: number,
+	threat: number?
+): number
+	local alerted = 0
+	for _, id in grid:nearIds(position, radius, from) do
+		local brain = brains[id]
+		if brain then
+			local changed = false
+			for _, sighting in sightings do
+				if brain:alert(sighting.id, sighting.position, now, threat) then
+					changed = true
+				end
+			end
+			if changed then
+				alerted += 1
+			end
+		end
+	end
+	return alerted
 end
 
 return NpcCrowd

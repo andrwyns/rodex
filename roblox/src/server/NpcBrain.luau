@@ -23,6 +23,7 @@ export type Config = {
 	threatHalfLife: number?,
 	sightThreat: number?,
 	hearThreat: number?,
+	alertThreat: number?,
 	distanceWeight: number?,
 	switchRatio: number?,
 	searchTime: number?,
@@ -77,6 +78,7 @@ type Resolved = {
 	threatHalfLife: number,
 	sightThreat: number,
 	hearThreat: number,
+	alertThreat: number,
 	distanceWeight: number,
 	switchRatio: number,
 	searchTime: number,
@@ -113,6 +115,7 @@ export type NpcBrain = typeof(setmetatable(
 		_patrolIndex: number,
 		_threat: { [any]: number },
 		_memory: { [any]: Memory },
+		_sightings: { Candidate },
 	},
 	NpcBrain
 ))
@@ -155,6 +158,7 @@ local function resolve(config: Config): Resolved
 		threatHalfLife = positive(config.threatHalfLife, 4, "threatHalfLife"),
 		sightThreat = positive(config.sightThreat, 1, "sightThreat"),
 		hearThreat = positive(config.hearThreat, 0.5, "hearThreat"),
+		alertThreat = positive(config.alertThreat, config.hearThreat or 0.5, "alertThreat"),
 		distanceWeight = positive(config.distanceWeight, 0.05, "distanceWeight"),
 		switchRatio = switchRatio,
 		searchTime = positive(config.searchTime, 5, "searchTime"),
@@ -201,6 +205,7 @@ function NpcBrain.new(config: Config, home: Vector3, options: { phase: number?, 
 		_patrolIndex = 1,
 		_threat = {},
 		_memory = {},
+		_sightings = {},
 	}, NpcBrain)
 	self._holder = if options and options.holder ~= nil then options.holder else self
 	self._machine = StateMachine.new({
@@ -268,6 +273,31 @@ function NpcBrain.hear(self: NpcBrain, id: any, position: Vector3, now: number, 
 	return true
 end
 
+function NpcBrain.alert(self: NpcBrain, id: any, position: Vector3, now: number, threat: number?): boolean
+	local amount = threat or self._config.alertThreat
+	if type(amount) ~= "number" or amount ~= amount or amount <= 0 or amount == math.huge then
+		return false
+	end
+	local memory = self._memory[id]
+	if memory and (memory.visible or memory.time >= now) then
+		return false
+	end
+	if memory then
+		memory.position = position
+		memory.time = now
+	else
+		self._memory[id] = { position = position, time = now, visible = false }
+	end
+	self._threat[id] = math.max(self._threat[id] or 0, amount)
+	return true
+end
+
+function NpcBrain.takeSightings(self: NpcBrain): { Candidate }
+	local sightings = self._sightings
+	self._sightings = {}
+	return sightings
+end
+
 function NpcBrain.forget(self: NpcBrain, id: any)
 	self._memory[id] = nil
 	self._threat[id] = nil
@@ -316,6 +346,9 @@ function NpcBrain._perceive(self: NpcBrain, now: number, dt: number, candidates:
 		present[id] = true
 		local memory = self._memory[id]
 		if self:_sees(candidate, engagedState and id == self.target) then
+			if memory == nil or not memory.visible then
+				table.insert(self._sightings, { id = id, position = candidate.position })
+			end
 			if memory then
 				memory.position = candidate.position
 				memory.time = now
@@ -510,6 +543,7 @@ export type BindOptions = {
 	combat: any?,
 	move: string?,
 	neighbors: ((npc: any) -> { Vector3 })?,
+	alert: ((npc: any, sightings: { Candidate }, now: number) -> ())?,
 	repathDistance: number?,
 	repathInterval: number?,
 	directRange: number?,
@@ -645,6 +679,10 @@ function Binding.step(self: Binding, now: number?): Decision?
 		maxHealth = humanoid.MaxHealth,
 		neighbors = if options.neighbors then options.neighbors(npc) else nil,
 	}, if options.targets then options.targets() else playerTargets())
+	local sightings = brain:takeSightings()
+	if options.alert and #sightings > 0 then
+		options.alert(npc, sightings, time)
+	end
 	local goal = decision.moveTo
 	if goal then
 		local direct = decision.state == "Chase"
