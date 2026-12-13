@@ -132,6 +132,23 @@ describe("Projectile", function()
 		expect(bullet.position.X).toBeCloseTo(29.5, 4)
 	end)
 
+	it("stops at once when onHit stops the projectile", function()
+		local world, _, make, advance = core()
+		for index = 1, 3 do
+			box(world, "Target" .. index, Vector3.new(index * 2, 10, 0), Vector3.new(1, 4, 4))
+		end
+		local hits = {}
+		local bullet = make({ speed = 100, maxDistance = 200, pierce = 5, step = 0.25 }, function(result, projectile)
+			table.insert(hits, result.Instance.Name)
+			projectile:stop()
+			return nil
+		end)
+		expect(advance(bullet, 1)).toBe(false)
+		expect(table.concat(hits, ",")).toBe("Target1")
+		expect(bullet.ended).toBe("stopped")
+		expect(bullet.position.X).toBeCloseTo(1.5, 4)
+	end)
+
 	it("expires at its lifetime", function()
 		local _, _, make, advance = core()
 		local bullet = make({ speed = 10, maxDistance = 100, lifetime = 0.3 })

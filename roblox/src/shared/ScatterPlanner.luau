@@ -29,7 +29,7 @@ local ScatterPlanner = {}
 local UP = Vector3.new(0, 1, 0)
 
 local function cellKey(x: number, z: number): string
-	return x .. ":" .. z
+	return (x + 0) .. ":" .. (z + 0)
 end
 
 local function horizontal(a: Vector3, b: Vector3): number

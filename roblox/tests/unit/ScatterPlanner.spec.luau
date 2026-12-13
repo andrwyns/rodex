@@ -92,6 +92,20 @@ describe("ScatterPlanner", function()
 		end
 	end)
 
+	it("keeps clear of an existing prop at negative zero", function()
+		local ScatterPlanner, Random = setup()
+		for seed = 1, 20 do
+			local plan = ScatterPlanner.plan(base(Random, seed, {
+				origin = Vector3.new(0, 0, 0),
+				size = Vector2.new(4, 4),
+				count = 3,
+				spacing = 8,
+				existing = { Vector3.new(-0, 0, -0) },
+			}))
+			expect(#plan.cframes).toBe(0)
+		end
+	end)
+
 	it("snaps to the ground probe and rejects misses and steep slopes", function()
 		local ScatterPlanner, Random = setup()
 		local steep = Vector3.new(1, 1, 0).Unit

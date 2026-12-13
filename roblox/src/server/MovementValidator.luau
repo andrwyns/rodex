@@ -393,7 +393,12 @@ function MovementValidator.teleportCharacter(self: MovementValidator, player: Pl
 	end
 	character:PivotTo(destination * root.CFrame:ToObjectSpace(character:GetPivot()))
 	root.AssemblyLinearVelocity = Vector3.zero
-	self:teleported(player, self._clock(), destination.Position)
+	local now = self._clock()
+	if self._characters[player] ~= character then
+		self._characters[player] = character
+		self:reset(player, now, destination.Position)
+	end
+	self:teleported(player, now, destination.Position)
 end
 
 function MovementValidator.start(self: MovementValidator, options: StartOptions?)
