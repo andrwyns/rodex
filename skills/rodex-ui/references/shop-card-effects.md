@@ -14,7 +14,7 @@ effect:reveal() -- After the new item art and labels are ready.
 
 The pointer or navigator highlights the rim and scales the visual to 103.5%. Pressing compresses it to 96%. An item reveal starts at 89% and runs one diagonal sweep across the card in 480 ms. The accent color belongs to the caller. Use one accent for a collection, or pair a rarity accent with a readable rarity label.
 
-The binding watches the button's engine-provided interaction state for mouse and touch. Navigator selection gets the same highlight. Keep the action on `cardButton.Activated`. If the card opens a purchase flow, display its outcome only when the purchase system reports one. [GuiObject.GuiState](https://create.roblox.com/docs/reference/engine/classes/GuiObject#GuiState) · [GuiButton.Activated](https://create.roblox.com/docs/reference/engine/classes/GuiButton#Activated)
+The binding watches the button's engine-provided interaction state for mouse and touch. Navigator selection gets the same highlight. Keep the action on `cardButton.Activated`. If the card opens a purchase flow, display its outcome only when the purchase system reports one; [PurchaseFlow](ui-logic-modules.md#shop-purchase) holds those states. [GuiObject.GuiState](https://create.roblox.com/docs/reference/engine/classes/GuiObject#GuiState) · [GuiButton.Activated](https://create.roblox.com/docs/reference/engine/classes/GuiButton#Activated)
 
 With Reduce Motion enabled, the scale stays at its authored value. The rim changes immediately, and reveal shows the updated item without a sweep. Changing the preference during a reveal settles it immediately. [GuiService.ReducedMotionEnabled](https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled)
 

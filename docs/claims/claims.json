@@ -3469,6 +3469,10 @@
 				{
 					"file": "skills/rodex-ui/references/interface-patterns.md",
 					"anchor": "Every visible interactive control lies inside `GuiService:GetInsetArea(Enum.ScreenInsets.CoreUISafeInsets)`"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui-logic-modules.md",
+					"anchor": "That `GetInsetArea` rectangles and `AbsolutePosition` share coordinates for ScreenGuis with each `ScreenInsets` value"
 				}
 			],
 			"sources": [
@@ -10581,6 +10585,125 @@
 					"url": "https://create.roblox.com/docs/production/experiments",
 					"docs_source": "content/en-us/production/experiments.md",
 					"quote": "Calling `Class.ConfigSnapshot:GetValue()|GetValue()` too early can cause you to enroll players who never interact with the part of the game you're experimenting on."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-lastinputtype-vs-preferredinput",
+			"area": "Input",
+			"claim": "UserInputService:GetLastInputType returns the UserInputType of the most recent input and LastInputTypeChanged fires when it changes; for mixed-input devices the docs point to PreferredInput as the better signal of the primary input.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/ui-logic-modules.md",
+					"anchor": "Maps `PreferredInput` (default) or the last `UserInputType` to `Gamepad`, `Touch` or `KeyboardMouse`"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui-logic-modules.md",
+					"anchor": "`PreferredInput` and `LastInputTypeChanged` order on a touch laptop"
+				},
+				{
+					"file": "roblox/src/shared/InputHints.luau",
+					"anchor": "local mode: Source = source or \"preferred\""
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService#GetLastInputType",
+					"docs_source": "content/en-us/reference/engine/classes/UserInputService.yaml",
+					"quote": "associated with the user's most recent"
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService#LastInputTypeChanged",
+					"docs_source": "content/en-us/reference/engine/classes/UserInputService.yaml",
+					"quote": "Fires whenever the client's `Enum.UserInputType` is changed."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService#GetLastInputType",
+					"docs_source": "content/en-us/reference/engine/classes/UserInputService.yaml",
+					"quote": "For seamless cross-platform compatibility on mixed-input devices, see"
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-scrollingframe-absolutewindowsize",
+			"area": "UI",
+			"claim": "ScrollingFrame.AbsoluteWindowSize is the frame's size without visible scroll bars, so a virtual grid measures its usable width and height from it.",
+			"locations": [
+				{
+					"file": "roblox/src/shared/VirtualGrid.luau",
+					"anchor": "width = scroller.AbsoluteWindowSize.X"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui-logic-modules.md",
+					"anchor": "`AbsoluteWindowSize` with and without a visible scroll bar"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame#AbsoluteWindowSize",
+					"docs_source": "content/en-us/reference/engine/classes/ScrollingFrame.yaml",
+					"quote": "The size of the frame, in offsets, without the scroll bars."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-udim-offset-integer",
+			"area": "UI",
+			"claim": "UDim Offset is stored as an integer, so fractional pixel offsets do not survive; VirtualGrid rounds cell positions and sizes to whole pixels itself.",
+			"locations": [
+				{
+					"file": "roblox/src/shared/VirtualGrid.luau",
+					"anchor": "local left, top = math.round(x), math.round(y)"
+				},
+				{
+					"file": "skills/rodex-ui/references/ui-logic-modules.md",
+					"anchor": "at whole-pixel logical positions"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/datatypes/UDim",
+					"docs_source": "content/en-us/reference/engine/datatypes/UDim.yaml",
+					"quote": "The absolute pixel offset added after the scale is applied. Stored as an integer."
+				}
+			],
+			"last_verified": "2026-12-13",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-13)",
+			"status": "verified"
+		},
+		{
+			"id": "ui-nextselection-empty",
+			"area": "Input",
+			"claim": "An empty GuiObject.NextSelection direction means moving the gamepad selector that way does not change the selection, and a set target is not selected unless it is Selectable.",
+			"locations": [
+				{
+					"file": "skills/rodex-ui/references/interface-patterns.md",
+					"anchor": "Empty means that direction does not change the selection; the move does not happen if the target is not `Selectable`"
+				},
+				{
+					"file": "roblox/src/shared/FocusMap.luau",
+					"anchor": "if target then included[tonumber(target) :: number] else nil"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiObject#NextSelectionUp",
+					"docs_source": "content/en-us/reference/engine/classes/GuiObject.yaml",
+					"quote": "If this property is empty, moving the gamepad upward will not change the selected GUI."
+				},
+				{
+					"url": "https://create.roblox.com/docs/reference/engine/classes/GuiObject#NextSelectionUp",
+					"docs_source": "content/en-us/reference/engine/classes/GuiObject.yaml",
+					"quote": "to this object unless the GUI is not"
 				}
 			],
 			"last_verified": "2026-12-13",

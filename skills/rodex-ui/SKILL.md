@@ -33,6 +33,7 @@ experience's patterns with original assets.
   use when asked to match/adapt these references; load the relevant screen's
   property record and catalog, including hidden states. Its style is not a default.
 - [Author a screen in Studio](references/ui/guide.md#author-a-screen-in-studio) covers the editable tree, templates and runtime bindings.
+- [Tested UI logic modules](references/ui-logic-modules.md): currency formatting, virtual inventory grids, server-driven purchase states, toasts, on-screen popups, focus links and input hints, bound to Studio-authored screens.
 - [Responsive layout, safe areas, touch reach, gamepad focus, input hints, accessibility and device acceptance](references/interface-patterns.md) starts with a quick-decision table of Studio properties; it also covers projected markers, inventory and modals.
 - [Eight experience references and evidence intake](references/ui-reference-library.md).
 - [Simulator HUD recipes](references/simulator-hud-recipes.md): rail layout, chunky buttons, currency stack, panels, rarity colours and HUD weight by genre, from trending-video teardowns.

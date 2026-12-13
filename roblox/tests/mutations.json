@@ -1652,6 +1652,300 @@
 			"name": "harness analytics accepts a non-player",
 			"find": "if instances.typeof(player) ~= \"Instance\" or not player:IsA(\"Player\") then",
 			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "fractions round to nearest instead of truncating",
+			"find": "math.floor(math.abs(value))",
+			"replace": "math.abs(value)"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "suffix tier counted from the digit count",
+			"find": "local tier = (#digits - 1) // 3",
+			"replace": "local tier = #digits // 3"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "abbreviation keeps one extra significant digit",
+			"find": "math.max(significant, whole)",
+			"replace": "math.max(significant + 1, whole)"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "trailing zeros kept after the decimal separator",
+			"find": "fraction = fraction:gsub(\"0+$\", \"\")",
+			"replace": "fraction = fraction"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "negative sign kept on a value that truncates to zero",
+			"find": "if value < 0 and digits:find(\"[1-9]\") then",
+			"replace": "if value < 0 then"
+		},
+		{
+			"file": "src/shared/NumberFormat.luau",
+			"filter": "NumberFormat",
+			"name": "countdown rounds down and shows zero early",
+			"find": "then math.ceil(seconds)",
+			"replace": "then math.floor(seconds)"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "column count ignores the gap",
+			"find": "math.floor((inner + gap) / (minCellWidth + gap))",
+			"replace": "math.floor(inner / minCellWidth)"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "first visible row skips a partly visible row",
+			"find": "firstRow = math.floor((top - grid.cellHeight) / stride) + 1",
+			"replace": "firstRow = math.floor(top / stride) + 1"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "overscan rows above the viewport ignored",
+			"find": "firstRow = math.max(0, firstRow - extra)",
+			"replace": "firstRow = math.max(0, firstRow)"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "canvas height ignores padding",
+			"find": "canvasHeight = padding * 2 + rows",
+			"replace": "canvasHeight = rows"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "reveal scrolls past an item above the view",
+			"find": "if y < target then",
+			"replace": "if y < scrollY then"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "down from a full row skips the partial last row",
+			"find": "return if row < grid.rows - 1 then grid.count else nil",
+			"replace": "return nil"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "controller-selected cell recycled while scrolled away",
+			"find": "((index < first or index > last) and cell ~= selected)",
+			"replace": "(index < first or index > last)"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "scroll position left beyond a shrunken canvas",
+			"find": "if scroll ~= position.Y then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/VirtualGrid.luau",
+			"filter": "VirtualGrid",
+			"name": "destroy leaves pooled cells behind",
+			"find": "cell:Destroy()",
+			"replace": "cell.Visible = false"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "popup never flips away from the preferred side",
+			"find": "if available >= need then",
+			"replace": "if side == preferred then"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "popup not clamped horizontally into the safe area",
+			"find": "x = math.clamp(x, area.x, math.max(area.x, area.x + area.width - width))",
+			"replace": "x = x"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "safe margin ignored",
+			"find": "local area = ScreenPlacement.inset(bounds, margin, margin)",
+			"replace": "local area = bounds"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "attach ignores the popup anchor point",
+			"find": "popup.AnchorPoint.X * size.X",
+			"replace": "0"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "breakpoint drops a step without hysteresis",
+			"find": "width >= steps[currentIndex].minWidth - band",
+			"replace": "width >= steps[currentIndex].minWidth"
+		},
+		{
+			"file": "src/shared/ScreenPlacement.luau",
+			"filter": "ScreenPlacement",
+			"name": "breakpoint rises a step without hysteresis",
+			"find": "if width >= steps[index].minWidth + band then",
+			"replace": "if width >= steps[index].minWidth then"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "one more toast visible than allowed",
+			"find": "#self._visible < self.maxVisible",
+			"replace": "#self._visible < self.maxVisible + 1"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "repeated visible toast keeps its old expiry",
+			"find": "shown.expiresAt = now + shown.duration",
+			"replace": "shown.expiresAt = shown.expiresAt"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "repeated queued toast stacks a duplicate",
+			"find": "local waiting = find(self._waiting, key)",
+			"replace": "local waiting = nil"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "lowest priority shown first",
+			"find": "return a.priority > b.priority",
+			"replace": "return a.priority < b.priority"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "dropped new toast still reports an id",
+			"find": "if dropped == toast then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/ToastQueue.luau",
+			"filter": "ToastQueue",
+			"name": "toast stays one frame past its expiry",
+			"find": "if toast.expiresAt and toast.expiresAt <= now then",
+			"replace": "if toast.expiresAt and toast.expiresAt < now then"
+		},
+		{
+			"file": "src/shared/FocusMap.luau",
+			"filter": "FocusMap",
+			"name": "aligned controls not preferred over diagonal ones",
+			"find": "local better = if beam ~= bestBeam",
+			"replace": "local better = if false"
+		},
+		{
+			"file": "src/shared/FocusMap.luau",
+			"filter": "FocusMap",
+			"name": "steep diagonal moves allowed",
+			"find": "if beam or drift * 2 < reach then",
+			"replace": "if true then"
+		},
+		{
+			"file": "src/shared/FocusMap.luau",
+			"filter": "FocusMap",
+			"name": "wrap option ignored",
+			"find": "if found == nil and wrap then",
+			"replace": "if false then"
+		},
+		{
+			"file": "src/shared/FocusMap.luau",
+			"filter": "FocusMap",
+			"name": "non-selectable controls linked",
+			"find": "if object.Visible and object.Selectable then",
+			"replace": "if object.Visible then"
+		},
+		{
+			"file": "src/shared/FocusMap.luau",
+			"filter": "FocusMap",
+			"name": "stale NextSelection link kept at an edge",
+			"find": "if target then included[tonumber(target) :: number] else nil",
+			"replace": "if target then included[tonumber(target) :: number] else (object :: any)[property]"
+		},
+		{
+			"file": "src/shared/InputHints.luau",
+			"filter": "InputHints",
+			"name": "neutral input clears the hint family",
+			"find": "if destroyed or kind == nil or kind == current then",
+			"replace": "if destroyed or kind == current then"
+		},
+		{
+			"file": "src/shared/InputHints.luau",
+			"filter": "InputHints",
+			"name": "unchanged input reported again",
+			"find": "kind == nil or kind == current then",
+			"replace": "kind == nil then"
+		},
+		{
+			"file": "src/shared/InputHints.luau",
+			"filter": "InputHints",
+			"name": "MicroGamepad shows keyboard hints",
+			"find": "if name == \"Gamepad\" or name == \"MicroGamepad\" then",
+			"replace": "if name == \"Gamepad\" then"
+		},
+		{
+			"file": "src/shared/InputHints.luau",
+			"filter": "InputHints",
+			"name": "hint added after binding keeps its authored visibility",
+			"find": "show(object, tracker:kind())",
+			"replace": "return"
+		},
+		{
+			"file": "src/shared/InputHints.luau",
+			"filter": "InputHints",
+			"name": "hint binding keeps the input subscription after destroy",
+			"find": "tracker:destroy()",
+			"replace": "local _ = tracker"
+		},
+		{
+			"file": "src/shared/PurchaseFlow.luau",
+			"filter": "PurchaseFlow",
+			"name": "reply for another request accepted",
+			"find": "if not entry or entry.requestId ~= requestId then",
+			"replace": "if not entry then"
+		},
+		{
+			"file": "src/shared/PurchaseFlow.luau",
+			"filter": "PurchaseFlow",
+			"name": "unknown outcome allows a blind retry",
+			"find": "return status == \"idle\" or status == \"granted\" or status == \"denied\"",
+			"replace": "return status == \"idle\" or status == \"granted\" or status == \"denied\" or status == \"unknown\""
+		},
+		{
+			"file": "src/shared/PurchaseFlow.luau",
+			"filter": "PurchaseFlow",
+			"name": "late server answer after a timeout ignored",
+			"find": "if entry.status ~= \"pending\" and entry.status ~= \"unknown\" then",
+			"replace": "if entry.status ~= \"pending\" then"
+		},
+		{
+			"file": "src/shared/PurchaseFlow.luau",
+			"filter": "PurchaseFlow",
+			"name": "timeout fires one tick late",
+			"find": "now - entry.sentAt >= self.timeout",
+			"replace": "now - entry.sentAt > self.timeout"
+		},
+		{
+			"file": "src/shared/PurchaseFlow.luau",
+			"filter": "PurchaseFlow",
+			"name": "reopened screen reuses request ids",
+			"find": "self._generation += 1",
+			"replace": "self._generation += 0"
 		}
 	]
 }
