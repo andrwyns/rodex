@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are recorded here. Skill names and routing behavior are part of the package interface.
 
-## Unreleased
+## 3.18.0 — 2026-12-18
 
 - **Game thumbnails.** New [Game thumbnails](skills/rodex-art/references/production/thumbnails.md) reference for making thumbnails, icons and update images with an image generator: 16 layouts with subject positions, 10 finishes, avatar, face and text blocks, a fill-in brief and a review list, from a 2026-12-18 study of 56 thumbnails and icons from popular games. The studied images are not included; eight thumbnails generated with the recipes ship as style references. New [`thumbnail_check.py`](skills/rodex-art/scripts/thumbnail_check.py) exports 1920×1080 under Roblox's size limit, shows the image at 160×90 with the covered bottom strip shaded, and compares color, contrast and busyness with the studied range. Eight layouts and four finishes have not been generated yet, and no click data backs any style.
 
