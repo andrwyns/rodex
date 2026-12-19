@@ -82,6 +82,8 @@ Use the strongest proven ad or home thumbnails, but avoid repeating exactly the 
 
 ## Thumbnail research and AI workflow
 
+To generate the image itself, use the layouts, brief and phone-size check in [game thumbnails](../../../../rodex-art/references/production/thumbnails.md).
+
 A practical workflow from the AI-thumbnail transcript:
 
 1. Collect top-performing thumbnails in the same or adjacent fantasies.

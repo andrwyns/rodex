@@ -1,6 +1,6 @@
 ---
 name: rodex-art
-description: Use when Roblox work concerns look, sound and feel, including scene composition review, lighting, VFX, particles, audio including combat sound cues, animation including R6 combat techniques, a clip library and mocap retargeting, rigs, collectible pet models (voxel, stud box and faceted styles with mutations and size tiers), cinematics, camera shake or framing, showcase captures and polish.
+description: Use when Roblox work concerns look, sound and feel, including scene composition review, lighting, VFX, particles, audio including combat sound cues, animation including R6 combat techniques, a clip library and mocap retargeting, rigs, collectible pet models (voxel, stud box and faceted styles with mutations and size tiers), cinematics, camera shake or framing, generated game thumbnails and icons, showcase captures and polish.
 ---
 
 # Rodex Art
@@ -24,6 +24,7 @@ should make gameplay readable and satisfy the device budget.
 | Video references and per-type lessons for R6 animation; study them before authoring a move and add new ones | [R6 reference library](references/production/r6-reference-library.md) |
 | Approved R6 clips as editable key-pose data: idle, walks, guarded walk and sprint, run and run stop, jump, float, block, combat idle, four dashes, hit reactions, guard break, punches, uppercut, side kick, sword cut and spin slash with grip, a paired clash; starting a new clip from one, mirroring, retiming, extracting more from Blender | [R6 clip library](references/production/r6-clip-library.md) |
 | Collectible pet models for animal-collecting games: voxel, stud-box and faceted low-poly styles, proportions, eye and tooth recipes, mutations as material swaps, size tiers as uniform scale, a Blender build that makes one pet per style and exports FBX | [Pet models](references/production/pet-models.md) |
+| Game thumbnails, icons and update images made with an image generator: 16 layouts, 10 finishes, avatar and face blocks, a fill-in brief, bundled style references, and a script that exports 1920×1080 and checks the image at phone size | [Game thumbnails](references/production/thumbnails.md) |
 | Turning existing engine clips, motion capture, a single video or an AI-generated reference video into R6 or R15 animation: retarget rules, R6 implied elbows and knees, foot planting and cleanup, weapon clearance | [Mocap and retargeting](references/production/r6-mocap-and-retarget.md) |
 | R6 technique digest: weapons, deaths and ragdoll, grabs and throws, locomotion, emotes, tooling, distilled from a 227-video library plus movement-system and pack-preview follow-ups, with public video links | [R6 technique digest](references/production/r6-technique-digest.md) |
 | Environmental layers, room coverage and motivated lighting | [Environment pass](references/polish/references/environment-pass.md) |
