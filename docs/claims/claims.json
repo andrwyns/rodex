@@ -3849,6 +3849,32 @@
 			"last_verified": "2026-12-05",
 			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-05)",
 			"status": "verified"
+		},
+		{
+			"id": "art-thumbnail-size-and-safe-area",
+			"area": "Thumbnails",
+			"claim": "Game thumbnails should be 16:9, ideally 1920×1080 and under 3 MB, with essential elements kept off the bottom edge.",
+			"locations": [
+				{
+					"file": "skills/rodex-art/references/production/thumbnails.md",
+					"anchor": "A thumbnail should be 16:9 and ideally 1920×1080 pixels, under 3 MB (Docs)"
+				}
+			],
+			"sources": [
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/thumbnails",
+					"docs_source": "content/en-us/production/publishing/thumbnails.md",
+					"quote": "Make sure to keep these images under 3 MB and 1920×1080 pixels."
+				},
+				{
+					"url": "https://create.roblox.com/docs/production/publishing/thumbnails",
+					"docs_source": "content/en-us/production/publishing/thumbnails.md",
+					"quote": "avoid placing any essential text or elements at the **bottom** of the thumbnail"
+				}
+			],
+			"last_verified": "2026-12-18",
+			"verified_by": "Compared with Roblox Creator Docs (raw creator-docs main, 2026-12-18)",
+			"status": "verified"
 		}
 	]
 }
